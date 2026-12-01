@@ -5684,6 +5684,24 @@
       "qualiclip_score": "adapted"
     }
   },
+  "quasar": {
+    "aliases": [],
+    "class_name": "QUASARModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.quasar",
+    "metric_groups": {
+      "quasar_aesthetic_score": "aesthetic",
+      "quasar_quality_score": "nr_quality"
+    },
+    "output_fields": [
+      "quasar_aesthetic_score",
+      "quasar_quality_score"
+    ],
+    "provenance": {
+      "quasar_aesthetic_score": "adapted",
+      "quasar_quality_score": "adapted"
+    }
+  },
   "qwen_image_bench": {
     "aliases": [],
     "class_name": "QwenImageBenchModule",

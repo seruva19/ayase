@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **quasar**: score image and video quality and aesthetics using published CLIP centroid data.
+
 ### Fixed
 
 - **vendi**: use torchvision Inception features by default and support CLIP and DINOv2.

@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 11:55 · **398 modules** · **625 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 11:58 · **399 modules** · **627 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **393/398 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **394/399 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**398** modules · **738** output fields · **625** metrics · **299** tiered · **82** with GPU code detected · **21** categories
+**399** modules · **740** output fields · **627** metrics · **299** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-74-metrics) (74) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-92-metrics) (92) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-13-metrics) (13) · [Audio Quality](#audio-quality-89-metrics) (89) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-114-fields) (114) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-92-metrics) (92) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-89-metrics) (89) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-114-fields) (114) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (74 metrics)
+## No-Reference Quality (75 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -791,6 +791,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/miccunifi/QualiCLIP" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_qualiclip.py`](tests/modules/per_module/test_qualiclip.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `subsample=8`
+
+### `quasar_quality_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`quasar`](src/ayase/modules/quasar.py)** — QUASAR no-reference quality and aesthetics scoring
+
+- **Input**: img/vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — OpenCLIP RN50 OpenAI weights; video frame probabilities are averaged — source: Kastryulin et al., https://github.com/photosynthesis-team/QUASAR
+- **Packages**: open-clip-torch, torch, torchvision
+- **Source**: <a href="https://github.com/photosynthesis-team/QUASAR" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_quasar.py`](tests/modules/per_module/test_quasar.py)
+- **Config**: `subsample=8`, `device=auto`
 
 ### `qwen_image_bench_overall` [↑](#categories)
 > Mean of Qwen-Image-Bench L1 scores · 0-100
@@ -6010,7 +6025,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `overexposure_threshold=0.3`, `underexposure_threshold=0.3`, `contrast_threshold=30.0`
 
 
-## Aesthetics (13 metrics)
+## Aesthetics (14 metrics)
 
 ### `aesthetic_mlp_score` [↑](#categories)
 > LAION Aesthetics MLP (1-10) · ↑ higher=better · 1-10
@@ -6173,6 +6188,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/Q-Future/Q-Align" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench_native.py`](tests/modules/per_module/test_avgen_bench_native.py), [`test_q_align.py`](tests/modules/per_module/test_q_align.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py)
 - **Config**: `model_name=q-future/one-align`, `dtype=float16`, `device=auto`, `subsample=8`, `batch_inputs=False`, `max_frames=16`, `warning_threshold=2.5`, `trust_remote_code=True`
+
+### `quasar_aesthetic_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`quasar`](src/ayase/modules/quasar.py)** — QUASAR no-reference quality and aesthetics scoring
+
+- **Input**: img/vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — OpenCLIP RN50 OpenAI weights; video frame probabilities are averaged — source: Kastryulin et al., https://github.com/photosynthesis-team/QUASAR
+- **Packages**: open-clip-torch, torch, torchvision
+- **Source**: <a href="https://github.com/photosynthesis-team/QUASAR" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_quasar.py`](tests/modules/per_module/test_quasar.py)
+- **Config**: `subsample=8`, `device=auto`
 
 ### `qwen_image_bench_aesthetics` [↑](#categories)
 > Aesthetics L1 score · 0-100
