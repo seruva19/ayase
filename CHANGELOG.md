@@ -68,6 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **hdr_q_beyond8bits**: detect clipping and crushed shadows in native high-bit-depth HDR video.
 - **gscomp_qa**: compare compressed Gaussian scenes with their reference, using matched render scores when supplied.
 - **aes3d_gs**: load Gaussian scenes and camera geometry for Aes3DGSNet checkpoint evaluation.
+- **lot_pass_i2v_watermark**: measure payload recovery and survival across generated video frames.
 
 ### Fixed
 

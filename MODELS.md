@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:13 · **379 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 21:19 · **381 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**379** models · **146** HuggingFace · **42** pyiqa · **9** sources
+**381** models · **146** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (50)](#local-weight-files) · [Other Models (49)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (50)](#local-weight-files) · [Other Models (50)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -1404,6 +1404,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Task**: Official LLaVA, GroundingDINO/SAM/Depth Anything, and DOT evaluators
 - **Notes**: Pinned source, private runtimes, and checkpoints are managed by Ayase
 
+### <a href="https://drive.usercontent.google.com/download?export=download&confirm=t&id=1rlm4BNoKEMn4dl8oUFJ6n5f0CIS3yxVq" target="_blank">`LoT-Pass model-99.pth`</a> [↑](#categories)
+
+- **Used by**: `lot_pass_i2v_watermark`
+- **Task**: Official 32-bit ConvNeXt watermark decoder
+
 ### `MediaPipe Face Landmarker` [↑](#categories)
 
 - **Used by**: `mtavg_bench2`
@@ -1689,6 +1694,11 @@ Bundled with `pip install torchvision`. Weights download on first use.
 > torchvision
 
 - **Used by**: `afine`
+
+### `torchvision/convnext_small` [↑](#categories)
+> torchvision
+
+- **Used by**: `lot_pass_i2v_watermark`
 
 ### `torchvision/create_feature_extractor` [↑](#categories)
 > torchvision

@@ -4724,6 +4724,24 @@
       "longvqu_needle_distortion_score": "adapted"
     }
   },
+  "lot_pass_i2v_watermark": {
+    "aliases": [],
+    "class_name": "LoTPassWatermarkModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.lot_pass_watermark",
+    "metric_groups": {
+      "lot_pass_bit_accuracy": "safety",
+      "lot_pass_survival_frames": "i2v"
+    },
+    "output_fields": [
+      "lot_pass_bit_accuracy",
+      "lot_pass_survival_frames"
+    ],
+    "provenance": {
+      "lot_pass_bit_accuracy": "adapted",
+      "lot_pass_survival_frames": "adapted"
+    }
+  },
   "love_results": {
     "aliases": [],
     "class_name": "LOVEResultModule",
