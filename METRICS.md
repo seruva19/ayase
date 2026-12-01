@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:57 · **427 modules** · **705 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 18:03 · **429 modules** · **707 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **422/427 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **424/429 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**427** modules · **828** output fields · **705** metrics · **304** tiered · **86** with GPU code detected · **21** categories
+**429** modules · **830** output fields · **707** metrics · **304** tiered · **88** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-84-metrics) (84) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-86-metrics) (86) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (84 metrics)
+## No-Reference Quality (86 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -881,6 +881,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_provqa.py`](tests/modules/per_module/test_provqa.py)
 - **Config**: `device=auto`
 
+### `q_insight_score` [↑](#categories)
+> ↑ higher=better
+
+**[`q_insight`](src/ayase/modules/q_insight.py)** — Q-Insight no-reference image quality
+
+- **Input**: both · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses deterministic generation and averages image scores on sampled videos. — source: Q-Insight https://arxiv.org/abs/2503.22679
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2503.22679" target="_blank">arXiv</a> · <a href="https://huggingface.co/ByteDance/Q-Insight/tree/main/score_degradation" target="_blank">HF</a>
+- **Tests**: covered by [`test_q_insight.py`](tests/modules/per_module/test_q_insight.py)
+- **Config**: `subsample=4`, `device=auto`, `max_new_tokens=512`, `model_id=ByteDance/Q-Insight`
+
 ### `qalign_quality` [↑](#categories)
 > Q-Align technical quality (1-5, higher=better) · ↑ higher=better · 1-5
 
@@ -1284,6 +1299,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Packages**: scikit-video
 - **Tests**: covered by [`test_viideo.py`](tests/modules/per_module/test_viideo.py)
 - **Config**: `subsample=8`
+
+### `visualquality_r1_score` [↑](#categories)
+> ↑ higher=better
+
+**[`visualquality_r1`](src/ayase/modules/visualquality_r1.py)** — VisualQuality-R1 no-reference image quality
+
+- **Input**: both · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses deterministic generation and averages image scores on sampled videos. — source: VisualQuality-R1 https://arxiv.org/abs/2505.14460
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2505.14460" target="_blank">arXiv</a> · <a href="https://huggingface.co/TianheWu/VisualQuality-R1-7B" target="_blank">HF</a>
+- **Tests**: covered by [`test_visualquality_r1.py`](tests/modules/per_module/test_visualquality_r1.py)
+- **Config**: `subsample=4`, `device=auto`, `max_new_tokens=512`, `model_id=TianheWu/VisualQuality-R1-7B`
 
 ### `vqa2_score` [↑](#categories)
 > VQA² LMM quality (higher=better) · ↑ higher=better · 0.2–1.0

@@ -1631,6 +1631,8 @@ class QualityMetrics(BaseModel):
     tool_iqa_score: Optional[float] = None
     prism_iqa_overall: Optional[float] = None
     prism_iqa_defects: Optional[Dict[str, str]] = None
+    visualquality_r1_score: Optional[float] = None
+    q_insight_score: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

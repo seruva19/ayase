@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:59 · **352 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 18:04 · **353 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**352** models · **130** HuggingFace · **42** pyiqa · **9** sources
+**353** models · **131** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~967 GB
+**Estimated total download size (all models):** ~998 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (97)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (39)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (98)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (39)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -82,10 +82,11 @@
 - **Notes**: Loaded through transformers or served through an endpoint.
 - **Source**: <a href="https://arxiv.org/abs/2509.25787" target="_blank">arXiv</a>
 
-### <a href="https://huggingface.co/ByteDance/Q-Insight" target="_blank">`ByteDance/Q-Insight`</a> [↑](#categories)
+### <a href="https://huggingface.co/ByteDance/Q-Insight/tree/main/score_degradation" target="_blank">`ByteDance/Q-Insight`</a> [↑](#categories)
 > apache-2.0
 
-- **Used by**: `vqinsight`
+- **Used by**: `q_insight`, `vqinsight`
+- **Task**: Q-Insight image quality judge
 - **Source**: <a href="https://arxiv.org/abs/2503.22679" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/EditScore/EditScore-Qwen3-VL-4B-Instruct" target="_blank">`EditScore/EditScore-Qwen3-VL-4B-Instruct`</a> [↑](#categories)
@@ -359,6 +360,15 @@
 - **VRAM**: ~16 GB · **Disk**: ~15 GB
 - **Task**: VideoScore2 VLM for 3D generative video evaluation
 - **Source**: <a href="https://arxiv.org/abs/2509.22799" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/TianheWu/VisualQuality-R1-7B" target="_blank">`TianheWu/VisualQuality-R1-7B`</a> [↑](#categories)
+> reinforcement-learning · mit
+
+- **Used by**: `visualquality_r1`
+- **Parameters**: 8.3B · **Downloads**: 852
+- **Disk**: ~30.9 GB
+- **Task**: VisualQuality-R1 image quality judge
+- **Source**: <a href="https://arxiv.org/abs/2505.14460" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/Tsuki0512/AVC-Reward" target="_blank">`Tsuki0512/AVC-Reward`</a> [↑](#categories)
 > other · other

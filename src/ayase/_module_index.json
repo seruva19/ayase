@@ -6002,6 +6002,21 @@
       "qalign_quality": "adapted"
     }
   },
+  "q_insight": {
+    "aliases": [],
+    "class_name": "QInsightModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.q_insight",
+    "metric_groups": {
+      "q_insight_score": "nr_quality"
+    },
+    "output_fields": [
+      "q_insight_score"
+    ],
+    "provenance": {
+      "q_insight_score": "adapted"
+    }
+  },
   "qcn": {
     "aliases": [],
     "class_name": "QCNModule",
@@ -7788,6 +7803,21 @@
     ],
     "provenance": {
       "visual_chronometer_phyfps": "utility"
+    }
+  },
+  "visualquality_r1": {
+    "aliases": [],
+    "class_name": "VisualQualityR1Module",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.visualquality_r1",
+    "metric_groups": {
+      "visualquality_r1_score": "nr_quality"
+    },
+    "output_fields": [
+      "visualquality_r1_score"
+    ],
+    "provenance": {
+      "visualquality_r1_score": "adapted"
     }
   },
   "viva_edit_reward": {
