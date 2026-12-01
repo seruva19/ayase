@@ -134,3 +134,47 @@ def test_verse_bench_validate_missing_materialized_assets(tmp_path):
 
     module = VerseBenchModule()
     assert module._validate_benchmark_assets(dataset_root) is False
+
+def test_verse_incomplete_terms_never_make_an_overall_score():
+    import pytest
+    from ayase.modules.verse_bench import VerseBenchModule, _METRIC_BOUNDS
+
+    module = VerseBenchModule()
+    metrics = {name: bounds["best"] for name, bounds in _METRIC_BOUNDS.items()}
+    for value in (float("nan"), -999):
+        incomplete = dict(metrics, ID=value)
+        assert module._calculate_overall_score(incomplete) == {}
+    assert module._calculate_overall_score(metrics)["Overall Score"] == pytest.approx(1)
+
+def test_verse_reference_materialization_is_pinned_and_selective(monkeypatch, tmp_path):
+    import json
+    from types import SimpleNamespace
+    from ayase.modules import verse_bench
+
+    dataset = tmp_path / "references"
+    input_dir = tmp_path / "inputs"
+    input_dir.mkdir()
+    (input_dir / "00001.mp4").write_bytes(b"candidate")
+    for subset in ("set2", "set3"):
+        path = dataset / subset
+        path.mkdir(parents=True)
+        record = {"url": "https://example.test/clip", "start_time": "1", "duration": "2",
+                  "reference_frame_idx": 7}
+        (path / "meta.json").write_text(json.dumps({f"{subset}/00001.mp4": record}), encoding="utf-8")
+
+    monkeypatch.setattr("ayase.managed_ffmpeg.resolve_media_tool", lambda *args, **kwargs: "ffmpeg")
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        if "yt_dlp" not in command:
+            from pathlib import Path
+            Path(command[-1]).write_bytes(b"asset")
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(verse_bench.subprocess, "run", run)
+    verse_bench.VerseBenchModule()._prepare_references(dataset, input_dir)
+    assert len(calls) == 8
+    for subset in ("set2", "set3"):
+        assert (dataset / subset / "00001.wav").is_file()
+        assert (dataset / subset / "00001.jpg").is_file()

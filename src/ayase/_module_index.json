@@ -9263,12 +9263,20 @@
   "worldscore": {
     "aliases": [],
     "class_name": "WorldScoreModule",
-    "dataset_output_fields": [],
+    "dataset_output_fields": [
+      "worldscore",
+      "worldscore_components",
+      "worldscore_dynamic",
+      "worldscore_static"
+    ],
     "import_path": "ayase.modules.worldscore",
     "metric_groups": {},
     "output_fields": [],
     "provenance": {
-      "worldscore": "utility"
+      "worldscore": "published",
+      "worldscore_components": "published",
+      "worldscore_dynamic": "published",
+      "worldscore_static": "published"
     }
   },
   "ws_ssim": {

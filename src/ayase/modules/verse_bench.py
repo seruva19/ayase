@@ -9,17 +9,16 @@ The overall score is 0–1 and higher is better. Raw components have different
 units and directions: AS/ID/CS/CE/CU/PQ/LSE-C are normalized as higher-better,
 whereas FD/KL/PC/WER/LSE-D/AV-A are normalized as lower-better by the benchmark.
 
-Benchmark assets and model weights are not bundled. ``dataset_root`` (or
-``VERSE_BENCH_DATASET_ROOT``) must contain the expected metadata, image, and
-audio files, while candidates must share one directory or set ``input_dir``.
-Missing assets, dependencies, matches, or component results cause the affected
-evaluation to be skipped; component values should not be compared across their
-heterogeneous scales.
+Ayase fetches the pinned benchmark metadata and prepares matched reference clips
+on demand. A local dataset or models directory can override provisioning.
+The native identity model requires Hugging Face access to DINOv3.
 """
 
 import json
 import logging
+import math
 import os
+import subprocess
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -28,6 +27,27 @@ from ayase.models import Sample
 from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
+
+_DATASET = "dorni/Verse-Bench"
+_DATA_REV = "56201b95f1522285bdb7bcadfa3078786dfd5781"
+_WEIGHT_FILES = {
+    "aesthetic_predictor_v2_5.pth": (
+        "https://raw.githubusercontent.com/discus0434/aesthetic-predictor-v2-5/main/models/"
+        "aesthetic_predictor_v2_5.pth"
+    ),
+    "ckpt_koniq10k.pt": (
+        "https://huggingface.co/chaofengc/IQA-PyTorch-Weights/resolve/"
+        "d5d22ac561ea65ddf6e38d965d300f003b2be7f6/ckpt_koniq10k.pt"
+    ),
+    "audiobox-aesthetics/checkpoint.pt": "https://dl.fbaipublicfiles.com/audiobox-aesthetics/checkpoint.pt",
+    "630k-audioset-fusion-best.pt": "https://huggingface.co/lukewys/laion_clap/resolve/main/630k-audioset-fusion-best.pt",
+    "syncnet_v2.model": "https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/syncnet_v2.model",
+    "24-01-04T16-39-21.pt": (
+        "https://a3s.fi/swift/v1/AUTH_a235c0f452d648828f745589cde1219a/"
+        "sync/sync_models/24-01-04T16-39-21/24-01-04T16-39-21.pt"
+    ),
+}
+
 
 
 _METRIC_BOUNDS = {
@@ -60,8 +80,10 @@ class VerseBenchModule(PipelineModule):
     name = "verse_bench"
     supports_expert_backend = True
     implementation_status = "unimplemented"
-    implementation_notes = "Concrete benchmark loop exists but requires manually materialized dataset_root and all inferencer assets; setup merely sees vendor directory. Several inferencers load local models_path files without automatic resolution; no all-component provisioner in this module. Own aggregate also fills missing metrics from-999 sentinels."
-    implementation_review = "Source inspection; confidence medium; pretrained inference not validated."
+    implementation_notes = (
+        "Pinned benchmark metadata, reference preparation, and model provisioning are wired. "
+        "Native identity scoring requires access to the gated DINOv3 encoder."
+    )
     provenance = {
         "verse_bench_breakdown_est": "own",
         "verse_bench_metrics": "published",
@@ -76,14 +98,14 @@ class VerseBenchModule(PipelineModule):
     default_config = {
         "dataset_root": None,
         "input_dir": None,
-        "models_path": "models",
+        "models_path": None,
     }
     models = [
         {"id": "google/siglip-so400m-patch14-384", "type": "huggingface", "task": "SigLIP vision encoder for Aesthetic Predictor V2.5"},
         {"id": "aesthetic_predictor_v2_5.pth", "type": "local", "task": "Aesthetic Predictor V2.5 head weights"},
         {"id": "ckpt_koniq10k.pt", "type": "local", "task": "MANIQA Swin-T quality assessment (KonIQ-10k)"},
         {"id": "audiobox-aesthetics", "type": "pip_package", "install": "pip install audiobox_aesthetics", "task": "Meta AudioBox audio quality (CE, CU, PC, PQ)"},
-        {"id": "facebook/dinov2-large", "type": "huggingface", "task": "DINOv2 ViT-L/16 image identity features"},
+        {"id": "facebook/dinov3-vitl16-pretrain-lvd1689m", "type": "huggingface", "task": "Gated DINOv3 ViT-L/16 image identity features"},
         {"id": "630k-audioset-fusion-best.pt", "type": "local", "task": "LAION CLAP fusion model for audio-text similarity and FAD"},
         {"id": "roberta-base", "type": "huggingface", "task": "RoBERTa text encoder (CLAP submodule)"},
         {"id": "hear21passt", "type": "pip_package", "install": "pip install hear21passt", "task": "PaSST audio model for KL divergence"},
@@ -129,22 +151,23 @@ class VerseBenchModule(PipelineModule):
             if input_dir is None:
                 return
 
-            dataset_root = self._dataset_root or self._resolve_dataset_root()
+            dataset_root = self._dataset_root or self._resolve_dataset_root(input_dir)
             if dataset_root is None:
                 return
             if not self._validate_benchmark_assets(dataset_root):
                 return
 
             raw_metrics, breakdown = self._run_native_benchmark(input_dir, dataset_root)
-            if raw_metrics is None or breakdown is None:
+            if not raw_metrics:
                 return
 
             if hasattr(self, "pipeline") and self.pipeline and hasattr(self.pipeline, "add_dataset_metric"):
                 self.pipeline.add_dataset_metric("verse_bench_metrics", raw_metrics)
-                self.pipeline.add_dataset_metric("verse_bench_breakdown_est", breakdown)
-                overall = breakdown.get("Overall Score")
-                if overall is not None:
-                    self.pipeline.add_dataset_metric("verse_bench_overall_est", float(overall))
+                if breakdown:
+                    self.pipeline.add_dataset_metric("verse_bench_breakdown_est", breakdown)
+                    overall = breakdown.get("Overall Score")
+                    if overall is not None:
+                        self.pipeline.add_dataset_metric("verse_bench_overall_est", float(overall))
         except Exception as e:
             logger.warning("Verse-Bench post_process failed: %s", e)
 
@@ -173,18 +196,91 @@ class VerseBenchModule(PipelineModule):
 
         return next(iter(parent_dirs))
 
-    def _resolve_dataset_root(self) -> Optional[Path]:
+    def _resolve_dataset_root(self, input_dir: Optional[Path] = None) -> Optional[Path]:
         explicit = self.config.get("dataset_root") or os.environ.get("VERSE_BENCH_DATASET_ROOT")
-        if not explicit:
-            logger.warning(
-                "Verse-Bench dataset root not configured. Set 'dataset_root' or VERSE_BENCH_DATASET_ROOT."
-            )
+        if explicit:
+            path = Path(explicit)
+            return path if path.is_dir() else None
+        if self.test_mode or input_dir is None:
             return None
-        path = Path(explicit)
-        if not path.exists():
-            logger.warning("Verse-Bench dataset root not found: %s", path)
-            return None
-        return path
+
+        from huggingface_hub import snapshot_download
+
+        root = Path(self.config.get("models_dir", "models")).expanduser().resolve() / "verse_bench"
+        dataset = Path(snapshot_download(
+            _DATASET, repo_type="dataset", revision=_DATA_REV, local_dir=str(root / _DATA_REV),
+            allow_patterns=["set1/*.json", "set1/*.jpg", "set2/*.json", "set3/*.json"],
+        ))
+        self._prepare_references(dataset, input_dir)
+        return dataset
+
+    def _prepare_references(self, dataset, input_dir):
+        from tempfile import TemporaryDirectory
+        from urllib.parse import urlparse
+
+        from ayase.managed_ffmpeg import resolve_media_tool
+        from ayase.managed_runtime import _SetupLock
+
+        ffmpeg = resolve_media_tool("ffmpeg", models_dir=self.config.get("models_dir", "models"))
+        for subset in ("set2", "set3"):
+            directory = dataset / subset
+            records = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
+            for key, record in records.items():
+                stem = Path(key).stem
+                if not any((input_dir / (stem + ext)).is_file() for ext in (".mp4", ".wav")):
+                    continue
+                audio, image = directory / (stem + ".wav"), directory / (stem + ".jpg")
+                with _SetupLock(directory / (stem + ".lock")):
+                    if audio.is_file() and image.is_file():
+                        continue
+                    url = record["url"]
+                    if urlparse(url).scheme != "https":
+                        continue
+                    try:
+                        with TemporaryDirectory(prefix="reference-", dir=directory) as work:
+                            temp = Path(work)
+                            raw = temp / "input.mp4"
+                            clip = temp / "clip.mp4"
+                            subprocess.run(
+                                [sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-playlist",
+                                 "--merge-output-format", "mp4", "--ffmpeg-location", str(ffmpeg),
+                                 "-f", "bv[ext=mp4]+ba[ext=m4a]/b[ext=mp4]", "-o", str(raw), url],
+                                capture_output=True, check=True, timeout=600,
+                            )
+                            common = [str(ffmpeg), "-nostdin", "-v", "error", "-y"]
+                            commands = [
+                                [*common, "-i", str(raw), "-ss", str(record["start_time"]),
+                                 "-t", str(record["duration"]), "-r", "25", "-c:a", "aac", str(clip)],
+                                [*common, "-i", str(clip), "-vn", "-c:a", "pcm_s16le", str(temp / audio.name)],
+                                [*common, "-i", str(clip), "-vf",
+                                 rf"select=eq(n\,{int(record['reference_frame_idx'])})",
+                                 "-frames:v", "1", str(temp / image.name)],
+                            ]
+                            for command in commands:
+                                subprocess.run(command, capture_output=True, check=True, timeout=180)
+                            (temp / audio.name).replace(audio)
+                            (temp / image.name).replace(image)
+                    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                        logger.warning("Verse-Bench reference %s could not be prepared: %s", key, exc)
+
+    def _provision_models(self):
+        from huggingface_hub import snapshot_download
+        from ayase.config import download_model_file
+
+        explicit = self.config.get("models_path")
+        if explicit:
+            return str(Path(explicit).expanduser().resolve())
+        root = Path(self.config.get("models_dir", "models")).expanduser().resolve() / "verse_bench" / "models"
+        for repo, name, revision in (
+            ("facebook/dinov3-vitl16-pretrain-lvd1689m", "dinov3-vitl16-pretrain-lvd1689m",
+             "ea8dc2863c51be0a264bab82070e3e8836b02d51"),
+            ("google/siglip-so400m-patch14-384", "siglip-so400m-patch14-384", None),
+            ("FunAudioLLM/SenseVoiceSmall", "SenseVoiceSmall", None),
+        ):
+            snapshot_download(repo, revision=revision, local_dir=str(root / name))
+        for filename, url in _WEIGHT_FILES.items():
+            download_model_file(filename, url, str(root))
+        return str(root)
 
     def _validate_benchmark_assets(self, dataset_root: Path) -> bool:
         set1_dir = dataset_root / "set1"
@@ -263,10 +359,12 @@ class VerseBenchModule(PipelineModule):
             "LSE-D": self._mean_or_missing(totals["lse_d"]),
             "AV-A": self._mean_or_missing(totals["ava"]),
         }
-        return scores_dict, self._calculate_overall_score(scores_dict)
+        measured = {name: value for name, value in scores_dict.items()
+                    if math.isfinite(value) and value != -999}
+        return measured, self._calculate_overall_score(measured)
 
     def _load_inferencers(self) -> Optional[Dict[str, object]]:
-        if self._vendor_root is None:
+        if self.test_mode or self._vendor_root is None:
             return None
 
         vendor_root_str = str(self._vendor_root)
@@ -288,10 +386,9 @@ class VerseBenchModule(PipelineModule):
             logger.warning("Verse-Bench inferencer imports failed: %s", e)
             return None
 
-        models_path = str(self.config.get("models_path", "models"))
-        os.environ["MODELS_PATH"] = models_path
-
         try:
+            models_path = self._provision_models()
+            os.environ["MODELS_PATH"] = models_path
             return {
                 "aesthetic": AestheticInferencer(models_path),
                 "musiq": MusiqInferencer(),
@@ -318,6 +415,8 @@ class VerseBenchModule(PipelineModule):
     ) -> None:
         set_dir = dataset_root / set_name
         for json_path in sorted(set_dir.glob("*.json")):
+            if json_path.name == "meta.json":
+                continue
             base_name = json_path.stem
             try:
                 item = json.loads(json_path.read_text(encoding="utf-8"))
@@ -463,6 +562,10 @@ class VerseBenchModule(PipelineModule):
         return max(0.0, min(1.0, norm_score))
 
     def _calculate_overall_score(self, metrics: Dict[str, float]) -> Dict[str, float]:
+        required = _METRIC_BOUNDS.keys() - {"LSE-D"}
+        if any(name not in metrics or not math.isfinite(metrics[name]) or metrics[name] == -999
+               for name in required):
+            return {}
         normalized_scores = {
             name: self._normalize_metric(name, value) for name, value in metrics.items()
         }

@@ -563,11 +563,20 @@ _ENTRIES = (
         conda_packages=("ffmpeg=7.1.1",),
     ),
     _pypi("vif", "piq==0.8.0"),
-    _pypi(
+    BackendDependency(
         "verse_bench",
-        "hear21passt==0.0.26",
-        "audiobox-aesthetics==0.0.4",
-        "msclap==1.3.4",
+        (
+            "hear21passt==0.0.26",
+            "audiobox-aesthetics==0.0.4",
+            "aesthetic-predictor-v2-5==2024.12.18.1",
+            "funasr==1.4.29",
+            "pyloudnorm==0.2.0",
+            "jiwer==4.0.0",
+            "pyiqa==0.1.15",
+            "python_speech_features==0.6",
+            "yt-dlp==2026.11.23",
+        ),
+        conda_packages=("ffmpeg=7.1.1",),
     ),
 )
 

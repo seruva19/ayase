@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 22:52 · **478 modules** · **822 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 23:01 · **478 modules** · **822 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -14658,15 +14658,18 @@ These modules ship in the package and stay registered, but currently have **no t
   - `utmost_qmos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_valence`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
 - **[`vbliinds`](src/ayase/modules/vbliinds.py)** — V-BLIINDS blind NR-VQA via DCT-domain GGD + motion coherency (Saad 2014) · Readiness: `unimplemented` — setup stays unavailable; process unchanged and _compute returnsNone, no published feature/regression backend. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `vbliinds_score`
-- **[`verse_bench`](src/ayase/modules/verse_bench.py)** — Ayase-native Verse-Bench dataset-level benchmark wrapper · Readiness: `unimplemented` — Concrete benchmark loop exists but requires manually materialized dataset_root and all inferencer assets; setup merely sees vendor directory. Several inferencers load local models_path files without automatic resolution; no all-component provisioner in this module. Own aggregate also fills missing metrics from-999 sentinels. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: Pillow, aesthetic, audio_box, dino, fd, kl, moviepy, syncformer, syncnet, wer
+- **[`verse_bench`](src/ayase/modules/verse_bench.py)** — Ayase-native Verse-Bench dataset-level benchmark wrapper · Readiness: `unimplemented` — Pinned benchmark metadata, reference preparation, and model provisioning are wired. Native identity scoring requires access to the gated DINOv3 encoder. · Review evidence: unreviewed · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: Pillow, aesthetic, audio_box, dino, fd, huggingface_hub, kl, moviepy, syncformer, syncnet, urllib, wer
   - `verse_bench_breakdown_est`: `own` — backend unavailable — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
   - `verse_bench_metrics`: `published` — backend unavailable — source: Verse-Bench (UniVerse-1, arXiv:2509.06155) — https://arxiv.org/abs/2509.06155
   - `verse_bench_overall_est`: `own` — backend unavailable — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
 - **[`video_memorability`](src/ayase/modules/video_memorability.py)** — Video memorability placeholder; trained regression backend unavailable · Readiness: `unimplemented` — Explicit unavailable placeholder: no trained memorability head is wired, setup sets unavailable, process returns unchanged and _compute_memorability returns None. Existing implemented status is incorrect even though no QualityMetrics output is currently discoverable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `video_memorability`
 - **[`vqathinker`](src/ayase/modules/vqathinker.py)** — VQAThinker RL-based explainable VQA (2025) · Readiness: `unimplemented` — Only imports hypothetical installed vqathinker.predict; no source/checkpoint/package managed provisioner or executable intended trained inference is supplied. No approximation produces the field by default. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `vqathinker_score` · Needs: vqathinker
   - `vqathinker_score`: `utility` — backend unavailable
-- **[`worldscore`](src/ayase/modules/worldscore.py)** — WorldScore world generation evaluation (ICCV 2025) · Readiness: `unimplemented` — Only generic worldscore.extract_features/compute_score adapter, no packaged real WorldScore benchmark orchestration/assets/dependency provisioner. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: worldscore
-  - `worldscore`: `utility` — backend unavailable — source: WorldScore, ICCV 2025 — https://github.com/haoyi-duan/WorldScore
+- **[`worldscore`](src/ayase/modules/worldscore.py)** — WorldScore static and dynamic world generation benchmark (ICCV 2025) · Readiness: `unimplemented` — Consumes native WorldScore reports and can run the official evaluator in a configured environment. Automatic provisioning of DROID-SLAM and the compiled evaluator stack is pending. · Review evidence: unreviewed · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: PyYAML
+  - `worldscore`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
+  - `worldscore_components`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
+  - `worldscore_dynamic`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
+  - `worldscore_static`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
 
 ## Unimplemented outputs in partial modules
 

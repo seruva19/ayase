@@ -2312,6 +2312,9 @@ class DatasetStats(BaseModel):
     stream_F: Optional[float] = None  # STREAM-S spatial fidelity (prdc precision)
     stream_D: Optional[float] = None  # STREAM-S spatial diversity (prdc recall)
     stream_temporal: Optional[float] = None  # STREAM temporal naturalness
+    worldscore_static: Optional[float] = None  # WorldScore static overall (0-100)
+    worldscore_dynamic: Optional[float] = None  # WorldScore dynamic overall (0-100)
+    worldscore_components: Optional[Dict[str, float]] = None  # WorldScore aspect scores
     worldscore: Optional[float] = None  # WorldScore generation quality
     fd_3dmm_expression: Optional[float] = (
         None  # Frechet distance on 3DMM expression-coefficient distributions vs reference set (lower=better)

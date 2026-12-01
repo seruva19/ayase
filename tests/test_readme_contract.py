@@ -109,7 +109,7 @@ class TestMetricCount:
     """Verify the metric count claimed in the README."""
 
     def test_dataset_stats_field_count(self):
-        assert len(DatasetStats.model_fields) == 154
+        assert len(DatasetStats.model_fields) == 157
 
     def test_quality_metrics_field_count(self):
         # SCHEMA count: every computed-metric field in QualityMetrics, including

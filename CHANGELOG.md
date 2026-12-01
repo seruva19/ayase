@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **worldscore**: import official static and dynamic scorecards and expose their component scores.
+- **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
 - **visual_chronometer**: estimate physical FPS with the published VC-Common demo checkpoint.
 - **mm_pcqa**: run projection and PointNet++ fusion with a local author-trained WPC checkpoint.
 - **p1204**: provision the legacy bitstream parser for H.264, HEVC and VP9 MOS.
@@ -161,6 +163,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **miescore**: add an explicitly approximate multi-source image-edit judge with separate quality, instruction-following, and attribute-preservation scores; uses a configurable vision API rather than the author's trained model.
 
+- **worldscore**: import official static and dynamic scorecards and expose their component scores.
+- **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
 - **visual_chronometer**: register physical-FPS estimation as `unimplemented`, explaining the available demo checkpoint and missing inference backend without substituting motion heuristics.
 
 - **cmms**: expose the published metric as `unimplemented` until compatible trained regression weights are available; metric help distinguishes implemented, approximate, and unimplemented modules.
