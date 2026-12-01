@@ -1650,6 +1650,9 @@ class QualityMetrics(BaseModel):
     evr_overall: Optional[float] = None
     unified_reward_flex_score: Optional[float] = None
     unified_reward_think_score: Optional[float] = None
+    pref_rubric_aesthetic: Optional[float] = None
+    pref_rubric_faithfulness: Optional[float] = None
+    pref_rubric_composite_score: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

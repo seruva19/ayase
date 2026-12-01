@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:51 · **363 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 18:56 · **363 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -302,7 +302,7 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">`Qwen/Qwen2.5-VL-7B-Instruct`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
-- **Used by**: `camerabench`, `edit_reward`, `evr_multiref`, `spectra_reward`, `wbench`
+- **Used by**: `camerabench`, `edit_reward`, `evr_multiref`, `pref_rubric_composite`, `spectra_reward`, `wbench`
 - **Parameters**: 8.3B · **Downloads**: 3.9M
 - **Disk**: ~30.9 GB
 - **Task**: Video judge
@@ -866,9 +866,10 @@
 ### <a href="https://huggingface.co/yuvalkirstain/PickScore_v1" target="_blank">`yuvalkirstain/PickScore_v1`</a> [↑](#categories)
 > zero-shot-image-classification
 
-- **Used by**: `pickscore`
+- **Used by**: `pickscore`, `pref_rubric_composite`
 - **Parameters**: 986M · **Downloads**: 322K
 - **Disk**: ~3.7 GB
+- **Task**: Learned preference
 - **Source**: <a href="https://arxiv.org/abs/2305.01569" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/yzd-v/DWPose" target="_blank">`yzd-v/DWPose`</a> [↑](#categories)

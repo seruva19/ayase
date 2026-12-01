@@ -5908,6 +5908,27 @@
       "prdc_recall": "published"
     }
   },
+  "pref_rubric_composite": {
+    "aliases": [],
+    "class_name": "PrefRubricCompositeModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.pref_rubric_composite",
+    "metric_groups": {
+      "pref_rubric_aesthetic": "alignment",
+      "pref_rubric_composite_score": "alignment",
+      "pref_rubric_faithfulness": "alignment"
+    },
+    "output_fields": [
+      "pref_rubric_aesthetic",
+      "pref_rubric_composite_score",
+      "pref_rubric_faithfulness"
+    ],
+    "provenance": {
+      "pref_rubric_aesthetic": "adapted",
+      "pref_rubric_composite_score": "adapted",
+      "pref_rubric_faithfulness": "adapted"
+    }
+  },
   "prism_iqa": {
     "aliases": [],
     "class_name": "PrISMIQAModule",
