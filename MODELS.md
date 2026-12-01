@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:04 · **379 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 21:13 · **379 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 

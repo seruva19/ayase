@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:04 · **463 modules** · **797 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 21:11 · **464 modules** · **798 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **457/463 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **458/464 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**463** modules · **921** output fields · **797** metrics · **306** tiered · **99** with GPU code detected · **21** categories
+**464** modules · **922** output fields · **798** metrics · **306** tiered · **99** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (90 metrics)
+## No-Reference Quality (91 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -410,6 +410,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/zht8506/Assess-Any-Image" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_gamma_iqa.py`](tests/modules/per_module/test_gamma_iqa.py)
 - **Config**: `device=auto`, `timeout=180`
+
+### `gscomp_quality_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`gscomp_qa`](src/ayase/modules/gscomp_qa.py)** — Full-reference Gaussian compression quality from matched renders or scene parameters
+
+- **Input**: 3d +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses the published benchmark's NLPD render baseline or a Gaussian parameter proxy. — source: https://github.com/pedrogcmartin/GScomp-QA
+- **Packages**: plyfile, scipy
+- **Source**: <a href="https://github.com/pedrogcmartin/GScomp-QA" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_gaussian_assessment.py`](tests/modules/per_module/test_gaussian_assessment.py)
+- **Config**: `max_gaussians=50000`, `subsample=16`
 
 ### `hpsv2_const_quality` [↑](#categories)
 > VADER reward alignment · ↑ higher=better
@@ -2139,6 +2154,8 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 
 ### `nlpd` [↑](#categories)
 > Normalized Laplacian Pyramid Distance (lower=better) · ↓ lower=better
+
+Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 
 **[`nlpd`](src/ayase/modules/nlpd_metric.py)** — Normalized Laplacian Pyramid Distance full-reference (lower=better)
 
@@ -14140,15 +14157,17 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (64 modules)
+## External backend required — pending real backend (65 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **79** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **80** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
 - **[`aed_apd_deep3d`](src/ayase/modules/aed_apd_deep3d.py)** — AED/APD via published Deep3DFaceRecon extractor (external backend) · Readiness: `unimplemented` — No Deep3DFaceRecon executable backend: setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none)
   - `aed`: `published` — backend unavailable — source: AED, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
   - `apd`: `published` — backend unavailable — source: APD, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
+- **[`aes3d_gs`](src/ayase/modules/aes3d_gs.py)** — Aes3DGSNet Gaussian scene aesthetics without rendering · Readiness: `unimplemented` — Published model architecture is available; trained author weights could not be located. · Review evidence: unreviewed · Metrics: `aes3d_score` · Needs: plyfile, scipy, torch
+  - `aes3d_score`: `adapted` — backend unavailable — source: https://github.com/LouckXu/Aes3D
 - **[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality (AIGV-Assessor InternVL model) · Readiness: `unimplemented` — No executable default AIGV backend: the HF checkpoint auto_map references configuration_internvl_chat/modeling_internvl_chat modules absent from that checkpoint manifest, and no source acquisition/registration is provided here. Generic AutoProcessor(images=...) and arbitrary flattened-output clipping also do not implement the custom InternVL scorer. No fallback produces numbers. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `aigv_alignment_est`, `aigv_dynamic_est`, `aigv_static_est`, `aigv_temporal_est` · Needs: torch, transformers
   - `aigv_alignment_est`: `own` — backend unavailable
   - `aigv_dynamic_est`: `own` — backend unavailable

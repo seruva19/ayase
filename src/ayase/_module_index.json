@@ -149,6 +149,21 @@
       "apd": "published"
     }
   },
+  "aes3d_gs": {
+    "aliases": [],
+    "class_name": "Aes3DGSModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.aes3d_gs",
+    "metric_groups": {
+      "aes3d_score": "aesthetic"
+    },
+    "output_fields": [
+      "aes3d_score"
+    ],
+    "provenance": {
+      "aes3d_score": "adapted"
+    }
+  },
   "aesthetic": {
     "aliases": [],
     "class_name": "AestheticModule",
@@ -3584,6 +3599,21 @@
     ],
     "provenance": {
       "grid_layout_score": "utility"
+    }
+  },
+  "gscomp_qa": {
+    "aliases": [],
+    "class_name": "GSCompQAModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.gscomp_qa",
+    "metric_groups": {
+      "gscomp_quality_score": "nr_quality"
+    },
+    "output_fields": [
+      "gscomp_quality_score"
+    ],
+    "provenance": {
+      "gscomp_quality_score": "adapted"
     }
   },
   "hand_gesture_dynamics": {

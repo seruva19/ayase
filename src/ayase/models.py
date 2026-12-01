@@ -1726,6 +1726,8 @@ class QualityMetrics(BaseModel):
     hdr_q_score: Optional[float] = None
     hdr_q_highlight_clipping: Optional[float] = None
     hdr_q_shadow_crush: Optional[float] = None
+    aes3d_score: Optional[float] = None
+    gscomp_quality_score: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

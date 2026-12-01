@@ -66,6 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **ttscore**: expose teacher-forced speech assessment for compatible local predictors and tokens.
 - **codec_arena**: add a source-conditioned five-facet protocol for the pending CodecArena checkpoint.
 - **hdr_q_beyond8bits**: detect clipping and crushed shadows in native high-bit-depth HDR video.
+- **gscomp_qa**: compare compressed Gaussian scenes with their reference, using matched render scores when supplied.
+- **aes3d_gs**: load Gaussian scenes and camera geometry for Aes3DGSNet checkpoint evaluation.
 
 ### Fixed
 
