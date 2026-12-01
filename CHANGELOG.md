@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **worldbench_physics**: fit visible free-fall trajectories and report calibrated gravity error and object permanence.
 - **rqi_sr**: compare perceptual SR gains with an explicit reference-fidelity tolerance.
 - **isovr_interventions**: generate reproducible video and audio perturbation pairs for metric calibration.
+- **worldphy_reward**: score seven robotics-video criteria with the official WorldPhyReward checkpoint.
 
 ### Fixed
 

@@ -7972,6 +7972,42 @@
       "worldmodelbench_total_score": "published"
     }
   },
+  "worldphy_reward": {
+    "aliases": [],
+    "class_name": "WorldPhyRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.worldphy_reward",
+    "metric_groups": {
+      "worldphy_cic": "motion",
+      "worldphy_cjc": "motion",
+      "worldphy_eic": "motion",
+      "worldphy_gmp": "motion",
+      "worldphy_if": "motion",
+      "worldphy_overall": "motion",
+      "worldphy_penetration": "motion",
+      "worldphy_smd": "motion"
+    },
+    "output_fields": [
+      "worldphy_cic",
+      "worldphy_cjc",
+      "worldphy_eic",
+      "worldphy_gmp",
+      "worldphy_if",
+      "worldphy_overall",
+      "worldphy_penetration",
+      "worldphy_smd"
+    ],
+    "provenance": {
+      "worldphy_cic": "published",
+      "worldphy_cjc": "published",
+      "worldphy_eic": "published",
+      "worldphy_gmp": "published",
+      "worldphy_if": "published",
+      "worldphy_overall": "adapted",
+      "worldphy_penetration": "published",
+      "worldphy_smd": "published"
+    }
+  },
   "worldscore": {
     "aliases": [],
     "class_name": "WorldScoreModule",

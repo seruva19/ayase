@@ -1594,6 +1594,14 @@ class QualityMetrics(BaseModel):
     phyground_general_score: Optional[float] = None  # Mean general judge score (1-5)
     phyground_physical_score: Optional[float] = None  # Mean applicable-law score (1-5)
     phys_exam_observability: Optional[float] = None
+    worldphy_eic: Optional[float] = None
+    worldphy_gmp: Optional[float] = None
+    worldphy_cjc: Optional[float] = None
+    worldphy_penetration: Optional[float] = None
+    worldphy_cic: Optional[float] = None
+    worldphy_smd: Optional[float] = None
+    worldphy_if: Optional[float] = None
+    worldphy_overall: Optional[float] = None
     worldbench_gravity_r2: Optional[float] = None
     worldbench_gravity_rel_err: Optional[float] = None
     worldbench_permanence_score: Optional[float] = None

@@ -64,6 +64,29 @@ def _archive(module: str, package: str, repository: str, revision: str) -> Backe
 
 _ENTRIES = (
     BackendDependency(
+        "worldphy_reward",
+        (
+            "vllm==0.19.1",
+            "torch==2.10.0",
+            "torchvision==0.25.0",
+            "torchaudio==2.10.0",
+            "transformers==5.5.4",
+            "huggingface-hub==1.7.2",
+            "numpy==2.2.6",
+            "scipy==1.15.3",
+            "av==16.0.0",
+            "pillow==11.3.0",
+            "tokenizers==0.22.2",
+            "opencv-python==4.13.0.92",
+            "opencv-python-headless==4.13.0.92",
+        ),
+        pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu128"),
+        unsupported_platforms=(
+            ("win-64", "the published vLLM protocol requires Linux and CUDA"),
+            ("darwin", "the published vLLM protocol requires Linux and CUDA"),
+        ),
+    ),
+    BackendDependency(
         "audiojudge",
         ("openai==2.7.2", "google-genai==1.31.0"),
         conda_packages=("ffmpeg=7.1.1",),
