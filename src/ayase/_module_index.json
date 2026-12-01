@@ -7100,6 +7100,21 @@
       "tonal_dynamic_range": "own"
     }
   },
+  "tool_iqa": {
+    "aliases": [],
+    "class_name": "ToolIQAModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.tool_iqa",
+    "metric_groups": {
+      "tool_iqa_score": "nr_quality"
+    },
+    "output_fields": [
+      "tool_iqa_score"
+    ],
+    "provenance": {
+      "tool_iqa_score": "adapted"
+    }
+  },
   "topiq": {
     "aliases": [],
     "class_name": "TOPIQModule",

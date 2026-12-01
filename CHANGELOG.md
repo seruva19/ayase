@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **humanscore_biomechanics**: score limb proportions, joint continuity, and stance foot sliding.
 - **compressedvqa_aev** and **sg_pvr**: score compressed video quality and verify prompt claims against a temporal scene graph.
 - **iqa_t1**: score images and video frames with model-requested noise, gradient, and frequency evidence.
+- **tool_iqa**: score images with bounded region and exposure inspection.
 
 ### Fixed
 

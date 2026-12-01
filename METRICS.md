@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:47 · **425 modules** · **702 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:52 · **426 modules** · **703 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **420/425 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **421/426 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**425** modules · **825** output fields · **702** metrics · **304** tiered · **85** with GPU code detected · **21** categories
+**426** modules · **826** output fields · **703** metrics · **304** tiered · **86** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-81-metrics) (81) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-82-metrics) (82) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (81 metrics)
+## No-Reference Quality (82 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -1052,6 +1052,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/QMME/StableVQA" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_stablevqa.py`](tests/modules/per_module/test_stablevqa.py)
 - **Config**: `device=auto`, `clip_len=32`, `frame_size=224`
+
+### `tool_iqa_score` [↑](#categories)
+> ↑ higher=better · 1–5, higher is better
+
+**[`tool_iqa`](src/ayase/modules/tool_iqa.py)** — Tool-IQA-8B active quality inspection with magnifier and exposure tools
+
+- **Input**: image · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Runs the official weights through Transformers with a bounded tool loop. — source: Tool-IQA https://github.com/narthchin/Tool-IQA
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://github.com/narthchin/Tool-IQA" target="_blank">GitHub</a> · <a href="https://huggingface.co/guanq/Tool-IQA-8B" target="_blank">HF</a>
+- **Tests**: covered by [`test_tool_iqa.py`](tests/modules/per_module/test_tool_iqa.py)
+- **Config**: `model_id=guanq/Tool-IQA-8B`, `device=auto`, `max_tool_calls=4`, `max_new_tokens=512`
 
 ### `topiq_score` [↑](#categories)
 > TOPIQ transformer-based IQA (higher=better) · ↑ higher=better
