@@ -1592,6 +1592,8 @@ class QualityMetrics(BaseModel):
     phyground_persistence_score: Optional[float] = None  # Persistence judge score (1-5)
     phyground_general_score: Optional[float] = None  # Mean general judge score (1-5)
     phyground_physical_score: Optional[float] = None  # Mean applicable-law score (1-5)
+    phys_exam_observability: Optional[float] = None
+    phys_exam_measurement_score: Optional[float] = None
     phyground_physical_coverage: Optional[float] = None  # Fraction of laws scored (0-1)
 
     # Image-to-image fidelity diagnostics

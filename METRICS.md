@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 13:03 · **406 modules** · **643 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 13:18 · **407 modules** · **645 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **400/406 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **402/407 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**406** modules · **763** output fields · **643** metrics · **302** tiered · **82** with GPU code detected · **21** categories
+**407** modules · **765** output fields · **645** metrics · **302** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-41-metrics) (41) · [Motion & Dynamics](#motion--dynamics-80-metrics) (80) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-42-metrics) (42) · [Motion & Dynamics](#motion--dynamics-81-metrics) (81) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4013,7 +4013,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
 
 
-## Temporal Consistency (41 metrics)
+## Temporal Consistency (42 metrics)
 
 ### `background_consistency` [↑](#categories)
 > ↑ higher=better
@@ -4401,6 +4401,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Source**: <a href="https://github.com/NU-World-Model-Embodied-AI/PhyGround" target="_blank">GitHub</a> · <a href="https://huggingface.co/NU-World-Model-Embodied-AI/phyjudge-9B" target="_blank">HF</a>
 - **Tests**: covered by [`test_result_adapters.py`](tests/modules/per_module/test_result_adapters.py)
 
+### `phys_exam_observability` [↑](#categories)
+> 0-1
+
+**[`phys_last_exam`](src/ayase/modules/phys_last_exam.py)** — Controlled visual measurements of selected physical relationships
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: opencv
+- **Provenance**: `adapted` — Uses thresholded silhouette coverage and event screening under caller-supplied scene assumptions rather than the benchmark's consistency screening. — source: World Models' Last Exam in Physics — https://arxiv.org/abs/2610.08791
+- **Source**: <a href="https://arxiv.org/abs/2610.08791" target="_blank">arXiv</a> · <a href="https://github.com/Einsia/phys-last-exam" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_phys_last_exam.py`](tests/modules/per_module/test_phys_last_exam.py)
+- **Config**: `foreground=bright`, `threshold=160`, `min_area=9`, `min_frames=6`, `max_frames=120`, `min_observability=0.8`, `min_motion_px=2.0`, `geometry_tolerance_px=4.0`, `area_tolerance=0.1`
+
 ### `prove_rc_t_score` [↑](#categories)
 > PROVE temporal discrepancy (lower=better) · ↓ lower=better
 
@@ -4644,7 +4659,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (80 metrics)
+## Motion & Dynamics (81 metrics)
 
 ### `bas_score` [↑](#categories)
 > BAS beat alignment score (higher=better) · ↑ higher=better
@@ -5430,7 +5445,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `own`
-- **Tests**: covered by [`test_body_motion_kinematics.py`](tests/modules/per_module/test_body_motion_kinematics.py), [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_hand_gesture_dynamics.py`](tests/modules/per_module/test_hand_gesture_dynamics.py), +7 more
+- **Tests**: covered by [`test_body_motion_kinematics.py`](tests/modules/per_module/test_body_motion_kinematics.py), [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_hand_gesture_dynamics.py`](tests/modules/per_module/test_hand_gesture_dynamics.py), +8 more
 - **Config**: `sample_rate=5`, `low_motion_threshold=0.5`, `high_motion_threshold=20.0`
 
 ### `motion_smoothness` [↑](#categories)
@@ -5481,6 +5496,21 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Source**: <a href="https://github.com/AMAP-ML/VMBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/GD-ML/VMBench" target="_blank">HF</a>
 - **Tests**: covered by [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `device=auto`, `grid_size=30`, `box_threshold=0.3`, `text_threshold=0.25`, `long_side=0`, `query_chunk_size=64`
+
+### `phys_exam_measurement_score` [↑](#categories)
+> ↑ higher=better · 0-1;
+
+**[`phys_last_exam`](src/ayase/modules/phys_last_exam.py)** — Controlled visual measurements of selected physical relationships
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: opencv
+- **Provenance**: `adapted` — Uses custom measurements of six constrained visual setups; it does not implement the benchmark's 40 task-specific evaluators or composite score. — source: World Models' Last Exam in Physics — https://github.com/Einsia/phys-last-exam
+- **Source**: <a href="https://arxiv.org/abs/2610.08791" target="_blank">arXiv</a> · <a href="https://github.com/Einsia/phys-last-exam" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_phys_last_exam.py`](tests/modules/per_module/test_phys_last_exam.py)
+- **Config**: `foreground=bright`, `threshold=160`, `min_area=9`, `min_frames=6`, `max_frames=120`, `min_observability=0.8`, `min_motion_px=2.0`, `geometry_tolerance_px=4.0`, `area_tolerance=0.1`
 
 ### `physics_score` [↑](#categories)
 > Physics plausibility (0-1, higher=better) · ↑ higher=better · 0-1
@@ -5685,7 +5715,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — Own RGB/optical-flow energy, temporal, spatial, and direction agreement with a complementary penalty; not the paper's trained reward or protocol. — source: Motion-Aware Reward Modeling for Instruction-Guided Video Editing, https://arxiv.org/abs/2611.22495
 - **Packages**: opencv-python
 - **Source**: <a href="https://arxiv.org/abs/2611.22495" target="_blank">arXiv</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_motion_collapse_edit.py`](tests/modules/per_module/test_motion_collapse_edit.py)
 - **Config**: `max_pairs=32`, `max_size=192`, `duration_tolerance=0.1`, `static_threshold=0.001`, `min_flow=0.15`
 
 ### `v2v_motion_retention_score` [↑](#categories)
@@ -5701,7 +5731,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — Own RGB/optical-flow energy, temporal, spatial, and direction agreement with a complementary penalty; not the paper's trained reward or protocol. — source: Motion-Aware Reward Modeling for Instruction-Guided Video Editing, https://arxiv.org/abs/2611.22495
 - **Packages**: opencv-python
 - **Source**: <a href="https://arxiv.org/abs/2611.22495" target="_blank">arXiv</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_motion_collapse_edit.py`](tests/modules/per_module/test_motion_collapse_edit.py)
 - **Config**: `max_pairs=32`, `max_size=192`, `duration_tolerance=0.1`, `static_threshold=0.001`, `min_flow=0.15`
 
 ### `video_edit_motion_fidelity` [↑](#categories)

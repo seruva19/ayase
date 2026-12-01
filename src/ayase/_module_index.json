@@ -5286,6 +5286,24 @@
       "phyground_spatial_alignment_score": "utility"
     }
   },
+  "phys_last_exam": {
+    "aliases": [],
+    "class_name": "PhysLastExamModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.phys_last_exam",
+    "metric_groups": {
+      "phys_exam_measurement_score": "motion",
+      "phys_exam_observability": "temporal"
+    },
+    "output_fields": [
+      "phys_exam_measurement_score",
+      "phys_exam_observability"
+    ],
+    "provenance": {
+      "phys_exam_measurement_score": "adapted",
+      "phys_exam_observability": "adapted"
+    }
+  },
   "physics": {
     "aliases": [],
     "class_name": "PhysicsModule",
