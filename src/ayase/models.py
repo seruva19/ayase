@@ -2097,6 +2097,13 @@ class DatasetStats(BaseModel):
     kad: Optional[float] = None  # Kernel Audio Distance (lower=better)
     msswd: Optional[float] = None  # Multi-Scale Sliced Wasserstein (lower=better)
     sfid: Optional[float] = None  # Spatial FID (lower=better)
+    divid_semantic: Optional[float] = None  # Semantic diversity
+    divid_style: Optional[float] = None  # Visual style diversity
+    divid_subject: Optional[float] = None  # Foreground subject diversity
+    divid_scene: Optional[float] = None  # Background scene diversity
+    divid_motion: Optional[float] = None  # Foreground motion diversity
+    divid_camera: Optional[float] = None  # Camera motion diversity
+    divid_overall: Optional[float] = None  # Mean diversity over all six axes
     vendi: Optional[float] = None  # Vendi Score diversity (higher=better)
     is_score: Optional[float] = None  # Dataset-level Inception Score (higher=better)
     stream_F: Optional[float] = None  # STREAM-S spatial fidelity (prdc precision)

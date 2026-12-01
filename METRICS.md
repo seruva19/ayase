@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 12:00 · **400 modules** · **628 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 12:03 · **401 modules** · **628 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **395/400 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **396/401 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**400** modules · **741** output fields · **628** metrics · **299** tiered · **82** with GPU code detected · **21** categories
+**401** modules · **748** output fields · **628** metrics · **299** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-89-metrics) (89) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-114-fields) (114) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-89-metrics) (89) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -5334,7 +5334,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `own`
-- **Tests**: covered by [`test_body_motion_kinematics.py`](tests/modules/per_module/test_body_motion_kinematics.py), [`test_hand_gesture_dynamics.py`](tests/modules/per_module/test_hand_gesture_dynamics.py), [`test_motion.py`](tests/modules/per_module/test_motion.py), +6 more
+- **Tests**: covered by [`test_body_motion_kinematics.py`](tests/modules/per_module/test_body_motion_kinematics.py), [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_hand_gesture_dynamics.py`](tests/modules/per_module/test_hand_gesture_dynamics.py), +7 more
 - **Config**: `sample_rate=5`, `low_motion_threshold=0.5`, `high_motion_threshold=20.0`
 
 ### `motion_smoothness` [↑](#categories)
@@ -10014,7 +10014,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (114 fields)
+## Dataset-Level Metrics (121 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -10239,6 +10239,90 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Field readiness**: `implemented`
 - **Provenance**: `own`
 - **Tests**: covered by [`test_dataset_analytics.py`](tests/modules/per_module/test_dataset_analytics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py)
+
+### `divid_camera` [↑](#categories)
+> Camera motion diversity · type: float
+
+**[`divid`](src/ayase/modules/divid.py)** — Affine camera-motion pairwise RBF diversity (0–1, higher=more diverse)
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Independent CLIP, compact RGB/gradient Gram, DINOv2, and optical-flow representations with center/corner crop approximations; bounded pairwise distances replace the original DiVid protocol.
+- **Review evidence**: Pretrained inference not validated.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+
+### `divid_motion` [↑](#categories)
+> Foreground motion diversity · type: float
+
+**[`divid`](src/ayase/modules/divid.py)** — Residual-flow pairwise RBF diversity (0–1, higher=more diverse)
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Independent CLIP, compact RGB/gradient Gram, DINOv2, and optical-flow representations with center/corner crop approximations; bounded pairwise distances replace the original DiVid protocol.
+- **Review evidence**: Pretrained inference not validated.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+
+### `divid_overall` [↑](#categories)
+> Mean diversity over all six axes · type: float
+
+**[`divid`](src/ayase/modules/divid.py)** — Mean of all six axis diversities, defined only when all are available
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Independent CLIP, compact RGB/gradient Gram, DINOv2, and optical-flow representations with center/corner crop approximations; bounded pairwise distances replace the original DiVid protocol.
+- **Review evidence**: Pretrained inference not validated.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+
+### `divid_scene` [↑](#categories)
+> Background scene diversity · type: float
+
+**[`divid`](src/ayase/modules/divid.py)** — CLIP corner-crop pairwise cosine diversity (0–1, higher=more diverse)
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Independent CLIP, compact RGB/gradient Gram, DINOv2, and optical-flow representations with center/corner crop approximations; bounded pairwise distances replace the original DiVid protocol.
+- **Review evidence**: Pretrained inference not validated.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+
+### `divid_semantic` [↑](#categories)
+> Semantic diversity · type: float
+
+**[`divid`](src/ayase/modules/divid.py)** — CLIP whole-frame pairwise cosine diversity (0–1, higher=more diverse)
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Independent CLIP, compact RGB/gradient Gram, DINOv2, and optical-flow representations with center/corner crop approximations; bounded pairwise distances replace the original DiVid protocol.
+- **Review evidence**: Pretrained inference not validated.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+
+### `divid_style` [↑](#categories)
+> Visual style diversity · type: float
+
+**[`divid`](src/ayase/modules/divid.py)** — RGB/gradient Gram pairwise cosine diversity (0–1, higher=more diverse)
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Independent CLIP, compact RGB/gradient Gram, DINOv2, and optical-flow representations with center/corner crop approximations; bounded pairwise distances replace the original DiVid protocol.
+- **Review evidence**: Pretrained inference not validated.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+
+### `divid_subject` [↑](#categories)
+> Foreground subject diversity · type: float
+
+**[`divid`](src/ayase/modules/divid.py)** — DINOv2 center-crop pairwise cosine diversity (0–1, higher=more diverse)
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Independent CLIP, compact RGB/gradient Gram, DINOv2, and optical-flow representations with center/corner crop approximations; bounded pairwise distances replace the original DiVid protocol.
+- **Review evidence**: Pretrained inference not validated.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
 
 ### `duplicate_pairs` [↑](#categories)
 > Count of near-duplicate pairs · type: int
@@ -11454,7 +11538,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 - **[`object_count_check`](src/ayase/modules/object_count_check.py)** — Caption object-count check (own, VBench-dimension-inspired) · Input: img/vid +cap · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete count-parsing/matching validation utility compares caption number expectations to detector metadata; intentionally writes validation issues, not a QualityMetrics scalar. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_object_count_check.py`](tests/modules/per_module/test_object_count_check.py)
 - **[`paranoid_decoder`](src/ayase/modules/paranoid_decoder.py)** — Deep bitstream validation using FFmpeg (Paranoid Mode) · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete validation utility decodes real media through OpenCV random seeks or resolved ffmpeg strict decode and records actual failure diagnostics. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_paranoid_decoder.py`](tests/modules/per_module/test_paranoid_decoder.py)
 - **[`resolution_bucketing`](src/ayase/modules/resolution_bucketing.py)** — Validates resolution/aspect-ratio fit for training buckets · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility checks resolution/divisibility and finds bucket minimizing crop/aspect penalty with scale-factor warnings. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_resolution_bucketing.py`](tests/modules/per_module/test_resolution_bucketing.py)
-- **[`scene`](src/ayase/modules/scene.py)** — Detects scene cuts and shots using PySceneDetect · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete detection/tagging utility using actual PySceneDetect, CLIP labels or OCR backend respectively; results derived from decoded media. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Tests: covered by [`test_concept_presence.py`](tests/modules/per_module/test_concept_presence.py), [`test_scene.py`](tests/modules/per_module/test_scene.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py)
+- **[`scene`](src/ayase/modules/scene.py)** — Detects scene cuts and shots using PySceneDetect · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete detection/tagging utility using actual PySceneDetect, CLIP labels or OCR backend respectively; results derived from decoded media. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Tests: covered by [`test_concept_presence.py`](tests/modules/per_module/test_concept_presence.py), [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_scene.py`](tests/modules/per_module/test_scene.py), +1 more
 - **[`scene_tagging`](src/ayase/modules/scene_tagging.py)** — Zero-shot scene context tags via CLIP (top-3 scene labels) · Input: img/vid · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete detection/tagging utility using actual PySceneDetect, CLIP labels or OCR backend respectively; results derived from decoded media. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Tests: covered by [`test_scene_tagging.py`](tests/modules/per_module/test_scene_tagging.py)
 - **[`semantic_selection`](src/ayase/modules/semantic_selection.py)** — Selects diverse samples based on VLM-extracted semantic traits · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility greedily selects style-trait coverage plus aesthetic quality; produces selection-rank validation annotations. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_semantic_selection.py`](tests/modules/per_module/test_semantic_selection.py)
 - **[`spatial_relationship`](src/ayase/modules/spatial_relationship.py)** — Verifies spatial relations (left/right/top/bottom) in prompt vs detections · Input: img/vid +cap · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete own caption-keyword/detection-box relative-position rule validator; diagnostic-only output is intentional. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_spatial_relationship.py`](tests/modules/per_module/test_spatial_relationship.py)

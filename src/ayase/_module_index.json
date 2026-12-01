@@ -2276,6 +2276,39 @@
     "output_fields": [],
     "provenance": {}
   },
+  "divid": {
+    "aliases": [],
+    "class_name": "DiVidModule",
+    "dataset_output_fields": [
+      "divid_camera",
+      "divid_motion",
+      "divid_overall",
+      "divid_scene",
+      "divid_semantic",
+      "divid_style",
+      "divid_subject"
+    ],
+    "import_path": "ayase.modules.divid",
+    "metric_groups": {
+      "divid_camera": "dataset",
+      "divid_motion": "dataset",
+      "divid_overall": "dataset",
+      "divid_scene": "dataset",
+      "divid_semantic": "dataset",
+      "divid_style": "dataset",
+      "divid_subject": "dataset"
+    },
+    "output_fields": [],
+    "provenance": {
+      "divid_camera": "adapted",
+      "divid_motion": "adapted",
+      "divid_overall": "adapted",
+      "divid_scene": "adapted",
+      "divid_semantic": "adapted",
+      "divid_style": "adapted",
+      "divid_subject": "adapted"
+    }
+  },
   "dmm": {
     "aliases": [],
     "class_name": "DMMModule",
