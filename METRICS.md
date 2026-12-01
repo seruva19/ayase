@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 16:23 · **413 modules** · **665 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 16:32 · **414 modules** · **668 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **408/413 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **409/414 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**413** modules · **788** output fields · **665** metrics · **303** tiered · **84** with GPU code detected · **21** categories
+**414** modules · **791** output fields · **668** metrics · **303** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-95-metrics) (95) · [Temporal Consistency](#temporal-consistency-48-metrics) (48) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-95-metrics) (95) · [Temporal Consistency](#temporal-consistency-51-metrics) (51) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4058,7 +4058,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
 
 
-## Temporal Consistency (48 metrics)
+## Temporal Consistency (51 metrics)
 
 ### `background_consistency` [↑](#categories)
 > ↑ higher=better
@@ -4229,6 +4229,53 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Packages**: opencv-python
 - **Tests**: covered by [`test_flow_coherence.py`](tests/modules/per_module/test_flow_coherence.py), [`test_curation_metrics.py`](tests/modules/test_curation_metrics.py), [`test_video_native_fields.py`](tests/modules/test_video_native_fields.py)
 - **Config**: `subsample=8`
+
+### `iworld_memory_recall` [↑](#categories)
+> 0–1
+
+**[`iworld_bench`](src/ayase/modules/iworld_bench.py)** — Video sharpness retention, trajectory tolerance, and loop recall
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Laplacian and endpoint DINO similarity; caller supplies aligned camera paths and loop status. — source: iWorld-Bench, https://arxiv.org/abs/2605.03941
+- **Packages**: opencv-python, torch, transformers
+- **VRAM**: ~400 MB
+- **Source**: <a href="https://arxiv.org/abs/2605.03941" target="_blank">arXiv</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Tests**: covered by [`test_iworld_bench.py`](tests/modules/per_module/test_iworld_bench.py)
+- **Config**: `subsample=12`, `endpoint_fraction=0.25`, `trajectory_tolerance=0.1`, `model_id=facebook/dinov2-base`, `device=auto`
+
+### `iworld_sharpness_retention` [↑](#categories)
+> 0–1
+
+**[`iworld_bench`](src/ayase/modules/iworld_bench.py)** — Video sharpness retention, trajectory tolerance, and loop recall
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Laplacian and endpoint DINO similarity; caller supplies aligned camera paths and loop status. — source: iWorld-Bench, https://arxiv.org/abs/2605.03941
+- **Packages**: opencv-python, torch, transformers
+- **VRAM**: ~400 MB
+- **Source**: <a href="https://arxiv.org/abs/2605.03941" target="_blank">arXiv</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Tests**: covered by [`test_iworld_bench.py`](tests/modules/per_module/test_iworld_bench.py)
+- **Config**: `subsample=12`, `endpoint_fraction=0.25`, `trajectory_tolerance=0.1`, `model_id=facebook/dinov2-base`, `device=auto`
+
+### `iworld_trajectory_tolerance` [↑](#categories)
+
+**[`iworld_bench`](src/ayase/modules/iworld_bench.py)** — Video sharpness retention, trajectory tolerance, and loop recall
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Laplacian and endpoint DINO similarity; caller supplies aligned camera paths and loop status. — source: iWorld-Bench, https://arxiv.org/abs/2605.03941
+- **Packages**: opencv-python, torch, transformers
+- **VRAM**: ~400 MB
+- **Source**: <a href="https://arxiv.org/abs/2605.03941" target="_blank">arXiv</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Tests**: covered by [`test_iworld_bench.py`](tests/modules/per_module/test_iworld_bench.py)
+- **Config**: `subsample=12`, `endpoint_fraction=0.25`, `trajectory_tolerance=0.1`, `model_id=facebook/dinov2-base`, `device=auto`
 
 ### `judder_score` [↑](#categories)
 > Judder severity 0-100 (lower=better) · ↓ lower=better
@@ -5005,7 +5052,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — CamI2V: GLOMAP reconstruction with GT SIMPLE_PINHOLE intrinsics; without a sidecar intrinsics COLMAP estimates the focal itself. Upstream TransErr_abs/CamMC_abs (depth-scale from the second video) do not apply to the target trajectory — source: CamI2V RotErr/TransErr/CamMC — https://github.com/ZGCTroy/CamI2V/blob/main/evaluation/glomap_evaluation.py
 - **Packages**: opencv-python, torch, vggt
 - **Source**: <a href="https://github.com/ZGCTroy/CamI2V" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
-- **Tests**: covered by [`test_camera_trajectory.py`](tests/modules/per_module/test_camera_trajectory.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_managed_native_tools.py`](tests/test_managed_native_tools.py)
+- **Tests**: covered by [`test_camera_trajectory.py`](tests/modules/per_module/test_camera_trajectory.py), [`test_iworld_bench.py`](tests/modules/per_module/test_iworld_bench.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more
 - **Config**: `num_frames=0`, `trajectory_key=camera_trajectory`, `trajectory_suffix=.camera.json`, `pose_backend=auto`, `model_id=facebook/VGGT-1B`, `sfm_timeout=600`
 
 ### `camera_rpe_rot` [↑](#categories)
@@ -5053,7 +5100,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — CamI2V: GLOMAP reconstruction with GT SIMPLE_PINHOLE intrinsics; without a sidecar intrinsics COLMAP estimates the focal itself. Upstream TransErr_abs/CamMC_abs do not apply to the target trajectory — source: CamI2V RotErr/TransErr/CamMC — https://github.com/ZGCTroy/CamI2V/blob/main/evaluation/glomap_evaluation.py
 - **Packages**: opencv-python, torch, vggt
 - **Source**: <a href="https://github.com/ZGCTroy/CamI2V" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
-- **Tests**: covered by [`test_camera_trajectory.py`](tests/modules/per_module/test_camera_trajectory.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_managed_native_tools.py`](tests/test_managed_native_tools.py)
+- **Tests**: covered by [`test_camera_trajectory.py`](tests/modules/per_module/test_camera_trajectory.py), [`test_iworld_bench.py`](tests/modules/per_module/test_iworld_bench.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more
 - **Config**: `num_frames=0`, `trajectory_key=camera_trajectory`, `trajectory_suffix=.camera.json`, `pose_backend=auto`, `model_id=facebook/VGGT-1B`, `sfm_timeout=600`
 
 ### `camera_trans_error` [↑](#categories)
@@ -5069,7 +5116,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — CamI2V: GLOMAP reconstruction with GT SIMPLE_PINHOLE intrinsics; without a sidecar intrinsics COLMAP estimates the focal itself. Upstream TransErr_abs/CamMC_abs do not apply to the target trajectory — source: CamI2V RotErr/TransErr/CamMC — https://github.com/ZGCTroy/CamI2V/blob/main/evaluation/glomap_evaluation.py
 - **Packages**: opencv-python, torch, vggt
 - **Source**: <a href="https://github.com/ZGCTroy/CamI2V" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
-- **Tests**: covered by [`test_camera_trajectory.py`](tests/modules/per_module/test_camera_trajectory.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_managed_native_tools.py`](tests/test_managed_native_tools.py)
+- **Tests**: covered by [`test_camera_trajectory.py`](tests/modules/per_module/test_camera_trajectory.py), [`test_iworld_bench.py`](tests/modules/per_module/test_iworld_bench.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more
 - **Config**: `num_frames=0`, `trajectory_key=camera_trajectory`, `trajectory_suffix=.camera.json`, `pose_backend=auto`, `model_id=facebook/VGGT-1B`, `sfm_timeout=600`
 
 ### `commonsense_adherence_score` [↑](#categories)

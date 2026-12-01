@@ -3861,6 +3861,27 @@
     "output_fields": [],
     "provenance": {}
   },
+  "iworld_bench": {
+    "aliases": [],
+    "class_name": "IWorldBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.iworld_bench",
+    "metric_groups": {
+      "iworld_memory_recall": "temporal",
+      "iworld_sharpness_retention": "temporal",
+      "iworld_trajectory_tolerance": "temporal"
+    },
+    "output_fields": [
+      "iworld_memory_recall",
+      "iworld_sharpness_retention",
+      "iworld_trajectory_tolerance"
+    ],
+    "provenance": {
+      "iworld_memory_recall": "adapted",
+      "iworld_sharpness_retention": "adapted",
+      "iworld_trajectory_tolerance": "adapted"
+    }
+  },
   "jedi_official": {
     "aliases": [],
     "class_name": "OfficialJEDiModule",

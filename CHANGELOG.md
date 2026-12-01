@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **wbench**: evaluate five interactive-video dimensions for single or multiple turns.
 - **world_embedding_bench**: measure physical prediction and retrieval from frozen video embeddings.
 - **phyworldbench**: judge physical realism and adherence to counterfactual instructions.
+- **iworld_bench**: measure endpoint sharpness, camera-path tolerance, and visual loop recall.
 
 ### Fixed
 
