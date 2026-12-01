@@ -29,6 +29,21 @@
       "acc_emo": "published"
     }
   },
+  "accent_mos": {
+    "aliases": [],
+    "class_name": "AccentMOSModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.accent_mos",
+    "metric_groups": {
+      "accent_similarity_mos": "audio"
+    },
+    "output_fields": [
+      "accent_similarity_mos"
+    ],
+    "provenance": {
+      "accent_similarity_mos": "adapted"
+    }
+  },
   "action_recognition": {
     "aliases": [],
     "class_name": "ActionRecognitionModule",
@@ -7700,6 +7715,21 @@
       "unique_score": "adapted"
     }
   },
+  "urgent_mos": {
+    "aliases": [],
+    "class_name": "UrgentMOSModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.urgent_mos",
+    "metric_groups": {
+      "urgent_mos_score": "audio"
+    },
+    "output_fields": [
+      "urgent_mos_score"
+    ],
+    "provenance": {
+      "urgent_mos_score": "published"
+    }
+  },
   "usability_rate": {
     "aliases": [],
     "class_name": "UsabilityRateModule",
@@ -7713,6 +7743,33 @@
     ],
     "provenance": {
       "usability_rate": "own"
+    }
+  },
+  "utmost_emos": {
+    "aliases": [],
+    "class_name": "UTMOSTEMOSModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.utmost_emos",
+    "metric_groups": {
+      "utmost_arousal": "audio",
+      "utmost_dominance": "audio",
+      "utmost_emos": "audio",
+      "utmost_qmos": "audio",
+      "utmost_valence": "audio"
+    },
+    "output_fields": [
+      "utmost_arousal",
+      "utmost_dominance",
+      "utmost_emos",
+      "utmost_qmos",
+      "utmost_valence"
+    ],
+    "provenance": {
+      "utmost_arousal": "published",
+      "utmost_dominance": "published",
+      "utmost_emos": "published",
+      "utmost_qmos": "published",
+      "utmost_valence": "published"
     }
   },
   "uvq": {

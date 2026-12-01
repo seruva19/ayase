@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:04 · **452 modules** · **768 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:13 · **454 modules** · **770 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **447/452 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **449/454 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**452** modules · **892** output fields · **768** metrics · **306** tiered · **96** with GPU code detected · **21** categories
+**454** modules · **894** output fields · **770** metrics · **306** tiered · **96** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-118-metrics) (118) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-120-metrics) (120) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7725,7 +7725,22 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (118 metrics)
+## Audio Quality (120 metrics)
+
+### `accent_similarity_mos` [↑](#categories)
+> ↑ higher=better · 1–5
+
+**[`accent_mos`](src/ayase/modules/accent_mos.py)** — VoiceMOS accent similarity between candidate and reference speech
+
+- **Input**: audio +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Published ECAPA accent head, optionally averaged with two SSL cosine proxies. — source: https://github.com/voicemos-challenge/vmc2026-baselines/tree/main/track3
+- **Packages**: torch, transformers
+- **Source**: <a href="https://github.com/voicemos-challenge/vmc2026-baselines" target="_blank">GitHub</a> · <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb" target="_blank">HF</a>
+- **Tests**: covered by [`test_voicemos_challenge.py`](tests/modules/per_module/test_voicemos_challenge.py)
+- **Config**: `device=auto`, `use_ssl_ensemble=True`
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -9239,6 +9254,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
 - **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
+
+### `urgent_mos_score` [↑](#categories)
+> ↑ higher=better · 1–5
+
+**[`urgent_mos`](src/ayase/modules/urgent_mos.py)** — URGENT-MOS absolute category rating for enhanced speech
+
+- **Input**: audio · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/vvwangvv/URGENT-MOS
+- **Packages**: urgent_mos
+- **Source**: <a href="https://github.com/vvwangvv/URGENT-MOS" target="_blank">GitHub</a> · <a href="https://huggingface.co/urgent-challenge/urgent-mos-f1c1m5dcorpus" target="_blank">HF</a>
+- **Tests**: covered by [`test_voicemos_challenge.py`](tests/modules/per_module/test_voicemos_challenge.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `device=auto`
 
 ### `utmos_score` [↑](#categories)
 > UTMOS predicted MOS (1-5, higher=better) · ↑ higher=better · 1-5
@@ -13712,9 +13742,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (61 modules)
+## External backend required — pending real backend (62 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **66** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **71** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -13823,6 +13853,12 @@ These modules ship in the package and stay registered, but currently have **no t
   - `t2v_generic_score`: `own` — backend unavailable — source: T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore
 - **[`tts_system_dist`](src/ayase/modules/tts_system_dist.py)** — TTSDS2 dataset distribution score (external backend required) · Readiness: `unimplemented` — Even with managed ttsds dependency available, setup does not create/evaluate a TTSDS2 distribution and process is unconditional no-op. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `tts_system_dist_score`
   - `tts_system_dist_score`: `published` — backend unavailable — source: TTSDS2, Minixhofer et al. 2025 — https://arxiv.org/abs/2506.19441
+- **[`utmost_emos`](src/ayase/modules/utmost_emos.py)** — UTMOST quality, target emotion similarity, and valence/arousal/dominance · Readiness: `unimplemented` — Author implementation integrated. Checkpoints were unreleased at integration. · Review evidence: unreviewed · Metrics: `utmost_arousal`, `utmost_dominance`, `utmost_emos`, `utmost_qmos`, `utmost_valence` · Needs: utmost
+  - `utmost_arousal`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
+  - `utmost_dominance`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
+  - `utmost_emos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
+  - `utmost_qmos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
+  - `utmost_valence`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
 - **[`vbliinds`](src/ayase/modules/vbliinds.py)** — V-BLIINDS blind NR-VQA via DCT-domain GGD + motion coherency (Saad 2014) · Readiness: `unimplemented` — setup stays unavailable; process unchanged and _compute returnsNone, no published feature/regression backend. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `vbliinds_score`
 - **[`verse_bench`](src/ayase/modules/verse_bench.py)** — Ayase-native Verse-Bench dataset-level benchmark wrapper · Readiness: `unimplemented` — Concrete benchmark loop exists but requires manually materialized dataset_root and all inferencer assets; setup merely sees vendor directory. Several inferencers load local models_path files without automatic resolution; no all-component provisioner in this module. Own aggregate also fills missing metrics from-999 sentinels. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: Pillow, aesthetic, audio_box, dino, fd, kl, moviepy, syncformer, syncnet, wer
   - `verse_bench_breakdown_est`: `own` — backend unavailable — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench

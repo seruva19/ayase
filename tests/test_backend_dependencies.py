@@ -109,6 +109,8 @@ def test_source_requirements_use_immutable_revisions():
         "p1203",
         "ram_tagging",
         "scene_coverage_vggt",
+        "urgent_mos",
+        "utmost_emos",
     }
     for dependency in source_entries:
         assert dependency.source_url.startswith("https://github.com/")

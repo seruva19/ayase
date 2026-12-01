@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:06 · **373 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 20:14 · **376 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**373** models · **143** HuggingFace · **42** pyiqa · **9** sources
+**376** models · **145** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (110)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (47)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (112)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (48)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -631,6 +631,14 @@
 - **Task**: V-JEPA2 video feature extractor for JEDi
 - **Notes**: Requires trust_remote_code
 
+### <a href="https://huggingface.co/facebook/wav2vec2-xls-r-300m" target="_blank">`facebook/wav2vec2-xls-r-300m`</a> [↑](#categories)
+> apache-2.0
+
+- **Used by**: `accent_mos`
+- **Downloads**: 265K
+- **Task**: XLS-R speech encoder
+- **Source**: <a href="https://arxiv.org/abs/2111.09296" target="_blank">arXiv</a>
+
 ### <a href="https://huggingface.co/google/siglip-base-patch16-224" target="_blank">`google/siglip-base-patch16-224`</a> [↑](#categories)
 > zero-shot-image-classification · apache-2.0
 
@@ -748,8 +756,9 @@
 ### <a href="https://huggingface.co/microsoft/wavlm-large" target="_blank">`microsoft/wavlm-large`</a> [↑](#categories)
 > feature-extraction · CC BY-SA 3.0
 
-- **Used by**: `speech_bert_score`
+- **Used by**: `accent_mos`, `speech_bert_score`
 - **Downloads**: 3.2M
+- **Task**: WavLM speech encoder
 - **Source**: <a href="https://arxiv.org/abs/1912.07875" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/microsoft/xclip-base-patch32" target="_blank">`microsoft/xclip-base-patch32`</a> [↑](#categories)
@@ -868,7 +877,7 @@
 ### <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb" target="_blank">`speechbrain/spkrec-ecapa-voxceleb`</a> [↑](#categories)
 > apache-2.0
 
-- **Used by**: `voice_identity`, `voice_identity_drift`
+- **Used by**: `accent_mos`, `voice_identity`, `voice_identity_drift`
 - **Downloads**: 2.4M
 - **Task**: ECAPA-TDNN speaker embeddings trained on VoxCeleb
 - **Notes**: Shared with the voice_identity module; weights are downloaded at runtime.
@@ -899,6 +908,12 @@
 - **Disk**: ~25.1 GB
 - **Task**: TIFA question generation (fine-tuned LLaMA-2)
 - **Source**: <a href="https://arxiv.org/abs/2303.11897" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/urgent-challenge/urgent-mos-f1c1m5dcorpus" target="_blank">`urgent-challenge/urgent-mos-f1c1m5dcorpus`</a> [↑](#categories)
+> cc-by-4.0
+
+- **Used by**: `urgent_mos`
+- **Task**: Enhanced speech absolute MOS
 
 ### <a href="https://huggingface.co/videophysics/videophy_2_auto" target="_blank">`videophysics/videophy_2_auto`</a> [↑](#categories)
 > mit
@@ -1589,6 +1604,11 @@ Model backends declared by modules that are not distributed through the sources 
 
 - **Used by**: `object_integrity`
 - **Task**: RTMPose-m body8 keypoint estimator (upstream mmpose backend)
+
+### <a href="https://raw.githubusercontent.com/voicemos-challenge/vmc2026-baselines/f9482fbb81d0429e090b491dd7aa7870a4b040f0/track3/official-egs/acc_sim_adamw_lr1e-3/model_acc_sim_step20000.pt" target="_blank">`voicemos-2026-acc-sim`</a> [↑](#categories)
+
+- **Used by**: `accent_mos`
+- **Task**: Official VoiceMOS accent similarity MOS head
 
 ### <a href="https://modelscope.cn/models/zhalala/DeQA-Doc" target="_blank">`zhalala/DeQA-Doc`</a> [↑](#categories)
 

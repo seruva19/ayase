@@ -1684,6 +1684,13 @@ class QualityMetrics(BaseModel):
     cmi_rm_text_align: Optional[float] = None
     cmi_rm_instruction_adherence: Optional[float] = None
     cmi_rm_overall: Optional[float] = None
+    utmost_qmos: Optional[float] = None
+    utmost_emos: Optional[float] = None
+    utmost_valence: Optional[float] = None
+    utmost_arousal: Optional[float] = None
+    utmost_dominance: Optional[float] = None
+    urgent_mos_score: Optional[float] = None
+    accent_similarity_mos: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

@@ -55,6 +55,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **muse_critic**: generate song critiques and report five continuous aesthetics scores.
 - **meva_music**: estimate music quality from MusicGen token probabilities and sparse features.
 - **cmi_rm**: evaluate musicality and alignment with text, lyrics, and reference audio.
+- **urgent_mos** and **accent_mos**: assess enhanced speech and reference accent similarity.
+- **utmost_emos**: integrate emotional speech assessment for access to the author checkpoint.
 
 ### Fixed
 
