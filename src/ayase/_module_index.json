@@ -1926,6 +1926,27 @@
       "csim_face_frames": "utility"
     }
   },
+  "cvtg_ocr_ned": {
+    "aliases": [],
+    "class_name": "CVTGOCRNEDModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.cvtg_ocr_ned",
+    "metric_groups": {
+      "cvtg_ned_score": "text",
+      "cvtg_region_recall": "text",
+      "cvtg_word_accuracy": "text"
+    },
+    "output_fields": [
+      "cvtg_ned_score",
+      "cvtg_region_recall",
+      "cvtg_word_accuracy"
+    ],
+    "provenance": {
+      "cvtg_ned_score": "adapted",
+      "cvtg_region_recall": "adapted",
+      "cvtg_word_accuracy": "adapted"
+    }
+  },
   "cvvdp": {
     "aliases": [],
     "class_name": "ColorVideoVDPModule",

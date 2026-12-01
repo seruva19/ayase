@@ -784,6 +784,9 @@ class QualityMetrics(BaseModel):
     ocr_fidelity: Optional[float] = (
         None  # OCR error vs expected text (mean of NED/CER/WER, lower=better)
     )
+    cvtg_word_accuracy: Optional[float] = None
+    cvtg_ned_score: Optional[float] = None
+    cvtg_region_recall: Optional[float] = None
     ocr_cer: Optional[float] = None  # Character Error Rate (0-1, lower=better)
     ocr_wer: Optional[float] = None  # Word Error Rate (0-1, lower=better)
 

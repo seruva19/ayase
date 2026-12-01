@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 11:51 · **402 modules** · **631 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 12:12 · **403 modules** · **634 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **397/402 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **398/403 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**402** modules · **751** output fields · **631** metrics · **299** tiered · **82** with GPU code detected · **21** categories
+**403** modules · **754** output fields · **634** metrics · **300** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -9602,7 +9602,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `max_frames=150`
 
 
-## OCR & Text (7 metrics)
+## OCR & Text (10 metrics)
 
 ### `auto_caption` [↑](#categories)
 > Generated caption · type: str
@@ -9619,6 +9619,53 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a> · <a href="https://huggingface.co/Salesforce/blip2-opt-2.7b" target="_blank">HF</a>
 - **Tests**: covered by [`test_captioning.py`](tests/modules/per_module/test_captioning.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `model_name=Salesforce/blip2-opt-2.7b`, `num_frames=5`
+
+### `cvtg_ned_score` [↑](#categories)
+> ↑ higher=better
+
+**[`cvtg_ocr_ned`](src/ayase/modules/cvtg_ocr_ned.py)** — Multi-region text rendering accuracy and recall
+
+- **Input**: img/vid +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Backend**: paddleocr
+- **Provenance**: `adapted` — Pairs detected OCR lines by text similarity without spatial annotations — source: Tai et al., CVTG-2K, https://arxiv.org/abs/2503.23461
+- **Packages**: scipy, unicodedata
+- **Source**: <a href="https://arxiv.org/abs/2503.23461" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_cvtg_ocr_ned.py`](tests/modules/per_module/test_cvtg_ocr_ned.py)
+- **Config**: `subsample=8`, `region_similarity_threshold=0.5`, `lang=en`
+
+### `cvtg_region_recall` [↑](#categories)
+
+**[`cvtg_ocr_ned`](src/ayase/modules/cvtg_ocr_ned.py)** — Multi-region text rendering accuracy and recall
+
+- **Input**: img/vid +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Backend**: paddleocr
+- **Provenance**: `adapted` — Pairs detected OCR lines by text similarity without spatial annotations — source: Tai et al., CVTG-2K, https://arxiv.org/abs/2503.23461
+- **Packages**: scipy, unicodedata
+- **Source**: <a href="https://arxiv.org/abs/2503.23461" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_cvtg_ocr_ned.py`](tests/modules/per_module/test_cvtg_ocr_ned.py)
+- **Config**: `subsample=8`, `region_similarity_threshold=0.5`, `lang=en`
+
+### `cvtg_word_accuracy` [↑](#categories)
+> ↓ lower=better
+
+**[`cvtg_ocr_ned`](src/ayase/modules/cvtg_ocr_ned.py)** — Multi-region text rendering accuracy and recall
+
+- **Input**: img/vid +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Backend**: paddleocr
+- **Provenance**: `adapted` — Pairs detected OCR lines by text similarity without spatial annotations — source: Tai et al., CVTG-2K, https://arxiv.org/abs/2503.23461
+- **Packages**: scipy, unicodedata
+- **Source**: <a href="https://arxiv.org/abs/2503.23461" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_cvtg_ocr_ned.py`](tests/modules/per_module/test_cvtg_ocr_ned.py)
+- **Config**: `subsample=8`, `region_similarity_threshold=0.5`, `lang=en`
 
 ### `ocr_area_ratio` [↑](#categories)
 > 0-1 · 0-1
