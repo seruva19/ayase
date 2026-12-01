@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:24 · **466 modules** · **800 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 21:29 · **467 modules** · **801 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **459/466 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **459/467 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**466** modules · **926** output fields · **800** metrics · **306** tiered · **99** with GPU code detected · **21** categories
+**467** modules · **927** output fields · **801** metrics · **306** tiered · **100** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-13-metrics) (13) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-127-fields) (127) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-14-metrics) (14) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-127-fields) (127) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -12213,7 +12213,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=4`, `edge_threshold=0.15`
 
 
-## Safety & Ethics (13 metrics)
+## Safety & Ethics (14 metrics)
 
 ### `ai_generated_probability` [↑](#categories)
 > AI-generated content likelihood 0-1 · 0-1
@@ -12342,6 +12342,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://huggingface.co/Falconsai/nsfw_image_detection" target="_blank">HF</a>
 - **Tests**: covered by [`test_nsfw.py`](tests/modules/per_module/test_nsfw.py)
 - **Config**: `model_name=Falconsai/nsfw_image_detection`, `model_revision=04367978d3474804ab1a00a9bd6548b741764069`, `threshold=0.5`, `num_frames=8`
+
+### `safegen_i2v_risk_score` [↑](#categories)
+> ↓ lower=better · 0–1, lower is better
+
+**[`safegen_i2v_safety`](src/ayase/modules/safegen_i2v.py)** — SafeGen-Bench temporal compositional safety over I2V outputs
+
+- **Input**: video +ref +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local Qwen3-VL safety ratings across the ten reported risk categories. — source: https://arxiv.org/abs/2606.01481
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2606.01481" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank">HF</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `subsample=8`, `threshold=0.75`, `device_map=auto`, `max_new_tokens=144`, `max_side=448`
 
 ### `save_av_forgery_score` [↑](#categories)
 > ↓ lower=better · 0–1, lower is better

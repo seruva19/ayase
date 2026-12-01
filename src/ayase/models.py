@@ -1730,6 +1730,7 @@ class QualityMetrics(BaseModel):
     gscomp_quality_score: Optional[float] = None
     lot_pass_bit_accuracy: Optional[float] = None
     lot_pass_survival_frames: Optional[float] = None
+    safegen_i2v_risk_score: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

@@ -70,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **aes3d_gs**: load Gaussian scenes and camera geometry for Aes3DGSNet checkpoint evaluation.
 - **lot_pass_i2v_watermark**: measure payload recovery and survival across generated video frames.
 - **rediverse_collapse**: report covariance energy concentration and effective rank across generated samples.
+- **safegen_i2v_safety**: flag potential safety risks that emerge in image-to-video trajectories.
 
 ### Fixed
 

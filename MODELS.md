@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:25 · **381 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 21:31 · **381 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -350,10 +350,10 @@
 ### <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank">`Qwen/Qwen3-VL-4B-Instruct`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
-- **Used by**: `edit_score`
+- **Used by**: `edit_score`, `safegen_i2v_safety`
 - **Parameters**: 4.4B · **Downloads**: 1.5M
 - **Disk**: ~16.5 GB
-- **Task**: Qwen3-VL-4B base for EditScore
+- **Task**: Multimodal trajectory safety classification
 - **Notes**: Apache-2.0; pinned local snapshot
 - **Source**: <a href="https://arxiv.org/abs/2505.09388" target="_blank">arXiv</a>
 

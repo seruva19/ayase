@@ -6775,6 +6775,21 @@
       "rtmpose_score": "own"
     }
   },
+  "safegen_i2v_safety": {
+    "aliases": [],
+    "class_name": "SafeGenI2VModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.safegen_i2v",
+    "metric_groups": {
+      "safegen_i2v_risk_score": "safety"
+    },
+    "output_fields": [
+      "safegen_i2v_risk_score"
+    ],
+    "provenance": {
+      "safegen_i2v_risk_score": "adapted"
+    }
+  },
   "sama": {
     "aliases": [],
     "class_name": "SAMAModule",
