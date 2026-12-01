@@ -5361,6 +5361,24 @@
       "physics_iq_weighted_spatial_iou": "published"
     }
   },
+  "phyworldbench": {
+    "aliases": [],
+    "class_name": "PhyWorldBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.phyworldbench",
+    "metric_groups": {
+      "phyworld_anti_physics_adherence": "alignment",
+      "phyworld_realism_score": "alignment"
+    },
+    "output_fields": [
+      "phyworld_anti_physics_adherence",
+      "phyworld_realism_score"
+    ],
+    "provenance": {
+      "phyworld_anti_physics_adherence": "adapted",
+      "phyworld_realism_score": "adapted"
+    }
+  },
   "pi": {
     "aliases": [],
     "class_name": "PIModule",

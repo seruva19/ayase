@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 16:11 · **412 modules** · **663 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 16:23 · **413 modules** · **665 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **407/412 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **408/413 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**412** modules · **786** output fields · **663** metrics · **303** tiered · **83** with GPU code detected · **21** categories
+**413** modules · **788** output fields · **665** metrics · **303** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-48-metrics) (48) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-95-metrics) (95) · [Temporal Consistency](#temporal-consistency-48-metrics) (48) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2543,7 +2543,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (93 metrics)
+## Text-Video Alignment (95 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -3295,6 +3295,37 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `utility` — source: PhyGround/PhyJudge — https://github.com/NU-World-Model-Embodied-AI/PhyGround
 - **Source**: <a href="https://github.com/NU-World-Model-Embodied-AI/PhyGround" target="_blank">GitHub</a> · <a href="https://huggingface.co/NU-World-Model-Embodied-AI/phyjudge-9B" target="_blank">HF</a>
 - **Tests**: covered by [`test_result_adapters.py`](tests/modules/per_module/test_result_adapters.py)
+
+### `phyworld_anti_physics_adherence` [↑](#categories)
+
+**[`phyworldbench`](src/ayase/modules/phyworldbench.py)** — Local VLM evaluation of physical realism or counterfactual physics adherence
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow · GPU code detected
+- **Readiness**: `approximate` — Adapts PhyWorldBench's Objects/Event/Key_Standards Yes-No rubric using the local LLaVA judge; reports a per-sample all-criteria pass.
+- **Field readiness**: `approximate`
+- **Review evidence**: Offline mocked-VLM tests; pretrained inference is not validated.
+- **Provenance**: `adapted` — Treats the requested impossible event and its listed standards as counterfactual world rules; it does not apply ordinary real-world physics to those criteria. — source: PhyWorldBench Anti-Physics evaluation, Gu et al., arXiv:2507.13428; https://github.com/g-jing/phy-world-bench
+- **Packages**: torch, transformers
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://github.com/g-jing/phy-world-bench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_phyworldbench.py`](tests/modules/per_module/test_phyworldbench.py)
+- **Config**: `model_name=llava-hf/LLaVA-NeXT-Video-7B-hf`, `num_frames=8`, `backend=auto`, `max_new_tokens=128`, `anti_physics=False`
+
+### `phyworld_realism_score` [↑](#categories)
+> ↑ higher=better
+
+**[`phyworldbench`](src/ayase/modules/phyworldbench.py)** — Local VLM evaluation of physical realism or counterfactual physics adherence
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow · GPU code detected
+- **Readiness**: `approximate` — Adapts PhyWorldBench's Objects/Event/Key_Standards Yes-No rubric using the local LLaVA judge; reports a per-sample all-criteria pass.
+- **Field readiness**: `approximate`
+- **Review evidence**: Offline mocked-VLM tests; pretrained inference is not validated.
+- **Provenance**: `adapted` — Uses a local LLaVA judge and requires all applicable Yes/No criteria to pass; the official workflow uses an Azure GPT judge and reports dataset success rates. — source: PhyWorldBench, Gu et al., arXiv:2507.13428; https://github.com/g-jing/phy-world-bench
+- **Packages**: torch, transformers
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://github.com/g-jing/phy-world-bench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_phyworldbench.py`](tests/modules/per_module/test_phyworldbench.py)
+- **Config**: `model_name=llava-hf/LLaVA-NeXT-Video-7B-hf`, `num_frames=8`, `backend=auto`, `max_new_tokens=128`, `anti_physics=False`
 
 ### `pickscore_score` [↑](#categories)
 > ↑ higher=better
