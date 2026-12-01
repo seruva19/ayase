@@ -658,7 +658,7 @@ class QualityMetrics(BaseModel):
         None  # Beat Consistency, audio/gesture beat kernel (BEAT; 0-1, higher=better)
     )
     lip_reading_wer: Optional[float] = (
-        None  # WER of the lip-read transcript vs caption (0-1, lower=better)
+        None  # WER of the lip-read transcript vs caption (lower=better, can exceed 1)
     )
     acc_emo: Optional[float] = (
         None  # Acc_emo, target-emotion accuracy (EAMM/EAT; 0-1, higher=better)
@@ -1654,6 +1654,9 @@ class QualityMetrics(BaseModel):
     pref_rubric_faithfulness: Optional[float] = None
     pref_rubric_composite_score: Optional[float] = None
     dit_reward_score: Optional[float] = None
+    av_hubert_lipsync_score: Optional[float] = None
+    av_hubert_lip_leakage: Optional[float] = None
+    save_av_forgery_score: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

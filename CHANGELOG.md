@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **dit_reward**: score near-clean DiT representations with a compatible trained reward head.
 - **wise_score** and **tiif_bench**: evaluate world knowledge and verify multi-condition image prompts.
 - **infographic_eval** and **omnicontext_eval**: assess infographic data and image-set consistency.
+- **AV-HuBERT**: enable visual-only WER, alignment and leakage scoring, and a SAVe-inspired forgery proxy.
 
 ### Fixed
 

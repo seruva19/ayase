@@ -740,6 +740,24 @@
       "desync_score": "published"
     }
   },
+  "av_hubert_lipsync": {
+    "aliases": [],
+    "class_name": "AVHubertLipSyncModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.av_hubert_lipsync",
+    "metric_groups": {
+      "av_hubert_lip_leakage": "audio",
+      "av_hubert_lipsync_score": "audio"
+    },
+    "output_fields": [
+      "av_hubert_lip_leakage",
+      "av_hubert_lipsync_score"
+    ],
+    "provenance": {
+      "av_hubert_lip_leakage": "adapted",
+      "av_hubert_lipsync_score": "adapted"
+    }
+  },
   "av_sync": {
     "aliases": [],
     "class_name": "AudioVisualSyncModule",
@@ -4310,7 +4328,7 @@
       "lip_reading_wer"
     ],
     "provenance": {
-      "lip_reading_wer": "published"
+      "lip_reading_wer": "adapted"
     }
   },
   "lip_sync_syncnet": {
@@ -6452,6 +6470,21 @@
     ],
     "provenance": {
       "sama_score": "published"
+    }
+  },
+  "save_av_deepfake": {
+    "aliases": [],
+    "class_name": "SAVeAVDeepfakeModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.save_av_deepfake",
+    "metric_groups": {
+      "save_av_forgery_score": "safety"
+    },
+    "output_fields": [
+      "save_av_forgery_score"
+    ],
+    "provenance": {
+      "save_av_forgery_score": "adapted"
     }
   },
   "scene": {

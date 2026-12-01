@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:12 · **364 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 19:22 · **366 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**364** models · **137** HuggingFace · **42** pyiqa · **9** sources
+**366** models · **137** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (104)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (44)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (104)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (46)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -1284,6 +1284,16 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 ## Other Models
 
 Model backends declared by modules that are not distributed through the sources above.
+
+### <a href="https://dl.fbaipublicfiles.com/avhubert/model/lrs3_vox/vsr/base_vox_433h.pt" target="_blank">`AV-HuBERT VSR base`</a> [↑](#categories)
+
+- **Used by**: `lip_reading_wer`
+- **Notes**: Non-commercial research only. https://facebookresearch.github.io/av_hubert/
+
+### <a href="https://dl.fbaipublicfiles.com/avhubert/model/lrs3_vox/noise-pretrain/base_vox_iter5.pt" target="_blank">`AV-HuBERT noise-augmented base`</a> [↑](#categories)
+
+- **Used by**: `av_hubert_lipsync`, `save_av_deepfake`
+- **Notes**: Non-commercial research only. https://facebookresearch.github.io/av_hubert/
 
 ### <a href="https://modelscope.cn/models/DiffSynth-Studio/ImageMetrics" target="_blank">`DiffSynth-Studio/ImageMetrics:HPSv2`</a> [↑](#categories)
 

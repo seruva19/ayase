@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:11 · **443 modules** · **737 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:21 · **446 modules** · **741 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **438/443 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **441/446 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**443** modules · **861** output fields · **737** metrics · **306** tiered · **94** with GPU code detected · **21** categories
+**446** modules · **865** output fields · **741** metrics · **306** tiered · **94** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-121-metrics) (121) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-121-metrics) (121) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-95-metrics) (95) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7665,7 +7665,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (93 metrics)
+## Audio Quality (95 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -8010,6 +8010,34 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/guyyariv/TempoTokens" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_av_align.py`](tests/modules/per_module/test_av_align.py)
 - **Config**: `max_frames=1000`
+
+### `av_hubert_lip_leakage` [↑](#categories)
+> ↓ lower=better
+
+**[`av_hubert_lipsync`](src/ayase/modules/av_hubert_lipsync.py)** — AV-HuBERT aligned similarity and negative-control leakage
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: AV-HuBERT https://arxiv.org/abs/2201.02184
+- **Source**: <a href="https://arxiv.org/abs/2201.02184" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py)
+- **Config**: `max_frames=300`, `backend_timeout=300`, `shift_frames=8`
+
+### `av_hubert_lipsync_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`av_hubert_lipsync`](src/ayase/modules/av_hubert_lipsync.py)** — AV-HuBERT aligned similarity and negative-control leakage
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: AV-HuBERT https://arxiv.org/abs/2201.02184
+- **Source**: <a href="https://arxiv.org/abs/2201.02184" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py)
+- **Config**: `max_frames=300`, `backend_timeout=300`, `shift_frames=8`
 
 ### `av_sync_offset` [↑](#categories)
 > Audio-video sync offset in ms
@@ -9124,7 +9152,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `device=auto`, `window_seconds=3.0`, `hop_seconds=1.5`, `min_window_seconds=1.0`, `silence_rms_threshold=0.0001`, `max_references=32`
 
 
-## Face & Identity (76 metrics)
+## Face & Identity (77 metrics)
 
 ### `adaface_identity_similarity` [↑](#categories)
 > ↑ higher=better · −1..1
@@ -10167,6 +10195,20 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://arxiv.org/abs/2511.04520" target="_blank">arXiv</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/409c832ac7a30524a48ab642455bf963c2a95d1f/expression_following/face_landmarker.task" target="_blank">HF</a>
 - **Tests**: covered by [`test_lip_dynamics.py`](tests/modules/per_module/test_lip_dynamics.py), [`test_mouth_quality.py`](tests/modules/per_module/test_mouth_quality.py)
 - **Config**: `num_faces=1`, `min_face_detection_confidence=0.5`, `min_face_presence_confidence=0.5`, `min_tracking_confidence=0.5`
+
+### `lip_reading_wer` [↑](#categories)
+> ↓ lower=better · lower is better, can exceed 1
+
+**[`lip_reading_wer`](src/ayase/modules/lip_reading_wer.py)** — Visual-only word error rate against the expected utterance
+
+- **Input**: video +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: AV-HuBERT https://github.com/facebookresearch/av_hubert
+- **Source**: <a href="https://github.com/facebookresearch/av_hubert" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py), [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py)
+- **Config**: `fps=25`, `max_frames=300`, `backend_timeout=300`
 
 ### `lmd` [↑](#categories)
 > ↓ lower=better
@@ -11354,7 +11396,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=4`, `edge_threshold=0.15`
 
 
-## Safety & Ethics (10 metrics)
+## Safety & Ethics (11 metrics)
 
 ### `ai_generated_probability` [↑](#categories)
 > AI-generated content likelihood 0-1 · 0-1
@@ -11469,6 +11511,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://huggingface.co/Falconsai/nsfw_image_detection" target="_blank">HF</a>
 - **Tests**: covered by [`test_nsfw.py`](tests/modules/per_module/test_nsfw.py)
 - **Config**: `model_name=Falconsai/nsfw_image_detection`, `model_revision=04367978d3474804ab1a00a9bd6548b741764069`, `threshold=0.5`, `num_frames=8`
+
+### `save_av_forgery_score` [↑](#categories)
+> ↓ lower=better · 0–1, lower is better
+
+**[`save_av_deepfake`](src/ayase/modules/save_av_deepfake.py)** — SAVe-inspired mouth artifact and cross-modal mismatch score
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses AV-HuBERT alignment and mouth flicker without the trained SAVe branches. — source: SAVe https://arxiv.org/abs/2603.25140
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2603.25140" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py)
+- **Config**: `max_frames=300`, `backend_timeout=300`, `shift_frames=8`
 
 ### `watermark_probability` [↑](#categories)
 > 0-1 · 0-1
@@ -13268,9 +13325,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (62 modules)
+## External backend required — pending real backend (61 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **67** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **66** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -13334,8 +13391,6 @@ These modules ship in the package and stay registered, but currently have **no t
 - **[`internvqa`](src/ayase/modules/internvqa.py)** — InternVQA compressed-video quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — setup explicitly marks unavailable because no trained InternVQA checkpoint/inference is wired; process returns sample and helper returns no value. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `internvqa_score`
 - **[`kvq`](src/ayase/modules/kvq.py)** — Saliency-guided video quality (real KVQ model only) · Readiness: `unimplemented` — Attempts a generic AutoModel checkpoint and invented tensor/output interface; no trained KVQ implementation/source is bundled/provisioned. Existing requires_external_backend reflects a real missing integration; absent model leaves score unset. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `kvq_score` · Needs: opencv-python, torch, transformers
   - `kvq_score`: `utility` — backend unavailable — source: KVQ (Qu et al., CVPR 2025) — per the paper's design — https://huggingface.co/lero233/KVQ
-- **[`lip_reading_wer`](src/ayase/modules/lip_reading_wer.py)** — WER of lip-read transcript vs utterance (AV-HuBERT/Auto-AVSR) · Readiness: `unimplemented` — setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lip_reading_wer`
-  - `lip_reading_wer`: `published` — backend unavailable — source: lip-reading WER, TalkLip (arXiv:2303.17480); AV-HuBERT (arXiv:2201.02184); Auto-AVSR (arXiv:2303.14307) — https://github.com/facebookresearch/av_hubert
 - **[`lmmvqa`](src/ayase/modules/lmmvqa.py)** — LMM-VQA spatiotemporal quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable placeholder with no loadable trained LMM-VQA checkpoint and no score computation/fallback; process returns unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lmmvqa_score`
 - **[`lve`](src/ayase/modules/lve.py)** — LVE: lip-vertex error vs GT (MeshTalk, external backend) · Readiness: `unimplemented` — No license-gated 3D lip-vertex/face decoder is implemented; setup/process leave LVE unset. No landmark-distance substitute. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lve`
   - `lve`: `published` — backend unavailable — source: LVE, MeshTalk (Richard et al., arXiv:2104.08223) — https://github.com/facebookresearch/meshtalk

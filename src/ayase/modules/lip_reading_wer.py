@@ -1,20 +1,9 @@
-"""WER of lip reading — articulation intelligibility (external backend).
-
-Talking-head evals measure whether generated lip motion is intelligible by
-lip-reading the generated video with a visual speech recognition model and
-comparing the transcript against the ground-truth utterance (TalkLip,
-arXiv:2303.17480; AV-HuBERT, arXiv:2201.02184; Auto-AVSR, arXiv:2303.14307).
-
-AV-HuBERT weights ship under a research-only license and Auto-AVSR requires
-a separate trained frontend; neither is bundled in a standard install, so the
-module stays registered but marked ``requires_external_backend`` until a
-licensed lip-reading backend is wired in.
-
-lip_reading_wer -- word error rate of the lip-read transcript (0-1, lower=better).
-"""
+"""Measure word error rate from a visual-only AV-HuBERT transcript."""
 
 import logging
 
+from ayase.models import QualityMetrics
+from ayase.modules._av_hubert_utils import AVHubertBackend, _LICENSE, _VISUAL, word_error_rate
 from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
@@ -22,28 +11,39 @@ logger = logging.getLogger(__name__)
 
 class LipReadingWERModule(PipelineModule):
     name = "lip_reading_wer"
-    implementation_status = "unimplemented"
-    implementation_notes = "setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    description = "WER of lip-read transcript vs utterance (AV-HuBERT/Auto-AVSR)"
-    provenance = "published"
-    sources = {
-        "lip_reading_wer": "lip-reading WER, TalkLip (arXiv:2303.17480); AV-HuBERT (arXiv:2201.02184); Auto-AVSR (arXiv:2303.14307) — https://github.com/facebookresearch/av_hubert",
-    }
-    requires_external_backend = True  # AV-HuBERT is research-only licensed
-    requires_reference = True
-    default_config = {"fps": 25}
-    metric_info = {
-        "lip_reading_wer": "WER of lip-read transcript vs ground-truth caption (0-1, lower=better)",
-    }
+    description = "Visual-only word error rate against the expected utterance"
+    input_type = "video"
+    implementation_status = "implemented"
+    provenance = "adapted"
+    sources = {"lip_reading_wer": "AV-HuBERT https://github.com/facebookresearch/av_hubert"}
+    models = [{"id": "AV-HuBERT VSR base", "type": "other", "url": _VISUAL,
+               "notes": f"Non-commercial research only. {_LICENSE}"}]
+    default_config = {"fps": 25, "max_frames": 300, "backend_timeout": 300}
+    metric_info = {"lip_reading_wer": "Visual-only word error rate (lower is better, can exceed 1)"}
     metric_groups = {"lip_reading_wer": "face"}
 
-    def setup(self) -> None:
-        logger.warning(
-            "lip_reading_wer unavailable: no licensed lip-reading backend "
-            "(AV-HuBERT weights are research-only; Auto-AVSR not bundled); "
-            "lip_reading_wer left unset."
-        )
+    def __init__(self, config=None):
+        super().__init__(config)
+        self._avhubert = AVHubertBackend(self.config, "transcript")
+
+    def setup(self):
+        if not self.test_mode:
+            try:
+                self._avhubert.setup()
+            except Exception as exc:
+                logger.warning("AV-HuBERT VSR setup failed: %s", exc)
 
     def process(self, sample):
+        if not sample.is_video or not sample.caption or not sample.caption.text.strip():
+            return sample
+        try:
+            transcript = self._avhubert.predict(sample.path)
+            if isinstance(transcript, str):
+                score = word_error_rate(sample.caption.text, transcript)
+                if score is not None:
+                    if sample.quality_metrics is None:
+                        sample.quality_metrics = QualityMetrics()
+                    sample.quality_metrics.lip_reading_wer = score
+        except Exception as exc:
+            logger.warning("Lip reading failed for %s: %s", sample.path, exc)
         return sample
