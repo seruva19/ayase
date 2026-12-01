@@ -4759,6 +4759,27 @@
       "metadata": "utility"
     }
   },
+  "meva_music": {
+    "aliases": [],
+    "class_name": "MEvaMusicModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.meva_music",
+    "metric_groups": {
+      "meva_music_score": "audio",
+      "meva_prediction_entropy": "audio",
+      "meva_token_loss": "audio"
+    },
+    "output_fields": [
+      "meva_music_score",
+      "meva_prediction_entropy",
+      "meva_token_loss"
+    ],
+    "provenance": {
+      "meva_music_score": "adapted",
+      "meva_prediction_entropy": "adapted",
+      "meva_token_loss": "adapted"
+    }
+  },
   "miescore": {
     "aliases": [],
     "class_name": "MIEScoreModule",

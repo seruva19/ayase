@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:50 · **450 modules** · **761 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:57 · **451 modules** · **764 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **445/450 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **446/451 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**450** modules · **885** output fields · **761** metrics · **306** tiered · **96** with GPU code detected · **21** categories
+**451** modules · **888** output fields · **764** metrics · **306** tiered · **96** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-111-metrics) (111) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-114-metrics) (114) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7725,7 +7725,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (111 metrics)
+## Audio Quality (114 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -8486,6 +8486,50 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/chenqi008/pymcd" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audio_mcd.py`](tests/modules/per_module/test_audio_mcd.py), [`test_audio_metrics.py`](tests/test_audio_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `warning_threshold=8.0`
+
+### `meva_music_score` [↑](#categories)
+> ↑ higher=better
+
+**[`meva_music`](src/ayase/modules/meva_music.py)** — MEva reference-free music quality from frozen MusicGen features
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/YoEv/MEva
+- **Packages**: safetensors, torch, transformers
+- **Source**: <a href="https://github.com/YoEv/MEva" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/musicgen-small" target="_blank">HF</a>
+- **Tests**: covered by [`test_meva_music.py`](tests/modules/per_module/test_meva_music.py)
+- **Config**: `device=auto`, `chunk_seconds=30.0`
+
+### `meva_prediction_entropy` [↑](#categories)
+
+**[`meva_music`](src/ayase/modules/meva_music.py)** — MEva reference-free music quality from frozen MusicGen features
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/YoEv/MEva
+- **Packages**: safetensors, torch, transformers
+- **Source**: <a href="https://github.com/YoEv/MEva" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/musicgen-small" target="_blank">HF</a>
+- **Tests**: covered by [`test_meva_music.py`](tests/modules/per_module/test_meva_music.py)
+- **Config**: `device=auto`, `chunk_seconds=30.0`
+
+### `meva_token_loss` [↑](#categories)
+> ↓ lower=better
+
+**[`meva_music`](src/ayase/modules/meva_music.py)** — MEva reference-free music quality from frozen MusicGen features
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/YoEv/MEva
+- **Packages**: safetensors, torch, transformers
+- **Source**: <a href="https://github.com/YoEv/MEva" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/musicgen-small" target="_blank">HF</a>
+- **Tests**: covered by [`test_meva_music.py`](tests/modules/per_module/test_meva_music.py)
+- **Config**: `device=auto`, `chunk_seconds=30.0`
 
 ### `ms_clap_score` [↑](#categories)
 > ↑ higher=better · −1..1

@@ -53,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **vabench**: report core audiovisual alignment and synchronization scores, stereo balance, and reference-image alignment.
 - **savgbench**: estimate horizontal alignment between visible activity and stereo audio.
 - **muse_critic**: generate song critiques and report five continuous aesthetics scores.
+- **meva_music**: estimate music quality from MusicGen token probabilities and sparse features.
 
 ### Fixed
 

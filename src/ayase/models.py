@@ -1677,6 +1677,9 @@ class QualityMetrics(BaseModel):
     musecritic_structure: Optional[float] = None
     musecritic_vocal_naturalness: Optional[float] = None
     musecritic_overall: Optional[float] = None
+    meva_music_score: Optional[float] = None
+    meva_token_loss: Optional[float] = None
+    meva_prediction_entropy: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

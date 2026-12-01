@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:50 · **368 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 19:58 · **371 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**368** models · **139** HuggingFace · **42** pyiqa · **9** sources
+**371** models · **141** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~1124 GB
+**Estimated total download size (all models):** ~1127 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (106)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (46)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (108)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (47)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -106,6 +106,12 @@
 - **Disk**: ~16.5 GB
 - **Task**: UnifiedReward think
 - **Source**: <a href="https://arxiv.org/abs/2505.03318" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/Dev4IC/MEva-checkpoints" target="_blank">`Dev4IC/MEva-checkpoints`</a> [↑](#categories)
+> mit
+
+- **Used by**: `meva_music`
+- **Task**: MEva pooled f07 loss/entropy/SAE CNN
 
 ### <a href="https://huggingface.co/EditScore/EditScore-Qwen3-VL-4B-Instruct" target="_blank">`EditScore/EditScore-Qwen3-VL-4B-Instruct`</a> [↑](#categories)
 > text-generation · other
@@ -581,6 +587,15 @@
 - **Disk**: ~1.1 GB
 - **Task**: DINOv2 image encoder for PRDC features
 - **Source**: <a href="https://arxiv.org/abs/2304.07193" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/facebook/musicgen-small" target="_blank">`facebook/musicgen-small`</a> [↑](#categories)
+> text-to-audio · cc-by-nc-4.0
+
+- **Used by**: `meva_music`
+- **Parameters**: 591M · **Downloads**: 183K
+- **Disk**: ~2.2 GB
+- **Task**: MusicGen-small audio tokenizer and teacher-forced decoder
+- **Source**: <a href="https://arxiv.org/abs/2306.05284" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/facebook/pe-av-large" target="_blank">`facebook/pe-av-large`</a> [↑](#categories)
 > apache-2.0
@@ -1538,6 +1553,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Used by**: `videoscience_judge`
 - **Task**: Optional checklist generation
 - **Notes**: Google limits Gemini 2.5 access to prior active users; no shutdown date was announced as of 2026-10-25.
+
+### <a href="https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-small/sae_weights.safetensors" target="_blank">`musicdiscovery-sae-small-layer-11`</a> [↑](#categories)
+
+- **Used by**: `meva_music`
+- **Task**: Top-32 sparse encoder for MusicGen-small layer 11
 
 ### <a href="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task" target="_blank">`pose_landmarker_full.task`</a> [↑](#categories)
 
