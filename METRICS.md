@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:57 · **462 modules** · **794 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 21:04 · **463 modules** · **797 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **457/462 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **457/463 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**462** modules · **918** output fields · **794** metrics · **306** tiered · **99** with GPU code detected · **21** categories
+**463** modules · **921** output fields · **797** metrics · **306** tiered · **99** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -11329,7 +11329,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `isc_splits=10`
 
 
-## HDR & Color (12 metrics)
+## HDR & Color (15 metrics)
 
 ### `brightrate_score` [↑](#categories)
 > BrightRate HDR UGC NR-VQA (higher=better) · ↑ higher=better
@@ -11376,6 +11376,51 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://arxiv.org/abs/2304.13156" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_hdr_chipqa.py`](tests/modules/per_module/test_hdr_chipqa.py)
 - **Config**: `timeout_sec=1800`, `width=3840`, `height=2160`, `bit_depth=10`, `color_space=BT2020`
+
+### `hdr_q_highlight_clipping` [↑](#categories)
+> 0–1
+
+**[`hdr_q_beyond8bits`](src/ayase/modules/hdr_q.py)** — HDR-Q score adapter and native high-bit-depth clipping diagnostics
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
+- **Packages**: opencv-python, torch
+- **Source**: <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `num_frames=8`, `threshold_codes=2`, `device=auto`, `model_side=384`
+
+### `hdr_q_score` [↑](#categories)
+> ↑ higher=better · 0–100
+
+**[`hdr_q_beyond8bits`](src/ayase/modules/hdr_q.py)** — HDR-Q score adapter and native high-bit-depth clipping diagnostics
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
+- **Packages**: opencv-python, torch
+- **Source**: <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `num_frames=8`, `threshold_codes=2`, `device=auto`, `model_side=384`
+
+### `hdr_q_shadow_crush` [↑](#categories)
+> 0–1
+
+**[`hdr_q_beyond8bits`](src/ayase/modules/hdr_q.py)** — HDR-Q score adapter and native high-bit-depth clipping diagnostics
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
+- **Packages**: opencv-python, torch
+- **Source**: <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `num_frames=8`, `threshold_codes=2`, `device=auto`, `model_side=384`
 
 ### `hdr_quality` [↑](#categories)
 > HDR-specific quality · ↑ higher=better

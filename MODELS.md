@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:58 · **378 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 21:04 · **379 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**378** models · **146** HuggingFace · **42** pyiqa · **9** sources
+**379** models · **146** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (49)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (50)](#local-weight-files) · [Other Models (49)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -1090,6 +1090,11 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 
 - **Used by**: `cycle_reward`
 - **Task**: CycleReward combined I2T/T2I preference checkpoint
+
+### <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">`HDR-Q`</a> [↑](#categories)
+
+- **Used by**: `hdr_q_beyond8bits`
+- **Task**: HDR perceptual quality scalar
 
 ### <a href="https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip" target="_blank">`InsightFace/buffalo_l`</a> [↑](#categories)
 

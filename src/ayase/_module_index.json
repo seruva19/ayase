@@ -3682,6 +3682,27 @@
       "max_fall": "published"
     }
   },
+  "hdr_q_beyond8bits": {
+    "aliases": [],
+    "class_name": "HDRQModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.hdr_q",
+    "metric_groups": {
+      "hdr_q_highlight_clipping": "hdr",
+      "hdr_q_score": "hdr",
+      "hdr_q_shadow_crush": "hdr"
+    },
+    "output_fields": [
+      "hdr_q_highlight_clipping",
+      "hdr_q_score",
+      "hdr_q_shadow_crush"
+    ],
+    "provenance": {
+      "hdr_q_highlight_clipping": "adapted",
+      "hdr_q_score": "adapted",
+      "hdr_q_shadow_crush": "adapted"
+    }
+  },
   "hdr_sdr_vqa": {
     "aliases": [],
     "class_name": "HDRSDRVQAModule",

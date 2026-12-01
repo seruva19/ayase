@@ -1723,6 +1723,9 @@ class QualityMetrics(BaseModel):
     codec_arena_texture: Optional[float] = None
     codec_arena_temporal: Optional[float] = None
     codec_arena_overall: Optional[float] = None
+    hdr_q_score: Optional[float] = None
+    hdr_q_highlight_clipping: Optional[float] = None
+    hdr_q_shadow_crush: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

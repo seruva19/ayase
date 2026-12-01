@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **arr_av_aggregator**: balance calibrated AV quality, alignment, and synchronization rewards.
 - **ttscore**: expose teacher-forced speech assessment for compatible local predictors and tokens.
 - **codec_arena**: add a source-conditioned five-facet protocol for the pending CodecArena checkpoint.
+- **hdr_q_beyond8bits**: detect clipping and crushed shadows in native high-bit-depth HDR video.
 
 ### Fixed
 
