@@ -1709,6 +1709,11 @@ class QualityMetrics(BaseModel):
     mtavg_atmosphere_score: Optional[float] = None
     mtavg_cinematography_score: Optional[float] = None
     mtavg_turn_taking_score: Optional[float] = None
+    savu_perception_score: Optional[float] = None
+    savu_alignment_score: Optional[float] = None
+    savu_reasoning_score: Optional[float] = None
+    sarl_azimuth_r2: Optional[float] = None
+    sarl_rt60_mae: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

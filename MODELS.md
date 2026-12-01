@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:41 · **378 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 20:47 · **378 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -321,10 +321,10 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">`Qwen/Qwen2.5-Omni-7B`</a> [↑](#categories)
 > any-to-any · other
 
-- **Used by**: `aqascore`, `mtavg_bench2`
+- **Used by**: `aqascore`, `mtavg_bench2`, `savu_spatial_av`
 - **Parameters**: 10.7B · **Downloads**: 198K
 - **Disk**: ~40.0 GB
-- **Task**: Omni cinematic rubric
+- **Task**: Multimodal spatial reasoning
 - **Notes**: Heavy opt-in backend; default module config leaves it disabled.
 - **Source**: <a href="https://arxiv.org/abs/2503.20215" target="_blank">arXiv</a>
 

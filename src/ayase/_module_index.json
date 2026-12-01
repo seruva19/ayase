@@ -6658,6 +6658,24 @@
       "sama_score": "published"
     }
   },
+  "sarl_spatial_probe": {
+    "aliases": [],
+    "class_name": "SARLSpatialProbeModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.sarl_spatial_probe",
+    "metric_groups": {
+      "sarl_azimuth_r2": "audio",
+      "sarl_rt60_mae": "audio"
+    },
+    "output_fields": [
+      "sarl_azimuth_r2",
+      "sarl_rt60_mae"
+    ],
+    "provenance": {
+      "sarl_azimuth_r2": "adapted",
+      "sarl_rt60_mae": "adapted"
+    }
+  },
   "save_av_deepfake": {
     "aliases": [],
     "class_name": "SAVeAVDeepfakeModule",
@@ -6689,6 +6707,27 @@
     "provenance": {
       "savg_doa_visual_error_deg": "adapted",
       "savg_spatial_alignment_score": "adapted"
+    }
+  },
+  "savu_spatial_av": {
+    "aliases": [],
+    "class_name": "SAVUSpatialAVModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.savu_spatial_av",
+    "metric_groups": {
+      "savu_alignment_score": "audio",
+      "savu_perception_score": "audio",
+      "savu_reasoning_score": "audio"
+    },
+    "output_fields": [
+      "savu_alignment_score",
+      "savu_perception_score",
+      "savu_reasoning_score"
+    ],
+    "provenance": {
+      "savu_alignment_score": "adapted",
+      "savu_perception_score": "adapted",
+      "savu_reasoning_score": "adapted"
     }
   },
   "scene": {

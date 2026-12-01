@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **full_duplex_bench**: measure turn timing, interruptions, and backchannel placement in two-track dialogue.
 - **avenue_av_edit**: score targeted audiovisual edits and measure changes to the other modality.
 - **msavbench** and **mtavg_bench2**: assess cross-cut audiovisual continuity and multi-talker cinematic performance.
+- **savu_spatial_av** and **sarl_spatial_probe**: assess spatial AV evidence and probe labeled multichannel audio.
 
 ### Fixed
 
