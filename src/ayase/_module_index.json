@@ -1029,6 +1029,27 @@
       "bias_score": "own"
     }
   },
+  "binaqual": {
+    "aliases": [],
+    "class_name": "BinaqualModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.binaqual",
+    "metric_groups": {
+      "binaqual_ild_sim": "audio",
+      "binaqual_itd_sim": "audio",
+      "binaqual_score": "audio"
+    },
+    "output_fields": [
+      "binaqual_ild_sim",
+      "binaqual_itd_sim",
+      "binaqual_score"
+    ],
+    "provenance": {
+      "binaqual_ild_sim": "adapted",
+      "binaqual_itd_sim": "adapted",
+      "binaqual_score": "adapted"
+    }
+  },
   "blip_score": {
     "aliases": [],
     "class_name": "BLIPScoreModule",

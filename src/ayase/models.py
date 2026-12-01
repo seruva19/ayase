@@ -907,6 +907,9 @@ class QualityMetrics(BaseModel):
     asr_wer: Optional[float] = (
         None  # ASR word error rate vs reference text (unbounded, lower=better)
     )
+    binaqual_score: Optional[float] = None
+    binaqual_itd_sim: Optional[float] = None
+    binaqual_ild_sim: Optional[float] = None
     speech_bert_score: Optional[float] = (
         None  # Matching-content speech similarity (-1..1, higher=better)
     )

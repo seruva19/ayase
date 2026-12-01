@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 12:03 · **401 modules** · **628 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 11:51 · **402 modules** · **631 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **396/401 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **397/402 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**401** modules · **748** output fields · **628** metrics · **299** tiered · **82** with GPU code detected · **21** categories
+**402** modules · **751** output fields · **631** metrics · **299** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-89-metrics) (89) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -6268,7 +6268,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (89 metrics)
+## Audio Quality (92 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -6737,6 +6737,51 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/chenhaoqcdyq/BeyondTimeShifts" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-3B" target="_blank">HF</a>
 - **Tests**: covered by [`test_beyond_time_shifts.py`](tests/modules/test_beyond_time_shifts.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `auto_download=True`, `device=auto`, `precision_mode=bf16`, `attention=sdpa`
+
+### `binaqual_ild_sim` [↑](#categories)
+> 0–1
+
+**[`binaqual`](src/ayase/modules/binaqual.py)** — Full-reference binaural similarity from time, level and spectral cues
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — ITD/ILD and spectral energy similarity in place of published VNSIM — source: Shariat Panah et al., https://arxiv.org/abs/2505.11915
+- **Packages**: scipy
+- **Source**: <a href="https://arxiv.org/abs/2505.11915" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_binaqual.py`](tests/modules/per_module/test_binaqual.py)
+- **Config**: `sample_rate=16000`, `bands=16`, `max_seconds=30.0`
+
+### `binaqual_itd_sim` [↑](#categories)
+> 0–1
+
+**[`binaqual`](src/ayase/modules/binaqual.py)** — Full-reference binaural similarity from time, level and spectral cues
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — ITD/ILD and spectral energy similarity in place of published VNSIM — source: Shariat Panah et al., https://arxiv.org/abs/2505.11915
+- **Packages**: scipy
+- **Source**: <a href="https://arxiv.org/abs/2505.11915" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_binaqual.py`](tests/modules/per_module/test_binaqual.py)
+- **Config**: `sample_rate=16000`, `bands=16`, `max_seconds=30.0`
+
+### `binaqual_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`binaqual`](src/ayase/modules/binaqual.py)** — Full-reference binaural similarity from time, level and spectral cues
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — ITD/ILD and spectral energy similarity in place of published VNSIM — source: Shariat Panah et al., https://arxiv.org/abs/2505.11915
+- **Packages**: scipy
+- **Source**: <a href="https://arxiv.org/abs/2505.11915" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_binaqual.py`](tests/modules/per_module/test_binaqual.py)
+- **Config**: `sample_rate=16000`, `bands=16`, `max_seconds=30.0`
 
 ### `cdpam_score` [↑](#categories)
 > CDPAM perceptual audio distance (lower=better) · ↓ lower=better
