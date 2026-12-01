@@ -1657,6 +1657,12 @@ class QualityMetrics(BaseModel):
     av_hubert_lipsync_score: Optional[float] = None
     av_hubert_lip_leakage: Optional[float] = None
     save_av_forgery_score: Optional[float] = None
+    va_judger_visual: Optional[float] = None
+    va_judger_audio: Optional[float] = None
+    va_judger_text_align: Optional[float] = None
+    va_judger_semantic: Optional[float] = None
+    va_judger_av_sync: Optional[float] = None
+    va_judger_overall: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

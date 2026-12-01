@@ -7637,6 +7637,36 @@
       "uvq1p5_score": "published"
     }
   },
+  "va_judger": {
+    "aliases": [],
+    "class_name": "VAJudgerModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.va_judger",
+    "metric_groups": {
+      "va_judger_audio": "audio",
+      "va_judger_av_sync": "audio",
+      "va_judger_overall": "alignment",
+      "va_judger_semantic": "alignment",
+      "va_judger_text_align": "alignment",
+      "va_judger_visual": "alignment"
+    },
+    "output_fields": [
+      "va_judger_audio",
+      "va_judger_av_sync",
+      "va_judger_overall",
+      "va_judger_semantic",
+      "va_judger_text_align",
+      "va_judger_visual"
+    ],
+    "provenance": {
+      "va_judger_audio": "adapted",
+      "va_judger_av_sync": "adapted",
+      "va_judger_overall": "adapted",
+      "va_judger_semantic": "adapted",
+      "va_judger_text_align": "adapted",
+      "va_judger_visual": "adapted"
+    }
+  },
   "vbench2": {
     "aliases": [],
     "class_name": "VBench2Module",

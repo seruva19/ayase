@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:21 · **446 modules** · **741 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:30 · **447 modules** · **747 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **441/446 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **442/447 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**446** modules · **865** output fields · **741** metrics · **306** tiered · **94** with GPU code detected · **21** categories
+**447** modules · **871** output fields · **747** metrics · **306** tiered · **95** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-121-metrics) (121) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-95-metrics) (95) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-97-metrics) (97) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2786,7 +2786,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (121 metrics)
+## Text-Video Alignment (125 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -4292,6 +4292,66 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/CodeGoat24/UnifiedReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/CodeGoat24/UnifiedReward-Flex-qwen3vl-4b" target="_blank">HF</a>
 - **Tests**: covered by [`test_unified_reward_flex.py`](tests/modules/per_module/test_unified_reward_flex.py)
 - **Config**: `mode=flex`, `device=auto`, `subsample=12`, `max_new_tokens=1024`
+
+### `va_judger_overall` [↑](#categories)
+> 0.1–1
+
+**[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
+- **Packages**: torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
+- **Tests**: covered by [`test_va_judger.py`](tests/modules/per_module/test_va_judger.py)
+- **Config**: `device=auto`, `num_frames=16`, `max_new_tokens=1024`
+
+### `va_judger_semantic` [↑](#categories)
+> 0.1–1
+
+**[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
+- **Packages**: torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
+- **Tests**: covered by [`test_va_judger.py`](tests/modules/per_module/test_va_judger.py)
+- **Config**: `device=auto`, `num_frames=16`, `max_new_tokens=1024`
+
+### `va_judger_text_align` [↑](#categories)
+> 0.1–1
+
+**[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
+- **Packages**: torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
+- **Tests**: covered by [`test_va_judger.py`](tests/modules/per_module/test_va_judger.py)
+- **Config**: `device=auto`, `num_frames=16`, `max_new_tokens=1024`
+
+### `va_judger_visual` [↑](#categories)
+> 0.1–1
+
+**[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
+- **Packages**: torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
+- **Tests**: covered by [`test_va_judger.py`](tests/modules/per_module/test_va_judger.py)
+- **Config**: `device=auto`, `num_frames=16`, `max_new_tokens=1024`
 
 ### `vebench_score` [↑](#categories)
 > Comparative instruction-guided video-edit quality · ↑ higher=better
@@ -7665,7 +7725,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (95 metrics)
+## Audio Quality (97 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -8064,7 +8124,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: Synchformer (Iashin et al., ICASSP 2024) — https://github.com/v-iashin/Synchformer
 - **Packages**: syncformer
 - **Source**: <a href="https://github.com/v-iashin/Synchformer" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_av_sync.py`](tests/modules/per_module/test_av_sync.py), [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_assets.py`](tests/modules/per_module/test_avgen_bench_assets.py), +3 more
+- **Tests**: covered by [`test_av_sync.py`](tests/modules/per_module/test_av_sync.py), [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_assets.py`](tests/modules/per_module/test_avgen_bench_assets.py), +4 more
 - **Config**: `warning_threshold_ms=80.0`
 
 ### `avgen_bench_audio_score` [↑](#categories)
@@ -8993,6 +9053,36 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/sarulab-speech/UTMOSv2" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audio_utmos_v2.py`](tests/modules/per_module/test_audio_utmos_v2.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `target_sr=16000`, `warning_threshold=3.0`
+
+### `va_judger_audio` [↑](#categories)
+> 0.1–1
+
+**[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
+- **Packages**: torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
+- **Tests**: covered by [`test_va_judger.py`](tests/modules/per_module/test_va_judger.py)
+- **Config**: `device=auto`, `num_frames=16`, `max_new_tokens=1024`
+
+### `va_judger_av_sync` [↑](#categories)
+> 0.1–1
+
+**[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
+- **Packages**: torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
+- **Tests**: covered by [`test_va_judger.py`](tests/modules/per_module/test_va_judger.py)
+- **Config**: `device=auto`, `num_frames=16`, `max_new_tokens=1024`
 
 ### `visqol` [↑](#categories)
 > ViSQOL audio quality MOS (1-5, higher=better) · ↑ higher=better · 1-5
@@ -13294,7 +13384,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 Modules that perform validation, embedding, deduplication, or dataset-level analysis without writing individual QualityMetrics fields.
 
 - **[`asr_transcribe`](src/ayase/modules/asr_transcribe.py)** — Shared Whisper ASR transcription cache · Input: img/vid · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility: faster-whisper/Whisper model loading, real transcription, sidecars and stat-keyed shared cache; edit-distance helpers are executable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · GPU code detected · Tests: covered by [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_metric_introspection_accuracy.py`](tests/test_metric_introspection_accuracy.py)
-- **[`audio`](src/ayase/modules/audio.py)** — Validates audio stream quality and presence · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete audio validation utility calls resolved ffprobe/ffmpeg, reads actual streams/sample rates/bitrates and optional volumedetect silence checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio.py`](tests/modules/per_module/test_audio.py), [`test_audio_distill_mos.py`](tests/modules/per_module/test_audio_distill_mos.py), [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), +14 more
+- **[`audio`](src/ayase/modules/audio.py)** — Validates audio stream quality and presence · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete audio validation utility calls resolved ffprobe/ffmpeg, reads actual streams/sample rates/bitrates and optional volumedetect silence checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio.py`](tests/modules/per_module/test_audio.py), [`test_audio_distill_mos.py`](tests/modules/per_module/test_audio_distill_mos.py), [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), +15 more
 - **[`audio_text_alignment`](src/ayase/modules/audio_text_alignment.py)** — Multimodal alignment check (Audio-Text) using CLAP · Input: audio +cap · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility: real pretrained CLAP normalized audio/text cosine generates validation issue; no declared quality field is written. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio_text_alignment.py`](tests/modules/per_module/test_audio_text_alignment.py)
 - **[`background_diversity`](src/ayase/modules/background_diversity.py)** — Checks background complexity (entropy) to detect concept bleeding · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Own rembg segmentation plus masked HSV Shannon entropy and two-frame background PSNR diagnostics are complete. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Tests: covered by [`test_background_diversity.py`](tests/modules/per_module/test_background_diversity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **[`bd_rate`](src/ayase/modules/bd_rate.py)** — BD-Rate codec comparison (dataset-level, negative%=better) · Input: batch · Estimated speed: ⚡ fast · Readiness: `implemented` — Published cubic log-rate polynomial integration over common quality interval, exponential percent rate difference, validated curves and dataset aggregation. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_bd_rate.py`](tests/modules/per_module/test_bd_rate.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
