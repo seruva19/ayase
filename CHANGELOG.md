@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **phys_last_exam**: score observable physical relationships in six controlled video setups.
 - **worldbench_physics**: fit visible free-fall trajectories and report calibrated gravity error and object permanence.
 - **rqi_sr**: compare perceptual SR gains with an explicit reference-fidelity tolerance.
+- **isovr_interventions**: generate reproducible video and audio perturbation pairs for metric calibration.
 
 ### Fixed
 

@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 11:18 · **336 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 13:43 · **343 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**336** models · **126** HuggingFace · **40** pyiqa · **9** sources
+**343** models · **126** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (93)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (40)](#pyiqa-metrics) · [torchvision (19)](#torchvision-models) · [CLIP / OpenCLIP (3)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (55)](#pip-packages) · [Local Weights (47)](#local-weight-files) · [Other Models (36)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (93)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (19)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (56)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (36)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -48,7 +48,7 @@
 > image-feature-extraction · apache-2.0
 
 - **Used by**: `nearid`
-- **Parameters**: 428M · **Downloads**: 51
+- **Parameters**: 428M · **Downloads**: 54
 - **Disk**: ~1.6 GB
 - **Task**: NearID identity-aware SigLIP2 image embeddings
 - **Notes**: Apache-2.0; pinned to revision 7f69f4a0c753297de708a0217ef32659fe12a008
@@ -67,7 +67,7 @@
 > text-to-video · apache-2.0
 
 - **Used by**: `opens2v`
-- **Downloads**: 123
+- **Downloads**: 128
 - **Task**: YOLO-World v2-L image-prompt subject detector (canonical)
 - **Notes**: file yolo_world_v2_l_image_prompt_adapter-719a7afb.pth
 - **Source**: <a href="https://arxiv.org/abs/2505.20292" target="_blank">arXiv</a>
@@ -76,7 +76,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `evoquality`
-- **Parameters**: 8.3B · **Downloads**: 147
+- **Parameters**: 8.3B · **Downloads**: 159
 - **Disk**: 7B
 - **Task**: Self-evolving Qwen2.5-VL NR-IQA rating model
 - **Notes**: Loaded through transformers or served through an endpoint.
@@ -100,7 +100,7 @@
 ### <a href="https://huggingface.co/Efficient-Large-Model/vila-ewm-qwen2-1.5b" target="_blank">`Efficient-Large-Model/vila-ewm-qwen2-1.5b`</a> [↑](#categories)
 
 - **Used by**: `worldmodelbench`
-- **Downloads**: 145
+- **Downloads**: 143
 - **Task**: Human-aligned WorldModelBench video judge
 
 ### <a href="https://huggingface.co/Falconsai/nsfw_image_detection" target="_blank">`Falconsai/nsfw_image_detection`</a> [↑](#categories)
@@ -178,7 +178,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `hpsv3`
-- **Downloads**: 978
+- **Downloads**: 1K
 - **Task**: HPSv3 prompt-conditioned reward model
 - **Notes**: Reward head checkpoint
 - **Source**: <a href="https://arxiv.org/abs/2508.03789" target="_blank">arXiv</a>
@@ -195,7 +195,7 @@
 > audio-classification · cc-by-nc-4.0
 
 - **Used by**: `muq_eval`, `song_eval`
-- **Parameters**: 333M · **Downloads**: 181K
+- **Parameters**: 333M · **Downloads**: 184K
 - **Disk**: ~1.2 GB
 - **Task**: MuQ audio feature encoder for SongEval
 - **Notes**: Only config.json is downloaded; A1 includes encoder parameters. Original encoder weights are CC-BY-NC-4.0, so commercial use still requires separate review
@@ -205,7 +205,7 @@
 > image-to-text · apache-2.0
 
 - **Used by**: `avgen_bench`
-- **Downloads**: 462K
+- **Downloads**: 501K
 - **Task**: AVGen visible-text detection
 - **Source**: <a href="https://arxiv.org/abs/1212.1442" target="_blank">arXiv</a>
 
@@ -213,7 +213,7 @@
 > image-to-text · apache-2.0
 
 - **Used by**: `avgen_bench`
-- **Downloads**: 154K
+- **Downloads**: 159K
 - **Task**: AVGen visible-text recognition
 - **Source**: <a href="https://arxiv.org/abs/1212.1442" target="_blank">arXiv</a>
 
@@ -258,7 +258,7 @@
 > any-to-any · other
 
 - **Used by**: `aqascore`
-- **Parameters**: 10.7B · **Downloads**: 195K
+- **Parameters**: 10.7B · **Downloads**: 198K
 - **Disk**: ~40.0 GB
 - **Task**: Optional audio question-answering evaluator
 - **Notes**: Heavy opt-in backend; default module config leaves it disabled.
@@ -267,16 +267,17 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">`Qwen/Qwen2.5-VL-7B-Instruct`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
-- **Used by**: `camerabench`
-- **Parameters**: 8.3B · **Downloads**: 4.1M
+- **Used by**: `camerabench`, `spectra_reward`
+- **Parameters**: 8.3B · **Downloads**: 3.9M
 - **Disk**: ~30.9 GB
+- **Task**: Image-conditioned prompt likelihood
 - **Source**: <a href="https://arxiv.org/abs/2309.00071" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507" target="_blank">`Qwen/Qwen3-30B-A3B-Instruct-2507`</a> [↑](#categories)
 > text-generation · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 30.5B · **Downloads**: 701K
+- **Parameters**: 30.5B · **Downloads**: 695K
 - **Disk**: ~113.7 GB
 - **Task**: Caption decomposition and rubric cleaning
 - **Notes**: Loaded only for caption inputs without a supplied rubric
@@ -306,7 +307,7 @@
 > cc-by-nc-4.0
 
 - **Used by**: `speechjudge`
-- **Parameters**: 10.7B · **Downloads**: 850
+- **Parameters**: 10.7B · **Downloads**: 925
 - **Disk**: 22.36 GB (five safetensors shards)
 - **Task**: Pairwise target-text-conditioned speech naturalness judge
 - **Notes**: CC-BY-NC-4.0 model; non-commercial use only
@@ -354,7 +355,7 @@
 > visual-question-answering · apache-2.0
 
 - **Used by**: `videoscore2`
-- **Parameters**: 8.3B · **Downloads**: 25K
+- **Parameters**: 8.3B · **Downloads**: 24K
 - **VRAM**: ~16 GB · **Disk**: ~15 GB
 - **Task**: VideoScore2 VLM for 3D generative video evaluation
 - **Source**: <a href="https://arxiv.org/abs/2509.22799" target="_blank">arXiv</a>
@@ -363,7 +364,7 @@
 > other · other
 
 - **Used by**: `avc_reward`
-- **Parameters**: 31.7B · **Downloads**: 59
+- **Parameters**: 31.7B · **Downloads**: 62
 - **VRAM**: BF16 weights are 63.44 GB plus activations (CPU float32 is about 126.9 GB) · **Disk**: 63.44 GB
 - **Task**: AVC-Reward audio-video consistency judge
 - **Notes**: Research use only; checkpoint license metadata is 'other' and incomplete.
@@ -432,7 +433,7 @@
 > video-text-to-text · other
 
 - **Used by**: `camerabench`
-- **Parameters**: 8.3B · **Downloads**: 227
+- **Parameters**: 8.3B · **Downloads**: 254
 - **Disk**: ~30.9 GB
 - **Source**: <a href="https://arxiv.org/abs/2404.01291" target="_blank">arXiv</a>
 
@@ -440,7 +441,7 @@
 > audio-text-to-text · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 1M · **Downloads**: 109
+- **Parameters**: 1M · **Downloads**: 114
 - **Disk**: ~5 MB
 - **Task**: AnyAudio-Judge audio rubric scorer
 
@@ -448,24 +449,24 @@
 > audio-text-to-text · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 1M · **Downloads**: 178
+- **Parameters**: 1M · **Downloads**: 180
 - **Disk**: ~5 MB
 - **Task**: AnyAudio-Judge audio rubric scorer
 
 ### <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">`facebook/VGGT-1B`</a> [↑](#categories)
 > image-to-3d · cc-by-nc-4.0
 
-- **Used by**: `camera_trajectory`
-- **Parameters**: 1.3B · **Downloads**: 917K
+- **Used by**: `camera_trajectory`, `scene_coverage_vggt`
+- **Parameters**: 1.3B · **Downloads**: 908K
 - **Disk**: ~4.7 GB
-- **Task**: Learned camera pose estimation (pose_backend='vggt' opt-in)
+- **Task**: Depth and camera reconstruction
 - **Source**: <a href="https://arxiv.org/abs/2503.11651" target="_blank">arXiv</a>
 
 ### <a href="https://dl.fbaipublicfiles.com/audiobox-aesthetics/checkpoint.pt" target="_blank">`facebook/audiobox-aesthetics`</a> [↑](#categories)
 > audio-classification · cc-by-4.0
 
 - **Used by**: `avgen_bench`
-- **Parameters**: 104M · **Downloads**: 399K
+- **Parameters**: 104M · **Downloads**: 400K
 - **Disk**: ~396 MB
 - **Task**: AVGen audio production quality
 - **Source**: <a href="https://arxiv.org/abs/2502.05139" target="_blank">arXiv</a>
@@ -488,7 +489,7 @@
 ### <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">`facebook/dinov2-base`</a> [↑](#categories)
 > image-feature-extraction · apache-2.0
 
-- **Used by**: `entity_consistency`, `vendi`
+- **Used by**: `divid`, `entity_consistency`, `vendi`
 - **Parameters**: 87M · **Downloads**: 4.3M
 - **Disk**: ~330 MB
 - **Task**: DINOv2 embeddings
@@ -517,7 +518,7 @@
 > apache-2.0
 
 - **Used by**: `syncreward`
-- **Parameters**: 2.2B · **Downloads**: 8K
+- **Parameters**: 2.2B · **Downloads**: 9K
 - **Disk**: ~8.3 GB
 - **Task**: PE-AV audio-video encoder
 - **Source**: <a href="https://arxiv.org/abs/2512.19687" target="_blank">arXiv</a>
@@ -526,7 +527,7 @@
 > video-classification · apache-2.0
 
 - **Used by**: `mmd_selfsplit`, `mmd_selfsplit_metric`
-- **Parameters**: 1.0B · **Downloads**: 87K
+- **Parameters**: 1.0B · **Downloads**: 83K
 - **Disk**: ~3.9 GB
 - **Task**: V-JEPA2 video feature extractor for JEDi
 - **Notes**: Requires trust_remote_code
@@ -544,7 +545,7 @@
 > zero-shot-image-classification · apache-2.0
 
 - **Used by**: `masc`
-- **Parameters**: 1.1B · **Downloads**: 157K
+- **Parameters**: 1.1B · **Downloads**: 148K
 - **Disk**: ~4.2 GB
 - **Task**: Frozen SigLIP2 NaFlex patch embeddings for MaSC
 - **Notes**: Apache-2.0; pinned to revision cc24074f717b612951c2dead130904ab9b65a81e
@@ -673,7 +674,7 @@
 ### <a href="https://huggingface.co/openai/clip-vit-base-patch32" target="_blank">`openai/clip-vit-base-patch32`</a> [↑](#categories)
 > zero-shot-image-classification
 
-- **Used by**: `action_recognition`, `clip_event_order`, `clip_feel`, `clip_image_similarity`, `clip_prompt_check`, `clip_temporal`, `concept_presence`, `dataset_analytics`, `deepfake_detection`, `entity_consistency`, `harmful_content`, `i2i_learned`, `opens2v`, `scene_tagging`, `sd_reference`, `semantic_alignment`, `umap_projection`, `vendi`, `video_text_matching`, `video_type_classifier`, `world_consistency`
+- **Used by**: `action_recognition`, `clip_event_order`, `clip_feel`, `clip_image_similarity`, `clip_prompt_check`, `clip_temporal`, `concept_presence`, `dataset_analytics`, `deepfake_detection`, `divid`, `entity_consistency`, `harmful_content`, `i2i_learned`, `opens2v`, `scene_tagging`, `sd_reference`, `semantic_alignment`, `umap_projection`, `vendi`, `video_text_matching`, `video_type_classifier`, `world_consistency`
 - **Downloads**: 16.5M
 - **VRAM**: ~600 MB · **Disk**: ~600 MB
 - **Task**: CLIP embeddings
@@ -699,7 +700,7 @@
 > apache-2.0
 
 - **Used by**: `vqa2`
-- **Parameters**: 8.1B · **Downloads**: 63
+- **Parameters**: 8.1B · **Downloads**: 67
 - **VRAM**: ~18 GB · **Disk**: 16.2 GB
 - **Task**: VQA² UGC image/video quality scorer
 - **Notes**: Apache-2.0; pinned revision 297de10254d0b4d435db436e1fcaacce5d976fd6
@@ -725,7 +726,7 @@
 ### <a href="https://huggingface.co/sarulab-speech/human-clap-wsce-mae" target="_blank">`sarulab-speech/human-clap-wsce-mae`</a> [↑](#categories)
 
 - **Used by**: `human_clap`
-- **Parameters**: 154M · **Downloads**: 576
+- **Parameters**: 154M · **Downloads**: 586
 - **Disk**: ~586 MB
 - **Task**: Human-CLAP audio-text encoder (official fine-tuned weights)
 
@@ -768,7 +769,7 @@
 > mit
 
 - **Used by**: `avgen_bench`, `videophy2_autoeval`
-- **Downloads**: 337
+- **Downloads**: 336
 - **Task**: VideoPhy-2 semantic adherence and physical commonsense AutoEval
 - **Notes**: Official mPLUG-Owl-Video checkpoint revision ca38370e1dcc79c99c7017dd8755d0a087299afc; source revision 01d366c979e4a82875852adbf427ccc036e7373a
 
@@ -802,7 +803,7 @@
 > image-to-text · mit
 
 - **Used by**: `deqa_score`
-- **Parameters**: 8.2B · **Downloads**: 6K
+- **Parameters**: 8.2B · **Downloads**: 5K
 - **VRAM**: CUDA model; approximately 16.4 GB of weights plus activations · **Disk**: 16.4 GB parameters (four safetensors shards)
 - **Task**: No-reference image quality assessment
 - **Notes**: Full Mix3 revision 246e219b7e3bc9b5dff5269c1a8564087aefca3f; source revision 4342013af7fa5f450bb3a0cc8e135a61928d50bf; native Transformers 4.36.1, eager attention, float16; MIT model/source with Apache-2.0 notices retained for derived mPLUG-Owl/LLaVA code
@@ -812,7 +813,7 @@
 > audio-classification · mit
 
 - **Used by**: `muq_eval`
-- **Downloads**: 923
+- **Downloads**: 893
 - **Disk**: 1.34 GB
 - **Task**: MuQ-Eval A1 attention-pooling and MOS prediction heads
 - **Notes**: MIT model repository; upstream recommended A1 checkpoint
@@ -972,6 +973,11 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `fid`
 - **Task**: Canonical FID InceptionV3 (pt_inception port)
 
+### <a href="https://github.com/photosynthesis-team/QUASAR/releases/tag/embeds" target="_blank">`quasar_centroids.npz`</a> [↑](#categories)
+
+- **Used by**: `quasar`
+- **Task**: PIPAL and AVA anchors averaged from official no-position embeddings
+
 ### <a href="https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt" target="_blank">`sam2.1_hiera_large.pt`</a> [↑](#categories)
 
 - **Used by**: `morpheus`
@@ -1038,6 +1044,11 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `wmreward`
 - **Task**: Official V-JEPA 2 ViT-g encoder and predictor
 - **Disk**: 16.46 GB
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/depth_map_quality/midas_v21_small_256.pt" target="_blank">`depth_map_quality/midas_v21_small_256.pt`</a> [↑](#categories)
+
+- **Used by**: `world_align_4d`
+- **Task**: MiDaS small relative inverse depth
 
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/dino_face_identity/dinov2_vitb14_pretrain.pth" target="_blank">`dino_face_identity/dinov2_vitb14_pretrain.pth`</a> [↑](#categories)
 
@@ -1384,7 +1395,7 @@ Model backends declared by modules that are not distributed through the sources 
 - **Used by**: `object_integrity`
 - **Task**: RTMPose-m body8 keypoint estimator (upstream mmpose backend)
 
-## pyiqa Metrics (40)
+## pyiqa Metrics (42)
 
 <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">pyiqa</a> is an MIT-licensed collection of image/video quality metrics. Weights auto-download on first `pyiqa.create_metric()` call. `pip install pyiqa`
 
@@ -1402,19 +1413,21 @@ Model backends declared by modules that are not distributed through the sources 
 | `cw_ssim` | Complex wavelet SSIM | MIT (pyiqa) | Yes | `cw_ssim` |
 | `dbcnn` | Deep bilinear CNN for blind IQA | research | — | `dbcnn` |
 | `deepdc` | Deep distribution conformance | research | — | `deepdc` |
+| `dists` | Default full-reference distance | research | — | `rqi_sr` |
 | `dmm` | Detail model metric FR-IQA | research | — | `dmm` |
 | `hyperiqa` | Adaptive hypernetwork NR-IQA | research | — | `hyperiqa` |
 | `ilniqe` | Integrated local NIQE | BSD-2-Clause | Yes | `ilniqe` |
 | `laion_aes` | LAION aesthetic scoring (CLIP-based) | MIT | Yes | `laion_aesthetic` |
 | `liqe` | Learned image quality evaluator (multi-task) | research | — | `liqe` |
+| `lpips` | Optional full-reference distance | research | — | `rqi_sr` |
 | `maclip` | Multi-attribute CLIP quality scoring | research | — | `maclip` |
 | `mad` | Most apparent distortion FR-IQA | research | — | `mad`, `mad_metric` |
-| `maniqa` | Multi-dimension attention NR-IQA | Apache-2.0 | Yes | `maniqa` |
+| `maniqa` | Optional no-reference quality | Apache-2.0 | Yes | `maniqa`, `rqi_sr` |
 | `msswd` | Multi-scale sliced Wasserstein distance | research | — | `msswd` |
-| `musiq` | Multi-scale image quality transformer | Apache-2.0 (Google) | Yes | `musiq` |
+| `musiq` | Default no-reference quality | Apache-2.0 (Google) | Yes | `musiq`, `rqi_sr` |
 | `musiq-spaq` | MUSIQ pretrained on SPAQ — the THEval mouth-crop scorer | research | — | `mouth_quality` |
 | `nima` | Neural image assessment (aesthetic + technical) | Apache-2.0 (Google) | Yes | `nima` |
-| `niqe` | Natural image quality evaluator (statistics-based) | BSD-2-Clause (OpenCV) | Yes | `niqe` |
+| `niqe` | Optional no-reference quality | BSD-2-Clause (OpenCV) | Yes | `niqe`, `rqi_sr` |
 | `nlpd` | Normalized Laplacian pyramid distance | research | — | `nlpd`, `nlpd_metric` |
 | `nrqm` | No-reference quality metric | research | — | `nrqm` |
 | `paq2piq` | Patches-as-questions for image quality | research | — | `paq2piq` |
@@ -1519,7 +1532,7 @@ Bundled with `pip install torchvision`. Weights download on first use.
 ### `torchvision/vggt` [↑](#categories)
 > torchvision
 
-- **Used by**: `camera_trajectory`
+- **Used by**: `camera_trajectory`, `scene_coverage_vggt`
 
 ### `torchvision/video` [↑](#categories)
 > torchvision · BSD-3-Clause
@@ -1533,6 +1546,10 @@ Bundled with `pip install torchvision`. Weights download on first use.
 
 ## CLIP / OpenCLIP
 
+### `RN50/openai` [↑](#categories)
+
+- **Used by**: `quasar`
+
 ### `CLIP ViT-B-32` [↑](#categories)
 
 - **Used by**: `i2v_similarity`
@@ -1540,6 +1557,10 @@ Bundled with `pip install torchvision`. Weights download on first use.
 ### `open_clip/ViT-B-32` [↑](#categories)
 
 - **Used by**: `semantic_alignment`
+
+### `CLIP open_clip:RN50` [↑](#categories)
+
+- **Used by**: `quasar`
 
 ### `CLIP open_clip:ViT-B-32` [↑](#categories)
 
@@ -1772,6 +1793,10 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 
 - **Used by**: `asr_transcribe`
 - **Install**: `pip install openai-whisper`
+
+### `paddleocr` [↑](#categories)
+
+- **Used by**: `cvtg_ocr_ned`
 
 ### `panns_inference` [↑](#categories)
 
