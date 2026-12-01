@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **cvtg_ocr_ned**: report how accurately image and video regions render requested text.
 - **world_align_4d**: report approximate static consistency and penalize frozen camera motion.
 - **scene_coverage_vggt**: estimate cross-view scene coverage and report camera errors against reference poses.
+- **motion_collapse_edit**: compare source and edited video motion to detect freezing and fabricated movement.
 
 ### Fixed
 

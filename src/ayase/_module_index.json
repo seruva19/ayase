@@ -4620,6 +4620,24 @@
       "motion_ac_score": "adapted"
     }
   },
+  "motion_collapse_edit": {
+    "aliases": [],
+    "class_name": "MotionCollapseEditModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.motion_collapse_edit",
+    "metric_groups": {
+      "v2v_motion_collapse_penalty": "motion",
+      "v2v_motion_retention_score": "motion"
+    },
+    "output_fields": [
+      "v2v_motion_collapse_penalty",
+      "v2v_motion_retention_score"
+    ],
+    "provenance": {
+      "v2v_motion_collapse_penalty": "adapted",
+      "v2v_motion_retention_score": "adapted"
+    }
+  },
   "motion_manner_similarity": {
     "aliases": [],
     "class_name": "MotionMannerSimilarityModule",

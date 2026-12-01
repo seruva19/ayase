@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 12:46 · **405 modules** · **641 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 13:03 · **406 modules** · **643 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **400/405 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **400/406 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**405** modules · **761** output fields · **641** metrics · **302** tiered · **82** with GPU code detected · **21** categories
+**406** modules · **763** output fields · **643** metrics · **302** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-41-metrics) (41) · [Motion & Dynamics](#motion--dynamics-78-metrics) (78) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-41-metrics) (41) · [Motion & Dynamics](#motion--dynamics-80-metrics) (80) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4644,7 +4644,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (78 metrics)
+## Motion & Dynamics (80 metrics)
 
 ### `bas_score` [↑](#categories)
 > BAS beat alignment score (higher=better) · ↑ higher=better
@@ -5671,6 +5671,38 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Source**: <a href="https://github.com/google-deepmind/tapnet" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_trajan.py`](tests/modules/per_module/test_trajan.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
 - **Config**: `max_frames=150`, `resize=256`, `num_points=4096`, `num_support_tracks=2048`, `num_target_tracks=2048`, `query_chunk_size=32`, `seed=0`
+
+### `v2v_motion_collapse_penalty` [↑](#categories)
+> ↓ lower=better · 0-1
+
+**[`motion_collapse_edit`](src/ayase/modules/motion_collapse_edit.py)** — Approximate source-to-edit motion retention and collapse penalty
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Hand-designed RGB-difference and bidirectionally checked Farneback flow proxy; no learned reward model or instruction evaluation.
+- **Field readiness**: `approximate`
+- **Review evidence**: Algorithmic approximation; paper-model inference not implemented.
+- **Backend**: opencv_farneback
+- **Provenance**: `adapted` — Own RGB/optical-flow energy, temporal, spatial, and direction agreement with a complementary penalty; not the paper's trained reward or protocol. — source: Motion-Aware Reward Modeling for Instruction-Guided Video Editing, https://arxiv.org/abs/2611.22495
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2611.22495" target="_blank">arXiv</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `max_pairs=32`, `max_size=192`, `duration_tolerance=0.1`, `static_threshold=0.001`, `min_flow=0.15`
+
+### `v2v_motion_retention_score` [↑](#categories)
+> ↑ higher=better · 0-1
+
+**[`motion_collapse_edit`](src/ayase/modules/motion_collapse_edit.py)** — Approximate source-to-edit motion retention and collapse penalty
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Hand-designed RGB-difference and bidirectionally checked Farneback flow proxy; no learned reward model or instruction evaluation.
+- **Field readiness**: `approximate`
+- **Review evidence**: Algorithmic approximation; paper-model inference not implemented.
+- **Backend**: opencv_farneback
+- **Provenance**: `adapted` — Own RGB/optical-flow energy, temporal, spatial, and direction agreement with a complementary penalty; not the paper's trained reward or protocol. — source: Motion-Aware Reward Modeling for Instruction-Guided Video Editing, https://arxiv.org/abs/2611.22495
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2611.22495" target="_blank">arXiv</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `max_pairs=32`, `max_size=192`, `duration_tolerance=0.1`, `static_threshold=0.001`, `min_flow=0.15`
 
 ### `video_edit_motion_fidelity` [↑](#categories)
 > ↑ higher=better

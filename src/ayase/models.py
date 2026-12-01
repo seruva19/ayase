@@ -555,6 +555,8 @@ class QualityMetrics(BaseModel):
     # Advanced metrics
     fast_vqa_score: Optional[float] = None  # 0-100
     motion_score: Optional[float] = None  # Scene motion intensity
+    v2v_motion_retention_score: Optional[float] = None
+    v2v_motion_collapse_penalty: Optional[float] = None
     camera_motion_score: Optional[float] = None  # Camera motion intensity
     kandinsky_camera_motion_score: Optional[float] = None  # Kandinsky camera motion prediction
     kandinsky_object_motion_score: Optional[float] = None  # Kandinsky object motion prediction
