@@ -1691,6 +1691,8 @@ class QualityMetrics(BaseModel):
     utmost_dominance: Optional[float] = None
     urgent_mos_score: Optional[float] = None
     accent_similarity_mos: Optional[float] = None
+    speechllm_quality_score: Optional[float] = None
+    speechllm_deepfake_prob: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

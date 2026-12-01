@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:14 · **376 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 20:21 · **377 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**376** models · **145** HuggingFace · **42** pyiqa · **9** sources
+**377** models · **146** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~1129 GB
+**Estimated total download size (all models):** ~1169 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (112)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (48)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (48)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -176,6 +176,13 @@
 - **VRAM**: ~20 GB in bfloat16 · **Disk**: ~17 GB
 - **Task**: Idefics3-8B base for DICE coherence estimation
 - **Source**: <a href="https://arxiv.org/abs/2306.16527" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/Hui519/speechllm-as-judge-qwen25omni" target="_blank">`Hui519/speechllm-as-judge-qwen25omni`</a> [↑](#categories)
+
+- **Used by**: `speechllm_judge`
+- **Parameters**: 10.7B · **Downloads**: 198
+- **Disk**: ~40.0 GB
+- **Task**: Multilingual Qwen2.5-Omni speech quality and authenticity judging
 
 ### <a href="https://huggingface.co/IDEA-Research/grounding-dino-tiny" target="_blank">`IDEA-Research/grounding-dino-tiny`</a> [↑](#categories)
 > zero-shot-object-detection · apache-2.0

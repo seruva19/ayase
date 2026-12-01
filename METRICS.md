@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:13 · **454 modules** · **770 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:20 · **455 modules** · **772 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **449/454 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **450/455 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**454** modules · **894** output fields · **770** metrics · **306** tiered · **96** with GPU code detected · **21** categories
+**455** modules · **896** output fields · **772** metrics · **306** tiered · **97** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-120-metrics) (120) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-121-metrics) (121) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7725,7 +7725,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (120 metrics)
+## Audio Quality (121 metrics)
 
 ### `accent_similarity_mos` [↑](#categories)
 > ↑ higher=better · 1–5
@@ -9175,6 +9175,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/AmphionTeam/SpeechJudge" target="_blank">GitHub</a> · <a href="https://huggingface.co/RMSnow/SpeechJudge-GRM" target="_blank">HF</a>
 - **Tests**: covered by [`test_speechjudge.py`](tests/modules/test_speechjudge.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `device_map=auto`, `dtype=bfloat16`, `protocol=hf`, `max_new_tokens=1024`, `managed_operation_timeout=7200`
+
+### `speechllm_quality_score` [↑](#categories)
+> ↑ higher=better · 1–5
+
+**[`speechllm_judge`](src/ayase/modules/speechllm_judge.py)** — SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback
+
+- **Input**: audio · **Estimated speed**: 🐌 slow · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/NKU-HLT/SpeechLLM-as-Judges
+- **Packages**: torch, transformers
+- **Source**: <a href="https://github.com/NKU-HLT/SpeechLLM-as-Judges" target="_blank">GitHub</a> · <a href="https://huggingface.co/Hui519/speechllm-as-judge-qwen25omni" target="_blank">HF</a>
+- **Tests**: covered by [`test_speechllm_judge.py`](tests/modules/per_module/test_speechllm_judge.py)
+- **Config**: `device_map=auto`, `max_new_tokens=768`, `suggest_improvements=True`
 
 ### `squim_pesq_score` [↑](#categories)
 > SQUIM WB-PESQ estimate (~1-4.64, higher=better) · ↑ higher=better · approximately 1-4.6439
@@ -11702,7 +11717,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Backend**: paddle → tesseract → unavailable
 - **Provenance**: `utility` — source: PaddleOCR / Tesseract — https://github.com/PaddlePaddle/PaddleOCR
 - **Packages**: paddleocr, pytesseract
-- **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_audio_peaq.py`](tests/modules/per_module/test_audio_peaq.py), [`test_audiojudge.py`](tests/modules/per_module/test_audiojudge.py), +17 more
+- **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_audio_peaq.py`](tests/modules/per_module/test_audio_peaq.py), [`test_audiojudge.py`](tests/modules/per_module/test_audiojudge.py), +18 more
 - **Config**: `use_paddle=True`, `max_text_area=0.05`, `lang=en`
 
 **[`text_detection`](src/ayase/modules/text.py)** — Detects text/watermarks using OCR (PaddleOCR / Tesseract)
@@ -11813,7 +11828,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=4`, `edge_threshold=0.15`
 
 
-## Safety & Ethics (11 metrics)
+## Safety & Ethics (12 metrics)
 
 ### `ai_generated_probability` [↑](#categories)
 > AI-generated content likelihood 0-1 · 0-1
@@ -11943,6 +11958,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://arxiv.org/abs/2603.25140" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py)
 - **Config**: `max_frames=300`, `backend_timeout=300`, `shift_frames=8`
+
+### `speechllm_deepfake_prob` [↑](#categories)
+> 0–1
+
+**[`speechllm_judge`](src/ayase/modules/speechllm_judge.py)** — SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback
+
+- **Input**: audio · **Estimated speed**: 🐌 slow · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/NKU-HLT/SpeechLLM-as-Judges
+- **Packages**: torch, transformers
+- **Source**: <a href="https://github.com/NKU-HLT/SpeechLLM-as-Judges" target="_blank">GitHub</a> · <a href="https://huggingface.co/Hui519/speechllm-as-judge-qwen25omni" target="_blank">HF</a>
+- **Tests**: covered by [`test_speechllm_judge.py`](tests/modules/per_module/test_speechllm_judge.py)
+- **Config**: `device_map=auto`, `max_new_tokens=768`, `suggest_improvements=True`
 
 ### `watermark_probability` [↑](#categories)
 > 0-1 · 0-1

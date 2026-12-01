@@ -7003,6 +7003,24 @@
       "speechjudge_preference": "adapted"
     }
   },
+  "speechllm_judge": {
+    "aliases": [],
+    "class_name": "SpeechLLMJudgeModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.speechllm_judge",
+    "metric_groups": {
+      "speechllm_deepfake_prob": "safety",
+      "speechllm_quality_score": "audio"
+    },
+    "output_fields": [
+      "speechllm_deepfake_prob",
+      "speechllm_quality_score"
+    ],
+    "provenance": {
+      "speechllm_deepfake_prob": "adapted",
+      "speechllm_quality_score": "adapted"
+    }
+  },
   "speedqa": {
     "aliases": [],
     "class_name": "SpEEDQAModule",
