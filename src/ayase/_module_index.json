@@ -311,6 +311,21 @@
       "arniqa_score": "adapted"
     }
   },
+  "arr_av_aggregator": {
+    "aliases": [],
+    "class_name": "ARRAVAggregatorModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.arr_av_aggregator",
+    "metric_groups": {
+      "arr_balanced_av_score": "audio"
+    },
+    "output_fields": [
+      "arr_balanced_av_score"
+    ],
+    "provenance": {
+      "arr_balanced_av_score": "adapted"
+    }
+  },
   "artfid": {
     "aliases": [],
     "class_name": "ArtFIDModule",
@@ -7721,6 +7736,24 @@
     ],
     "provenance": {
       "tts_system_dist_score": "published"
+    }
+  },
+  "ttscore": {
+    "aliases": [],
+    "class_name": "TTScoreModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.ttscore",
+    "metric_groups": {
+      "ttscore_intelligibility": "audio",
+      "ttscore_prosody": "audio"
+    },
+    "output_fields": [
+      "ttscore_intelligibility",
+      "ttscore_prosody"
+    ],
+    "provenance": {
+      "ttscore_intelligibility": "adapted",
+      "ttscore_prosody": "adapted"
     }
   },
   "uciqe": {

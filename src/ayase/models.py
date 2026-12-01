@@ -1714,6 +1714,9 @@ class QualityMetrics(BaseModel):
     savu_reasoning_score: Optional[float] = None
     sarl_azimuth_r2: Optional[float] = None
     sarl_rt60_mae: Optional[float] = None
+    arr_balanced_av_score: Optional[float] = None
+    ttscore_intelligibility: Optional[float] = None
+    ttscore_prosody: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

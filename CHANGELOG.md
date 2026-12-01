@@ -62,6 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **avenue_av_edit**: score targeted audiovisual edits and measure changes to the other modality.
 - **msavbench** and **mtavg_bench2**: assess cross-cut audiovisual continuity and multi-talker cinematic performance.
 - **savu_spatial_av** and **sarl_spatial_probe**: assess spatial AV evidence and probe labeled multichannel audio.
+- **arr_av_aggregator**: balance calibrated AV quality, alignment, and synchronization rewards.
+- **ttscore**: expose teacher-forced speech assessment for compatible local predictors and tokens.
 
 ### Fixed
 

@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:46 · **461 modules** · **793 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:52 · **462 modules** · **794 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **456/461 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **457/462 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**461** modules · **917** output fields · **793** metrics · **306** tiered · **99** with GPU code detected · **21** categories
+**462** modules · **918** output fields · **794** metrics · **306** tiered · **99** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-133-metrics) (133) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7770,7 +7770,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (133 metrics)
+## Audio Quality (134 metrics)
 
 ### `accent_similarity_mos` [↑](#categories)
 > ↑ higher=better · 1–5
@@ -7857,6 +7857,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://arxiv.org/abs/2601.14728" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
 - **Tests**: covered by [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py)
 - **Config**: `enabled=False`, `model_name=Qwen/Qwen2.5-Omni-7B`, `sample_rate=16000`, `device=auto`
+
+### `arr_balanced_av_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`arr_av_aggregator`](src/ayase/modules/arr_av_aggregator.py)** — Adaptive Reward Routing-inspired balanced audiovisual reward
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Evaluation-only geometric balancing with fixed modality preference priors. — source: https://arxiv.org/abs/2609.37200 · https://arxiv.org/abs/2609.29816
+- **VRAM**: ~800 MB
+- **Source**: <a href="https://arxiv.org/abs/2609.37200" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_arr_and_ttscore.py`](tests/modules/per_module/test_arr_and_ttscore.py)
+- **Config**: `axes={'video': (('va_judger_visual', 0.0, 1.0), ('dover_technical', 0.0, 1.0)), 'audio': (('va_judger_audio', 0.0, 1.0), ('urgent_mos_score', 1.0, 5.0)), 'text_video': (('vabench_t2v', -1.0, 1.0), ('clip_score', -1.0, 1.0), ('va_judger_text_align', 0.0, 1.0)), 'text_audio': (('vabench_t2a', -1.0, 1.0), ('laion_clap_score', -1.0, 1.0)), 'sync': (('vabench_av_sync', 0.0, 1.0), ('va_judger_av_sync', 0.0, 1.0), ('desync_score', 2.0, 0.0))}`, `preference_weights={'video': 0.2, 'audio': 0.2, 'text_video': 0.125, 'text_audio': 0.125, 'sync': 0.35}`
 
 ### `asr_cer` [↑](#categories)
 > ↓ lower=better · unbounded
@@ -14080,9 +14095,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (62 modules)
+## External backend required — pending real backend (63 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **71** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **73** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -14191,6 +14206,9 @@ These modules ship in the package and stay registered, but currently have **no t
   - `t2v_generic_score`: `own` — backend unavailable — source: T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore
 - **[`tts_system_dist`](src/ayase/modules/tts_system_dist.py)** — TTSDS2 dataset distribution score (external backend required) · Readiness: `unimplemented` — Even with managed ttsds dependency available, setup does not create/evaluate a TTSDS2 distribution and process is unconditional no-op. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `tts_system_dist_score`
   - `tts_system_dist_score`: `published` — backend unavailable — source: TTSDS2, Minixhofer et al. 2025 — https://arxiv.org/abs/2506.19441
+- **[`ttscore`](src/ayase/modules/ttscore.py)** — Text-conditioned content and prosody token log-likelihood · Readiness: `unimplemented` — Teacher-forced scorers are available for compatible local models and tokens. Author predictors and extraction code were unreleased at integration. · Review evidence: unreviewed · Metrics: `ttscore_intelligibility`, `ttscore_prosody` · Needs: torch, transformers
+  - `ttscore_intelligibility`: `adapted` — backend unavailable — source: https://github.com/rsmlgen/TTScore
+  - `ttscore_prosody`: `adapted` — backend unavailable — source: https://github.com/rsmlgen/TTScore
 - **[`utmost_emos`](src/ayase/modules/utmost_emos.py)** — UTMOST quality, target emotion similarity, and valence/arousal/dominance · Readiness: `unimplemented` — Author implementation integrated. Checkpoints were unreleased at integration. · Review evidence: unreviewed · Metrics: `utmost_arousal`, `utmost_dominance`, `utmost_emos`, `utmost_qmos`, `utmost_valence` · Needs: utmost
   - `utmost_arousal`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_dominance`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
