@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **unified_reward_flex**: run Flex and Think reward checkpoints locally for images and video.
 - **pref_rubric_composite**: gate learned image preference by visual prompt faithfulness.
 - **dit_reward**: score near-clean DiT representations with a compatible trained reward head.
+- **wise_score** and **tiif_bench**: evaluate world knowledge and verify multi-condition image prompts.
 
 ### Fixed
 

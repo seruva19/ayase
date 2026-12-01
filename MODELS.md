@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:01 · **364 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 19:06 · **364 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -302,10 +302,10 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">`Qwen/Qwen2.5-VL-7B-Instruct`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
-- **Used by**: `camerabench`, `edit_reward`, `evr_multiref`, `pref_rubric_composite`, `spectra_reward`, `wbench`
+- **Used by**: `camerabench`, `edit_reward`, `evr_multiref`, `pref_rubric_composite`, `spectra_reward`, `tiif_bench`, `wbench`, `wise_score`
 - **Parameters**: 8.3B · **Downloads**: 3.9M
 - **Disk**: ~30.9 GB
-- **Task**: Video judge
+- **Task**: Local image judge
 - **Source**: <a href="https://arxiv.org/abs/2309.00071" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507" target="_blank">`Qwen/Qwen3-30B-A3B-Instruct-2507`</a> [↑](#categories)

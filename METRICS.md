@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:00 · **439 modules** · **728 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:05 · **441 modules** · **733 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **434/439 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **436/441 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**439** modules · **851** output fields · **728** metrics · **306** tiered · **94** with GPU code detected · **21** categories
+**441** modules · **856** output fields · **733** metrics · **306** tiered · **94** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-115-metrics) (115) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-120-metrics) (120) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2786,7 +2786,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (115 metrics)
+## Text-Video Alignment (120 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -4153,6 +4153,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_tifa.py`](tests/modules/per_module/test_tifa.py), [`test_tifa.py`](tests/modules/test_tifa.py)
 - **Config**: `question_generator=llama2`, `vqa_model=mplug-large`, `subsample=4`, `filter_questions=True`
 
+### `tiif_instruction_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`tiif_bench`](src/ayase/modules/tiif_bench.py)** — Local TIIF-style multi-condition instruction following
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Judges arbitrary prompts via condition decomposition, without benchmark annotations and separate text or style metrics. — source: TIIF-Bench https://arxiv.org/abs/2506.02161; OneIG https://arxiv.org/abs/2506.07977
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2506.02161" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_tiif_bench.py`](tests/modules/per_module/test_tiif_bench.py)
+- **Config**: `device=auto`
+
 ### `unified_reward_2_alignment_score` [↑](#categories)
 > Prompt-image alignment · ↑ higher=better · 1-5
 
@@ -4600,6 +4615,66 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/linzhiqiu/t2v_metrics" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vqa_score.py`](tests/modules/per_module/test_vqa_score.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
+
+### `wise_aesthetic` [↑](#categories)
+> 0–2
+
+**[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py)
+- **Config**: `device=auto`
+
+### `wise_consistency` [↑](#categories)
+> ↑ higher=better · 0–2
+
+**[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py)
+- **Config**: `device=auto`
+
+### `wise_realism` [↑](#categories)
+> 0–2
+
+**[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py)
+- **Config**: `device=auto`
+
+### `wise_wiscore` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py)
+- **Config**: `device=auto`
 
 
 ## Temporal Consistency (55 metrics)
@@ -7302,7 +7377,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — The source is an image metric; Ayase averages video frames selected by num_frames (default 5). aesthetic_v25_dup stores the identical value as a compatibility output, not an independent text-alignment metric. — source: Aesthetic Predictor V2.5 (discus0434, SigLIP) — https://github.com/discus0434/aesthetic-predictor-v2-5
 - **Packages**: aesthetic_predictor_v2_5, torch
 - **Source**: <a href="https://github.com/discus0434/aesthetic-predictor-v2-5" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_field_groups.py`](tests/modules/test_field_groups.py), +2 more
+- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py), +3 more
 - **Config**: `num_frames=5`, `trust_remote_code=True`
 
 ### `aesthetic_v25_score` [↑](#categories)
@@ -7319,7 +7394,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `adapted` — The source is an image metric; Ayase averages video frames selected by num_frames (default 5). aesthetic_v25_dup stores the identical value as a compatibility output, not an independent text-alignment metric. — source: Aesthetic Predictor V2.5 (discus0434, SigLIP) — https://github.com/discus0434/aesthetic-predictor-v2-5
 - **Packages**: aesthetic_predictor_v2_5, torch
 - **Source**: <a href="https://github.com/discus0434/aesthetic-predictor-v2-5" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_field_groups.py`](tests/modules/test_field_groups.py), +2 more
+- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py), +3 more
 - **Config**: `num_frames=5`, `trust_remote_code=True`
 
 ### `cover_aesthetic` [↑](#categories)

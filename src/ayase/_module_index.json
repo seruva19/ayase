@@ -7244,6 +7244,21 @@
       "tifa_score": "adapted"
     }
   },
+  "tiif_bench": {
+    "aliases": [],
+    "class_name": "TIIFBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.tiif_bench",
+    "metric_groups": {
+      "tiif_instruction_score": "alignment"
+    },
+    "output_fields": [
+      "tiif_instruction_score"
+    ],
+    "provenance": {
+      "tiif_instruction_score": "adapted"
+    }
+  },
   "tmd_bench": {
     "aliases": [],
     "class_name": "TMDBenchModule",
@@ -8396,6 +8411,30 @@
       "wbench_setting_adherence": "adapted",
       "wbench_total": "adapted",
       "wbench_video_quality": "adapted"
+    }
+  },
+  "wise_score": {
+    "aliases": [],
+    "class_name": "WISEScoreModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.wise_score",
+    "metric_groups": {
+      "wise_aesthetic": "alignment",
+      "wise_consistency": "alignment",
+      "wise_realism": "alignment",
+      "wise_wiscore": "alignment"
+    },
+    "output_fields": [
+      "wise_aesthetic",
+      "wise_consistency",
+      "wise_realism",
+      "wise_wiscore"
+    ],
+    "provenance": {
+      "wise_aesthetic": "adapted",
+      "wise_consistency": "adapted",
+      "wise_realism": "adapted",
+      "wise_wiscore": "adapted"
     }
   },
   "wmreward": {

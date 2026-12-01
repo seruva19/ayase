@@ -1654,6 +1654,11 @@ class QualityMetrics(BaseModel):
     pref_rubric_faithfulness: Optional[float] = None
     pref_rubric_composite_score: Optional[float] = None
     dit_reward_score: Optional[float] = None
+    wise_consistency: Optional[float] = None
+    wise_realism: Optional[float] = None
+    wise_aesthetic: Optional[float] = None
+    wise_wiscore: Optional[float] = None
+    tiif_instruction_score: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None
