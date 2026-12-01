@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 22:39 · **393 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 22:52 · **395 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**393** models · **153** HuggingFace · **42** pyiqa · **9** sources
+**395** models · **154** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (119)](#huggingface-models) · [Weight Files (34)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (119)](#huggingface-models) · [Weight Files (35)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (22)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -780,6 +780,11 @@
 
 - [`wavlm_large.pt`](https://huggingface.co/s3prl/converted_ckpts/resolve/main/wavlm_large.pt) — used by `speaker_sim`; WavLM-Large upstream for the WavLM-TDNN model; 1.26 GB; MIT (WavLM, Microsoft); the file s3prl's wavlm_large entry downloads
 
+### <a href="https://huggingface.co/xiangbog/Visual_Chronometer" target="_blank">`xiangbog/Visual_Chronometer`</a> [↑](#categories)
+> Pre-trained weight files for ayase modules
+
+- [`vc_common_10_60fps.ckpt`](https://huggingface.co/xiangbog/Visual_Chronometer/resolve/73ecbe22d377a43dba663fc6856dd75c5cd84f87/vc_common_10_60fps.ckpt) — used by `visual_chronometer`; VC-Common physical frame rate demo for 10-60 FPS; Authors permit demo and leaderboard reproduction only.
+
 ## Local Weight Files
 
 Checkpoint files downloaded directly by Ayase modules or supplied through a local model path.
@@ -1442,6 +1447,11 @@ Bundled with `pip install torchvision`. Weights download on first use.
 > torchvision
 
 - **Used by**: `beyond_time_shifts`
+
+### `torchvision/fps_predictor` [↑](#categories)
+> torchvision
+
+- **Used by**: `visual_chronometer`
 
 ### `torchvision/generate_content` [↑](#categories)
 > torchvision

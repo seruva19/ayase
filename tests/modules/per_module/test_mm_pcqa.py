@@ -23,3 +23,27 @@ def test_mm_pcqa_video(video_sample):
     m.on_mount()
     result = m.process(video_sample)
     assert result is video_sample
+
+def test_mm_pcqa_routes_projection_and_points_for_both_extensions(tmp_path, monkeypatch):
+    import numpy as np
+    import pytest
+    torch = pytest.importorskip("torch")
+
+    from ayase.models import Sample
+    from ayase.modules import mm_pcqa
+
+    module = mm_pcqa.MMPCQAModule({"render_size": 32})
+    points = np.array([[-1, -1, 0], [1, 1, 0], [-1, 0, -1], [1, 0, 1]])
+    monkeypatch.setattr(mm_pcqa, "_read_cloud", lambda path: (points, np.zeros_like(points)))
+
+    def model(images, patches):
+        assert images.shape == (1, 4, 3, 32, 32)
+        assert images.min() < 0 < images.max()
+        assert patches.shape == (1, 6, 3, 2048)
+        return torch.tensor(3.125)
+
+    module._model = model
+    for suffix in (".ply", ".pcd"):
+        sample = Sample(path=tmp_path / ("cloud" + suffix), is_video=False)
+        assert module.process(sample) is sample
+        assert sample.quality_metrics.mm_pcqa_score == 3.125

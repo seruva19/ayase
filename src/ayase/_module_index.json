@@ -5085,8 +5085,12 @@
     "metric_groups": {
       "mm_pcqa_score": "nr_quality"
     },
-    "output_fields": [],
-    "provenance": {}
+    "output_fields": [
+      "mm_pcqa_score"
+    ],
+    "provenance": {
+      "mm_pcqa_score": "adapted"
+    }
   },
   "mmd_selfsplit": {
     "aliases": [
@@ -8630,13 +8634,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.visual_chronometer",
     "metric_groups": {
-      "visual_chronometer_phyfps": "motion"
+      "visual_chronometer_phyfps": "motion",
+      "visual_chronometer_phyfps_std": "motion"
     },
     "output_fields": [
-      "visual_chronometer_phyfps"
+      "visual_chronometer_phyfps",
+      "visual_chronometer_phyfps_std"
     ],
     "provenance": {
-      "visual_chronometer_phyfps": "utility"
+      "visual_chronometer_phyfps": "adapted",
+      "visual_chronometer_phyfps_std": "adapted"
     }
   },
   "visualquality_r1": {

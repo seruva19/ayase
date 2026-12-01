@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 22:39 · **477 modules** · **820 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 22:52 · **478 modules** · **822 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **467/477 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **468/478 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**477** modules · **947** output fields · **820** metrics · **307** tiered · **101** with GPU code detected · **21** categories
+**478** modules · **949** output fields · **822** metrics · **307** tiered · **101** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-97-metrics) (97) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-96-metrics) (96) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-97-metrics) (97) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-98-metrics) (98) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -5851,7 +5851,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (96 metrics)
+## Motion & Dynamics (98 metrics)
 
 ### `aigv_dynamic_est` [↑](#categories)
 > AI video dynamic degree
@@ -7064,6 +7064,36 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Source**: <a href="https://huggingface.co/TIGER-Lab/VideoScore" target="_blank">HF</a>
 - **Tests**: covered by [`test_videoscore.py`](tests/modules/per_module/test_videoscore.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `model_name=TIGER-Lab/VideoScore`, `num_frames=16`, `trust_remote_code=True`
+
+### `visual_chronometer_phyfps` [↑](#categories)
+> Reserved physical FPS; unimplemented
+
+**[`visual_chronometer`](src/ayase/modules/visual_chronometer.py)** — Visual Chronometer physical FPS from contiguous video motion
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses the author's 10-60 FPS demo checkpoint and up to eight sampled contiguous windows by default. — source: https://github.com/taco-group/Pulse-of-Motion
+- **Packages**: omegaconf, opencv-python, torch
+- **Source**: <a href="https://github.com/taco-group/Pulse-of-Motion" target="_blank">GitHub</a> · <a href="https://huggingface.co/xiangbog/Visual_Chronometer/resolve/73ecbe22d377a43dba663fc6856dd75c5cd84f87/vc_common_10_60fps.ckpt" target="_blank">HF</a>
+- **Tests**: covered by [`test_visual_chronometer.py`](tests/modules/per_module/test_visual_chronometer.py)
+- **Config**: `stride=4`, `max_clips=8`, `device=auto`
+
+### `visual_chronometer_phyfps_std` [↑](#categories)
+> Window-level physical FPS spread
+
+**[`visual_chronometer`](src/ayase/modules/visual_chronometer.py)** — Visual Chronometer physical FPS from contiguous video motion
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses the author's 10-60 FPS demo checkpoint and up to eight sampled contiguous windows by default. — source: https://github.com/taco-group/Pulse-of-Motion
+- **Packages**: omegaconf, opencv-python, torch
+- **Source**: <a href="https://github.com/taco-group/Pulse-of-Motion" target="_blank">GitHub</a> · <a href="https://huggingface.co/xiangbog/Visual_Chronometer/resolve/73ecbe22d377a43dba663fc6856dd75c5cd84f87/vc_common_10_60fps.ckpt" target="_blank">HF</a>
+- **Tests**: covered by [`test_visual_chronometer.py`](tests/modules/per_module/test_visual_chronometer.py)
+- **Config**: `stride=4`, `max_clips=8`, `device=auto`
 
 ### `vlm_pc_likert` [↑](#categories)
 > Physical commonsense
@@ -14516,9 +14546,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (57 modules)
+## External backend required — pending real backend (56 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **69** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **68** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -14584,7 +14614,8 @@ These modules ship in the package and stay registered, but currently have **no t
 - **[`mdtvsfa`](src/ayase/modules/mdtvsfa.py)** — Multi-Dimensional fragment-based VQA · Readiness: `unimplemented` — Generic pyiqa.create_metric(mdtvsfa) adapter only, with no bundled/pinned trained MDTVSFA implementation or managed provisioner for unsupported metric name. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `mdtvsfa_score` · Needs: pyiqa, torch
   - `mdtvsfa_score`: `published` — backend unavailable — source: MDTVSFA (Li, Yang, Ma, IJCV 2021) — https://github.com/lidq92/MDTVSFA
 - **[`memoryvqa`](src/ayase/modules/memoryvqa.py)** — Memory-VQA human memory system VQA (Neurocomputing 2025; real model only, disabled if unavailable) · Readiness: `unimplemented` — setup explicitly disables module because no public loadable Memory-VQA checkpoint is wired; process returns unchanged. No frame-pooling memory proxy remains. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `memoryvqa_score`
-- **[`mm_pcqa`](src/ayase/modules/mm_pcqa.py)** — MM-PCQA multi-modal point cloud QA (IJCAI 2023; real model only, disabled if unavailable) · Readiness: `unimplemented` — setup remains unavailable and process always returns sample; no rendering/fusion/trained point-cloud scorer. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `mm_pcqa_score`
+- **[`mm_pcqa`](src/ayase/modules/mm_pcqa.py)** — MM-PCQA multimodal point-cloud quality with trained WPC fusion · Readiness: `unimplemented` — Source and both modalities wired. Automatic access to the author WPC checkpoint remains unavailable. · Review evidence: unreviewed · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `mm_pcqa_score` · Needs: open3d, scipy, torch
+  - `mm_pcqa_score`: `adapted` — backend unavailable — source: https://github.com/zzc-1998/MM-PCQA — CPU orthographic rasterization and deterministic patch anchors.
 - **[`mouth_opening_distance`](src/ayase/modules/mouth_opening_distance.py)** — MOD: mouth-opening distance vs GT (DiffPoseTalk, external backend) · Readiness: `unimplemented` — No FLAME mouth-vertex backend/decoder is implemented; setup/process leave MOD unset rather than substituting 2D landmarks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `mod`
   - `mod`: `published` — backend unavailable — source: MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk
 - **[`nr_gvqm`](src/ayase/modules/nr_gvqm.py)** — NR-GVQM no-reference gaming video quality (ISM 2018; real model only, disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `nr_gvqm_score`
@@ -14632,8 +14663,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `verse_bench_metrics`: `published` — backend unavailable — source: Verse-Bench (UniVerse-1, arXiv:2509.06155) — https://arxiv.org/abs/2509.06155
   - `verse_bench_overall_est`: `own` — backend unavailable — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
 - **[`video_memorability`](src/ayase/modules/video_memorability.py)** — Video memorability placeholder; trained regression backend unavailable · Readiness: `unimplemented` — Explicit unavailable placeholder: no trained memorability head is wired, setup sets unavailable, process returns unchanged and _compute_memorability returns None. Existing implemented status is incorrect even though no QualityMetrics output is currently discoverable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `video_memorability`
-- **[`visual_chronometer`](src/ayase/modules/visual_chronometer.py)** — Visual Chronometer physical FPS (inference backend unimplemented) · Readiness: `unimplemented` — Explicit unimplemented placeholder despite public demo checkpoint; no Visual Chronometer model inference/backend is wired, process cannot produce physical FPS. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `visual_chronometer_phyfps`
-  - `visual_chronometer_phyfps`: `utility` — backend unavailable — source: Visual Chronometer — https://arxiv.org/abs/2603.14375
 - **[`vqathinker`](src/ayase/modules/vqathinker.py)** — VQAThinker RL-based explainable VQA (2025) · Readiness: `unimplemented` — Only imports hypothetical installed vqathinker.predict; no source/checkpoint/package managed provisioner or executable intended trained inference is supplied. No approximation produces the field by default. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `vqathinker_score` · Needs: vqathinker
   - `vqathinker_score`: `utility` — backend unavailable
 - **[`worldscore`](src/ayase/modules/worldscore.py)** — WorldScore world generation evaluation (ICCV 2025) · Readiness: `unimplemented` — Only generic worldscore.extract_features/compute_score adapter, no packaged real WorldScore benchmark orchestration/assets/dependency provisioner. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: worldscore

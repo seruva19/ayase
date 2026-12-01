@@ -1148,6 +1148,7 @@ class QualityMetrics(BaseModel):
     audiojudge_match: Optional[float] = None  # Pronunciation/speaker match: 0 or 1
     audiojudge_choice: Optional[float] = None  # Descriptive audio selection: 1 or 2
     cmms_score: Optional[float] = None  # Reserved CMMS score; unimplemented, never populated
+    visual_chronometer_phyfps_std: Optional[float] = None  # Window-level physical FPS spread
     visual_chronometer_phyfps: Optional[float] = None  # Reserved physical FPS; unimplemented
     long_code_approx_dsa: Optional[float] = None  # Approximate structural rank correlation (-1..1)
     long_code_approx_narrative_score: Optional[float] = (
