@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **rqi_sr**: compare perceptual SR gains with an explicit reference-fidelity tolerance.
 - **isovr_interventions**: generate reproducible video and audio perturbation pairs for metric calibration.
 - **worldphy_reward**: score seven robotics-video criteria with the official WorldPhyReward checkpoint.
+- **wbench**: evaluate five interactive-video dimensions for single or multiple turns.
 
 ### Fixed
 

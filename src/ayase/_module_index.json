@@ -7864,6 +7864,36 @@
       "watermark_strength": "own"
     }
   },
+  "wbench": {
+    "aliases": [],
+    "class_name": "WBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.wbench",
+    "metric_groups": {
+      "wbench_consistency": "temporal",
+      "wbench_interaction_adherence": "temporal",
+      "wbench_physics": "temporal",
+      "wbench_setting_adherence": "temporal",
+      "wbench_total": "temporal",
+      "wbench_video_quality": "temporal"
+    },
+    "output_fields": [
+      "wbench_consistency",
+      "wbench_interaction_adherence",
+      "wbench_physics",
+      "wbench_setting_adherence",
+      "wbench_total",
+      "wbench_video_quality"
+    ],
+    "provenance": {
+      "wbench_consistency": "adapted",
+      "wbench_interaction_adherence": "adapted",
+      "wbench_physics": "adapted",
+      "wbench_setting_adherence": "adapted",
+      "wbench_total": "adapted",
+      "wbench_video_quality": "adapted"
+    }
+  },
   "wmreward": {
     "aliases": [],
     "class_name": "WMRewardModule",

@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 15:49 · **410 modules** · **657 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 16:00 · **411 modules** · **663 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **404/410 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **406/411 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**410** modules · **777** output fields · **657** metrics · **303** tiered · **83** with GPU code detected · **21** categories
+**411** modules · **783** output fields · **663** metrics · **303** tiered · **83** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-42-metrics) (42) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-48-metrics) (48) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4027,7 +4027,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
 
 
-## Temporal Consistency (42 metrics)
+## Temporal Consistency (48 metrics)
 
 ### `background_consistency` [↑](#categories)
 > ↑ higher=better
@@ -4606,6 +4606,96 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_temporal_flickering.py`](tests/modules/per_module/test_temporal_flickering.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py)
 - **Config**: `warning_threshold=0.02`, `max_frames=0`, `pair_chunk=8`
+
+### `wbench_consistency` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
+- **Packages**: Pillow, opencv-python, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wbench.py`](tests/modules/per_module/test_wbench.py)
+- **Config**: `subsample=16`, `model_id=Qwen/Qwen2.5-VL-7B-Instruct`, `device=auto`, `weights={'video_quality': 1.0, 'setting_adherence': 1.0, 'interaction_adherence': 1.0, 'consistency': 1.0, 'physics': 1.0}`
+
+### `wbench_interaction_adherence` [↑](#categories)
+> 0–1
+
+**[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
+- **Packages**: Pillow, opencv-python, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wbench.py`](tests/modules/per_module/test_wbench.py)
+- **Config**: `subsample=16`, `model_id=Qwen/Qwen2.5-VL-7B-Instruct`, `device=auto`, `weights={'video_quality': 1.0, 'setting_adherence': 1.0, 'interaction_adherence': 1.0, 'consistency': 1.0, 'physics': 1.0}`
+
+### `wbench_physics` [↑](#categories)
+> 0–1
+
+**[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
+- **Packages**: Pillow, opencv-python, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wbench.py`](tests/modules/per_module/test_wbench.py)
+- **Config**: `subsample=16`, `model_id=Qwen/Qwen2.5-VL-7B-Instruct`, `device=auto`, `weights={'video_quality': 1.0, 'setting_adherence': 1.0, 'interaction_adherence': 1.0, 'consistency': 1.0, 'physics': 1.0}`
+
+### `wbench_setting_adherence` [↑](#categories)
+> 0–1
+
+**[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
+- **Packages**: Pillow, opencv-python, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wbench.py`](tests/modules/per_module/test_wbench.py)
+- **Config**: `subsample=16`, `model_id=Qwen/Qwen2.5-VL-7B-Instruct`, `device=auto`, `weights={'video_quality': 1.0, 'setting_adherence': 1.0, 'interaction_adherence': 1.0, 'consistency': 1.0, 'physics': 1.0}`
+
+### `wbench_total` [↑](#categories)
+> 0–1
+
+**[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
+- **Packages**: Pillow, opencv-python, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wbench.py`](tests/modules/per_module/test_wbench.py)
+- **Config**: `subsample=16`, `model_id=Qwen/Qwen2.5-VL-7B-Instruct`, `device=auto`, `weights={'video_quality': 1.0, 'setting_adherence': 1.0, 'interaction_adherence': 1.0, 'consistency': 1.0, 'physics': 1.0}`
+
+### `wbench_video_quality` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
+
+- **Input**: video +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
+- **Packages**: Pillow, opencv-python, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_wbench.py`](tests/modules/per_module/test_wbench.py)
+- **Config**: `subsample=16`, `model_id=Qwen/Qwen2.5-VL-7B-Instruct`, `device=auto`, `weights={'video_quality': 1.0, 'setting_adherence': 1.0, 'interaction_adherence': 1.0, 'consistency': 1.0, 'physics': 1.0}`
 
 ### `world_align_camera_motion_reward` [↑](#categories)
 > 0-1
@@ -5538,7 +5628,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Backend**: cotracker → lk → unavailable
 - **Provenance**: `own`
 - **Packages**: torch
-- **Tests**: covered by [`test_physics.py`](tests/modules/per_module/test_physics.py), [`test_pqsg.py`](tests/modules/test_pqsg.py), [`test_regressions.py`](tests/test_regressions.py)
+- **Tests**: covered by [`test_physics.py`](tests/modules/per_module/test_physics.py), [`test_wbench.py`](tests/modules/per_module/test_wbench.py), [`test_pqsg.py`](tests/modules/test_pqsg.py), +1 more
 - **Config**: `subsample=16`, `accel_threshold=50.0`
 
 ### `playback_speed_score` [↑](#categories)
@@ -5937,7 +6027,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 ### `worldphy_cjc` [↑](#categories)
@@ -5953,7 +6043,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 ### `worldphy_eic` [↑](#categories)
@@ -5969,7 +6059,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 ### `worldphy_gmp` [↑](#categories)
@@ -5985,7 +6075,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 ### `worldphy_if` [↑](#categories)
@@ -6001,7 +6091,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 ### `worldphy_overall` [↑](#categories)
@@ -6017,7 +6107,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — Mean of the seven binary scores, rather than the benchmark's all-seven-pass indicator. — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 ### `worldphy_penetration` [↑](#categories)
@@ -6033,7 +6123,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 ### `worldphy_smd` [↑](#categories)
@@ -6049,7 +6139,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: WorldPhyReward https://github.com/chuziyuan139/WorldPhy at 379d5db90b48ec952ae1c967561d8d57b56b0376
 - **Packages**: torch, vllm
 - **Source**: <a href="https://github.com/chuziyuan139/WorldPhy" target="_blank">GitHub</a> · <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">HF</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_worldphy_reward.py`](tests/modules/per_module/test_worldphy_reward.py)
 - **Config**: `auto_download=True`
 
 
