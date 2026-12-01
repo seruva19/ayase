@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:19 · **465 modules** · **800 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 21:24 · **466 modules** · **800 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **458/465 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **459/466 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**465** modules · **924** output fields · **800** metrics · **306** tiered · **99** with GPU code detected · **21** categories
+**466** modules · **926** output fields · **800** metrics · **306** tiered · **99** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-13-metrics) (13) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-13-metrics) (13) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-127-fields) (127) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -12599,7 +12599,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (125 fields)
+## Dataset-Level Metrics (127 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -13500,6 +13500,30 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Provenance**: `adapted` — video → 1 representative frame; without a reference the metrics are not emitted — source: Improved P/R (Kynkäänniemi et al., NeurIPS 2019) via prdc — https://github.com/clovaai/generative-evaluation-prdc
 - **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +1 more
 
+### `rediverse_effective_rank` [↑](#categories)
+> type: float
+
+**[`rediverse_collapse`](src/ayase/modules/rediverse_collapse.py)** — Entropy effective rank of feature covariance eigenvalues
+
+- **Input**: batch +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Computes the centered spectrum of supplied activation vectors or output-image embeddings. — source: https://arxiv.org/abs/2611.18550
+- **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py)
+
+### `rediverse_top1_energy_ratio` [↑](#categories)
+> type: float
+
+**[`rediverse_collapse`](src/ayase/modules/rediverse_collapse.py)** — Fraction of feature covariance energy in the leading component
+
+- **Input**: batch +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Computes the centered spectrum of supplied activation vectors or output-image embeddings. — source: https://arxiv.org/abs/2611.18550
+- **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py)
+
 ### `semantic_coverage` [↑](#categories)
 > Embedding space coverage 0-1 · type: float
 
@@ -14166,7 +14190,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 - **[`embedding`](src/ayase/modules/embedding.py)** — Calculates X-CLIP embeddings for similarity search · Input: img/vid · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility loads real XCLIP and computes normalized temporal MIT pooled visual embedding from sampled/padded clip frames. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_embedding.py`](tests/modules/per_module/test_embedding.py)
 - **[`knowledge_graph`](src/ayase/modules/knowledge_graph.py)** — Generates a conceptual knowledge graph of the video dataset · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility exports sample/action/style nodes, confidence edges and optional KMeans clusters. include_similarity_edges branch is only pass, so that opt-in feature is unimplemented. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_knowledge_graph.py`](tests/modules/per_module/test_knowledge_graph.py)
 - **[`llm_advisor`](src/ayase/modules/llm_advisor.py)** — Rule-based improvement recommendations derived from quality metrics (no LLM used) · Input: img/vid · Estimated speed: 🐌 slow · Readiness: `implemented` — Complete rule-based recommendations from existing metrics; intentionally no LLM and no new numeric field. Utility is implemented. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_llm_advisor.py`](tests/modules/per_module/test_llm_advisor.py)
-- **[`metadata`](src/ayase/modules/metadata.py)** — Checks video/image metadata (resolution, FPS, duration, integrity) · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility extracts real OpenCV image/video dimensions/fps/duration and ffprobe audio stream metadata plus validation checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_camerabench.py`](tests/modules/per_module/test_camerabench.py), [`test_grid_layout.py`](tests/modules/per_module/test_grid_layout.py), [`test_metadata.py`](tests/modules/per_module/test_metadata.py), +11 more
+- **[`metadata`](src/ayase/modules/metadata.py)** — Checks video/image metadata (resolution, FPS, duration, integrity) · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility extracts real OpenCV image/video dimensions/fps/duration and ffprobe audio stream metadata plus validation checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_camerabench.py`](tests/modules/per_module/test_camerabench.py), [`test_grid_layout.py`](tests/modules/per_module/test_grid_layout.py), [`test_metadata.py`](tests/modules/per_module/test_metadata.py), +12 more
 - **[`msswd`](src/ayase/modules/msswd.py)** — MS-SWD multiscale sliced Wasserstein colour distance via pyiqa (batch, lower=better) · Input: batch +ref · Estimated speed: ⏱️ medium · Readiness: `implemented` — Real pretrained PyIQA MS-SWD pairwise metric, with required paired references and explicit cap/resize/dataset mean. A batch aggregation of actual pair distances is implemented, not random sliced-Wasserstein features. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_msswd.py`](tests/modules/per_module/test_msswd.py), [`test_provenance.py`](tests/test_provenance.py)
 - **[`object_count_check`](src/ayase/modules/object_count_check.py)** — Caption object-count check (own, VBench-dimension-inspired) · Input: img/vid +cap · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete count-parsing/matching validation utility compares caption number expectations to detector metadata; intentionally writes validation issues, not a QualityMetrics scalar. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_object_count_check.py`](tests/modules/per_module/test_object_count_check.py)
 - **[`paranoid_decoder`](src/ayase/modules/paranoid_decoder.py)** — Deep bitstream validation using FFmpeg (Paranoid Mode) · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete validation utility decodes real media through OpenCV random seeks or resolved ffmpeg strict decode and records actual failure diagnostics. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_paranoid_decoder.py`](tests/modules/per_module/test_paranoid_decoder.py)

@@ -6662,6 +6662,24 @@
       "rapique_score": "utility"
     }
   },
+  "rediverse_collapse": {
+    "aliases": [],
+    "class_name": "ReDiverseCollapseModule",
+    "dataset_output_fields": [
+      "rediverse_effective_rank",
+      "rediverse_top1_energy_ratio"
+    ],
+    "import_path": "ayase.modules.rediverse_collapse",
+    "metric_groups": {
+      "rediverse_effective_rank": "dataset",
+      "rediverse_top1_energy_ratio": "dataset"
+    },
+    "output_fields": [],
+    "provenance": {
+      "rediverse_effective_rank": "adapted",
+      "rediverse_top1_energy_ratio": "adapted"
+    }
+  },
   "ref4d_results": {
     "aliases": [],
     "class_name": "Ref4DResultModule",

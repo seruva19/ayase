@@ -24,6 +24,7 @@ from ayase.config import (
 )
 from ayase.models import (
     CaptionMetadata,
+    DatasetStats,
     QualityMetrics,
     Sample,
     ValidationIssue,
@@ -106,6 +107,9 @@ class _StubModule(PipelineModule):
 
 class TestMetricCount:
     """Verify the metric count claimed in the README."""
+
+    def test_dataset_stats_field_count(self):
+        assert len(DatasetStats.model_fields) == 153
 
     def test_quality_metrics_field_count(self):
         # SCHEMA count: every computed-metric field in QualityMetrics, including

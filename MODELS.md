@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:19 · **381 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 21:25 · **381 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -586,7 +586,7 @@
 ### <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">`facebook/dinov2-base`</a> [↑](#categories)
 > image-feature-extraction · apache-2.0
 
-- **Used by**: `divid`, `entity_consistency`, `iworld_bench`, `msvbench`, `vendi`
+- **Used by**: `divid`, `entity_consistency`, `iworld_bench`, `msvbench`, `rediverse_collapse`, `vendi`
 - **Parameters**: 87M · **Downloads**: 4.3M
 - **Disk**: ~330 MB
 - **Task**: DINOv2 embeddings
@@ -806,7 +806,7 @@
 ### <a href="https://huggingface.co/openai/clip-vit-base-patch32" target="_blank">`openai/clip-vit-base-patch32`</a> [↑](#categories)
 > zero-shot-image-classification
 
-- **Used by**: `action_recognition`, `clip_event_order`, `clip_feel`, `clip_image_similarity`, `clip_prompt_check`, `clip_temporal`, `concept_presence`, `dataset_analytics`, `deepfake_detection`, `divid`, `entity_consistency`, `harmful_content`, `i2i_learned`, `opens2v`, `scene_tagging`, `sd_reference`, `semantic_alignment`, `umap_projection`, `vendi`, `video_text_matching`, `video_type_classifier`, `world_consistency`
+- **Used by**: `action_recognition`, `clip_event_order`, `clip_feel`, `clip_image_similarity`, `clip_prompt_check`, `clip_temporal`, `concept_presence`, `dataset_analytics`, `deepfake_detection`, `divid`, `entity_consistency`, `harmful_content`, `i2i_learned`, `opens2v`, `rediverse_collapse`, `scene_tagging`, `sd_reference`, `semantic_alignment`, `umap_projection`, `vendi`, `video_text_matching`, `video_type_classifier`, `world_consistency`
 - **Downloads**: 16.5M
 - **VRAM**: ~600 MB · **Disk**: ~600 MB
 - **Task**: CLIP embeddings

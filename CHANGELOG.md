@@ -69,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **gscomp_qa**: compare compressed Gaussian scenes with their reference, using matched render scores when supplied.
 - **aes3d_gs**: load Gaussian scenes and camera geometry for Aes3DGSNet checkpoint evaluation.
 - **lot_pass_i2v_watermark**: measure payload recovery and survival across generated video frames.
+- **rediverse_collapse**: report covariance energy concentration and effective rank across generated samples.
 
 ### Fixed
 

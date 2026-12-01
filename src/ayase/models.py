@@ -2294,6 +2294,8 @@ class DatasetStats(BaseModel):
     divid_motion: Optional[float] = None  # Foreground motion diversity
     divid_camera: Optional[float] = None  # Camera motion diversity
     divid_overall: Optional[float] = None  # Mean diversity over all six axes
+    rediverse_effective_rank: Optional[float] = None
+    rediverse_top1_energy_ratio: Optional[float] = None
     vendi: Optional[float] = None  # Vendi Score diversity (higher=better)
     is_score: Optional[float] = None  # Dataset-level Inception Score (higher=better)
     stream_F: Optional[float] = None  # STREAM-S spatial fidelity (prdc precision)
