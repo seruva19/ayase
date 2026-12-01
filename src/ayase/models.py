@@ -1238,6 +1238,7 @@ class QualityMetrics(BaseModel):
     laion_aesthetic: Optional[float] = None  # LAION Aesthetics V2 (0-10)
     aesthetic_mlp_score: Optional[float] = None  # LAION Aesthetics MLP (1-10)
     compare2score: Optional[float] = None  # Compare2Score comparison-based
+    spectra_reward_score: Optional[float] = None
     quasar_quality_score: Optional[float] = None
     quasar_aesthetic_score: Optional[float] = None
     afine_score: Optional[float] = None  # A-FINE fidelity-naturalness (CVPR 2025)

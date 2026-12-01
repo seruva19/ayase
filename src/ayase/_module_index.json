@@ -6130,6 +6130,21 @@
       "sim_o": "published"
     }
   },
+  "spectra_reward": {
+    "aliases": [],
+    "class_name": "SpectraRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.spectra_reward",
+    "metric_groups": {
+      "spectra_reward_score": "alignment"
+    },
+    "output_fields": [
+      "spectra_reward_score"
+    ],
+    "provenance": {
+      "spectra_reward_score": "adapted"
+    }
+  },
   "spectral": {
     "aliases": [],
     "class_name": "SpectralCompatModule",

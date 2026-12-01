@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **quasar**: score image and video quality and aesthetics using published CLIP centroid data.
+- **spectra_reward**: score prompt alignment from caption token likelihood under a frozen vision-language model.
 
 ### Fixed
 
