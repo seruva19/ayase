@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:36 · **469 modules** · **803 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 21:43 · **470 modules** · **805 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **459/469 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **460/470 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**469** modules · **930** output fields · **803** metrics · **306** tiered · **100** with GPU code detected · **21** categories
+**470** modules · **932** output fields · **805** metrics · **306** tiered · **101** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-79-metrics) (79) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-79-metrics) (79) · [Text-Video Alignment](#text-video-alignment-130-metrics) (130) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2818,7 +2818,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (128 metrics)
+## Text-Video Alignment (130 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -3319,6 +3319,36 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://arxiv.org/abs/2606.23626" target="_blank">arXiv</a> · <a href="https://huggingface.co/stabilityai/stable-diffusion-3.5-large" target="_blank">HF</a>
 - **Tests**: covered by [`test_dit_reward.py`](tests/modules/per_module/test_dit_reward.py)
 - **Config**: `dit_model_id=stabilityai/stable-diffusion-3.5-large`, `device=auto`, `image_size=512`, `noise_fraction=0.02`
+
+### `dsg_raw_score` [↑](#categories)
+> DSG unadjusted binary VQA accuracy · ↑ higher=better
+
+**[`dsg`](src/ayase/modules/dsg.py)** — DSG Davidsonian Scene Graph faithfulness (ICLR 2024)
+
+- **Input**: image+video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local Qwen3-VL generates the question DAG and verifies each image or sampled frame. — source: https://github.com/j-min/DSG
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://github.com/j-min/DSG" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_dsg.py`](tests/modules/per_module/test_dsg.py)
+- **Config**: `subsample=4`, `device_map=auto`, `max_side=448`
+
+### `dsg_score` [↑](#categories)
+> DSG Davidsonian Scene Graph (higher=better) · ↑ higher=better
+
+**[`dsg`](src/ayase/modules/dsg.py)** — DSG Davidsonian Scene Graph faithfulness (ICLR 2024)
+
+- **Input**: image+video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local Qwen3-VL generates the question DAG and verifies each image or sampled frame. — source: https://github.com/j-min/DSG
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://github.com/j-min/DSG" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_dsg.py`](tests/modules/per_module/test_dsg.py)
+- **Config**: `subsample=4`, `device_map=auto`, `max_side=448`
 
 ### `edit_reward_harness_score` [↑](#categories)
 > ↑ higher=better · 0–1
@@ -11999,6 +12029,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 ### `auto_caption` [↑](#categories)
 > Generated caption · type: str
 
+Used by: [`dsg`](src/ayase/modules/dsg.py)
+
 **[`captioning`](src/ayase/modules/captioning.py)** — Generates captions using BLIP-2 + computes BLEU score (EvalCrafter blip_bleu)
 
 - **Input**: img/vid +cap · **Estimated speed**: ⏱️ medium · GPU code detected
@@ -14265,9 +14297,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (65 modules)
+## External backend required — pending real backend (64 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **80** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **79** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -14320,8 +14352,6 @@ These modules ship in the package and stay registered, but currently have **no t
 - **[`deepwsd`](src/ayase/modules/deepwsd.py)** — DeepWSD Wasserstein distance FR image quality · Readiness: `unimplemented` — Native import/predict adapter and/or speculative pyiqa metric name do not resolve to a bundled/provisioned intended backend; current upstream pyiqa default configuration lacks this key. No executable alternative algorithm is present. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `deepwsd_score` · Needs: opencv-python, pyiqa, torch
   - `deepwsd_score`: `utility` — backend unavailable — source: DeepWSD (Liao et al., ACM MM 2022) — per the paper's design — https://github.com/Buka-Xing/DeepWSD
 - **[`discovqa`](src/ayase/modules/discovqa.py)** — DisCoVQA temporal distortion-content VQA (2023) · Readiness: `unimplemented` — setup only warns, process returns sample; no trained DisCoVQA architecture/weights executed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `discovqa_score`
-- **[`dsg`](src/ayase/modules/dsg.py)** — DSG Davidsonian Scene Graph faithfulness (ICLR 2024, Google) · Readiness: `unimplemented` — Generic dsg.evaluate(path,caption) adapter has no packaged/pinned implementation of dependency-aware question graph generation and VQA; no provisioning entry supplies backend. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `dsg_score` · Needs: dsg
-  - `dsg_score`: `utility` — backend unavailable — source: DSG (Cho et al., ICLR 2024) — per the paper's design — https://github.com/j-min/DSG
 - **[`face_gesture_correlations`](src/ayase/modules/face_gesture_correlations.py)** — Face/gesture correlation signature (Bohacek & Farid 2022, external backend) · Readiness: `unimplemented` — No signal extraction/correlation backend; setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `face_gesture_correlation`
   - `face_gesture_correlation`: `published` — backend unavailable — source: 496-dim face+gesture correlations, Bohacek & Farid, PNAS 2022 (https://arxiv.org/abs/2206.12043)
 - **[`faver`](src/ayase/modules/faver.py)** — FAVER blind VQA for variable frame rate videos (2024) · Readiness: `unimplemented` — setup explicitly refuses untrained substitution and leaves backend unavailable; process returns sample without numeric output. No trained FAVER path is supplied. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `faver_score`

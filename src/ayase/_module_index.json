@@ -2666,13 +2666,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.dsg",
     "metric_groups": {
+      "dsg_raw_score": "alignment",
       "dsg_score": "alignment"
     },
     "output_fields": [
+      "dsg_raw_score",
       "dsg_score"
     ],
     "provenance": {
-      "dsg_score": "utility"
+      "dsg_raw_score": "adapted",
+      "dsg_score": "adapted"
     }
   },
   "dynamics_controllability": {

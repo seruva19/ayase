@@ -1544,6 +1544,7 @@ class QualityMetrics(BaseModel):
     bas_score: Optional[float] = None  # BAS beat alignment score (higher=better)
 
     # Scene graph faithfulness
+    dsg_raw_score: Optional[float] = None  # DSG unadjusted binary VQA accuracy
     dsg_score: Optional[float] = None  # DSG Davidsonian Scene Graph (higher=better)
 
     # Image LPIPS (FR perceptual distance)
