@@ -2534,6 +2534,24 @@
       "dynamics_controllability": "own"
     }
   },
+  "edit_reward": {
+    "aliases": [],
+    "class_name": "EditRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.edit_reward",
+    "metric_groups": {
+      "edit_reward_harness_score": "alignment",
+      "edit_reward_score": "alignment"
+    },
+    "output_fields": [
+      "edit_reward_harness_score",
+      "edit_reward_score"
+    ],
+    "provenance": {
+      "edit_reward_harness_score": "adapted",
+      "edit_reward_score": "published"
+    }
+  },
   "edit_score": {
     "aliases": [],
     "class_name": "EditScoreModule",

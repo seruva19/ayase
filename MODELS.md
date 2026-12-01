@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:30 · **360 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 18:37 · **361 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**360** models · **133** HuggingFace · **42** pyiqa · **9** sources
+**361** models · **134** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~1029 GB
+**Estimated total download size (all models):** ~1060 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (100)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (44)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (101)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (44)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -284,7 +284,7 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">`Qwen/Qwen2.5-VL-7B-Instruct`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
-- **Used by**: `camerabench`, `spectra_reward`, `wbench`
+- **Used by**: `camerabench`, `edit_reward`, `spectra_reward`, `wbench`
 - **Parameters**: 8.3B · **Downloads**: 3.9M
 - **Disk**: ~30.9 GB
 - **Task**: Video judge
@@ -359,6 +359,15 @@
 - **Used by**: `vision_reward`
 - **Parameters**: 12.5B · **Downloads**: 2K
 - **Disk**: ~46.6 GB
+
+### <a href="https://huggingface.co/TIGER-Lab/EditReward-Qwen2.5-VL-7B" target="_blank">`TIGER-Lab/EditReward-Qwen2.5-VL-7B`</a> [↑](#categories)
+> image-text-to-text · apache-2.0
+
+- **Used by**: `edit_reward`
+- **Parameters**: 8.3B · **Downloads**: 367
+- **Disk**: ~30.9 GB
+- **Task**: EditReward scorer
+- **Source**: <a href="https://arxiv.org/abs/2509.26346" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/TIGER-Lab/VideoScore" target="_blank">`TIGER-Lab/VideoScore`</a> [↑](#categories)
 > visual-question-answering · apache-2.0

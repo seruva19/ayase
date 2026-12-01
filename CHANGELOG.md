@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **zoom_iqa**, **gamma_iqa**, and **miqa**: add region-aware perceptual and machine-oriented image quality.
 - **poster_reward**: score generated posters with Lite or two-stage analysis and scoring.
 - **deqa_doc**: estimate overall quality for high-resolution document images.
+- **edit_reward**: score image edits against their source and instruction with optional rubric scoring.
 
 ### Fixed
 
