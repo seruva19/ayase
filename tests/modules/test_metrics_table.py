@@ -73,5 +73,5 @@ def test_metrics_table_matches_quality_metrics():
     )
 
     # Schema count includes all fields; delivered = schema − requires_external_backend-only.
-    assert len(model_fields) == 789, f"Expected 789 fields, got {len(model_fields)}"
-    assert len(delivered_fields) == 789 - len(external_only_fields)
+    assert len(model_fields) == 791, f"Expected 791 fields, got {len(model_fields)}"
+    assert len(delivered_fields) == 791 - len(external_only_fields)

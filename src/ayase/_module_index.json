@@ -7436,6 +7436,24 @@
       "unified_reward_edit_winner": "published"
     }
   },
+  "unified_reward_flex": {
+    "aliases": [],
+    "class_name": "UnifiedRewardFlexModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.unified_reward_flex",
+    "metric_groups": {
+      "unified_reward_flex_score": "alignment",
+      "unified_reward_think_score": "alignment"
+    },
+    "output_fields": [
+      "unified_reward_flex_score",
+      "unified_reward_think_score"
+    ],
+    "provenance": {
+      "unified_reward_flex_score": "adapted",
+      "unified_reward_think_score": "adapted"
+    }
+  },
   "unique": {
     "aliases": [],
     "class_name": "UNIQUEModule",

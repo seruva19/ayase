@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:41 · **436 modules** · **722 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 18:49 · **437 modules** · **724 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **431/436 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **432/437 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**436** modules · **845** output fields · **722** metrics · **306** tiered · **92** with GPU code detected · **21** categories
+**437** modules · **847** output fields · **724** metrics · **306** tiered · **93** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-109-metrics) (109) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-111-metrics) (111) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2786,7 +2786,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (109 metrics)
+## Text-Video Alignment (111 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -4169,6 +4169,36 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/modelscope/DiffSynth-Studio" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_unified_reward_edit.py`](tests/modules/per_module/test_unified_reward_edit.py)
 - **Config**: `backend=auto`, `model_name=UnifiedReward-Edit-qwen3vl-8b`, `task=edit_pointwise_score`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=256`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
+
+### `unified_reward_flex_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`unified_reward_flex`](src/ayase/modules/unified_reward_flex.py)** — Local UnifiedReward-Flex and Think for prompt-guided images and videos
+
+- **Input**: both +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses pointwise prompts and reports the final rating on a normalized scale. — source: UnifiedReward https://github.com/CodeGoat24/UnifiedReward
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://github.com/CodeGoat24/UnifiedReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/CodeGoat24/UnifiedReward-Flex-qwen3vl-4b" target="_blank">HF</a>
+- **Tests**: covered by [`test_unified_reward_flex.py`](tests/modules/per_module/test_unified_reward_flex.py)
+- **Config**: `mode=flex`, `device=auto`, `subsample=12`, `max_new_tokens=1024`
+
+### `unified_reward_think_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`unified_reward_flex`](src/ayase/modules/unified_reward_flex.py)** — Local UnifiedReward-Flex and Think for prompt-guided images and videos
+
+- **Input**: both +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses pointwise prompts and reports the final rating on a normalized scale. — source: UnifiedReward https://github.com/CodeGoat24/UnifiedReward
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://github.com/CodeGoat24/UnifiedReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/CodeGoat24/UnifiedReward-Flex-qwen3vl-4b" target="_blank">HF</a>
+- **Tests**: covered by [`test_unified_reward_flex.py`](tests/modules/per_module/test_unified_reward_flex.py)
+- **Config**: `mode=flex`, `device=auto`, `subsample=12`, `max_new_tokens=1024`
 
 ### `vebench_score` [↑](#categories)
 > Comparative instruction-guided video-edit quality · ↑ higher=better
