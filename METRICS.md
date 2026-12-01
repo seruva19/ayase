@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:43 · **470 modules** · **805 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 21:52 · **472 modules** · **811 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **460/470 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **462/472 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**470** modules · **932** output fields · **805** metrics · **306** tiered · **101** with GPU code detected · **21** categories
+**472** modules · **938** output fields · **811** metrics · **306** tiered · **101** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-79-metrics) (79) · [Text-Video Alignment](#text-video-alignment-130-metrics) (130) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-94-metrics) (94) · [Full-Reference Quality](#full-reference-quality-79-metrics) (79) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-96-metrics) (96) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (91 metrics)
+## No-Reference Quality (94 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -73,6 +73,20 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_afine.py`](tests/modules/per_module/test_afine.py), [`test_image_iqa_metrics.py`](tests/modules/test_image_iqa_metrics.py)
 - **Config**: `subsample=4`, `mode=auto`, `device=auto`
+
+### `aigv_static_est` [↑](#categories)
+> AI video static quality
+
+**[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
+
+- **Input**: video +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
+- **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
+- **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
+- **Config**: `subsample=8`, `dimensions=['static']`, `device=auto`
 
 ### `arniqa_score` [↑](#categories)
 > ARNIQA (higher=better) · ↑ higher=better
@@ -395,6 +409,34 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/VQAssessment/FAST-VQA-and-FasterVQA" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_fast_vqa.py`](tests/modules/per_module/test_fast_vqa.py)
 - **Config**: `model_type=FasterVQA`, `batch_fragments=False`
+
+### `finevq_native_score` [↑](#categories)
+> FineVQ native regression output · ↑ higher=better
+
+**[`finevq_raw`](src/ayase/modules/finevq_raw.py)** — FineVQ native video quality regression (CVPR 2025)
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses Ayase video decoding and caps the dense motion stream. — source: https://github.com/IntMeGroup/FineVQ
+- **Source**: <a href="https://github.com/IntMeGroup/FineVQ" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/FineVQ_score" target="_blank">HF</a>
+- **Tests**: covered by [`test_finevq_raw.py`](tests/modules/per_module/test_finevq_raw.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py), [`test_lazy_imports.py`](tests/test_lazy_imports.py)
+- **Config**: `subsample=8`, `motion_frames=32`, `device=auto`
+
+### `finevq_raw_mean` [↑](#categories)
+> FineVQ fine-grained UGC VQA (CVPR 2025)
+
+**[`finevq_raw`](src/ayase/modules/finevq_raw.py)** — FineVQ native video quality regression (CVPR 2025)
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses Ayase video decoding and caps the dense motion stream. — source: https://github.com/IntMeGroup/FineVQ
+- **Source**: <a href="https://github.com/IntMeGroup/FineVQ" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/FineVQ_score" target="_blank">HF</a>
+- **Tests**: covered by [`test_finevq_raw.py`](tests/modules/per_module/test_finevq_raw.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py), [`test_lazy_imports.py`](tests/test_lazy_imports.py)
+- **Config**: `subsample=8`, `motion_frames=32`, `device=auto`
 
 ### `gamma_iqa_score` [↑](#categories)
 > ↑ higher=better
@@ -2818,7 +2860,21 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (130 metrics)
+## Text-Video Alignment (131 metrics)
+
+### `aigv_alignment_est` [↑](#categories)
+> AI video text-video alignment
+
+**[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
+
+- **Input**: video +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
+- **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
+- **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
+- **Config**: `subsample=8`, `dimensions=['static']`, `device=auto`
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -4859,7 +4915,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `device=auto`
 
 
-## Temporal Consistency (55 metrics)
+## Temporal Consistency (56 metrics)
+
+### `aigv_temporal_est` [↑](#categories)
+> AI video temporal smoothness
+
+**[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
+
+- **Input**: video +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
+- **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
+- **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
+- **Config**: `subsample=8`, `dimensions=['static']`, `device=auto`
 
 ### `background_consistency` [↑](#categories)
 > ↑ higher=better
@@ -5706,7 +5776,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (95 metrics)
+## Motion & Dynamics (96 metrics)
+
+### `aigv_dynamic_est` [↑](#categories)
+> AI video dynamic degree
+
+**[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
+
+- **Input**: video +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
+- **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
+- **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
+- **Config**: `subsample=8`, `dimensions=['static']`, `device=auto`
 
 ### `bas_score` [↑](#categories)
 > BAS beat alignment score (higher=better) · ↑ higher=better
@@ -14297,9 +14381,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (64 modules)
+## External backend required — pending real backend (62 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **79** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **74** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -14308,11 +14392,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `apd`: `published` — backend unavailable — source: APD, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
 - **[`aes3d_gs`](src/ayase/modules/aes3d_gs.py)** — Aes3DGSNet Gaussian scene aesthetics without rendering · Readiness: `unimplemented` — Published model architecture is available; trained author weights could not be located. · Review evidence: unreviewed · Metrics: `aes3d_score` · Needs: plyfile, scipy, torch
   - `aes3d_score`: `adapted` — backend unavailable — source: https://github.com/LouckXu/Aes3D
-- **[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality (AIGV-Assessor InternVL model) · Readiness: `unimplemented` — No executable default AIGV backend: the HF checkpoint auto_map references configuration_internvl_chat/modeling_internvl_chat modules absent from that checkpoint manifest, and no source acquisition/registration is provided here. Generic AutoProcessor(images=...) and arbitrary flattened-output clipping also do not implement the custom InternVL scorer. No fallback produces numbers. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `aigv_alignment_est`, `aigv_dynamic_est`, `aigv_static_est`, `aigv_temporal_est` · Needs: torch, transformers
-  - `aigv_alignment_est`: `own` — backend unavailable
-  - `aigv_dynamic_est`: `own` — backend unavailable
-  - `aigv_static_est`: `adapted` — backend unavailable — source: AIGV-Assessor (Wang et al., CVPR 2025) — https://github.com/IntMeGroup/AIGV-Assessor — only static_quality is loaded via AutoModel with no prompt and no official preprocessing; logits are clipped to [0,1]. Official inference is a custom InternVL with a regressor
-  - `aigv_temporal_est`: `own` — backend unavailable
 - **[`aigvqa`](src/ayase/modules/aigvqa.py)** — AIGVQA multi-dimensional AIGC VQA (ICCVW 2025) · Readiness: `unimplemented` — setup deliberately never loads architecture/checkpoint; score path cannot be reached by normal setup and _compute_score returns None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `aigvqa_score`
   - `aigvqa_score`: `utility` — backend unavailable — source: AIGVQA (VQualA 2025, ICCVW) — https://github.com/IntMeGroup/AIGVQA
 - **[`audio_peaq`](src/ayase/modules/audio_peaq.py)** — PEAQ reference-based audio codec quality (ITU-R BS.1387) · Readiness: `unimplemented` — Only finds peaqb/peaqb-fast on PATH; neither setup nor managed dependency/native catalogs provide that required binary. Adapter can call an expert-installed binary, but pip-install readiness contract is incomplete. No replacement score exists. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `peaq_di`, `peaq_odg` · Needs: librosa, soundfile
@@ -14359,8 +14438,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `fdd`: `published` — backend unavailable — source: FDD, CodeTalker (Xing et al., CVPR 2023, arXiv:2301.02379) — https://github.com/Doubiiu/CodeTalker
 - **[`fgd`](src/ayase/modules/fgd.py)** — Frechet Gesture Distance on autoencoder latents (Yoon et al. 2020) · Readiness: `unimplemented` — No trained gesture encoder/checkpoint; feature and distribution methods always return None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none)
   - `fgd`: `published` — backend unavailable — source: FGD, Yoon et al., TOG 2020 (arXiv:2009.02119); PantoMatrix/EMAGE encoder — https://github.com/PantoMatrix/PantoMatrix
-- **[`finevq_raw`](src/ayase/modules/finevq_raw.py)** — Raw logit mean of the FineVQ model (adapted) · Readiness: `unimplemented` — No executable default FineVQ model: checkpoint auto_map requires custom InternVL source modules absent from its HF file manifest, with no acquisition/registration here. Generic AutoProcessor frame inputs do not supply the custom model interface. Raw-logit mean naming correctly avoids claiming the published score, but cannot repair missing loading/inference. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `finevq_raw_mean` · Needs: Pillow, opencv-python, torch, transformers
-  - `finevq_raw_mean`: `own` — backend unavailable — source: FineVQ model (Duan et al., CVPR 2025); the number is not its score — https://github.com/IntMeGroup/FineVQ
 - **[`funque`](src/ayase/modules/funque.py)** — Fused quality evaluator via the real FUNQUE package (full-reference) · Readiness: `unimplemented` — Only imports externally installed funque and calls its compute interface; no trained official source, package/model provisioning or managed environment is supplied. It skips when absent and has no proxy branch. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `funque_score` · Needs: funque
   - `funque_score`: `utility` — backend unavailable — source: FUNQUE (Venkataramanan et al.) — per the paper's design — https://github.com/abhinaukumar/funque
 - **[`gamival`](src/ayase/modules/gamival.py)** — GAMIVAL cloud gaming NR-VQA: 1156 NSS + 1024 NDNetGaming CNN -> SVR (2023) · Readiness: `unimplemented` — setup always selects unavailable and _compute_gamival returns None; missing NSS branch and trained SVR are explicit. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `gamival_score` · Needs: gc, opencv-python, tensorflow

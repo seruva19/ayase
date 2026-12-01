@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:43 · **381 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 21:52 · **386 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**381** models · **146** HuggingFace · **42** pyiqa · **9** sources
+**386** models · **151** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (50)](#local-weight-files) · [Other Models (50)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (118)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (50)](#local-weight-files) · [Other Models (50)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -139,6 +139,31 @@
 ### <a href="https://huggingface.co/IDEA-Research/grounding-dino-tiny" target="_blank">`IDEA-Research/grounding-dino-tiny`</a> [↑](#categories)
 
 - **Used by**: `opens2v`
+
+### <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-TV_correspondence" target="_blank">`IntMeGroup/AIGV-Assessor-TV_correspondence`</a> [↑](#categories)
+
+- **Used by**: `aigv_assessor`
+- **Task**: correspondence of this video and its prompt regression
+
+### <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-dynamic_degree" target="_blank">`IntMeGroup/AIGV-Assessor-dynamic_degree`</a> [↑](#categories)
+
+- **Used by**: `aigv_assessor`
+- **Task**: motion degree regression
+
+### <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">`IntMeGroup/AIGV-Assessor-static_quality`</a> [↑](#categories)
+
+- **Used by**: `aigv_assessor`
+- **Task**: static quality regression
+
+### <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-temporal_smoothness" target="_blank">`IntMeGroup/AIGV-Assessor-temporal_smoothness`</a> [↑](#categories)
+
+- **Used by**: `aigv_assessor`
+- **Task**: temporal smoothness regression
+
+### <a href="https://huggingface.co/IntMeGroup/FineVQ_score" target="_blank">`IntMeGroup/FineVQ_score`</a> [↑](#categories)
+
+- **Used by**: `finevq_raw`
+- **Task**: FineVQ overall quality regression
 
 ### <a href="https://huggingface.co/JZHWS/slowfast" target="_blank">`JZHWS/slowfast`</a> [↑](#categories)
 

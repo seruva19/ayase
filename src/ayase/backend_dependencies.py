@@ -62,7 +62,23 @@ def _archive(module: str, package: str, repository: str, revision: str) -> Backe
     )
 
 
+_INTERNVL_REGRESSION_REQUIREMENTS = (
+    "transformers==4.37.2",
+    "huggingface-hub==0.25.2",
+    "tokenizers==0.15.2",
+    "peft==0.10.0",
+    "accelerate==0.30.1",
+    "pytorchvideo==0.1.5",
+    "einops==0.8.1",
+    "sentencepiece==0.2.0",
+    "safetensors==0.5.3",
+    "timm==0.9.16",
+)
+
+
 _ENTRIES = (
+    _pypi("aigv_assessor", *_INTERNVL_REGRESSION_REQUIREMENTS),
+    _pypi("finevq_raw", *_INTERNVL_REGRESSION_REQUIREMENTS),
     BackendDependency(
         "worldphy_reward",
         (

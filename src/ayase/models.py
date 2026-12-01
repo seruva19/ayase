@@ -1213,6 +1213,7 @@ class QualityMetrics(BaseModel):
     qcn_score: Optional[float] = None  # Geometric order blind IQA
 
     # Video-native VQA
+    finevq_native_score: Optional[float] = None  # FineVQ native regression output
     finevq_raw_mean: Optional[float] = None  # FineVQ fine-grained UGC VQA (CVPR 2025)
     kvq_score: Optional[float] = None  # KVQ saliency-guided VQA (CVPR 2025)
     rqvqa_score: Optional[float] = None  # RQ-VQA raw regression score (higher=better)

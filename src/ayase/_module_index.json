@@ -245,10 +245,10 @@
       "aigv_temporal_est"
     ],
     "provenance": {
-      "aigv_alignment_est": "own",
-      "aigv_dynamic_est": "own",
+      "aigv_alignment_est": "adapted",
+      "aigv_dynamic_est": "adapted",
       "aigv_static_est": "adapted",
-      "aigv_temporal_est": "own"
+      "aigv_temporal_est": "adapted"
     }
   },
   "aigvqa": {
@@ -3264,13 +3264,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.finevq_raw",
     "metric_groups": {
+      "finevq_native_score": "nr_quality",
       "finevq_raw_mean": "nr_quality"
     },
     "output_fields": [
+      "finevq_native_score",
       "finevq_raw_mean"
     ],
     "provenance": {
-      "finevq_raw_mean": "own"
+      "finevq_native_score": "adapted",
+      "finevq_raw_mean": "adapted"
     }
   },
   "flicker_detection": {
