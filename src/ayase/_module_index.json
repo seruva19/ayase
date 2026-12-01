@@ -5778,6 +5778,36 @@
       "pose_heat_ssim_coverage": "adapted"
     }
   },
+  "poster_reward": {
+    "aliases": [],
+    "class_name": "PosterRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.poster_reward",
+    "metric_groups": {
+      "poster_aesthetics": "aesthetic",
+      "poster_ai_artifacts": "aesthetic",
+      "poster_overall": "aesthetic",
+      "poster_prompt_fidelity": "aesthetic",
+      "poster_text_accuracy": "text",
+      "poster_visual_quality": "aesthetic"
+    },
+    "output_fields": [
+      "poster_aesthetics",
+      "poster_ai_artifacts",
+      "poster_overall",
+      "poster_prompt_fidelity",
+      "poster_text_accuracy",
+      "poster_visual_quality"
+    ],
+    "provenance": {
+      "poster_aesthetics": "adapted",
+      "poster_ai_artifacts": "adapted",
+      "poster_overall": "published",
+      "poster_prompt_fidelity": "adapted",
+      "poster_text_accuracy": "adapted",
+      "poster_visual_quality": "adapted"
+    }
+  },
   "pqsg": {
     "aliases": [],
     "class_name": "PQSGModule",

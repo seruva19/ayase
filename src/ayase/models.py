@@ -1636,6 +1636,12 @@ class QualityMetrics(BaseModel):
     zoom_iqa_score: Optional[float] = None
     gamma_iqa_score: Optional[float] = None
     miqa_machine_score: Optional[float] = None
+    poster_visual_quality: Optional[float] = None
+    poster_ai_artifacts: Optional[float] = None
+    poster_text_accuracy: Optional[float] = None
+    poster_prompt_fidelity: Optional[float] = None
+    poster_aesthetics: Optional[float] = None
+    poster_overall: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

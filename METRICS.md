@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:14 · **432 modules** · **710 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 18:24 · **433 modules** · **716 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **427/432 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **428/433 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**432** modules · **833** output fields · **710** metrics · **304** tiered · **89** with GPU code detected · **21** categories
+**433** modules · **839** output fields · **716** metrics · **305** tiered · **89** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-89-metrics) (89) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-89-metrics) (89) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7091,7 +7091,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `overexposure_threshold=0.3`, `underexposure_threshold=0.3`, `contrast_threshold=30.0`
 
 
-## Aesthetics (14 metrics)
+## Aesthetics (19 metrics)
 
 ### `aesthetic_mlp_score` [↑](#categories)
 > LAION Aesthetics MLP (1-10) · ↑ higher=better · 1-10
@@ -7237,6 +7237,80 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_nima.py`](tests/modules/per_module/test_nima.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `subsample=8`, `batch_frames=False`
+
+### `poster_aesthetics` [↑](#categories)
+> 0–1
+
+**[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
+
+- **Input**: image +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
+- **Packages**: gc, swift, torch
+- **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
+- **Tests**: covered by [`test_poster_reward.py`](tests/modules/per_module/test_poster_reward.py)
+- **Config**: `mode=lite`, `device=auto`, `backend_timeout=600`, `max_tokens=1024`
+
+### `poster_ai_artifacts` [↑](#categories)
+> 0–1
+
+**[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
+
+- **Input**: image +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
+- **Packages**: gc, swift, torch
+- **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
+- **Tests**: covered by [`test_poster_reward.py`](tests/modules/per_module/test_poster_reward.py)
+- **Config**: `mode=lite`, `device=auto`, `backend_timeout=600`, `max_tokens=1024`
+
+### `poster_overall` [↑](#categories)
+
+**[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
+
+- **Input**: image +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
+- **Packages**: gc, swift, torch
+- **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
+- **Tests**: covered by [`test_poster_reward.py`](tests/modules/per_module/test_poster_reward.py)
+- **Config**: `mode=lite`, `device=auto`, `backend_timeout=600`, `max_tokens=1024`
+
+### `poster_prompt_fidelity` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
+
+- **Input**: image +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
+- **Packages**: gc, swift, torch
+- **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
+- **Tests**: covered by [`test_poster_reward.py`](tests/modules/per_module/test_poster_reward.py)
+- **Config**: `mode=lite`, `device=auto`, `backend_timeout=600`, `max_tokens=1024`
+
+### `poster_visual_quality` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
+
+- **Input**: image +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
+- **Packages**: gc, swift, torch
+- **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
+- **Tests**: covered by [`test_poster_reward.py`](tests/modules/per_module/test_poster_reward.py)
+- **Config**: `mode=lite`, `device=auto`, `backend_timeout=600`, `max_tokens=1024`
 
 ### `qalign_aesthetic` [↑](#categories)
 > Q-Align aesthetic quality (1-5, higher=better) · ↑ higher=better · 1-5
@@ -10774,7 +10848,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `max_frames=150`
 
 
-## OCR & Text (10 metrics)
+## OCR & Text (11 metrics)
 
 ### `auto_caption` [↑](#categories)
 > Generated caption · type: str
@@ -10932,6 +11006,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_ocr_fidelity.py`](tests/modules/per_module/test_ocr_fidelity.py), [`test_cli_contracts.py`](tests/test_cli_contracts.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py)
 - **Config**: `num_frames=0`, `lang=en`
+
+### `poster_text_accuracy` [↑](#categories)
+> 0–1
+
+**[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
+
+- **Input**: image +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
+- **Packages**: gc, swift, torch
+- **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
+- **Tests**: covered by [`test_poster_reward.py`](tests/modules/per_module/test_poster_reward.py)
+- **Config**: `mode=lite`, `device=auto`, `backend_timeout=600`, `max_tokens=1024`
 
 ### `text_overlay_score` [↑](#categories)
 > Text overlay severity (0-1) · ↑ higher=better · 0-1

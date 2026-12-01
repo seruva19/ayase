@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **prism_iqa**: diagnose global ordinal image defects with a zero-shot model and flag severe cases.
 - **visualquality_r1** and **q_insight**: rate image quality and aggregate ratings across sampled video frames.
 - **zoom_iqa**, **gamma_iqa**, and **miqa**: add region-aware perceptual and machine-oriented image quality.
+- **poster_reward**: score generated posters with Lite or two-stage analysis and scoring.
 
 ### Fixed
 
