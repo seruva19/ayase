@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:18 · **419 modules** · **690 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:24 · **421 modules** · **694 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **414/419 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **416/421 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**419** modules · **813** output fields · **690** metrics · **303** tiered · **84** with GPU code detected · **21** categories
+**421** modules · **817** output fields · **694** metrics · **303** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-79-metrics) (79) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-79-metrics) (79) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-103-metrics) (103) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2603,7 +2603,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (99 metrics)
+## Text-Video Alignment (103 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -3402,6 +3402,50 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_mj_video.py`](tests/modules/per_module/test_mj_video.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `model_name=MJ-Bench/MJ-VIDEO-2B`, `tokenizer_base_url=https://huggingface.co/internlm/internlm2-chat-1_8b/resolve`, `tokenizer_revision=main`, `num_segments=8`, `max_new_tokens=1024`, `do_sample=True`, `gating_temperature=1.0`, `gating_hidden_dim=1024`, `gating_n_hidden=3`
 
+### `nrve_deformation_plausibility` [↑](#categories)
+> 0–1
+
+**[`nrvbench_acc`](src/ayase/modules/nrvbench_acc.py)** — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence
+
+- **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local LLaVA and derives the diagnostic question from the supplied instruction when benchmark-specific questions are unavailable. — source: NRVBench https://arxiv.org/abs/2601.18340
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2601.18340" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_nrvbench_acc.py`](tests/modules/per_module/test_nrvbench_acc.py)
+- **Config**: `num_frames=8`, `frame_size=224`
+
+### `nrve_instruction_acc` [↑](#categories)
+
+**[`nrvbench_acc`](src/ayase/modules/nrvbench_acc.py)** — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence
+
+- **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local LLaVA and derives the diagnostic question from the supplied instruction when benchmark-specific questions are unavailable. — source: NRVBench https://arxiv.org/abs/2601.18340
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2601.18340" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_nrvbench_acc.py`](tests/modules/per_module/test_nrvbench_acc.py)
+- **Config**: `num_frames=8`, `frame_size=224`
+
+### `nrve_temporal_coherence` [↑](#categories)
+> 0–1
+
+**[`nrvbench_acc`](src/ayase/modules/nrvbench_acc.py)** — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence
+
+- **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local LLaVA and derives the diagnostic question from the supplied instruction when benchmark-specific questions are unavailable. — source: NRVBench https://arxiv.org/abs/2601.18340
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2601.18340" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_nrvbench_acc.py`](tests/modules/per_module/test_nrvbench_acc.py)
+- **Config**: `num_frames=8`, `frame_size=224`
+
 ### `phyground_spatial_alignment_score` [↑](#categories)
 > SA judge score (1-5) · ↑ higher=better · 1-5
 
@@ -4160,6 +4204,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/zai-org/VisionReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/THUDM/VisionReward-Video" target="_blank">HF</a>
 - **Tests**: covered by [`test_vision_reward.py`](tests/modules/per_module/test_vision_reward.py)
 - **Config**: `device=auto`, `max_frames=24`, `checkpoint=THUDM/VisionReward-Video`, `image_checkpoint=THUDM/VisionReward-Image`, `trust_remote_code=True`, `temperature=0.1`, `max_new_tokens=8`, `prompt_placeholder=[[prompt]]`
+
+### `viva_edit_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`viva_edit_reward`](src/ayase/modules/viva_edit_reward.py)** — VIVA-inspired video edit reward for instruction, quality, and motion preservation
+
+- **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Local paired-video rubric replaces CLIP/PickScore; optical flow adds a motion-preservation cue to the visual preservation judgment. — source: VIVA https://arxiv.org/abs/2512.16906
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2512.16906" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_viva_edit_reward.py`](tests/modules/per_module/test_viva_edit_reward.py)
+- **Config**: `num_frames=8`, `motion_frames=32`, `frame_size=224`, `weights=(1.0, 1.0, 1.0)`
 
 ### `vqa_score_alignment` [↑](#categories)
 > ↑ higher=better · 0-1

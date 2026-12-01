@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **directorbench**: score five long-form video dimensions and report failed diagnostic checkpoints.
 - **tmd_bench**: measure music quality, pose continuity and alignment of dance accents to beats.
 - **longvqubench**: evaluate long video segments and surface isolated quality drops.
+- **viva_edit_reward** and **nrvbench_acc**: score video edit quality and diagnose non-rigid deformation.
 
 ### Fixed
 

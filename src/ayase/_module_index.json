@@ -5104,6 +5104,27 @@
       "nrqm": "adapted"
     }
   },
+  "nrvbench_acc": {
+    "aliases": [],
+    "class_name": "NRVBenchAccModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.nrvbench_acc",
+    "metric_groups": {
+      "nrve_deformation_plausibility": "alignment",
+      "nrve_instruction_acc": "alignment",
+      "nrve_temporal_coherence": "alignment"
+    },
+    "output_fields": [
+      "nrve_deformation_plausibility",
+      "nrve_instruction_acc",
+      "nrve_temporal_coherence"
+    ],
+    "provenance": {
+      "nrve_deformation_plausibility": "adapted",
+      "nrve_instruction_acc": "adapted",
+      "nrve_temporal_coherence": "adapted"
+    }
+  },
   "nsfw": {
     "aliases": [],
     "class_name": "NSFWModule",
@@ -7662,6 +7683,21 @@
     ],
     "provenance": {
       "visual_chronometer_phyfps": "utility"
+    }
+  },
+  "viva_edit_reward": {
+    "aliases": [],
+    "class_name": "VIVAEditRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.viva_edit_reward",
+    "metric_groups": {
+      "viva_edit_score": "alignment"
+    },
+    "output_fields": [
+      "viva_edit_score"
+    ],
+    "provenance": {
+      "viva_edit_score": "adapted"
     }
   },
   "vlm_judge": {

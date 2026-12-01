@@ -1616,6 +1616,10 @@ class QualityMetrics(BaseModel):
     longvqu_cross_event_score: Optional[float] = None
     longvqu_global_score: Optional[float] = None
     longvqu_needle_distortion_score: Optional[float] = None
+    viva_edit_score: Optional[float] = None
+    nrve_instruction_acc: Optional[float] = None
+    nrve_deformation_plausibility: Optional[float] = None
+    nrve_temporal_coherence: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None
