@@ -7804,6 +7804,30 @@
       "latent_prediction_reward": "published"
     }
   },
+  "world_align_4d": {
+    "aliases": [],
+    "class_name": "WorldAlign4DModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.world_align_4d",
+    "metric_groups": {
+      "world_align_camera_motion_reward": "temporal",
+      "world_align_dynamic_score": "temporal",
+      "world_align_static_score": "temporal",
+      "world_align_total": "temporal"
+    },
+    "output_fields": [
+      "world_align_camera_motion_reward",
+      "world_align_dynamic_score",
+      "world_align_static_score",
+      "world_align_total"
+    ],
+    "provenance": {
+      "world_align_camera_motion_reward": "adapted",
+      "world_align_dynamic_score": "adapted",
+      "world_align_static_score": "adapted",
+      "world_align_total": "adapted"
+    }
+  },
   "world_consistency": {
     "aliases": [],
     "class_name": "WorldConsistencyModule",

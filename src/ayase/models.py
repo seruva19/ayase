@@ -983,6 +983,10 @@ class QualityMetrics(BaseModel):
         None  # Object tracking consistency 0-100 (higher=better)
     )
     semantic_consistency: Optional[float] = None  # Segmentation temporal IoU 0-1 (higher=better)
+    world_align_static_score: Optional[float] = None
+    world_align_camera_motion_reward: Optional[float] = None
+    world_align_dynamic_score: Optional[float] = None
+    world_align_total: Optional[float] = None
     depth_temporal_consistency: Optional[float] = None  # Depth map correlation 0-1 (higher=better)
     subject_consistency: Optional[float] = None  # Subject identity consistency (0-1, higher=better)
     background_consistency: Optional[float] = (

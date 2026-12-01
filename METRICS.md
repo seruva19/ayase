@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 12:12 · **403 modules** · **634 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 12:26 · **404 modules** · **637 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **398/403 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **399/404 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**403** modules · **754** output fields · **634** metrics · **300** tiered · **82** with GPU code detected · **21** categories
+**404** modules · **757** output fields · **637** metrics · **301** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-41-metrics) (41) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4013,7 +4013,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
 
 
-## Temporal Consistency (38 metrics)
+## Temporal Consistency (41 metrics)
 
 ### `background_consistency` [↑](#categories)
 > ↑ higher=better
@@ -4577,6 +4577,54 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_temporal_flickering.py`](tests/modules/per_module/test_temporal_flickering.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py)
 - **Config**: `warning_threshold=0.02`, `max_frames=0`, `pair_chunk=8`
+
+### `world_align_camera_motion_reward` [↑](#categories)
+> 0-1
+
+**[`world_align_4d`](src/ayase/modules/world_align_4d.py)** — Approximate world consistency and anti-freeze camera reward
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — MiDaS depth and RANSAC planar alignment with residual-flow masking; no semantic subject tracking, 3D reconstruction, or VLM judge.
+- **Field readiness**: `approximate`
+- **Review evidence**: Synthetic CPU tests; pretrained depth inference not validated.
+- **Backend**: homography
+- **Provenance**: `adapted` — MiDaS relative inverse depth and optical-flow/RANSAC homography replace VGGT 3D reprojection and SAM3 tracking; image displacement replaces camera pose, the reward and aggregation are rescaled, and no VLM is used. — source: WorldAlign (He et al. 2026), https://arxiv.org/abs/2610.12382
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2610.12382" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_world_align_4d.py`](tests/modules/per_module/test_world_align_4d.py)
+- **Config**: `subsample=8`, `max_size=512`, `device=auto`, `motion_midpoint=0.01`, `motion_scale=0.005`, `foreground_flow_threshold=1.5`, `min_pair_fraction=0.5`
+
+### `world_align_static_score` [↑](#categories)
+> ↑ higher=better · 0-1
+
+**[`world_align_4d`](src/ayase/modules/world_align_4d.py)** — Approximate world consistency and anti-freeze camera reward
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — MiDaS depth and RANSAC planar alignment with residual-flow masking; no semantic subject tracking, 3D reconstruction, or VLM judge.
+- **Field readiness**: `approximate`
+- **Review evidence**: Synthetic CPU tests; pretrained depth inference not validated.
+- **Backend**: homography
+- **Provenance**: `adapted` — MiDaS relative inverse depth and optical-flow/RANSAC homography replace VGGT 3D reprojection and SAM3 tracking; image displacement replaces camera pose, the reward and aggregation are rescaled, and no VLM is used. — source: WorldAlign (He et al. 2026), https://arxiv.org/abs/2610.12382
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2610.12382" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_world_align_4d.py`](tests/modules/per_module/test_world_align_4d.py)
+- **Config**: `subsample=8`, `max_size=512`, `device=auto`, `motion_midpoint=0.01`, `motion_scale=0.005`, `foreground_flow_threshold=1.5`, `min_pair_fraction=0.5`
+
+### `world_align_total` [↑](#categories)
+> 0-1
+
+**[`world_align_4d`](src/ayase/modules/world_align_4d.py)** — Approximate world consistency and anti-freeze camera reward
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — MiDaS depth and RANSAC planar alignment with residual-flow masking; no semantic subject tracking, 3D reconstruction, or VLM judge.
+- **Field readiness**: `approximate`
+- **Review evidence**: Synthetic CPU tests; pretrained depth inference not validated.
+- **Backend**: homography
+- **Provenance**: `adapted` — MiDaS relative inverse depth and optical-flow/RANSAC homography replace VGGT 3D reprojection and SAM3 tracking; image displacement replaces camera pose, the reward and aggregation are rescaled, and no VLM is used. — source: WorldAlign (He et al. 2026), https://arxiv.org/abs/2610.12382
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2610.12382" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_world_align_4d.py`](tests/modules/per_module/test_world_align_4d.py)
+- **Config**: `subsample=8`, `max_size=512`, `device=auto`, `motion_midpoint=0.01`, `motion_scale=0.005`, `foreground_flow_threshold=1.5`, `min_pair_fraction=0.5`
 
 ### `world_consistency_score` [↑](#categories)
 > WCS object permanence (higher=better) · ↑ higher=better
@@ -11645,7 +11693,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ## External backend required — pending real backend (62 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **66** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **67** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -11776,3 +11824,4 @@ These reserved fields are excluded from delivered metric counts; other outputs o
 - `vqa_t_score` — **unimplemented**, module `basic`: Inherited BasicQualityModule computes actual Laplacian variance, mean gray brightness, gray std contrast and HSV saturation; the warning composite is an own utility. The vqa_t_score metadata entry is not an output write.
 - `vqa_t_score` — **unimplemented**, module `basic_quality`: Complete utility measurements: Laplacian variance, gray mean/std and HSV saturation. Composite is validation-only; advertised vqa_t_score is never assigned by this module.
 - `chronomagic_mt_score` — **unimplemented**, module `chronomagic`: Partial module: CHScore has an automatic CoTracker2 backend. MTScore is unimplemented in a standard install and requires an expert-provided InternVideo2 source checkout and checkpoint; no substitute MTScore is emitted.
+- `world_align_dynamic_score` — **unimplemented**, module `world_align_4d`: MiDaS depth and RANSAC planar alignment with residual-flow masking; no semantic subject tracking, 3D reconstruction, or VLM judge.
