@@ -2067,7 +2067,7 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.deepdc",
     "metric_groups": {
-      "deepdc_score": "nr_quality"
+      "deepdc_score": "fr_quality"
     },
     "output_fields": [
       "deepdc_score"

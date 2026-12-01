@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **vendi**: use torchvision Inception features by default and support CLIP and DINOv2.
 - **sfid**: compute dataset distance from spatial Inception descriptors.
 - **afine**: select PyIQA's supported full-reference or no-reference model per sample.
+- **deepdc**: score samples against an explicit reference.
 
 ## [0.2.2] - 2026-11-27
 

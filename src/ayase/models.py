@@ -1463,7 +1463,7 @@ class QualityMetrics(BaseModel):
     psnr99: Optional[float] = None  # PSNR99 worst-case region quality (dB, higher=better)
 
     # pyiqa built-ins
-    deepdc_score: Optional[float] = None  # DeepDC distribution conformance (lower=better)
+    deepdc_score: Optional[float] = None  # Full-reference DeepDC distance (lower=better)
 
     # NISQA multidimensional speech quality (arXiv:2104.09494, 1-5 MOS, higher=better)
     nisqa_mos: Optional[float] = None  # Overall predicted MOS
