@@ -71,6 +71,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **lot_pass_i2v_watermark**: measure payload recovery and survival across generated video frames.
 - **rediverse_collapse**: report covariance energy concentration and effective rank across generated samples.
 - **safegen_i2v_safety**: flag potential safety risks that emerge in image-to-video trajectories.
+- **mute_motion_unlearning** and **mem2fair_t2v_bias**: assess action erasure and aggregate representation skew.
 
 ### Fixed
 

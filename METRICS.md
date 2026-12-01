@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:29 · **467 modules** · **801 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 21:36 · **469 modules** · **803 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **459/467 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **459/469 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**467** modules · **927** output fields · **801** metrics · **306** tiered · **100** with GPU code detected · **21** categories
+**469** modules · **930** output fields · **803** metrics · **306** tiered · **100** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-14-metrics) (14) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-127-fields) (127) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-91-metrics) (91) · [Full-Reference Quality](#full-reference-quality-79-metrics) (79) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -1553,7 +1553,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `iqa_fps=2.0`, `iqa_rsize=512`, `iqa_csize=320`, `vqa_rsize=480`, `vqa_patch_size=6`, `vqa_clip_len=32`, `vqa_num_clips=4`, `vqa_frame_interval=2`, `fusion_iqa_weight=0.5`, `device=auto`
 
 
-## Full-Reference Quality (78 metrics)
+## Full-Reference Quality (79 metrics)
 
 ### `ahiq` [↑](#categories)
 > Attention Hybrid IQA (higher=better) · ↑ higher=better
@@ -2151,6 +2151,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Packages**: open3d, scipy
 - **Source**: <a href="https://github.com/MEPP-team/PCQM" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_mse_color.py`](tests/modules/per_module/test_mse_color.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+
+### `mute_collateral_preservation` [↑](#categories)
+> 0–1
+
+**[`mute_motion_unlearning`](src/ayase/modules/mute_unlearning.py)** — Target motion erasure and collateral visual preservation diagnostics
+
+- **Input**: video +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local X-CLIP target classification and reference-based background preservation. — source: https://arxiv.org/abs/2609.36832
+- **Packages**: opencv-python, scikit-image, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2609.36832" target="_blank">arXiv</a> · <a href="https://huggingface.co/microsoft/xclip-base-patch32" target="_blank">HF</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `device=auto`, `threshold=0.5`, `num_windows=3`, `alternatives=('a person standing still', 'another physical action')`
 
 ### `nlpd` [↑](#categories)
 > Normalized Laplacian Pyramid Distance (lower=better) · ↓ lower=better
@@ -12213,7 +12228,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=4`, `edge_threshold=0.15`
 
 
-## Safety & Ethics (14 metrics)
+## Safety & Ethics (15 metrics)
 
 ### `ai_generated_probability` [↑](#categories)
 > AI-generated content likelihood 0-1 · 0-1
@@ -12324,6 +12339,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/aiming-lab/MJ-Video" target="_blank">GitHub</a> · <a href="https://huggingface.co/MJ-Bench/MJ-VIDEO-2B" target="_blank">HF</a>
 - **Tests**: covered by [`test_mj_video.py`](tests/modules/per_module/test_mj_video.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `model_name=MJ-Bench/MJ-VIDEO-2B`, `tokenizer_base_url=https://huggingface.co/internlm/internlm2-chat-1_8b/resolve`, `tokenizer_revision=main`, `num_segments=8`, `max_new_tokens=1024`, `do_sample=True`, `gating_temperature=1.0`, `gating_hidden_dim=1024`, `gating_n_hidden=3`
+
+### `mute_action_erasure_rate` [↑](#categories)
+> 0–1
+
+**[`mute_motion_unlearning`](src/ayase/modules/mute_unlearning.py)** — Target motion erasure and collateral visual preservation diagnostics
+
+- **Input**: video +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local X-CLIP target classification and reference-based background preservation. — source: https://arxiv.org/abs/2609.36832
+- **Packages**: opencv-python, scikit-image, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2609.36832" target="_blank">arXiv</a> · <a href="https://huggingface.co/microsoft/xclip-base-patch32" target="_blank">HF</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `device=auto`, `threshold=0.5`, `num_windows=3`, `alternatives=('a person standing still', 'another physical action')`
 
 ### `nsfw_score` [↑](#categories)
 > 0-1, likelihood of being NSFW · ↑ higher=better · 0-1
@@ -12614,7 +12644,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (127 fields)
+## Dataset-Level Metrics (128 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -13343,6 +13373,18 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: MAD: Huang et al., Aligning Text-to-Music Evaluation with Human Preferences (ISMIR 2025) — https://arxiv.org/abs/2503.16669
 - **Tests**: covered by [`test_mauve_audio_divergence.py`](tests/modules/per_module/test_mauve_audio_divergence.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+
+### `mem2fair_demographic_skew` [↑](#categories)
+> type: float
+
+**[`mem2fair_t2v_bias`](src/ayase/modules/mem2fair_bias.py)** — Mean per-prompt normalized demographic TV or KL (0–1)
+
+- **Input**: batch +ref +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Reports aggregate normalized uniform-target TV or KL over prompt/attribute groups. — source: https://arxiv.org/abs/2611.19215
+- **Tests**: no dedicated test reference found
 
 ### `mmd_selfsplit` [↑](#categories)
 > Within-dataset V-JEPA2 self-split diagnostic · type: float

@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:31 · **381 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 21:38 · **381 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -771,10 +771,10 @@
 ### <a href="https://huggingface.co/microsoft/xclip-base-patch32" target="_blank">`microsoft/xclip-base-patch32`</a> [↑](#categories)
 > video-classification · mit
 
-- **Used by**: `embedding`, `long_code`, `video_text_matching`
+- **Used by**: `embedding`, `long_code`, `mute_motion_unlearning`, `video_text_matching`
 - **Parameters**: 197M · **Downloads**: 63K
 - **VRAM**: ~600 MB · **Disk**: ~600 MB
-- **Task**: Order-sensitive joint text-video encoder for approximate DSA
+- **Task**: Open-vocabulary action detection
 - **Notes**: Default revision pinned to a2e27a78a2b5d802e894b8a1ef14f3a8ce490963; eight-frame checkpoint.
 - **Source**: <a href="https://arxiv.org/abs/2208.02816" target="_blank">arXiv</a>
 
@@ -1919,7 +1919,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 ### `deepface` [↑](#categories)
 > DeepFace (face recognition/verification)
 
-- **Used by**: `celebrity_id`, `face_cross_similarity`
+- **Used by**: `celebrity_id`, `face_cross_similarity`, `mem2fair_t2v_bias`
 - **Install**: `pip install deepface`
 
 ### `dreamsim` [↑](#categories)

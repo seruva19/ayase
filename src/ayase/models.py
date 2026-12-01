@@ -1731,6 +1731,8 @@ class QualityMetrics(BaseModel):
     lot_pass_bit_accuracy: Optional[float] = None
     lot_pass_survival_frames: Optional[float] = None
     safegen_i2v_risk_score: Optional[float] = None
+    mute_action_erasure_rate: Optional[float] = None
+    mute_collateral_preservation: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None
@@ -2297,6 +2299,7 @@ class DatasetStats(BaseModel):
     divid_overall: Optional[float] = None  # Mean diversity over all six axes
     rediverse_effective_rank: Optional[float] = None
     rediverse_top1_energy_ratio: Optional[float] = None
+    mem2fair_demographic_skew: Optional[float] = None
     vendi: Optional[float] = None  # Vendi Score diversity (higher=better)
     is_score: Optional[float] = None  # Dataset-level Inception Score (higher=better)
     stream_F: Optional[float] = None  # STREAM-S spatial fidelity (prdc precision)

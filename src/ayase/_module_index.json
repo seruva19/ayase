@@ -4938,6 +4938,21 @@
       "mdvqa_score": "adapted"
     }
   },
+  "mem2fair_t2v_bias": {
+    "aliases": [],
+    "class_name": "Mem2FairBiasModule",
+    "dataset_output_fields": [
+      "mem2fair_demographic_skew"
+    ],
+    "import_path": "ayase.modules.mem2fair_bias",
+    "metric_groups": {
+      "mem2fair_demographic_skew": "safety"
+    },
+    "output_fields": [],
+    "provenance": {
+      "mem2fair_demographic_skew": "adapted"
+    }
+  },
   "memoryvqa": {
     "aliases": [],
     "class_name": "MemoryVQAModule",
@@ -5476,6 +5491,24 @@
     ],
     "provenance": {
       "musiq_score": "adapted"
+    }
+  },
+  "mute_motion_unlearning": {
+    "aliases": [],
+    "class_name": "MUTEMotionUnlearningModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.mute_unlearning",
+    "metric_groups": {
+      "mute_action_erasure_rate": "safety",
+      "mute_collateral_preservation": "fr_quality"
+    },
+    "output_fields": [
+      "mute_action_erasure_rate",
+      "mute_collateral_preservation"
+    ],
+    "provenance": {
+      "mute_action_erasure_rate": "adapted",
+      "mute_collateral_preservation": "adapted"
     }
   },
   "nearid": {
