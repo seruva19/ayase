@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:13 · **418 modules** · **686 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:18 · **419 modules** · **690 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **413/418 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **414/419 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**418** modules · **809** output fields · **686** metrics · **303** tiered · **84** with GPU code detected · **21** categories
+**419** modules · **813** output fields · **690** metrics · **303** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-79-metrics) (79) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (75 metrics)
+## No-Reference Quality (79 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -430,6 +430,66 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_liqe.py`](tests/modules/per_module/test_liqe.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py)
 - **Config**: `subsample=5`, `warning_threshold=2.5`
+
+### `longvqu_cross_event_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
+
+- **Input**: video · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
+- **Config**: `segment_seconds=4.0`, `max_segments=64`, `frames_per_segment=4`, `frame_size=384`, `judge_frames=12`, `needle_fraction=0.05`
+
+### `longvqu_global_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
+
+- **Input**: video · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
+- **Config**: `segment_seconds=4.0`, `max_segments=64`, `frames_per_segment=4`, `frame_size=384`, `judge_frames=12`, `needle_fraction=0.05`
+
+### `longvqu_local_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
+
+- **Input**: video · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
+- **Config**: `segment_seconds=4.0`, `max_segments=64`, `frames_per_segment=4`, `frame_size=384`, `judge_frames=12`, `needle_fraction=0.05`
+
+### `longvqu_needle_distortion_score` [↑](#categories)
+> ↓ lower=better · 0–1
+
+**[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
+
+- **Input**: video · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
+- **Config**: `segment_seconds=4.0`, `max_segments=64`, `frames_per_segment=4`, `frame_size=384`, `judge_frames=12`, `needle_fraction=0.05`
 
 ### `love_perception_score` [↑](#categories)
 > LOVE raw perception regressor score · ↑ higher=better

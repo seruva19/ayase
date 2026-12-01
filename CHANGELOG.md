@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **msvbench**: detect shots and score narrative, scene continuity, and shot prompt adherence.
 - **directorbench**: score five long-form video dimensions and report failed diagnostic checkpoints.
 - **tmd_bench**: measure music quality, pose continuity and alignment of dance accents to beats.
+- **longvqubench**: evaluate long video segments and surface isolated quality drops.
 
 ### Fixed
 

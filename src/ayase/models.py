@@ -1612,6 +1612,10 @@ class QualityMetrics(BaseModel):
     tmd_dance_consistency: Optional[float] = None
     tmd_rhythmic_alignment: Optional[float] = None
     tmd_overall: Optional[float] = None
+    longvqu_local_score: Optional[float] = None
+    longvqu_cross_event_score: Optional[float] = None
+    longvqu_global_score: Optional[float] = None
+    longvqu_needle_distortion_score: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

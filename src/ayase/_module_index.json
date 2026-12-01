@@ -4337,6 +4337,30 @@
       "long_form_transition_stability": "own"
     }
   },
+  "longvqubench": {
+    "aliases": [],
+    "class_name": "LongVQUBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.longvqubench",
+    "metric_groups": {
+      "longvqu_cross_event_score": "nr_quality",
+      "longvqu_global_score": "nr_quality",
+      "longvqu_local_score": "nr_quality",
+      "longvqu_needle_distortion_score": "nr_quality"
+    },
+    "output_fields": [
+      "longvqu_cross_event_score",
+      "longvqu_global_score",
+      "longvqu_local_score",
+      "longvqu_needle_distortion_score"
+    ],
+    "provenance": {
+      "longvqu_cross_event_score": "adapted",
+      "longvqu_global_score": "adapted",
+      "longvqu_local_score": "adapted",
+      "longvqu_needle_distortion_score": "adapted"
+    }
+  },
   "love_results": {
     "aliases": [],
     "class_name": "LOVEResultModule",
