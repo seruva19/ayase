@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
 - **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
 - **worldscore**: import official static and dynamic scorecards and expose their component scores.
 - **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
@@ -164,6 +165,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **miescore**: add an explicitly approximate multi-source image-edit judge with separate quality, instruction-following, and attribute-preservation scores; uses a configurable vision API rather than the author's trained model.
 
+- **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
 - **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
 - **worldscore**: import official static and dynamic scorecards and expose their component scores.
 - **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
@@ -437,6 +439,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **silent_lip_stability**: added THEval's Silero-VAD-conditioned silent-mouth lip-opening MAD for detecting involuntary mouth motion during silence.
 - **lip_dynamics**: added THEval's pairwise lip-landmark variation metric for measuring mouth-shape diversity in talking-head video.
 - **eyebrow_dynamics**: added THEval's inter-eye-normalized eyebrow micro-expression intensity metric.
+- **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
 - **head_motion_dynamics**: added THEval's head-pose, derivative, and face-translation complexity equation using the pinned MediaPipe pose transform.
 - **mouth_quality**: added localized MUSIQ scoring over padded lip-region crops to expose mouth defects hidden by whole-frame quality scores.
 - **video_edit_motion_fidelity**: added MTBench-style dense trajectory matching between a source and edited video using HF-hosted CoTracker3.

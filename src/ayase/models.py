@@ -1214,6 +1214,8 @@ class QualityMetrics(BaseModel):
     qcn_score: Optional[float] = None  # Geometric order blind IQA
 
     # Video-native VQA
+    mr_iqa2_score: Optional[float] = None  # MR-IQA-2 Actor-3 quality on 1-5
+    mr_iqa2_reflection: Optional[Dict[str, str]] = None  # MR-IQA-2 evidence and correction
     finevq_native_score: Optional[float] = None  # FineVQ native regression output
     finevq_raw_mean: Optional[float] = None  # FineVQ fine-grained UGC VQA (CVPR 2025)
     kvq_unweighted_score: Optional[float] = None  # KVQ local quality before saliency weighting

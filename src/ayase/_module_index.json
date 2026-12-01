@@ -5269,6 +5269,24 @@
       "mouth_quality_score": "adapted"
     }
   },
+  "mr_iqa2": {
+    "aliases": [],
+    "class_name": "MRIQA2Module",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.mr_iqa2",
+    "metric_groups": {
+      "mr_iqa2_reflection": "nr_quality",
+      "mr_iqa2_score": "nr_quality"
+    },
+    "output_fields": [
+      "mr_iqa2_reflection",
+      "mr_iqa2_score"
+    ],
+    "provenance": {
+      "mr_iqa2_reflection": "published",
+      "mr_iqa2_score": "published"
+    }
+  },
   "ms_clap_score": {
     "aliases": [],
     "class_name": "MSCLAPScoreModule",

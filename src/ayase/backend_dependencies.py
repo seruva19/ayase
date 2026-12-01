@@ -81,6 +81,7 @@ _ENTRIES = (
     _pypi("aigvqa", *_INTERNVL_REGRESSION_REQUIREMENTS),
     _pypi("kvq", "timm==0.9.16", "einops==0.8.1"),
     _pypi("mm_pcqa", "open3d==0.19.0"),
+    _pypi("mr_iqa2", "transformers==5.12.1", "huggingface-hub==1.33.0", "tokenizers==0.22.2"),
     _pypi("finevq_raw", *_INTERNVL_REGRESSION_REQUIREMENTS),
     BackendDependency(
         "worldphy_reward",

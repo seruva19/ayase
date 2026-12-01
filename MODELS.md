@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 23:11 · **397 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 23:22 · **398 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**397** models · **155** HuggingFace · **42** pyiqa · **9** sources
+**398** models · **156** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (119)](#huggingface-models) · [Weight Files (36)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (22)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (120)](#huggingface-models) · [Weight Files (36)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (22)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -289,6 +289,11 @@
 - **Disk**: 22.36 GB (five safetensors shards)
 - **Task**: Pairwise target-text-conditioned speech naturalness judge
 - **Notes**: CC-BY-NC-4.0 model; non-commercial use only
+
+### <a href="https://huggingface.co/RobinY99/MR-IQA-2" target="_blank">`RobinY99/MR-IQA-2`</a> [↑](#categories)
+
+- **Used by**: `mr_iqa2`
+- **Task**: Actor-3 Qwen3.5 image quality with faithful reflection
 
 ### <a href="https://huggingface.co/Salesforce/blip-itm-large-coco" target="_blank">`Salesforce/blip-itm-large-coco`</a> [↑](#categories)
 

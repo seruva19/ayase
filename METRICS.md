@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 23:10 · **478 modules** · **823 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 23:22 · **479 modules** · **825 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **468/478 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **469/479 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**478** modules · **950** output fields · **823** metrics · **307** tiered · **101** with GPU code detected · **21** categories
+**479** modules · **952** output fields · **825** metrics · **307** tiered · **101** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-97-metrics) (97) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-99-metrics) (99) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (97 metrics)
+## No-Reference Quality (99 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -795,6 +795,36 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://arxiv.org/abs/2511.04520" target="_blank">arXiv</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/409c832ac7a30524a48ab642455bf963c2a95d1f/expression_following/face_landmarker.task" target="_blank">HF</a>
 - **Tests**: covered by [`test_mouth_quality.py`](tests/modules/per_module/test_mouth_quality.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py)
 - **Config**: `batch_size=64`, `padding=10`, `num_faces=1`
+
+### `mr_iqa2_reflection` [↑](#categories)
+> MR-IQA-2 evidence and correction · type: str
+
+**[`mr_iqa2`](src/ayase/modules/mr_iqa2.py)** — MR-IQA-2 Actor-3 perceptual quality and image-specific reflection
+
+- **Input**: image · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://arxiv.org/abs/2608.18579
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18579" target="_blank">arXiv</a> · <a href="https://huggingface.co/RobinY99/MR-IQA-2" target="_blank">HF</a>
+- **Tests**: covered by [`test_mr_iqa2.py`](tests/modules/per_module/test_mr_iqa2.py)
+- **Config**: `device=auto`
+
+### `mr_iqa2_score` [↑](#categories)
+> MR-IQA-2 Actor-3 quality on 1-5 · ↑ higher=better
+
+**[`mr_iqa2`](src/ayase/modules/mr_iqa2.py)** — MR-IQA-2 Actor-3 perceptual quality and image-specific reflection
+
+- **Input**: image · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://arxiv.org/abs/2608.18579
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2608.18579" target="_blank">arXiv</a> · <a href="https://huggingface.co/RobinY99/MR-IQA-2" target="_blank">HF</a>
+- **Tests**: covered by [`test_mr_iqa2.py`](tests/modules/per_module/test_mr_iqa2.py)
+- **Config**: `device=auto`
 
 ### `musiq_score` [↑](#categories)
 > MUSIQ multi-scale IQA (higher=better) · ↑ higher=better
