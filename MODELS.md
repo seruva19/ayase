@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:04 · **353 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 18:16 · **358 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**353** models · **131** HuggingFace · **42** pyiqa · **9** sources
+**358** models · **132** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~998 GB
+**Estimated total download size (all models):** ~1029 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (98)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (39)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (99)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (43)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -103,6 +103,15 @@
 - **Used by**: `worldmodelbench`
 - **Downloads**: 143
 - **Task**: Human-aligned WorldModelBench video judge
+
+### <a href="https://huggingface.co/Ethanliang99/Zoom-IQA-7B" target="_blank">`Ethanliang99/Zoom-IQA-7B`</a> [↑](#categories)
+> image-text-to-text · apache-2.0
+
+- **Used by**: `zoom_iqa`
+- **Parameters**: 8.3B · **Downloads**: 313
+- **Disk**: ~30.9 GB
+- **Task**: Region-aware quality rating
+- **Source**: <a href="https://arxiv.org/abs/2601.02918" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/Falconsai/nsfw_image_detection" target="_blank">`Falconsai/nsfw_image_detection`</a> [↑](#categories)
 > image-classification · apache-2.0
@@ -1324,6 +1333,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Used by**: `tifa`
 - **Task**: mPLUG-large VQA via modelscope
 
+### <a href="https://drive.usercontent.google.com/download?id=1ng3MNZfjWZjYI3mpLdaRI5zoi6Uk6eKB&export=download&confirm=t" target="_blank">`gamma_weight.pth`</a> [↑](#categories)
+
+- **Used by**: `gamma_iqa`
+- **Task**: Gamma MoAE image quality
+
 ### <a href="https://ai.google.dev/gemini-api/docs/models#gemini-2.5-flash" target="_blank">`gemini-2.5-flash`</a> [↑](#categories)
 
 - **Used by**: `pqsg`
@@ -1434,6 +1448,21 @@ Model backends declared by modules that are not distributed through the sources 
 
 - **Used by**: `vsfa`
 - **Task**: Trained VSFA head (ANN+GRU+q) on KoNViD-1k
+
+### <a href="https://drive.usercontent.google.com/download?id=1umqAI4MiqfPK7dPiro6im_vDA_zrNfRO&export=download&confirm=t" target="_blank">`miqa_resnet18_ins_composite_metric.pth.tar`</a> [↑](#categories)
+
+- **Used by**: `miqa`
+- **Task**: MIQA segmentation utility
+
+### <a href="https://drive.usercontent.google.com/download?id=1y8cV_iOOVNIa66WaAxESqqaOLiCv-GAY&export=download&confirm=t" target="_blank">`miqa_resnet50_cls_composite_metric.pth.tar`</a> [↑](#categories)
+
+- **Used by**: `miqa`
+- **Task**: MIQA classification utility
+
+### <a href="https://drive.usercontent.google.com/download?id=1qLiznF02he6VHEGUDkNr9p0M2-4xO3kr&export=download&confirm=t" target="_blank">`miqa_resnet50_det_composite_metric.pth.tar`</a> [↑](#categories)
+
+- **Used by**: `miqa`
+- **Task**: MIQA detection utility
 
 ### <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank">`models/gemini-2.5-flash`</a> [↑](#categories)
 

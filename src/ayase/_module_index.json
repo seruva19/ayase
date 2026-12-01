@@ -3208,6 +3208,21 @@
       "gamival_score": "utility"
     }
   },
+  "gamma_iqa": {
+    "aliases": [],
+    "class_name": "GammaIQAModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.gamma_iqa",
+    "metric_groups": {
+      "gamma_iqa_score": "nr_quality"
+    },
+    "output_fields": [
+      "gamma_iqa_score"
+    ],
+    "provenance": {
+      "gamma_iqa_score": "adapted"
+    }
+  },
   "gaze_dynamics": {
     "aliases": [],
     "class_name": "GazeDynamicsModule",
@@ -4655,6 +4670,21 @@
       "miescore_approx_attribute_preservation": "adapted",
       "miescore_approx_instruction_following": "adapted",
       "miescore_approx_visual_quality": "adapted"
+    }
+  },
+  "miqa": {
+    "aliases": [],
+    "class_name": "MIQAModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.miqa",
+    "metric_groups": {
+      "miqa_machine_score": "nr_quality"
+    },
+    "output_fields": [
+      "miqa_machine_score"
+    ],
+    "provenance": {
+      "miqa_machine_score": "published"
     }
   },
   "mj_video": {
@@ -8434,6 +8464,21 @@
     ],
     "provenance": {
       "xpsnr": "published"
+    }
+  },
+  "zoom_iqa": {
+    "aliases": [],
+    "class_name": "ZoomIQAModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.zoom_iqa",
+    "metric_groups": {
+      "zoom_iqa_score": "nr_quality"
+    },
+    "output_fields": [
+      "zoom_iqa_score"
+    ],
+    "provenance": {
+      "zoom_iqa_score": "adapted"
     }
   },
   "zoomvqa": {

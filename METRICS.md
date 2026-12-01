@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:03 · **429 modules** · **707 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 18:14 · **432 modules** · **710 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **424/429 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **427/432 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**429** modules · **830** output fields · **707** metrics · **304** tiered · **88** with GPU code detected · **21** categories
+**432** modules · **833** output fields · **710** metrics · **304** tiered · **89** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-86-metrics) (86) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-89-metrics) (89) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (86 metrics)
+## No-Reference Quality (89 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -381,6 +381,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_fast_vqa.py`](tests/modules/per_module/test_fast_vqa.py)
 - **Config**: `model_type=FasterVQA`, `batch_fragments=False`
 
+### `gamma_iqa_score` [↑](#categories)
+> ↑ higher=better
+
+**[`gamma_iqa`](src/ayase/modules/gamma_iqa.py)** — Gamma mixture of assessment experts for generic image quality
+
+- **Input**: image · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Deterministic crop sampling and minimum 224-pixel short edge. — source: Gamma https://github.com/zht8506/Assess-Any-Image at cc2d68dbbdbf29439ed858ca048c2e55e9d45136
+- **Packages**: Pillow, gamma_arch, open-clip-torch, torch, torchvision, types
+- **Source**: <a href="https://github.com/zht8506/Assess-Any-Image" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_gamma_iqa.py`](tests/modules/per_module/test_gamma_iqa.py)
+- **Config**: `device=auto`, `timeout=180`
+
 ### `hpsv2_const_quality` [↑](#categories)
 > VADER reward alignment · ↑ higher=better
 
@@ -615,6 +630,22 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://arxiv.org/abs/2608.02059" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_miescore.py`](tests/modules/per_module/test_miescore.py)
 - **Config**: `model=gpt-4.1`, `timeout=120.0`, `max_tokens=300`
+
+### `miqa_machine_score` [↑](#categories)
+> ↑ higher=better
+
+**[`miqa`](src/ayase/modules/miqa.py)** — MIQA image utility for classification, detection, or segmentation
+
+- **Input**: image · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: MIQA https://github.com/XiaoqiWang/MIQA
+- **Packages**: Pillow, torch, torchvision
+- **VRAM**: ~200 MB
+- **Source**: <a href="https://github.com/XiaoqiWang/MIQA" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_miqa.py`](tests/modules/per_module/test_miqa.py)
+- **Config**: `task=detection`, `device=auto`
 
 ### `mj_video_fineness_score` [↑](#categories)
 > MJ-Video fine-detail aspect · ↑ higher=better
@@ -1427,6 +1458,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_wadiqam.py`](tests/modules/per_module/test_wadiqam.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py)
 - **Config**: `subsample=8`
+
+### `zoom_iqa_score` [↑](#categories)
+> ↑ higher=better · 0–100, higher is better
+
+**[`zoom_iqa`](src/ayase/modules/zoom_iqa.py)** — Zoom-IQA region-aware no-reference image quality
+
+- **Input**: image · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Runs the published checkpoint with direct normalized bounding-box crops. — source: Zoom-IQA https://arxiv.org/abs/2601.02918
+- **Packages**: Pillow, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2601.02918" target="_blank">arXiv</a> · <a href="https://huggingface.co/Ethanliang99/Zoom-IQA-7B" target="_blank">HF</a>
+- **Tests**: covered by [`test_zoom_iqa.py`](tests/modules/per_module/test_zoom_iqa.py)
+- **Config**: `subsample=4`, `device=auto`, `max_new_tokens=512`, `model_id=Ethanliang99/Zoom-IQA-7B`
 
 ### `zoomvqa_iqa_score` [↑](#categories)
 > Zoom-VQA IQA (CPNet) branch score · ↑ higher=better
