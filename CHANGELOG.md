@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The module catalog documents available metrics, output fields, and backend requirements.
 - **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
 - **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
 - **worldscore**: import official static and dynamic scorecards and expose their component scores.

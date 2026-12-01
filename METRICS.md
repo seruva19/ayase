@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 23:22 · **479 modules** · **825 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 23:27 · **479 modules** · **825 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
