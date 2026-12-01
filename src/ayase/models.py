@@ -1602,6 +1602,12 @@ class QualityMetrics(BaseModel):
     msvbench_scene_consistency: Optional[float] = None
     msvbench_shot_alignment: Optional[float] = None
     msvbench_overall: Optional[float] = None
+    director_script_score: Optional[float] = None
+    director_visual_score: Optional[float] = None
+    director_audio_score: Optional[float] = None
+    director_crossmodal_score: Optional[float] = None
+    director_stability_score: Optional[float] = None
+    director_overall: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

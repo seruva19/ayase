@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 16:59 · **416 modules** · **676 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:05 · **417 modules** · **682 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **411/416 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **411/417 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**416** modules · **799** output fields · **676** metrics · **303** tiered · **84** with GPU code detected · **21** categories
+**417** modules · **805** output fields · **682** metrics · **303** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -10185,7 +10185,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `stereo_format=auto`, `subsample=10`, `max_frames=30`, `max_disparity_percent=3.0`, `warning_threshold=50.0`
 
 
-## Production Quality (5 metrics)
+## Production Quality (11 metrics)
 
 ### `banding_severity` [↑](#categories)
 > Colour banding 0-100 (lower=better) · ↓ lower=better
@@ -10214,6 +10214,96 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `own`
 - **Tests**: covered by [`test_production_quality.py`](tests/modules/per_module/test_production_quality.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
 - **Config**: `max_frames=150`
+
+### `director_audio_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
+- **Packages**: directorbench
+- **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
+
+### `director_crossmodal_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
+- **Packages**: directorbench
+- **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
+
+### `director_overall` [↑](#categories)
+> 0–1
+
+**[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
+- **Packages**: directorbench
+- **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
+
+### `director_script_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
+- **Packages**: directorbench
+- **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
+
+### `director_stability_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
+- **Packages**: directorbench
+- **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
+
+### `director_visual_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
+- **Packages**: directorbench
+- **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
+- **Tests**: no dedicated test reference found
+- **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
 
 ### `exposure_consistency` [↑](#categories)
 > Exposure stability 0-100 · ↑ higher=better · 0-100

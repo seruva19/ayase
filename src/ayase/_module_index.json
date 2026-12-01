@@ -2274,6 +2274,36 @@
       "dino_face_identity_max": "own"
     }
   },
+  "directorbench": {
+    "aliases": [],
+    "class_name": "DirectorBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.directorbench",
+    "metric_groups": {
+      "director_audio_score": "production",
+      "director_crossmodal_score": "production",
+      "director_overall": "production",
+      "director_script_score": "production",
+      "director_stability_score": "production",
+      "director_visual_score": "production"
+    },
+    "output_fields": [
+      "director_audio_score",
+      "director_crossmodal_score",
+      "director_overall",
+      "director_script_score",
+      "director_stability_score",
+      "director_visual_score"
+    ],
+    "provenance": {
+      "director_audio_score": "published",
+      "director_crossmodal_score": "published",
+      "director_overall": "published",
+      "director_script_score": "published",
+      "director_stability_score": "published",
+      "director_visual_score": "published"
+    }
+  },
   "discovqa": {
     "aliases": [],
     "class_name": "DisCoVQAModule",

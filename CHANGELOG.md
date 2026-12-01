@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **iworld_bench**: measure endpoint sharpness, camera-path tolerance, and visual loop recall.
 - **ivebench**: evaluate long video edits for quality, instruction compliance, and source preservation.
 - **msvbench**: detect shots and score narrative, scene continuity, and shot prompt adherence.
+- **directorbench**: score five long-form video dimensions and report failed diagnostic checkpoints.
 
 ### Fixed
 
