@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **ivebench**: evaluate long video edits for quality, instruction compliance, and source preservation.
 - **msvbench**: detect shots and score narrative, scene continuity, and shot prompt adherence.
 - **directorbench**: score five long-form video dimensions and report failed diagnostic checkpoints.
+- **tmd_bench**: measure music quality, pose continuity and alignment of dance accents to beats.
 
 ### Fixed
 

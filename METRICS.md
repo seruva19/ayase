@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:05 · **417 modules** · **682 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:13 · **418 modules** · **686 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **411/417 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **413/418 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**417** modules · **805** output fields · **682** metrics · **303** tiered · **84** with GPU code detected · **21** categories
+**418** modules · **809** output fields · **686** metrics · **303** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4134,7 +4134,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Packages**: torch, transformers
 - **VRAM**: ~1.5 GB
 - **Source**: <a href="https://github.com/Vchitect/VBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/openai/clip-vit-large-patch14" target="_blank">HF</a>
-- **Tests**: covered by [`test_background_consistency.py`](tests/modules/per_module/test_background_consistency.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py)
+- **Tests**: covered by [`test_background_consistency.py`](tests/modules/per_module/test_background_consistency.py), [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py)
 - **Config**: `model_name=openai/clip-vit-large-patch14`, `max_frames=0`, `warning_threshold=0.5`
 
 ### `cdc_score` [↑](#categories)
@@ -4543,7 +4543,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Backend**: yolo → unavailable → contour
 - **Provenance**: `own`
 - **Packages**: ultralytics
-- **Tests**: covered by [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py), [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
 - **Config**: `backend=auto`, `subsample=2`, `max_frames=300`, `match_distance=80.0`, `warning_threshold=50.0`, `border_margin=0.02`
 
 ### `object_permanence_interior_vanish` [↑](#categories)
@@ -4557,7 +4557,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Backend**: yolo → unavailable → contour
 - **Provenance**: `own`
 - **Packages**: ultralytics
-- **Tests**: covered by [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py), [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
 - **Config**: `backend=auto`, `subsample=2`, `max_frames=300`, `match_distance=80.0`, `warning_threshold=50.0`, `border_margin=0.02`
 
 ### `object_permanence_occlusion_share` [↑](#categories)
@@ -4571,7 +4571,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Backend**: yolo → unavailable → contour
 - **Provenance**: `own`
 - **Packages**: ultralytics
-- **Tests**: covered by [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py), [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
 - **Config**: `backend=auto`, `subsample=2`, `max_frames=300`, `match_distance=80.0`, `warning_threshold=50.0`, `border_margin=0.02`
 
 ### `object_permanence_score` [↑](#categories)
@@ -4586,7 +4586,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Backend**: yolo → unavailable → contour
 - **Provenance**: `own`
 - **Packages**: ultralytics
-- **Tests**: covered by [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py), [`test_object_permanence.py`](tests/modules/per_module/test_object_permanence.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
 - **Config**: `backend=auto`, `subsample=2`, `max_frames=300`, `match_distance=80.0`, `warning_threshold=50.0`, `border_margin=0.02`
 
 ### `phyground_persistence_score` [↑](#categories)
@@ -4965,7 +4965,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (92 metrics)
+## Motion & Dynamics (95 metrics)
 
 ### `bas_score` [↑](#categories)
 > BAS beat alignment score (higher=better) · ↑ higher=better
@@ -5991,6 +5991,51 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Tests**: covered by [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `device=auto`, `grid_size=30`, `box_threshold=0.35`, `text_threshold=0.35`, `iou_threshold=0.75`, `long_side=0`, `query_chunk_size=64`
 
+### `tmd_dance_consistency` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
+- **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
+
+### `tmd_overall` [↑](#categories)
+> 0–1
+
+**[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
+- **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
+
+### `tmd_rhythmic_alignment` [↑](#categories)
+> 0–1
+
+**[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
+- **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
+
 ### `trajan_score` [↑](#categories)
 > Point track motion consistency · ↑ higher=better
 
@@ -6908,7 +6953,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (92 metrics)
+## Audio Quality (93 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -8161,6 +8206,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://arxiv.org/abs/2610.16338" target="_blank">arXiv</a> · <a href="https://huggingface.co/Guan123/SyncReward" target="_blank">HF</a>
 - **Tests**: covered by [`test_syncreward.py`](tests/modules/per_module/test_syncreward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `device=auto`, `num_segments=18`, `segment_duration=0.5`, `segment_stride=0.25`, `encode_batch_size=18`
+
+### `tmd_music_quality` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
+- **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
 
 ### `utmos_score` [↑](#categories)
 > UTMOS predicted MOS (1-5, higher=better) · ↑ higher=better · 1-5
@@ -10227,7 +10287,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py)
 - **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
 
 ### `director_crossmodal_score` [↑](#categories)
@@ -10242,7 +10302,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py)
 - **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
 
 ### `director_overall` [↑](#categories)
@@ -10257,7 +10317,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py)
 - **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
 
 ### `director_script_score` [↑](#categories)
@@ -10272,7 +10332,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py)
 - **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
 
 ### `director_stability_score` [↑](#categories)
@@ -10287,7 +10347,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py)
 - **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
 
 ### `director_visual_score` [↑](#categories)
@@ -10302,7 +10362,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
-- **Tests**: no dedicated test reference found
+- **Tests**: covered by [`test_directorbench.py`](tests/modules/per_module/test_directorbench.py)
 - **Config**: `backend_timeout=1800`, `report_config={}`, `checkpoint_threshold=0.5`
 
 ### `exposure_consistency` [↑](#categories)
@@ -12394,7 +12454,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 Modules that perform validation, embedding, deduplication, or dataset-level analysis without writing individual QualityMetrics fields.
 
 - **[`asr_transcribe`](src/ayase/modules/asr_transcribe.py)** — Shared Whisper ASR transcription cache · Input: img/vid · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility: faster-whisper/Whisper model loading, real transcription, sidecars and stat-keyed shared cache; edit-distance helpers are executable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · GPU code detected · Tests: covered by [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_metric_introspection_accuracy.py`](tests/test_metric_introspection_accuracy.py)
-- **[`audio`](src/ayase/modules/audio.py)** — Validates audio stream quality and presence · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete audio validation utility calls resolved ffprobe/ffmpeg, reads actual streams/sample rates/bitrates and optional volumedetect silence checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio.py`](tests/modules/per_module/test_audio.py), [`test_audio_distill_mos.py`](tests/modules/per_module/test_audio_distill_mos.py), [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), +13 more
+- **[`audio`](src/ayase/modules/audio.py)** — Validates audio stream quality and presence · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete audio validation utility calls resolved ffprobe/ffmpeg, reads actual streams/sample rates/bitrates and optional volumedetect silence checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio.py`](tests/modules/per_module/test_audio.py), [`test_audio_distill_mos.py`](tests/modules/per_module/test_audio_distill_mos.py), [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), +14 more
 - **[`audio_text_alignment`](src/ayase/modules/audio_text_alignment.py)** — Multimodal alignment check (Audio-Text) using CLAP · Input: audio +cap · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility: real pretrained CLAP normalized audio/text cosine generates validation issue; no declared quality field is written. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio_text_alignment.py`](tests/modules/per_module/test_audio_text_alignment.py)
 - **[`background_diversity`](src/ayase/modules/background_diversity.py)** — Checks background complexity (entropy) to detect concept bleeding · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Own rembg segmentation plus masked HSV Shannon entropy and two-frame background PSNR diagnostics are complete. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Tests: covered by [`test_background_diversity.py`](tests/modules/per_module/test_background_diversity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **[`bd_rate`](src/ayase/modules/bd_rate.py)** — BD-Rate codec comparison (dataset-level, negative%=better) · Input: batch · Estimated speed: ⚡ fast · Readiness: `implemented` — Published cubic log-rate polynomial integration over common quality interval, exponential percent rate difference, validated curves and dataset aggregation. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_bd_rate.py`](tests/modules/per_module/test_bd_rate.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)

@@ -6944,6 +6944,30 @@
       "tifa_score": "adapted"
     }
   },
+  "tmd_bench": {
+    "aliases": [],
+    "class_name": "TMDBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.tmd_bench",
+    "metric_groups": {
+      "tmd_dance_consistency": "motion",
+      "tmd_music_quality": "audio",
+      "tmd_overall": "motion",
+      "tmd_rhythmic_alignment": "motion"
+    },
+    "output_fields": [
+      "tmd_dance_consistency",
+      "tmd_music_quality",
+      "tmd_overall",
+      "tmd_rhythmic_alignment"
+    ],
+    "provenance": {
+      "tmd_dance_consistency": "adapted",
+      "tmd_music_quality": "adapted",
+      "tmd_overall": "adapted",
+      "tmd_rhythmic_alignment": "adapted"
+    }
+  },
   "tonal_dynamic_range": {
     "aliases": [],
     "class_name": "TonalDynamicRangeModule",
