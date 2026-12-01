@@ -1693,6 +1693,10 @@ class QualityMetrics(BaseModel):
     accent_similarity_mos: Optional[float] = None
     speechllm_quality_score: Optional[float] = None
     speechllm_deepfake_prob: Optional[float] = None
+    duplex_takeover_rate: Optional[float] = None
+    duplex_response_latency_ms: Optional[float] = None
+    duplex_barge_in_recovery: Optional[float] = None
+    duplex_backchannel_jsd: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

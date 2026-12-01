@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:20 · **455 modules** · **772 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:25 · **456 modules** · **776 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **450/455 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **451/456 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**455** modules · **896** output fields · **772** metrics · **306** tiered · **97** with GPU code detected · **21** categories
+**456** modules · **900** output fields · **776** metrics · **306** tiered · **97** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-121-metrics) (121) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-125-metrics) (125) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7725,7 +7725,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (121 metrics)
+## Audio Quality (125 metrics)
 
 ### `accent_similarity_mos` [↑](#categories)
 > ↑ higher=better · 1–5
@@ -8462,6 +8462,62 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Packages**: librosa, soundfile, torch, torchmetrics
 - **Source**: <a href="https://github.com/microsoft/DNS-Challenge" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_dnsmos.py`](tests/modules/per_module/test_dnsmos.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
+
+### `duplex_backchannel_jsd` [↑](#categories)
+
+**[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Packages**: silero_vad
+- **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
+- **Config**: `vad_threshold=0.5`, `max_in_turn_pause_ms=400`, `backchannel_max_ms=1000`, `interrupt_stop_ms=500`, `response_timeout_ms=3000`
+
+### `duplex_barge_in_recovery` [↑](#categories)
+
+**[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Packages**: silero_vad
+- **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
+- **Config**: `vad_threshold=0.5`, `max_in_turn_pause_ms=400`, `backchannel_max_ms=1000`, `interrupt_stop_ms=500`, `response_timeout_ms=3000`
+
+### `duplex_response_latency_ms` [↑](#categories)
+
+**[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Packages**: silero_vad
+- **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
+- **Config**: `vad_threshold=0.5`, `max_in_turn_pause_ms=400`, `backchannel_max_ms=1000`, `interrupt_stop_ms=500`, `response_timeout_ms=3000`
+
+### `duplex_takeover_rate` [↑](#categories)
+
+**[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Packages**: silero_vad
+- **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
+- **Config**: `vad_threshold=0.5`, `max_in_turn_pause_ms=400`, `backchannel_max_ms=1000`, `interrupt_stop_ms=500`, `response_timeout_ms=3000`
 
 ### `estoi_score` [↑](#categories)
 > ESTOI intelligibility (0-1, higher=better) · ↑ higher=better · 0-1

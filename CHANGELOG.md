@@ -58,6 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **urgent_mos** and **accent_mos**: assess enhanced speech and reference accent similarity.
 - **utmost_emos**: integrate emotional speech assessment for access to the author checkpoint.
 - **speechllm_judge**: judge speech quality and authenticity and suggest improvements.
+- **full_duplex_bench**: measure turn timing, interruptions, and backchannel placement in two-track dialogue.
 
 ### Fixed
 

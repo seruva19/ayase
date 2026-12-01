@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:21 · **377 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 20:26 · **377 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -2106,7 +2106,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 ### `silero-vad` [↑](#categories)
 > Official package; MIT license
 
-- **Used by**: `silent_lip_stability`, `speech_pause_rhythm`
+- **Used by**: `full_duplex_bench`, `silent_lip_stability`, `speech_pause_rhythm`
 - **Install**: `pip install silero-vad`
 
 ### `stlpips-pytorch` [↑](#categories)

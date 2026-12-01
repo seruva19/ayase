@@ -3261,6 +3261,30 @@
       "flow_coherence": "own"
     }
   },
+  "full_duplex_bench": {
+    "aliases": [],
+    "class_name": "FullDuplexBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.full_duplex_bench",
+    "metric_groups": {
+      "duplex_backchannel_jsd": "audio",
+      "duplex_barge_in_recovery": "audio",
+      "duplex_response_latency_ms": "audio",
+      "duplex_takeover_rate": "audio"
+    },
+    "output_fields": [
+      "duplex_backchannel_jsd",
+      "duplex_barge_in_recovery",
+      "duplex_response_latency_ms",
+      "duplex_takeover_rate"
+    ],
+    "provenance": {
+      "duplex_backchannel_jsd": "adapted",
+      "duplex_barge_in_recovery": "adapted",
+      "duplex_response_latency_ms": "adapted",
+      "duplex_takeover_rate": "adapted"
+    }
+  },
   "funque": {
     "aliases": [],
     "class_name": "FUNQUEModule",
