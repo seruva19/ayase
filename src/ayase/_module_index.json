@@ -4836,6 +4836,30 @@
       "msswd": "adapted"
     }
   },
+  "msvbench": {
+    "aliases": [],
+    "class_name": "MSVBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.msvbench",
+    "metric_groups": {
+      "msvbench_global_score": "temporal",
+      "msvbench_overall": "temporal",
+      "msvbench_scene_consistency": "temporal",
+      "msvbench_shot_alignment": "temporal"
+    },
+    "output_fields": [
+      "msvbench_global_score",
+      "msvbench_overall",
+      "msvbench_scene_consistency",
+      "msvbench_shot_alignment"
+    ],
+    "provenance": {
+      "msvbench_global_score": "adapted",
+      "msvbench_overall": "adapted",
+      "msvbench_scene_consistency": "adapted",
+      "msvbench_shot_alignment": "adapted"
+    }
+  },
   "multi_subject_identity": {
     "aliases": [],
     "class_name": "MultiSubjectIdentityModule",

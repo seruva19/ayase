@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **phyworldbench**: judge physical realism and adherence to counterfactual instructions.
 - **iworld_bench**: measure endpoint sharpness, camera-path tolerance, and visual loop recall.
 - **ivebench**: evaluate long video edits for quality, instruction compliance, and source preservation.
+- **msvbench**: detect shots and score narrative, scene continuity, and shot prompt adherence.
 
 ### Fixed
 

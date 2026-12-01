@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 16:45 · **415 modules** · **672 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 16:59 · **416 modules** · **676 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **410/415 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **411/416 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**415** modules · **795** output fields · **672** metrics · **303** tiered · **84** with GPU code detected · **22** categories
+**416** modules · **799** output fields · **676** metrics · **303** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-95-metrics) (95) · [Temporal Consistency](#temporal-consistency-51-metrics) (51) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-99-metrics) (99) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2543,7 +2543,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (95 metrics)
+## Text-Video Alignment (99 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -3097,6 +3097,66 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/JavisVerse/JavisDiT" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `model_name=imagebind_huge`, `sample_rate=16000`, `device=auto`, `warning_threshold=0.2`
+
+### `ivebench_instruction_compliance` [↑](#categories)
+> 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
+
+### `ivebench_overall` [↑](#categories)
+> 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
+
+### `ivebench_video_fidelity` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
+
+### `ivebench_video_quality` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
 
 ### `long_code_approx_causality_score` [↑](#categories)
 > ↑ higher=better · 0-100
@@ -4058,7 +4118,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
 
 
-## Temporal Consistency (51 metrics)
+## Temporal Consistency (55 metrics)
 
 ### `background_consistency` [↑](#categories)
 > ↑ higher=better
@@ -4407,6 +4467,70 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Source**: <a href="https://github.com/aiming-lab/MJ-Video" target="_blank">GitHub</a> · <a href="https://huggingface.co/MJ-Bench/MJ-VIDEO-2B" target="_blank">HF</a>
 - **Tests**: covered by [`test_mj_video.py`](tests/modules/per_module/test_mj_video.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `model_name=MJ-Bench/MJ-VIDEO-2B`, `tokenizer_base_url=https://huggingface.co/internlm/internlm2-chat-1_8b/resolve`, `tokenizer_revision=main`, `num_segments=8`, `max_new_tokens=1024`, `do_sample=True`, `gating_temperature=1.0`, `gating_hidden_dim=1024`, `gating_n_hidden=3`
+
+### `msvbench_global_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
+
+- **Input**: vid +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **Packages**: scenedetect, torch, transformers
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
+- **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
+
+### `msvbench_overall` [↑](#categories)
+> 0–1
+
+**[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
+
+- **Input**: vid +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **Packages**: scenedetect, torch, transformers
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
+- **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
+
+### `msvbench_scene_consistency` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
+
+- **Input**: vid +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **Packages**: scenedetect, torch, transformers
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
+- **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
+
+### `msvbench_shot_alignment` [↑](#categories)
+> 0–1
+
+**[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
+
+- **Input**: vid +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **Packages**: scenedetect, torch, transformers
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
+- **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
 
 ### `object_permanence_border_exit` [↑](#categories)
 
@@ -10636,69 +10760,6 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **VRAM**: ~800 MB
 - **Tests**: covered by [`test_vtss.py`](tests/modules/per_module/test_vtss.py), [`test_curation_metrics.py`](tests/modules/test_curation_metrics.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
-
-
-## Other (4 metrics)
-
-### `ivebench_instruction_compliance` [↑](#categories)
-> 0–1
-
-**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
-
-- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
-- **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
-- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
-
-### `ivebench_overall` [↑](#categories)
-> 0–1
-
-**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
-
-- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
-- **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
-- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
-
-### `ivebench_video_fidelity` [↑](#categories)
-> ↑ higher=better · 0–1
-
-**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
-
-- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
-- **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
-- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
-
-### `ivebench_video_quality` [↑](#categories)
-> ↑ higher=better · 0–1
-
-**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
-
-- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
-- **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
-- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
 
 
 ## Dataset-Level Metrics (124 fields)
