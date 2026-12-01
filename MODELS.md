@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 23:01 · **395 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 23:11 · **397 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**395** models · **154** HuggingFace · **42** pyiqa · **9** sources
+**397** models · **155** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (119)](#huggingface-models) · [Weight Files (35)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (22)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (119)](#huggingface-models) · [Weight Files (36)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (22)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -739,6 +739,11 @@
 
 - [`cvvdp_ml_saliency/cvvdp.ckpt`](https://huggingface.co/gfxdisp/cvvdp_ml/blob/b202a7893f6663a6a46f76f7b06c62d1235bc3ab/cvvdp_ml_saliency/cvvdp.ckpt) — used by `cvvdp_ml_saliency`; ColorVideoVDP-ML-Saliency learned quality pooling; 168 KB; MIT; checkpoint pinned at revision b202a7893f6663a6a46f76f7b06c62d1235bc3ab with SHA-256 cbce3d92e92a0362d73a58afd937cf0f2d0195db87c898a9d2abff10846cf506
 - [`cvvdp_ml_transformer/cvvdp.ckpt`](https://huggingface.co/gfxdisp/cvvdp_ml/blob/b202a7893f6663a6a46f76f7b06c62d1235bc3ab/cvvdp_ml_transformer/cvvdp.ckpt) — used by `cvvdp_ml_transformer`; ColorVideoVDP-ML-Transformer learned quality pooling; 38.1 MB; MIT; checkpoint pinned at revision b202a7893f6663a6a46f76f7b06c62d1235bc3ab with SHA-256 26c9d643fe4164b76059dc93777a00f4a1f847fd3179456c2d3ceb2b80904df0
+
+### <a href="https://huggingface.co/kartiknarayan/facexformer" target="_blank">`kartiknarayan/facexformer`</a> [↑](#categories)
+> Pre-trained weight files for ayase modules
+
+- [`ckpts/model.pt`](https://huggingface.co/kartiknarayan/facexformer/resolve/fd12148d0b1949bb98602544d4b257f42eef774d/ckpts/model.pt) — used by `head_motion_dynamics`; FaceXFormer head pose regression for THEval
 
 ### <a href="https://huggingface.co/lero233/KVQ" target="_blank">`lero233/KVQ`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
@@ -1839,6 +1844,10 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 
 - **Used by**: `audio_mcd`
 - **Install**: `pip install ayase`
+
+### `retina-face` [↑](#categories)
+
+- **Used by**: `head_motion_dynamics`
 
 ### `rife_model` [↑](#categories)
 

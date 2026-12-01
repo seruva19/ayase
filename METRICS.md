@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 23:01 · **478 modules** · **822 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 23:10 · **478 modules** · **823 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -11,7 +11,7 @@
 
 ## Summary
 
-**478** modules · **949** output fields · **822** metrics · **307** tiered · **101** with GPU code detected · **21** categories
+**478** modules · **950** output fields · **823** metrics · **307** tiered · **101** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-97-metrics) (97) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-98-metrics) (98) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-97-metrics) (97) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -5851,7 +5851,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (98 metrics)
+## Motion & Dynamics (99 metrics)
 
 ### `aigv_dynamic_est` [↑](#categories)
 > AI video dynamic degree
@@ -6381,20 +6381,37 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_hand_gesture_dynamics.py`](tests/modules/per_module/test_hand_gesture_dynamics.py)
 - **Config**: `device=auto`, `moments=64`, `min_conf=0.3`, `min_palm_points=3`, `min_samples=4`, `min_speed_samples=3`, `min_velocity_joints=8`
 
-### `head_motion_dynamics_score` [↑](#categories)
-> ↑ higher=better · higher=more dynamic
+### `head_motion_dynamics_mediapipe_score` [↑](#categories)
+> Approximate THEval head motion · ↑ higher=better
 
 **[`head_motion_dynamics`](src/ayase/modules/head_motion_dynamics.py)** — THEval pose/derivative/translation head-motion complexity
 
-- **Input**: vid · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate` — Material THEval measurement substitution: head angles derive from MediaPipe face transform and translation is landmark centroid shift in frame pixels rather than published FaceXFormer head/translation output; the aggregation equation is copied but input quantity changes.
-- **Field readiness**: `approximate`
-- **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
-- **Backend**: unavailable
-- **Provenance**: `adapted` — the sqrt(σ̄_angle·V̄_Δangle + V̄_trans) formula matches, but angles come from the MediaPipe Face Landmarker matrix instead of FaceXFormer and translation is the landmark-center shift in frame pixels; numbers will not match — source: THEval (arXiv 2511.04520), Eq.26 — https://arxiv.org/abs/2511.04520
-- **Source**: <a href="https://arxiv.org/abs/2511.04520" target="_blank">arXiv</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/409c832ac7a30524a48ab642455bf963c2a95d1f/expression_following/face_landmarker.task" target="_blank">HF</a>
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: unavailable → facexformer
+- **Provenance**: `adapted` — MediaPipe estimates angles and landmark-center translation. — source: THEval Eq.26 - https://github.com/Newbyl/THEval
+- **Packages**: Pillow, retinaface, torch, torchvision
+- **Source**: <a href="https://github.com/Newbyl/THEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/kartiknarayan/facexformer/resolve/fd12148d0b1949bb98602544d4b257f42eef774d/ckpts/model.pt" target="_blank">HF</a>
 - **Tests**: covered by [`test_head_motion_dynamics.py`](tests/modules/per_module/test_head_motion_dynamics.py)
-- **Config**: `num_faces=1`
+- **Config**: `num_faces=1`, `batch_size=8`, `device=auto`
+
+### `head_motion_dynamics_score` [↑](#categories)
+> ↑ higher=better
+
+**[`head_motion_dynamics`](src/ayase/modules/head_motion_dynamics.py)** — THEval pose/derivative/translation head-motion complexity
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: unavailable → facexformer
+- **Provenance**: `published` — source: THEval Eq.26 - https://github.com/Newbyl/THEval
+- **Packages**: Pillow, retinaface, torch, torchvision
+- **Source**: <a href="https://github.com/Newbyl/THEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/kartiknarayan/facexformer/resolve/fd12148d0b1949bb98602544d4b257f42eef774d/ckpts/model.pt" target="_blank">HF</a>
+- **Tests**: covered by [`test_head_motion_dynamics.py`](tests/modules/per_module/test_head_motion_dynamics.py)
+- **Config**: `num_faces=1`, `batch_size=8`, `device=auto`
 
 ### `head_pose_angle_agreement` [↑](#categories)
 > 0-1, carries camera placement

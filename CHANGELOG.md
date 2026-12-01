@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
 - **worldscore**: import official static and dynamic scorecards and expose their component scores.
 - **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
 - **visual_chronometer**: estimate physical FPS with the published VC-Common demo checkpoint.
@@ -163,6 +164,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **miescore**: add an explicitly approximate multi-source image-edit judge with separate quality, instruction-following, and attribute-preservation scores; uses a configurable vision API rather than the author's trained model.
 
+- **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
 - **worldscore**: import official static and dynamic scorecards and expose their component scores.
 - **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
 - **visual_chronometer**: register physical-FPS estimation as `unimplemented`, explaining the available demo checkpoint and missing inference backend without substituting motion heuristics.

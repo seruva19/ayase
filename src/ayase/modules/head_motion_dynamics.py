@@ -1,18 +1,25 @@
 """Talking-head motion complexity using the THEval dynamics equation.
 
-Pitch, yaw, roll, and face-center trajectories come from MediaPipe's pinned
-Face Landmarker. THEval's published pose/derivative/translation aggregation is
-then applied unchanged. Higher values indicate more complex head motion.
+The published backend uses FaceXFormer poses and the RetinaFace box centers
+used by THEval. MediaPipe provides a separately identified approximation.
 """
 
+import hashlib
+import importlib
 import logging
 import math
+import sys
+from threading import Lock
+from types import ModuleType
+from collections import Counter
 from pathlib import Path
 from typing import Optional, Sequence, Tuple
 
 import cv2
 import numpy as np
 
+from ayase._internvl_regression import _atomic_write
+from ayase.config import download_model_file
 from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
 
@@ -26,6 +33,57 @@ from ._blendshape_utils import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+_FX_REPO = "kartiknarayan/facexformer"
+_FX_REV = "fd12148d0b1949bb98602544d4b257f42eef774d"
+_FX_SOURCE = "10fe8291f8a64e2ca1daf938e3e0007bd860303b"
+_FX_URL = f"https://huggingface.co/{_FX_REPO}/resolve/{_FX_REV}/ckpts/model.pt"
+_FX_SHA = "327a755849ba64d336fb96589ff87b27e84a12be1ecf8bcfaa503d66f803286d"
+_FX_FILES = {
+    "facexformer.py": "007076ec43c718858d75c755f940776c9f17bac07173b65316b38388db9f8d90",
+    "transformer.py": "df8ac36e5bd9d367837efc3012b9c2e675b75ab6983a2ea25e2a85dba6d0b237",
+}
+
+
+def _verify(path, expected):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != expected:
+        raise ValueError(f"FaceXFormer artifact checksum mismatch: {path}")
+
+
+def _facexformer_class(models_dir):
+    base = f"https://raw.githubusercontent.com/Kartik-3004/facexformer/{_FX_SOURCE}/network/models"
+    stem = f"facexformer/{_FX_SOURCE}"
+    target = Path(models_dir).expanduser().resolve() / stem / "source"
+    target.mkdir(parents=True, exist_ok=True)
+    for name, digest in _FX_FILES.items():
+        path = download_model_file(f"{stem}/upstream/{name}", f"{base}/{name}", models_dir)
+        _verify(path, digest)
+        data = path.read_bytes().replace(b"swin_b(weights='IMAGENET1K_V1')", b"swin_b(weights=None)")
+        _atomic_write(target / name, data)
+    key = hashlib.sha256(str(target).encode()).hexdigest()[:16]
+    package_name = f"_ayase_facexformer_{key}"
+    package = ModuleType(package_name)
+    package.__path__ = [str(target)]
+    sys.modules.setdefault(package_name, package)
+    return importlib.import_module(f"{package_name}.facexformer").FaceXFormer
+
+
+def _load_facexformer(models_dir, device):
+    import torch
+
+    model_type = _facexformer_class(models_dir)
+    path = download_model_file(f"facexformer/{_FX_REV}/model.pt", _FX_URL, models_dir)
+    _verify(path, _FX_SHA)
+    model = model_type()
+    with torch.serialization.safe_globals([Counter]):
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    model.load_state_dict(checkpoint["state_dict_backbone"], strict=True)
+    return model.to(device).eval()
 
 
 def head_motion_dynamics(
@@ -74,27 +132,29 @@ def pose_and_center(
 
 class HeadMotionDynamicsModule(PipelineModule):
     name = "head_motion_dynamics"
-    implementation_status = "approximate"
-    implementation_notes = "Material THEval measurement substitution: head angles derive from MediaPipe face transform and translation is landmark centroid shift in frame pixels rather than published FaceXFormer head/translation output; the aggregation equation is copied but input quantity changes."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    provenance = "adapted"
-    sources = {
-        "head_motion_dynamics_score": "THEval (arXiv 2511.04520), Eq.26 — https://arxiv.org/abs/2511.04520",
+    implementation_status = "implemented"
+    provenance = {
+        "head_motion_dynamics_score": "published",
+        "head_motion_dynamics_mediapipe_score": "adapted",
     }
+    sources = {"*": "THEval Eq.26 - https://github.com/Newbyl/THEval"}
     deviations = {
-        "head_motion_dynamics_score": "the sqrt(σ̄_angle·V̄_Δangle + V̄_trans) formula matches, but angles come from the MediaPipe Face Landmarker matrix instead of FaceXFormer and translation is the landmark-center shift in frame pixels; numbers will not match",
+        "head_motion_dynamics_mediapipe_score": "MediaPipe estimates angles and landmark-center translation.",
     }
     description = "THEval pose/derivative/translation head-motion complexity"
-    default_config = {"num_faces": 1, "face_index": None}
-    models = [{
-        "id": MODEL_REPO_ID,
-        "type": "huggingface",
-        "url": MODEL_URL,
-        "revision": MODEL_REVISION,
-        "task": f"Face pose and landmarks ({MODEL_FILENAME})",
-    }]
-    metric_info = {"head_motion_dynamics_score": "THEval head pose and translation complexity (higher=more dynamic)"}
-    metric_groups = {"head_motion_dynamics_score": "motion"}
+    default_config = {"num_faces": 1, "face_index": None, "batch_size": 8, "device": "auto"}
+    models = [
+        {"id": _FX_REPO, "type": "huggingface", "url": _FX_URL, "revision": _FX_REV,
+         "task": "FaceXFormer head pose regression for THEval"},
+        {"id": "retina-face", "type": "pip_package", "task": "THEval RetinaFace detector"},
+        {"id": MODEL_REPO_ID, "type": "huggingface", "url": MODEL_URL, "revision": MODEL_REVISION,
+         "task": f"Fallback pose and landmarks ({MODEL_FILENAME})"},
+    ]
+    metric_info = {
+        "head_motion_dynamics_score": "Published THEval complexity from FaceXFormer poses and RetinaFace centers",
+        "head_motion_dynamics_mediapipe_score": "Approximate THEval complexity from MediaPipe",
+    }
+    metric_groups = {name: "motion" for name in metric_info}
 
     def __init__(self, config=None):
         super().__init__(config)
@@ -107,8 +167,35 @@ class HeadMotionDynamicsModule(PipelineModule):
         )
         self._ml_available = False
         self._backend = "unavailable"
+        self._facexformer = self._retinaface = None
+        self._device = "cpu"
+        self._inference_lock = Lock()
+
+    def on_mount(self) -> None:
+        try:
+            super().on_mount()
+        except Exception as exc:
+            logger.info("HeadMotionDynamics managed backend unavailable: %s", exc)
+            self._enable_fallback()
+            self._mounted = self._ml_available
 
     def setup(self) -> None:
+        if self.test_mode:
+            return
+        try:
+            from retinaface import RetinaFace
+            from ayase.runtime import resolve_torch_device
+
+            self._device = resolve_torch_device(self.config["device"])
+            self._facexformer = _load_facexformer(self.config.get("models_dir", "models"), self._device)
+            self._retinaface = RetinaFace
+            self._backend = "facexformer"
+            self._ml_available = True
+        except Exception as exc:
+            logger.info("HeadMotionDynamics FaceXFormer unavailable: %s", exc)
+            self._enable_fallback()
+
+    def _enable_fallback(self):
         self._ml_available = self._extractor.setup("HeadMotionDynamics")
         self._backend = self._extractor.backend
 
@@ -116,14 +203,81 @@ class HeadMotionDynamicsModule(PipelineModule):
         if not self._ml_available or not sample.is_video:
             return sample
         try:
-            score = self._score_video(sample.path)
+            with self._inference_lock:
+                if self._backend == "facexformer":
+                    try:
+                        score = self._score_facexformer(sample.path)
+                        field = "head_motion_dynamics_score"
+                    except Exception as exc:
+                        logger.warning("FaceXFormer path failed; trying MediaPipe: %s", exc)
+                        self._enable_fallback()
+                        if not self._ml_available:
+                            return sample
+                        score = self._score_video(sample.path)
+                        field = "head_motion_dynamics_mediapipe_score"
+                else:
+                    score = self._score_video(sample.path)
+                    field = "head_motion_dynamics_mediapipe_score"
             if score is not None:
                 if sample.quality_metrics is None:
                     sample.quality_metrics = QualityMetrics()
-                sample.quality_metrics.head_motion_dynamics_score = score
+                setattr(sample.quality_metrics, field, score)
         except Exception as exc:
             logger.warning("HeadMotionDynamics failed for %s: %s", sample.path, exc)
         return sample
+
+    def _facexformer_batch(self, images):
+        import torch
+
+        if not images:
+            return []
+        pixels = torch.stack(images).to(self._device)
+        task = torch.full((len(images),), 2, dtype=torch.long, device=self._device)
+        labels = {"headpose": torch.zeros((len(images), 3), device=self._device)}
+        with torch.inference_mode():
+            output = self._facexformer(pixels, labels, task)[1]
+        return torch.rad2deg(output).float().cpu().numpy()
+
+    def _score_facexformer(self, video_path):
+        from PIL import Image
+        from torchvision.transforms import Compose, InterpolationMode, Normalize, Resize, ToTensor
+
+        transform = Compose([
+            Resize((224, 224), interpolation=InterpolationMode.BICUBIC),
+            ToTensor(), Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+        ])
+        batch_size = max(1, int(self.config["batch_size"]))
+        crops, centers, rows = [], [], []
+
+        def flush():
+            poses = self._facexformer_batch(crops)
+            rows.extend([*pose, *center] for pose, center in zip(poses, centers))
+            crops.clear()
+            centers.clear()
+
+        cap = cv2.VideoCapture(str(video_path))
+        try:
+            while True:
+                ok, frame = cap.read()
+                if not ok:
+                    break
+                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                faces = self._retinaface.detect_faces(rgb)
+                index = int(self.config["face_index"] or 0)
+                if not isinstance(faces, dict) or not 0 <= index < len(faces):
+                    continue
+                x1, y1, x2, y2 = list(faces.values())[index]["facial_area"]
+                if x2 <= x1 or y2 <= y1:
+                    continue
+                crop = Image.fromarray(rgb).crop((int(x1), int(y1), int(x2), int(y2)))
+                crops.append(transform(crop))
+                centers.append(((x1 + x2) / 2, (y1 + y2) / 2))
+                if len(crops) == batch_size:
+                    flush()
+            flush()
+        finally:
+            cap.release()
+        return head_motion_dynamics(*zip(*rows)) if rows else None
 
     def _score_video(self, video_path: Path) -> Optional[float]:
         cap = cv2.VideoCapture(str(video_path))

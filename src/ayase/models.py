@@ -1531,6 +1531,7 @@ class QualityMetrics(BaseModel):
     eyebrow_dynamics_score: Optional[float] = (
         None  # THEval normalized brow-motion intensity (higher=more dynamic)
     )
+    head_motion_dynamics_mediapipe_score: Optional[float] = None  # Approximate THEval head motion
     head_motion_dynamics_score: Optional[float] = (
         None  # THEval pose/translation complexity (higher=more dynamic)
     )

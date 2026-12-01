@@ -258,6 +258,13 @@ _ENTRIES = (
         "retina-face==0.0.17",
         cpu_only=True,
     ),
+    _pypi(
+        "head_motion_dynamics",
+        "tensorflow==2.19.1",
+        "tf-keras==2.19.0",
+        "retina-face==0.0.17",
+        "mediapipe==0.10.32",
+    ),
     _pypi("active_speaker", "insightface==2.1", "onnxruntime==1.31.0"),
     _pypi("adaface", "insightface==2.1", "onnxruntime==1.31.0"),
     _pypi("aesthetic", "aesthetic-predictor-v2-5==2024.12.18.1"),

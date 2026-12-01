@@ -3831,13 +3831,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.head_motion_dynamics",
     "metric_groups": {
+      "head_motion_dynamics_mediapipe_score": "motion",
       "head_motion_dynamics_score": "motion"
     },
     "output_fields": [
+      "head_motion_dynamics_mediapipe_score",
       "head_motion_dynamics_score"
     ],
     "provenance": {
-      "head_motion_dynamics_score": "adapted"
+      "head_motion_dynamics_mediapipe_score": "adapted",
+      "head_motion_dynamics_score": "published"
     }
   },
   "head_pose_diversity": {
