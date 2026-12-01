@@ -4006,6 +4006,27 @@
       "is_score": "adapted"
     }
   },
+  "infographic_eval": {
+    "aliases": [],
+    "class_name": "InfographicEvalModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.infographic_eval",
+    "metric_groups": {
+      "infographic_data_accuracy": "text",
+      "infographic_layout_score": "text",
+      "infographic_typography_score": "text"
+    },
+    "output_fields": [
+      "infographic_data_accuracy",
+      "infographic_layout_score",
+      "infographic_typography_score"
+    ],
+    "provenance": {
+      "infographic_data_accuracy": "adapted",
+      "infographic_layout_score": "adapted",
+      "infographic_typography_score": "adapted"
+    }
+  },
   "internvqa": {
     "aliases": [],
     "class_name": "InternVQAModule",
@@ -5407,6 +5428,24 @@
       "ocr_fidelity": "adapted",
       "ocr_score": "adapted",
       "ocr_wer": "published"
+    }
+  },
+  "omnicontext_eval": {
+    "aliases": [],
+    "class_name": "OmniContextEvalModule",
+    "dataset_output_fields": [
+      "t2is_set_coherence"
+    ],
+    "import_path": "ayase.modules.omnicontext_eval",
+    "metric_groups": {
+      "omnicontext_subject_consistency": "alignment"
+    },
+    "output_fields": [
+      "omnicontext_subject_consistency"
+    ],
+    "provenance": {
+      "omnicontext_subject_consistency": "adapted",
+      "t2is_set_coherence": "adapted"
     }
   },
   "opens2v": {

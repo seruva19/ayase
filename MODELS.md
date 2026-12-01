@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:06 · **364 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 19:12 · **364 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -302,7 +302,7 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">`Qwen/Qwen2.5-VL-7B-Instruct`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
-- **Used by**: `camerabench`, `edit_reward`, `evr_multiref`, `pref_rubric_composite`, `spectra_reward`, `tiif_bench`, `wbench`, `wise_score`
+- **Used by**: `camerabench`, `edit_reward`, `evr_multiref`, `infographic_eval`, `omnicontext_eval`, `pref_rubric_composite`, `spectra_reward`, `tiif_bench`, `wbench`, `wise_score`
 - **Parameters**: 8.3B · **Downloads**: 3.9M
 - **Disk**: ~30.9 GB
 - **Task**: Local image judge
@@ -1944,7 +1944,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 
 ### `paddleocr` [↑](#categories)
 
-- **Used by**: `cvtg_ocr_ned`
+- **Used by**: `cvtg_ocr_ned`, `infographic_eval`
 
 ### `panns_inference` [↑](#categories)
 

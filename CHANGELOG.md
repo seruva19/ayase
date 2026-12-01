@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **pref_rubric_composite**: gate learned image preference by visual prompt faithfulness.
 - **dit_reward**: score near-clean DiT representations with a compatible trained reward head.
 - **wise_score** and **tiif_bench**: evaluate world knowledge and verify multi-condition image prompts.
+- **infographic_eval** and **omnicontext_eval**: assess infographic data and image-set consistency.
 
 ### Fixed
 

@@ -1659,6 +1659,10 @@ class QualityMetrics(BaseModel):
     wise_aesthetic: Optional[float] = None
     wise_wiscore: Optional[float] = None
     tiif_instruction_score: Optional[float] = None
+    infographic_data_accuracy: Optional[float] = None
+    infographic_layout_score: Optional[float] = None
+    infographic_typography_score: Optional[float] = None
+    omnicontext_subject_consistency: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None
@@ -2129,6 +2133,7 @@ class DatasetStats(BaseModel):
     palate_baseline_score: Optional[float] = None  # Scaled test/generated Gaussian MMD
     palate_retained_fraction: Optional[float] = None  # Generated fraction retained by KDE
     palate_metadata: Optional[Dict[str, Any]] = None  # PALATE components and three-set protocol
+    t2is_set_coherence: Optional[float] = None
     avgen_bench_score: Optional[float] = None  # Dataset Scheme-2 score (0-100, higher=better)
     avgen_bench_basic_score: Optional[float] = None  # Available visual/audio mean (0-100)
     avgen_bench_cross_score: Optional[float] = None  # Available AV/lip synchronization mean (0-100)

@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:05 · **441 modules** · **733 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:11 · **443 modules** · **737 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **436/441 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **438/443 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**441** modules · **856** output fields · **733** metrics · **306** tiered · **94** with GPU code detected · **21** categories
+**443** modules · **861** output fields · **737** metrics · **306** tiered · **94** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-120-metrics) (120) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-121-metrics) (121) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2786,7 +2786,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (120 metrics)
+## Text-Video Alignment (121 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -3717,6 +3717,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://arxiv.org/abs/2601.18340" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_nrvbench_acc.py`](tests/modules/per_module/test_nrvbench_acc.py)
 - **Config**: `num_frames=8`, `frame_size=224`
+
+### `omnicontext_subject_consistency` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`omnicontext_eval`](src/ayase/modules/omnicontext_eval.py)** — Reference subject consistency and image-set style coherence
+
+- **Input**: image +ref +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses local visual judgments and averages coherence within explicit image sets. — source: OmniContext https://arxiv.org/abs/2506.18871; T2IS https://github.com/chengyou-jia/T2IS
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2506.18871" target="_blank">arXiv</a> · <a href="https://github.com/chengyou-jia/T2IS" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_omnicontext_eval.py`](tests/modules/per_module/test_omnicontext_eval.py)
+- **Config**: `device=auto`, `set_key=image_set_id`, `max_images=8`
 
 ### `phyground_spatial_alignment_score` [↑](#categories)
 > SA judge score (1-5) · ↑ higher=better · 1-5
@@ -11105,7 +11120,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `max_frames=150`
 
 
-## OCR & Text (11 metrics)
+## OCR & Text (14 metrics)
 
 ### `auto_caption` [↑](#categories)
 > Generated caption · type: str
@@ -11169,6 +11184,50 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://arxiv.org/abs/2503.23461" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_cvtg_ocr_ned.py`](tests/modules/per_module/test_cvtg_ocr_ned.py)
 - **Config**: `subsample=8`, `region_similarity_threshold=0.5`, `lang=en`
+
+### `infographic_data_accuracy` [↑](#categories)
+
+**[`infographic_eval`](src/ayase/modules/infographic_eval.py)** — Infographic data accuracy, layout, and typography with numeric OCR
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2601.04498" target="_blank">arXiv</a> · <a href="https://github.com/microsoft/BizGenEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_infographic_eval.py`](tests/modules/per_module/test_infographic_eval.py)
+- **Config**: `device=auto`
+
+### `infographic_layout_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`infographic_eval`](src/ayase/modules/infographic_eval.py)** — Infographic data accuracy, layout, and typography with numeric OCR
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2601.04498" target="_blank">arXiv</a> · <a href="https://github.com/microsoft/BizGenEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_infographic_eval.py`](tests/modules/per_module/test_infographic_eval.py)
+- **Config**: `device=auto`
+
+### `infographic_typography_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`infographic_eval`](src/ayase/modules/infographic_eval.py)** — Infographic data accuracy, layout, and typography with numeric OCR
+
+- **Input**: image +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
+- **Packages**: Pillow
+- **Source**: <a href="https://arxiv.org/abs/2601.04498" target="_blank">arXiv</a> · <a href="https://github.com/microsoft/BizGenEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
+- **Tests**: covered by [`test_infographic_eval.py`](tests/modules/per_module/test_infographic_eval.py)
+- **Config**: `device=auto`
 
 ### `ocr_area_ratio` [↑](#categories)
 > 0-1 · 0-1
@@ -11624,7 +11683,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (124 fields)
+## Dataset-Level Metrics (125 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -12585,6 +12644,18 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Provenance**: `published` — source: STREAM, Kim et al. ICLR 2024; the v-stream package — https://github.com/pro2nit/STREAM
 - **Tests**: covered by [`test_stream_metric.py`](tests/modules/per_module/test_stream_metric.py), [`test_pipeline_contracts.py`](tests/test_pipeline_contracts.py)
 
+### `t2is_set_coherence` [↑](#categories)
+> type: float
+
+**[`omnicontext_eval`](src/ayase/modules/omnicontext_eval.py)** — Mean subject and style coherence of image sets (0–1)
+
+- **Input**: image +ref +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Uses local visual judgments and averages coherence within explicit image sets. — source: OmniContext https://arxiv.org/abs/2506.18871; T2IS https://github.com/chengyou-jia/T2IS
+- **Tests**: covered by [`test_omnicontext_eval.py`](tests/modules/per_module/test_omnicontext_eval.py)
+
 ### `t2v_compbench_action_binding_avg` [↑](#categories)
 > type: float
 
@@ -13179,7 +13250,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 - **[`embedding`](src/ayase/modules/embedding.py)** — Calculates X-CLIP embeddings for similarity search · Input: img/vid · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility loads real XCLIP and computes normalized temporal MIT pooled visual embedding from sampled/padded clip frames. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_embedding.py`](tests/modules/per_module/test_embedding.py)
 - **[`knowledge_graph`](src/ayase/modules/knowledge_graph.py)** — Generates a conceptual knowledge graph of the video dataset · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility exports sample/action/style nodes, confidence edges and optional KMeans clusters. include_similarity_edges branch is only pass, so that opt-in feature is unimplemented. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_knowledge_graph.py`](tests/modules/per_module/test_knowledge_graph.py)
 - **[`llm_advisor`](src/ayase/modules/llm_advisor.py)** — Rule-based improvement recommendations derived from quality metrics (no LLM used) · Input: img/vid · Estimated speed: 🐌 slow · Readiness: `implemented` — Complete rule-based recommendations from existing metrics; intentionally no LLM and no new numeric field. Utility is implemented. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_llm_advisor.py`](tests/modules/per_module/test_llm_advisor.py)
-- **[`metadata`](src/ayase/modules/metadata.py)** — Checks video/image metadata (resolution, FPS, duration, integrity) · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility extracts real OpenCV image/video dimensions/fps/duration and ffprobe audio stream metadata plus validation checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_camerabench.py`](tests/modules/per_module/test_camerabench.py), [`test_grid_layout.py`](tests/modules/per_module/test_grid_layout.py), [`test_metadata.py`](tests/modules/per_module/test_metadata.py), +10 more
+- **[`metadata`](src/ayase/modules/metadata.py)** — Checks video/image metadata (resolution, FPS, duration, integrity) · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility extracts real OpenCV image/video dimensions/fps/duration and ffprobe audio stream metadata plus validation checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_camerabench.py`](tests/modules/per_module/test_camerabench.py), [`test_grid_layout.py`](tests/modules/per_module/test_grid_layout.py), [`test_metadata.py`](tests/modules/per_module/test_metadata.py), +11 more
 - **[`msswd`](src/ayase/modules/msswd.py)** — MS-SWD multiscale sliced Wasserstein colour distance via pyiqa (batch, lower=better) · Input: batch +ref · Estimated speed: ⏱️ medium · Readiness: `implemented` — Real pretrained PyIQA MS-SWD pairwise metric, with required paired references and explicit cap/resize/dataset mean. A batch aggregation of actual pair distances is implemented, not random sliced-Wasserstein features. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_msswd.py`](tests/modules/per_module/test_msswd.py), [`test_provenance.py`](tests/test_provenance.py)
 - **[`object_count_check`](src/ayase/modules/object_count_check.py)** — Caption object-count check (own, VBench-dimension-inspired) · Input: img/vid +cap · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete count-parsing/matching validation utility compares caption number expectations to detector metadata; intentionally writes validation issues, not a QualityMetrics scalar. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_object_count_check.py`](tests/modules/per_module/test_object_count_check.py)
 - **[`paranoid_decoder`](src/ayase/modules/paranoid_decoder.py)** — Deep bitstream validation using FFmpeg (Paranoid Mode) · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete validation utility decodes real media through OpenCV random seeks or resolved ffmpeg strict decode and records actual failure diagnostics. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_paranoid_decoder.py`](tests/modules/per_module/test_paranoid_decoder.py)
