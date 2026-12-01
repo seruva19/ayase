@@ -1626,6 +1626,30 @@
       "face_consistency": "adapted"
     }
   },
+  "cmi_rm": {
+    "aliases": [],
+    "class_name": "CMIRMModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.cmi_rm",
+    "metric_groups": {
+      "cmi_rm_instruction_adherence": "audio",
+      "cmi_rm_musicality": "audio",
+      "cmi_rm_overall": "audio",
+      "cmi_rm_text_align": "audio"
+    },
+    "output_fields": [
+      "cmi_rm_instruction_adherence",
+      "cmi_rm_musicality",
+      "cmi_rm_overall",
+      "cmi_rm_text_align"
+    ],
+    "provenance": {
+      "cmi_rm_instruction_adherence": "published",
+      "cmi_rm_musicality": "published",
+      "cmi_rm_overall": "adapted",
+      "cmi_rm_text_align": "published"
+    }
+  },
   "cmmd": {
     "aliases": [],
     "class_name": "CMMDModule",

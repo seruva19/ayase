@@ -54,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **savgbench**: estimate horizontal alignment between visible activity and stereo audio.
 - **muse_critic**: generate song critiques and report five continuous aesthetics scores.
 - **meva_music**: estimate music quality from MusicGen token probabilities and sparse features.
+- **cmi_rm**: evaluate musicality and alignment with text, lyrics, and reference audio.
 
 ### Fixed
 

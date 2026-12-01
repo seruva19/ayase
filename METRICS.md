@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:57 · **451 modules** · **764 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:04 · **452 modules** · **768 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **446/451 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **447/452 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**451** modules · **888** output fields · **764** metrics · **306** tiered · **96** with GPU code detected · **21** categories
+**452** modules · **892** output fields · **768** metrics · **306** tiered · **96** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-114-metrics) (114) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-118-metrics) (118) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7725,7 +7725,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (114 metrics)
+## Audio Quality (118 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -8299,6 +8299,62 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://huggingface.co/laion/clap-htsat-fused" target="_blank">HF</a>
 - **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_metric_introspection_accuracy.py`](tests/test_metric_introspection_accuracy.py), [`test_provenance.py`](tests/test_provenance.py)
 - **Config**: `model_name=laion/clap-htsat-fused`, `processor_name=laion/clap-htsat-fused`, `sample_rate=48000`, `warning_threshold=0.25`, `device=auto`
+
+### `cmi_rm_instruction_adherence` [↑](#categories)
+
+**[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
+
+- **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Packages**: torch
+- **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
+- **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
+- **Config**: `lyrics=`, `device=auto`, `max_duration=30.0`
+
+### `cmi_rm_musicality` [↑](#categories)
+
+**[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
+
+- **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Packages**: torch
+- **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
+- **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
+- **Config**: `lyrics=`, `device=auto`, `max_duration=30.0`
+
+### `cmi_rm_overall` [↑](#categories)
+
+**[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
+
+- **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Packages**: torch
+- **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
+- **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
+- **Config**: `lyrics=`, `device=auto`, `max_duration=30.0`
+
+### `cmi_rm_text_align` [↑](#categories)
+
+**[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
+
+- **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Packages**: torch
+- **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
+- **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
+- **Config**: `lyrics=`, `device=auto`, `max_duration=30.0`
 
 ### `desync_score` [↑](#categories)
 > Synchformer predicted AV offset (seconds, lower=better) · ↓ lower=better
@@ -11616,7 +11672,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Backend**: paddle → tesseract → unavailable
 - **Provenance**: `utility` — source: PaddleOCR / Tesseract — https://github.com/PaddlePaddle/PaddleOCR
 - **Packages**: paddleocr, pytesseract
-- **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_audio_peaq.py`](tests/modules/per_module/test_audio_peaq.py), [`test_audiojudge.py`](tests/modules/per_module/test_audiojudge.py), +16 more
+- **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_audio_peaq.py`](tests/modules/per_module/test_audio_peaq.py), [`test_audiojudge.py`](tests/modules/per_module/test_audiojudge.py), +17 more
 - **Config**: `use_paddle=True`, `max_text_area=0.05`, `lang=en`
 
 **[`text_detection`](src/ayase/modules/text.py)** — Detects text/watermarks using OCR (PaddleOCR / Tesseract)
