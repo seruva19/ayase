@@ -5986,6 +5986,30 @@
       "scene_complexity": "own"
     }
   },
+  "scene_coverage_vggt": {
+    "aliases": [],
+    "class_name": "SceneCoverageVGGTModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.scene_coverage_vggt",
+    "metric_groups": {
+      "camera_ate_rmse": "motion",
+      "camera_rpe_rot": "motion",
+      "camera_rpe_trans": "motion",
+      "scene_coverage_3d": "spatial"
+    },
+    "output_fields": [
+      "camera_ate_rmse",
+      "camera_rpe_rot",
+      "camera_rpe_trans",
+      "scene_coverage_3d"
+    ],
+    "provenance": {
+      "camera_ate_rmse": "own",
+      "camera_rpe_rot": "own",
+      "camera_rpe_trans": "own",
+      "scene_coverage_3d": "own"
+    }
+  },
   "scene_detection": {
     "aliases": [],
     "class_name": "SceneDetectionModule",

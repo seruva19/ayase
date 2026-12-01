@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 12:26 · **404 modules** · **637 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 12:46 · **405 modules** · **641 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **399/404 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **400/405 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**404** modules · **757** output fields · **637** metrics · **301** tiered · **82** with GPU code detected · **21** categories
+**405** modules · **761** output fields · **641** metrics · **302** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-41-metrics) (41) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-41-metrics) (41) · [Motion & Dynamics](#motion--dynamics-78-metrics) (78) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4644,7 +4644,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (75 metrics)
+## Motion & Dynamics (78 metrics)
 
 ### `bas_score` [↑](#categories)
 > BAS beat alignment score (higher=better) · ↑ higher=better
@@ -4783,6 +4783,22 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_body_motion_kinematics.py`](tests/modules/per_module/test_body_motion_kinematics.py)
 - **Config**: `device=auto`, `moments=64`, `min_conf=0.3`, `min_derivative_samples=8`, `idle_speed_threshold=0.05`
 
+### `camera_ate_rmse` [↑](#categories)
+> ↓ lower=better · reference units; lower is better
+
+**[`scene_coverage_vggt`](src/ayase/modules/scene_coverage_vggt.py)** — Cross-view 3D support and reference camera trajectory errors with VGGT
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Stock VGGT in overlapping windows; cross-view depth support is a self-consistency proxy, not independent geometric validation or a published streaming method.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pinned source inspected; synthetic CPU tests; pretrained inference unvalidated.
+- **Backend**: vggt
+- **Provenance**: `own` — Ayase-defined cross-view support and window stitching using stock VGGT; no published streaming variant is implemented. — source: VGGT model: https://github.com/facebookresearch/vggt
+- **Packages**: Pillow, opencv-python, torch, vggt
+- **Source**: <a href="https://github.com/facebookresearch/vggt" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
+- **Tests**: covered by [`test_scene_coverage_vggt.py`](tests/modules/per_module/test_scene_coverage_vggt.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `model_id=facebook/VGGT-1B`, `device=auto`, `window_size=8`, `window_overlap=2`, `pixel_stride=4`, `confidence_threshold=1.5`, `depth_relative_tolerance=0.1`, `depth_absolute_tolerance=0.0`
+
 ### `camera_jitter_score` [↑](#categories)
 > Camera stability (0-1, 1=stable) · ↓ lower=better · 0-1, 1=stable
 
@@ -4841,6 +4857,38 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/ZGCTroy/CamI2V" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
 - **Tests**: covered by [`test_camera_trajectory.py`](tests/modules/per_module/test_camera_trajectory.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_managed_native_tools.py`](tests/test_managed_native_tools.py)
 - **Config**: `num_frames=0`, `trajectory_key=camera_trajectory`, `trajectory_suffix=.camera.json`, `pose_backend=auto`, `model_id=facebook/VGGT-1B`, `sfm_timeout=600`
+
+### `camera_rpe_rot` [↑](#categories)
+> ↓ lower=better · radians; lower is better
+
+**[`scene_coverage_vggt`](src/ayase/modules/scene_coverage_vggt.py)** — Cross-view 3D support and reference camera trajectory errors with VGGT
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Stock VGGT in overlapping windows; cross-view depth support is a self-consistency proxy, not independent geometric validation or a published streaming method.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pinned source inspected; synthetic CPU tests; pretrained inference unvalidated.
+- **Backend**: vggt
+- **Provenance**: `own` — Ayase-defined cross-view support and window stitching using stock VGGT; no published streaming variant is implemented. — source: VGGT model: https://github.com/facebookresearch/vggt
+- **Packages**: Pillow, opencv-python, torch, vggt
+- **Source**: <a href="https://github.com/facebookresearch/vggt" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
+- **Tests**: covered by [`test_scene_coverage_vggt.py`](tests/modules/per_module/test_scene_coverage_vggt.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `model_id=facebook/VGGT-1B`, `device=auto`, `window_size=8`, `window_overlap=2`, `pixel_stride=4`, `confidence_threshold=1.5`, `depth_relative_tolerance=0.1`, `depth_absolute_tolerance=0.0`
+
+### `camera_rpe_trans` [↑](#categories)
+> ↓ lower=better · reference units; lower is better
+
+**[`scene_coverage_vggt`](src/ayase/modules/scene_coverage_vggt.py)** — Cross-view 3D support and reference camera trajectory errors with VGGT
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Stock VGGT in overlapping windows; cross-view depth support is a self-consistency proxy, not independent geometric validation or a published streaming method.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pinned source inspected; synthetic CPU tests; pretrained inference unvalidated.
+- **Backend**: vggt
+- **Provenance**: `own` — Ayase-defined cross-view support and window stitching using stock VGGT; no published streaming variant is implemented. — source: VGGT model: https://github.com/facebookresearch/vggt
+- **Packages**: Pillow, opencv-python, torch, vggt
+- **Source**: <a href="https://github.com/facebookresearch/vggt" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
+- **Tests**: covered by [`test_scene_coverage_vggt.py`](tests/modules/per_module/test_scene_coverage_vggt.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `model_id=facebook/VGGT-1B`, `device=auto`, `window_size=8`, `window_overlap=2`, `pixel_stride=4`, `confidence_threshold=1.5`, `depth_relative_tolerance=0.1`, `depth_absolute_tolerance=0.0`
 
 ### `camera_traj_consistency` [↑](#categories)
 > ↓ lower=better · lower is better
@@ -9500,7 +9548,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `max_frames=100`, `subsample=10`, `warning_efficiency=30.0`, `warning_artifacts=40.0`
 
 
-## Depth & Spatial (5 metrics)
+## Depth & Spatial (6 metrics)
 
 ### `depth_anything_consistency` [↑](#categories)
 > Temporal depth consistency · ↑ higher=better
@@ -9545,7 +9593,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `own` — source: MiDaS model; the aggregation is own — https://github.com/isl-org/MiDaS
 - **Packages**: torch
 - **Source**: <a href="https://github.com/isl-org/MiDaS" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_depth_map_quality.py`](tests/modules/per_module/test_depth_map_quality.py), [`test_depth_and_multiview.py`](tests/modules/test_depth_and_multiview.py)
+- **Tests**: covered by [`test_depth_map_quality.py`](tests/modules/per_module/test_depth_map_quality.py), [`test_world_align_4d.py`](tests/modules/per_module/test_world_align_4d.py), [`test_depth_and_multiview.py`](tests/modules/test_depth_and_multiview.py)
 - **Config**: `model_type=MiDaS_small`, `device=auto`, `subsample=10`, `max_frames=30`
 
 ### `multiview_consistency` [↑](#categories)
@@ -9561,6 +9609,22 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `own`
 - **Tests**: covered by [`test_multi_view_consistency.py`](tests/modules/per_module/test_multi_view_consistency.py), [`test_depth_and_multiview.py`](tests/modules/test_depth_and_multiview.py)
 - **Config**: `subsample=5`, `max_pairs=30`, `min_matches=20`
+
+### `scene_coverage_3d` [↑](#categories)
+> 0-1; higher is better; pixel_stride=1 checks every output pixel
+
+**[`scene_coverage_vggt`](src/ayase/modules/scene_coverage_vggt.py)** — Cross-view 3D support and reference camera trajectory errors with VGGT
+
+- **Input**: video · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Stock VGGT in overlapping windows; cross-view depth support is a self-consistency proxy, not independent geometric validation or a published streaming method.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pinned source inspected; synthetic CPU tests; pretrained inference unvalidated.
+- **Backend**: vggt
+- **Provenance**: `own` — Ayase-defined cross-view support and window stitching using stock VGGT; no published streaming variant is implemented. — source: VGGT model: https://github.com/facebookresearch/vggt
+- **Packages**: Pillow, opencv-python, torch, vggt
+- **Source**: <a href="https://github.com/facebookresearch/vggt" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/VGGT-1B" target="_blank">HF</a>
+- **Tests**: covered by [`test_scene_coverage_vggt.py`](tests/modules/per_module/test_scene_coverage_vggt.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `model_id=facebook/VGGT-1B`, `device=auto`, `window_size=8`, `window_overlap=2`, `pixel_stride=4`, `confidence_threshold=1.5`, `depth_relative_tolerance=0.1`, `depth_absolute_tolerance=0.0`
 
 ### `stereo_comfort_score` [↑](#categories)
 > Stereo viewing comfort 0-100 (higher=better) · ↑ higher=better

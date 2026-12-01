@@ -364,6 +364,12 @@ _ENTRIES = (
         "https://github.com/xinyu1205/recognize-anything",
         "7cb804a8609e9f4b1a50b7f31436d2df40bb9481",
     ),
+    _archive(
+        "scene_coverage_vggt",
+        "vggt",
+        "https://github.com/facebookresearch/vggt",
+        "a288dd0f14786c93483e45524328726ab7b1b4ce",
+    ),
     _pypi("scene_detection", "transnetv2-pytorch==1.0.5"),
     _pypi("scoreq", "scoreq==1.0.1"),
     BackendDependency(

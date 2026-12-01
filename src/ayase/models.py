@@ -1603,6 +1603,10 @@ class QualityMetrics(BaseModel):
     i2i_lpips_alex: Optional[float] = None
 
     # Camera trajectory adherence (CamI2V-style pose errors)
+    scene_coverage_3d: Optional[float] = None
+    camera_ate_rmse: Optional[float] = None
+    camera_rpe_trans: Optional[float] = None
+    camera_rpe_rot: Optional[float] = None
     camera_rot_error: Optional[float] = (
         None  # RotErr: rotation error vs target trajectory (deg, lower=better)
     )

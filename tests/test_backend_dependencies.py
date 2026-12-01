@@ -108,6 +108,7 @@ def test_source_requirements_use_immutable_revisions():
         "opens2v",
         "p1203",
         "ram_tagging",
+        "scene_coverage_vggt",
     }
     for dependency in source_entries:
         assert dependency.source_url.startswith("https://github.com/")
