@@ -5794,6 +5794,24 @@
       "prdc_recall": "published"
     }
   },
+  "prism_iqa": {
+    "aliases": [],
+    "class_name": "PrISMIQAModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.prism_iqa",
+    "metric_groups": {
+      "prism_iqa_defects": "nr_quality",
+      "prism_iqa_overall": "nr_quality"
+    },
+    "output_fields": [
+      "prism_iqa_defects",
+      "prism_iqa_overall"
+    ],
+    "provenance": {
+      "prism_iqa_defects": "adapted",
+      "prism_iqa_overall": "adapted"
+    }
+  },
   "production_quality": {
     "aliases": [],
     "class_name": "ProductionQualityModule",
