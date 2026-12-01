@@ -2363,6 +2363,21 @@
       "dists": "adapted"
     }
   },
+  "dit_reward": {
+    "aliases": [],
+    "class_name": "DiTRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.dit_reward",
+    "metric_groups": {
+      "dit_reward_score": "alignment"
+    },
+    "output_fields": [
+      "dit_reward_score"
+    ],
+    "provenance": {
+      "dit_reward_score": "adapted"
+    }
+  },
   "diversity": {
     "aliases": [],
     "class_name": "DiversitySelectionModule",

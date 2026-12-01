@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:56 · **363 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 19:01 · **364 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**363** models · **136** HuggingFace · **42** pyiqa · **9** sources
+**364** models · **137** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~1094 GB
+**Estimated total download size (all models):** ~1124 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (103)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (44)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (104)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (44)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -827,6 +827,15 @@
 - **Task**: ECAPA-TDNN speaker embeddings trained on VoxCeleb
 - **Notes**: Shared with the voice_identity module; weights are downloaded at runtime.
 - **Source**: <a href="https://arxiv.org/abs/2106.04624" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/stabilityai/stable-diffusion-3.5-large" target="_blank">`stabilityai/stable-diffusion-3.5-large`</a> [↑](#categories)
+> text-to-image · other
+
+- **Used by**: `dit_reward`
+- **Parameters**: 8.1B · **Downloads**: 35K
+- **Disk**: ~30.3 GB
+- **Task**: Text-conditioned DiT features
+- **Source**: <a href="https://arxiv.org/abs/2403.03206" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0" target="_blank">`stabilityai/stable-diffusion-xl-base-1.0`</a> [↑](#categories)
 > text-to-image · openrail++

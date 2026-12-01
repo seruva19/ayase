@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **evr_multiref**: verify consistency and harmony of edits against multiple references.
 - **unified_reward_flex**: run Flex and Think reward checkpoints locally for images and video.
 - **pref_rubric_composite**: gate learned image preference by visual prompt faithfulness.
+- **dit_reward**: score near-clean DiT representations with a compatible trained reward head.
 
 ### Fixed
 

@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:54 · **438 modules** · **727 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:00 · **439 modules** · **728 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **433/438 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **434/439 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**438** modules · **850** output fields · **727** metrics · **306** tiered · **93** with GPU code detected · **21** categories
+**439** modules · **851** output fields · **728** metrics · **306** tiered · **94** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-114-metrics) (114) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-115-metrics) (115) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2786,7 +2786,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (114 metrics)
+## Text-Video Alignment (115 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -3227,6 +3227,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/aimagelab/DICE" target="_blank">GitHub</a> · <a href="https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3" target="_blank">HF</a>
 - **Tests**: covered by [`test_dice_edit.py`](tests/modules/per_module/test_dice_edit.py), [`test_model_extraction_accuracy.py`](tests/test_model_extraction_accuracy.py)
 - **Config**: `device=auto`, `dtype=bfloat16`, `processor_longest_edge=1456`, `max_new_tokens=500`, `store_raw_outputs=False`
+
+### `dit_reward_score` [↑](#categories)
+> ↑ higher=better
+
+**[`dit_reward`](src/ayase/modules/dit_reward.py)** — SD3-family DiT feature reward with a trained pointwise head
+
+- **Input**: image +cap · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Supports SD3-family diffusers backbones and compatible linear or MLP heads. — source: DiT-Reward https://arxiv.org/abs/2606.23626
+- **Packages**: Pillow, diffusers, safetensors, torch
+- **Source**: <a href="https://arxiv.org/abs/2606.23626" target="_blank">arXiv</a> · <a href="https://huggingface.co/stabilityai/stable-diffusion-3.5-large" target="_blank">HF</a>
+- **Tests**: covered by [`test_dit_reward.py`](tests/modules/per_module/test_dit_reward.py)
+- **Config**: `dit_model_id=stabilityai/stable-diffusion-3.5-large`, `device=auto`, `image_size=512`, `noise_fraction=0.02`
 
 ### `edit_reward_harness_score` [↑](#categories)
 > ↑ higher=better · 0–1
