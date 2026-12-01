@@ -93,6 +93,7 @@ class Aes3DGSModule(PipelineModule):
     name = "aes3d_gs"
     description = "Aes3DGSNet Gaussian scene aesthetics without rendering"
     input_type = "3d"
+    implementation_status = "unimplemented"
     requires_external_backend = True
     implementation_notes = "Published model architecture is available; trained author weights could not be located."
     default_config = {"model_path": None, "cameras_path": None, "extrinsic_convention": "w2c",
@@ -107,6 +108,7 @@ class Aes3DGSModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._model = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode or not self.config["model_path"]:
@@ -192,3 +194,7 @@ class Aes3DGSModule(PipelineModule):
         except Exception as exc:
             logger.warning("Aes3D could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = None
+        super().on_dispose()

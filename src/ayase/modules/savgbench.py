@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 class SAVGBenchModule(PipelineModule):
     name = "savgbench"
     description = "Horizontal stereo sound and visual source alignment"
+    implementation_status = "approximate"
     default_config = {
         "max_frames": 20,
         "sample_rate": 16000,

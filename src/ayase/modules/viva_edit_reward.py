@@ -121,3 +121,9 @@ class VIVAEditRewardModule(PipelineModule):
         except Exception as exc:
             logger.warning("VIVA edit reward failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        if self._judge is not None:
+            self._judge.on_dispose()
+            self._judge = None
+        super().on_dispose()

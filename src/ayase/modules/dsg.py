@@ -150,3 +150,7 @@ class DSGModule(PipelineModule):
         except Exception as exc:
             logger.warning("DSG failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()

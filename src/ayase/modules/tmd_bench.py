@@ -249,3 +249,10 @@ class TMDBenchModule(PipelineModule):
         except Exception as exc:
             logger.warning("TMD-Bench failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        if self._audiobox is not None:
+            self._audiobox.on_dispose()
+            self._audiobox = None
+        self._pose_model = None
+        super().on_dispose()

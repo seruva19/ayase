@@ -36,6 +36,7 @@ class MSVBenchModule(PipelineModule):
     description = "Multi-shot narrative alignment and continuity (adapted MSVBench)"
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
+    sources = {"*": "MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench"}
     default_config = {"cut_threshold": 27.0, "min_shot_frames": 15, "judge_frames": 12,
                       "encoder_id": "facebook/dinov2-base", "device": "auto"}
     models = [
@@ -53,6 +54,7 @@ class MSVBenchModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._judge = self._encoder = self._processor = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -167,3 +169,10 @@ class MSVBenchModule(PipelineModule):
         except Exception as exc:
             logger.warning("MSVBench failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        if self._judge is not None:
+            self._judge.on_dispose()
+            self._judge = None
+        self._encoder = self._processor = None
+        super().on_dispose()

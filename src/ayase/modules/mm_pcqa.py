@@ -12,14 +12,15 @@ from types import ModuleType
 import numpy as np
 
 from ayase._internvl_regression import _atomic_write
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
 _REV = "ec982c16619f2fd9264820de795d47c1addaf7fb"
 _SOURCE = f"https://raw.githubusercontent.com/zzc-1998/MM-PCQA/{_REV}"
-_WEIGHT_SHARE = "https://1drv.ms/f/s!AjaDoj_-yWggygWzjplEICwa2G9k?e=5x7b8i"
+_WEIGHT_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/mm_pcqa/WPC.pth"
+_WEIGHT_SHA256 = "52c2dc33a0d8f1c92841a54935e63d0b38c0d079e8b6b70b541670d36ae383bc"
 _SOURCE_FILES = {
     "models/backbones.py": "747df6b1538107079490d7942e4b4328e97963cc1b9465f3267af43e20d8a01e",
     "models/multimodal_pcqa.py": "6dcb71f4ce913e4a037848295080e8348a8dbe70288982e3392da53c6213f62f",
@@ -119,15 +120,14 @@ class MMPCQAModule(PipelineModule):
     description = "MM-PCQA multimodal point-cloud quality with trained WPC fusion"
     input_type = "point cloud"
     supports_expert_backend = True
-    implementation_status = "unimplemented"
-    implementation_notes = "Source and both modalities wired. Automatic access to the author WPC checkpoint remains unavailable."
-    requires_external_backend = True
+    implementation_status = "implemented"
+    implementation_notes = "Source and both modalities wired with mirrored author WPC checkpoint."
     provenance = "adapted"
     sources = {"*": "https://github.com/zzc-1998/MM-PCQA"}
     deviations = {"*": "CPU orthographic rasterization and deterministic patch anchors."}
     default_config = {"n_views": 4, "render_size": 224, "checkpoint": None, "device": "auto"}
-    models = [{"id": "WPC.pth", "type": "local", "url": _WEIGHT_SHARE, "auto_download": False,
-               "task": "Author-trained MM-PCQA WPC regression model"}]
+    models = [{"id": "mm_pcqa/WPC.pth", "type": "huggingface", "url": _WEIGHT_URL, "auto_download": True,
+               "size": "202 MB", "task": "Author-trained MM-PCQA WPC regression model"}]
     metric_groups = {"mm_pcqa_score": "nr_quality"}
 
     def __init__(self, config=None):
@@ -146,10 +146,18 @@ class MMPCQAModule(PipelineModule):
             from ayase.runtime import resolve_torch_device
 
             root = Path(self.config.get("models_dir", "models")).expanduser()
-            path = Path(self.config["checkpoint"] or root / "mm_pcqa" / "WPC.pth").expanduser()
-            if not path.is_file():
-                logger.info("MM-PCQA author checkpoint WPC.pth is unavailable")
-                return
+            override = self.config.get("checkpoint")
+            if override:
+                path = Path(override).expanduser()
+                if not path.is_file():
+                    logger.warning("MM-PCQA checkpoint override not found: %s", path)
+                    return
+            else:
+                url = resolve_assets_url(_WEIGHT_URL, self.config)
+                path = download_model_file("mm_pcqa/WPC.pth", url, str(root))
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                if digest != _WEIGHT_SHA256:
+                    raise ValueError(f"MM-PCQA checkpoint checksum mismatch: {path}")
             self._device = resolve_torch_device(self.config["device"])
             self._model = _load_native(root, path, self._device)
         except Exception as exc:

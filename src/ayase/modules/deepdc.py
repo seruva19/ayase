@@ -110,3 +110,8 @@ class DeepDCModule(PipelineModule):
 
         tensor = torch.from_numpy(np.ascontiguousarray(frame)).permute(2, 0, 1)
         return tensor.unsqueeze(0).to(device=self._device, dtype=torch.float32) / 255.0
+
+    def on_dispose(self) -> None:
+        self._model = None
+        self._ml_available = False
+        super().on_dispose()

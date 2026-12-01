@@ -63,6 +63,7 @@ class SpeechLLMJudgeModule(PipelineModule):
     name = "speechllm_judge"
     description = "SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback"
     input_type = "audio"
+    implementation_status = "implemented"
     default_config = {"device_map": "auto", "max_new_tokens": 768, "max_seconds": None,
                       "suggest_improvements": True}
     provenance = "adapted"
@@ -184,3 +185,7 @@ class SpeechLLMJudgeModule(PipelineModule):
         except Exception as exc:
             logger.warning("SpeechLLM-as-Judges could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()

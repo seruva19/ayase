@@ -134,7 +134,7 @@ class HumanScoreBiomechanicsModule(PipelineModule):
     name = "humanscore_biomechanics"
     description = "Human pose anatomy, joint continuity and foot-skating proxies"
     input_type = "video"
-    implementation_status = "implemented"
+    implementation_status = "approximate"
     implementation_notes = (
         "Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion "
         "or signed joint direction is reconstructed. Scores are not the published metrics."

@@ -1743,6 +1743,10 @@ class QualityMetrics(BaseModel):
     safegen_i2v_risk_score: Optional[float] = None
     mute_action_erasure_rate: Optional[float] = None
     mute_collateral_preservation: Optional[float] = None
+    chronolock_imperceptibility: Optional[float] = None
+    chronolock_temporal_disruption: Optional[float] = None
+    chronolock_boundary_discontinuity: Optional[float] = None
+    chronolock_protection_score: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

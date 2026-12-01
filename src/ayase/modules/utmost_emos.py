@@ -16,6 +16,7 @@ class UTMOSTEMOSModule(PipelineModule):
     description = "UTMOST quality, target emotion similarity, and valence/arousal/dominance"
     default_config = {"device": "auto", "target_emotion": None, "model_path": None}
     input_type = "audio"
+    implementation_status = "unimplemented"
     requires_external_backend = True
     implementation_notes = "Author implementation integrated. Checkpoints were unreleased at integration."
     models = [{"id": _MODEL, "type": "huggingface", "task": "UTMOST emotional speech assessment"}]

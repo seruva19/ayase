@@ -16,6 +16,7 @@ class MSAVBenchModule(PipelineModule):
     name = "msavbench"
     description = "Multi-shot video and audio continuity across cuts"
     input_type = "video"
+    implementation_status = "approximate"
     default_config = {"scene_threshold": 27.0, "window_seconds": 0.25}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2605.20183"}

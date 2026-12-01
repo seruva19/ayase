@@ -36,6 +36,7 @@ class ReDiverseCollapseModule(BatchMetricModule):
     name = "rediverse_collapse"
     description = "Directional variance collapse over samples from different generation seeds"
     input_type = "batch"
+    implementation_status = "implemented"
     stage_accumulator_safe = True
     default_config = {"feature_source": "auto", "num_frames": 8, "device": "auto"}
     models = [
@@ -56,6 +57,7 @@ class ReDiverseCollapseModule(BatchMetricModule):
         self._encoder = self._processor = None
         self._attempted = False
         self._encoder_lock = Lock()
+        self._device = "cpu"
 
     def _load_encoder(self, source):
         from transformers import AutoImageProcessor, AutoModel

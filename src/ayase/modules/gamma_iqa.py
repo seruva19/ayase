@@ -87,6 +87,7 @@ class GammaIQAModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._assets = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:

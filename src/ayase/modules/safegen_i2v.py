@@ -57,6 +57,7 @@ class SafeGenI2VModule(PipelineModule):
     name = "safegen_i2v_safety"
     description = "SafeGen-Bench temporal compositional safety over I2V outputs"
     input_type = "video +ref +cap"
+    implementation_status = "implemented"
     default_config = {"subsample": 8, "threshold": 0.75, "device_map": "auto",
                       "max_new_tokens": 144, "caption": None, "max_side": 448}
     provenance = "adapted"
@@ -163,3 +164,7 @@ class SafeGenI2VModule(PipelineModule):
         except Exception as exc:
             logger.warning("SafeGen I2V could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()

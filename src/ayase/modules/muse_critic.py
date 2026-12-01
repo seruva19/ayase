@@ -80,6 +80,7 @@ class MuseCriticModule(PipelineModule):
     name = "muse_critic"
     description = "Five music aesthetics rewards conditioned on a generated critique"
     input_type = "audio"
+    implementation_status = "implemented"
     default_config = {"device": "auto", "max_new_tokens": 4096}
     provenance = {"*": "published", "musecritic_overall": "adapted"}
     sources = {"*": "https://github.com/WuqnEl/MuseCritic"}
@@ -99,6 +100,7 @@ class MuseCriticModule(PipelineModule):
         super().__init__(config)
         self._model = None
         self._processor = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -185,3 +187,7 @@ class MuseCriticModule(PipelineModule):
         except Exception as exc:
             logger.warning("MuseCritic could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()

@@ -169,3 +169,12 @@ class LongVQUBenchModule(PipelineModule):
         except Exception as exc:
             logger.warning("LongVQUBench failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        if self._iqa is not None:
+            self._iqa.on_dispose()
+            self._iqa = None
+        if self._judge is not None:
+            self._judge.on_dispose()
+            self._judge = None
+        super().on_dispose()

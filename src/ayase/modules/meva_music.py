@@ -82,6 +82,7 @@ class MEvaMusicModule(PipelineModule):
     name = "meva_music"
     description = "MEva reference-free music quality from frozen MusicGen features"
     input_type = "audio"
+    implementation_status = "implemented"
     default_config = {"device": "auto", "chunk_seconds": 30.0}
     provenance = "adapted"
     sources = {"*": "https://github.com/YoEv/MEva"}
@@ -105,6 +106,7 @@ class MEvaMusicModule(PipelineModule):
         self._model = None
         self._regressor = None
         self._sae = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -226,3 +228,7 @@ class MEvaMusicModule(PipelineModule):
         except Exception as exc:
             logger.warning("MEva could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._sae = self._regressor = None
+        super().on_dispose()

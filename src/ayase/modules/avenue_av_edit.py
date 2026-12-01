@@ -25,6 +25,7 @@ class AvenueAVEditModule(ReferenceBasedModule):
     name = "avenue_av_edit"
     description = "AVENUE-style edit execution, preservation, and cross-modal leakage"
     input_type = "video +ref"
+    implementation_status = "approximate"
     default_config = {"edit_target": "both", "instruction": None, "max_frames": 12}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2609.04253"}
@@ -43,6 +44,8 @@ class AvenueAVEditModule(ReferenceBasedModule):
         self._mount_lock = Lock()
 
     def setup(self):
+        if self.test_mode:
+            return
         from ayase.modules.av_desync import AVDesyncModule
         from ayase.modules.clap_score import LAIONCLAPScoreModule
         from ayase.modules.semantic_alignment import SemanticAlignmentModule

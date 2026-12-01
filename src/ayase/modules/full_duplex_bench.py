@@ -49,6 +49,7 @@ class FullDuplexBenchModule(PipelineModule):
     name = "full_duplex_bench"
     description = "Full-duplex turn timing, interruptions, and backchannel similarity"
     input_type = "audio"
+    implementation_status = "implemented"
     default_config = {
         "vad_threshold": 0.5,
         "max_in_turn_pause_ms": 400,

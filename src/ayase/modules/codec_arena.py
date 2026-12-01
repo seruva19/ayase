@@ -72,6 +72,7 @@ class CodecArenaModule(ReferenceBasedModule):
     name = "codec_arena"
     description = "CodecArena full-reference identity, object, text, texture and temporal fidelity"
     input_type = "video +ref"
+    implementation_status = "unimplemented"
     default_config = {"model_path": None, "processor_path": None, "device_map": "auto",
                       "num_frames": 7, "max_new_tokens": 1024}
     requires_external_backend = True
@@ -179,3 +180,7 @@ class CodecArenaModule(ReferenceBasedModule):
         except Exception as exc:
             logger.warning("CodecArena could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()

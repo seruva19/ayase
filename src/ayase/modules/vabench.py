@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 class VABenchModule(PipelineModule):
     name = "vabench"
     description = "Core VABench audiovisual generation axes for text, image, and stereo inputs"
+    implementation_status = "approximate"
     default_config = {"stereo_sample_rate": 16000, "stereo_duration": 30.0}
     metric_info = {
         "vabench_t2v": "Prompt-to-video CLIP cosine, or reference-to-video CLIP cosine for I2AV",
@@ -40,6 +41,8 @@ class VABenchModule(PipelineModule):
         self._mount_lock = Lock()
 
     def setup(self):
+        if self.test_mode:
+            return
         from ayase.modules.av_desync import AVDesyncModule
         from ayase.modules.clap_score import LAIONCLAPScoreModule
         from ayase.modules.i2v_similarity import I2VSimilarityModule
@@ -102,29 +105,32 @@ class VABenchModule(PipelineModule):
         if not sample.is_video or not self._scorers:
             return sample
 
-        if sample.reference_path is not None:
-            visual = self._score("image_video", "i2v_clip_winmed", sample)
-        else:
-            visual = self._score("text_video", "clip_score", sample)
-        text_audio = self._score("text_audio", "laion_clap_score", sample)
-        video_audio = self._score("video_audio", "imagebind_av_score", sample)
-        offset = self._score("sync", "desync_score", sample)
-        sync = None if offset is None else max(0.0, 1.0 - abs(offset) / 2.0)
-        stereo = self._balance(sample)
-        normalized = [
-            (max(-1.0, min(1.0, value)) + 1.0) / 2.0
-            for value in (visual, text_audio, video_audio)
-            if value is not None
-        ]
-        normalized.extend(value for value in (sync, stereo) if value is not None)
-        if not normalized:
-            return sample
-        if sample.quality_metrics is None:
-            sample.quality_metrics = QualityMetrics()
-        sample.quality_metrics.vabench_t2v = visual
-        sample.quality_metrics.vabench_t2a = text_audio
-        sample.quality_metrics.vabench_v2a = video_audio
-        sample.quality_metrics.vabench_av_sync = sync
-        sample.quality_metrics.vabench_stereo_spatial = stereo
-        sample.quality_metrics.vabench_overall = sum(normalized) / len(normalized)
+        try:
+            if sample.reference_path is not None:
+                visual = self._score("image_video", "i2v_clip_winmed", sample)
+            else:
+                visual = self._score("text_video", "clip_score", sample)
+            text_audio = self._score("text_audio", "laion_clap_score", sample)
+            video_audio = self._score("video_audio", "imagebind_av_score", sample)
+            offset = self._score("sync", "desync_score", sample)
+            sync = None if offset is None else max(0.0, 1.0 - abs(offset) / 2.0)
+            stereo = self._balance(sample)
+            normalized = [
+                (max(-1.0, min(1.0, value)) + 1.0) / 2.0
+                for value in (visual, text_audio, video_audio)
+                if value is not None
+            ]
+            normalized.extend(value for value in (sync, stereo) if value is not None)
+            if not normalized:
+                return sample
+            if sample.quality_metrics is None:
+                sample.quality_metrics = QualityMetrics()
+            sample.quality_metrics.vabench_t2v = visual
+            sample.quality_metrics.vabench_t2a = text_audio
+            sample.quality_metrics.vabench_v2a = video_audio
+            sample.quality_metrics.vabench_av_sync = sync
+            sample.quality_metrics.vabench_stereo_spatial = stereo
+            sample.quality_metrics.vabench_overall = sum(normalized) / len(normalized)
+        except Exception as exc:
+            logger.warning("VABench failed for %s: %s", sample.path, exc)
         return sample

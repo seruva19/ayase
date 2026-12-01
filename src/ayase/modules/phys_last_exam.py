@@ -67,7 +67,7 @@ class PhysLastExamModule(PipelineModule):
     description = "Controlled visual measurements of selected physical relationships"
     input_type = "video"
     models = []
-    implementation_status = "implemented"
+    implementation_status = "approximate"
     implementation_notes = (
         "Narrow reference-free, thresholded-silhouette measurements inspired by the "
         "benchmark; not its task implementations or composite score."

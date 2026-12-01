@@ -256,7 +256,7 @@ class SGPVRModule(PipelineModule):
     description = "Scene-graph-assisted verification of video-caption claims"
     input_type = "video"
     requires_video = True
-    implementation_status = "implemented"
+    implementation_status = "approximate"
     implementation_notes = (
         "Local VideoPhy VLM adaptation; strict JSON claim decomposition, temporally "
         "grounded scene graph and complete per-claim verification, without score fallback."

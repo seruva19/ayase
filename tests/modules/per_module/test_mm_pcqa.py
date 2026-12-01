@@ -47,3 +47,19 @@ def test_mm_pcqa_routes_projection_and_points_for_both_extensions(tmp_path, monk
         sample = Sample(path=tmp_path / ("cloud" + suffix), is_video=False)
         assert module.process(sample) is sample
         assert sample.quality_metrics.mm_pcqa_score == 3.125
+
+
+def test_mm_pcqa_is_implemented_with_hf_mirror_and_verifies_checksum(tmp_path, monkeypatch):
+    from ayase.modules import mm_pcqa
+
+    assert mm_pcqa.MMPCQAModule.resolved_implementation_status() == "implemented"
+    assert "huggingface.co/AkaneTendo25/ayase-assets" in mm_pcqa.MMPCQAModule.models[0]["url"]
+
+    bad_ckpt = tmp_path / "WPC.pth"
+    bad_ckpt.write_bytes(b"corrupted")
+    monkeypatch.setattr(mm_pcqa, "download_model_file", lambda rel, url, root: bad_ckpt)
+
+    mod = mm_pcqa.MMPCQAModule({"models_dir": str(tmp_path)})
+    monkeypatch.setenv("AYASE_TEST_MODE", "0")
+    mod.setup()
+    assert mod._model is None

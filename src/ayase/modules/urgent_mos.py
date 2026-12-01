@@ -18,6 +18,7 @@ class UrgentMOSModule(PipelineModule):
     description = "URGENT-MOS absolute category rating for enhanced speech"
     default_config = {"device": "auto"}
     input_type = "audio"
+    implementation_status = "implemented"
     models = [{"id": _MODEL, "type": "huggingface", "revision": _REVISION,
                "task": "Enhanced speech absolute MOS"}]
     metric_info = {"urgent_mos_score": "Predicted enhanced speech absolute MOS (1–5)"}

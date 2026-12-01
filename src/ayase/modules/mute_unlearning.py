@@ -19,6 +19,7 @@ class MUTEMotionUnlearningModule(PipelineModule):
     name = "mute_motion_unlearning"
     description = "Target motion erasure and collateral visual preservation diagnostics"
     input_type = "video +ref"
+    implementation_status = "implemented"
     default_config = {"forbidden_action": None, "device": "auto", "threshold": 0.5,
                       "num_windows": 3, "alternatives": ("a person standing still", "another physical action")}
     provenance = "adapted"
@@ -34,6 +35,7 @@ class MUTEMotionUnlearningModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._model = self._processor = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode or not self.config["forbidden_action"]:
@@ -122,3 +124,7 @@ class MUTEMotionUnlearningModule(PipelineModule):
         except Exception as exc:
             logger.warning("MUTE could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()

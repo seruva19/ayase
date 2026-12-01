@@ -82,6 +82,7 @@ class EditRewardModule(ReferenceBasedModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._native = self._harness = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -196,3 +197,7 @@ class EditRewardModule(ReferenceBasedModule):
         except Exception as exc:
             logger.warning("EditReward failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._native = self._harness = None
+        super().on_dispose()

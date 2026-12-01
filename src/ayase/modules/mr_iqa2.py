@@ -39,6 +39,7 @@ class MRIQA2Module(PipelineModule):
     name = "mr_iqa2"
     description = "MR-IQA-2 Actor-3 perceptual quality and image-specific reflection"
     input_type = "image"
+    implementation_status = "implemented"
     provenance = "published"
     sources = {"*": "https://arxiv.org/abs/2608.18579"}
     default_config = {"device": "auto"}

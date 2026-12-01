@@ -44,6 +44,7 @@ class LoTPassWatermarkModule(PipelineModule):
     name = "lot_pass_i2v_watermark"
     description = "LoT-Pass payload recovery across an image-to-video clip"
     input_type = "video +ref"
+    implementation_status = "implemented"
     default_config = {"expected_bits": None, "checkpoint": None, "device": "auto",
                       "threshold": 0.9, "batch_size": 8, "max_frames": None}
     provenance = "adapted"
@@ -62,6 +63,7 @@ class LoTPassWatermarkModule(PipelineModule):
         self._model = None
         self._bit_count = 32
         self._resolution = 256
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -179,3 +181,7 @@ class LoTPassWatermarkModule(PipelineModule):
         except Exception as exc:
             logger.warning("LoT-Pass could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = None
+        super().on_dispose()

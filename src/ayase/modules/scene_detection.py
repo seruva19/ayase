@@ -113,6 +113,8 @@ class SceneDetectionModule(PipelineModule):
         finally:
             cap.release()
 
+        if hasattr(predictions, "detach"):
+            predictions = predictions.detach().cpu().numpy()
         predictions = np.asarray(predictions).reshape(-1)
         if not len(predictions) or not np.isfinite(predictions).all():
             return 0, 0.0

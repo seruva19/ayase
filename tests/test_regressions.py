@@ -1854,3 +1854,140 @@ class TestVendorLicenceNotice:
         }
         missing = [p for p in expected if not (vendor / p).is_file()]
         assert not missing, "licence files stripped from: " + "; ".join(missing)
+
+def _write_mini_video(tmp_path: Path) -> Path:
+    path = tmp_path / "mini.avi"
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"MJPG"), 10.0, (32, 32))
+    for i in range(6):
+        writer.write(np.full((32, 32, 3), 80 + i * 10, dtype=np.uint8))
+    writer.release()
+    return path
+
+
+def test_scene_detection_handles_tensor_predictions_with_detach(tmp_path: Path):
+    from ayase.modules.scene_detection import SceneDetectionModule
+
+    class FakeTensor:
+        def __init__(self, arr):
+            self._arr = arr
+
+        def detach(self):
+            return self
+
+        def cpu(self):
+            return self
+
+        def numpy(self):
+            return self._arr
+
+        def __array__(self, dtype=None):
+            raise TypeError("can't convert cuda:0 device type tensor to numpy")
+
+    class FakeModel:
+        device = "cpu"
+
+        def predict_video(self, _path):
+            return None, FakeTensor(np.array([0.0, 0.0, 0.9, 0.0, 0.0], dtype=np.float32)), None
+
+        def predictions_to_scenes(self, preds, threshold):
+            assert isinstance(preds, np.ndarray)
+            return np.array([[0, 2], [3, 4]])
+
+    sample = Sample(path=_write_mini_video(tmp_path), is_video=True)
+    mod = SceneDetectionModule()
+    mod._model = FakeModel()
+    mod._ml_available = True
+    result = mod.process(sample)
+    assert result is sample
+    assert result.quality_metrics is not None
+    assert result.quality_metrics.scene_detection_count == 2.0
+
+
+def test_afine_fr_accepts_video_reference(tmp_path: Path):
+    from ayase.modules.afine import AFINEModule
+
+    calls = []
+
+    class FakeModel:
+        def __call__(self, x, ref=None):
+            calls.append((x.shape, ref.shape if ref is not None else None))
+
+            class _Val:
+                def item(self):
+                    return 0.25
+
+            return _Val()
+
+    video = _write_mini_video(tmp_path)
+    sample = Sample(path=video, reference_path=video, is_video=True)
+    mod = AFINEModule({"mode": "fr", "subsample": 2})
+    mod._create_metric = lambda name, device="cpu": FakeModel()
+    result = mod.process(sample)
+    assert result is sample
+    assert calls and all(ref_shape is not None for _, ref_shape in calls)
+    assert result.quality_metrics is not None
+    assert result.quality_metrics.afine_score == 0.25
+
+
+def test_composite_modules_skip_submodules_in_test_mode(tmp_path: Path):
+    from ayase.modules.avenue_av_edit import AvenueAVEditModule
+    from ayase.modules.gscomp_qa import GSCompQAModule
+    from ayase.modules.vabench import VABenchModule
+
+    sample = Sample(path=_write_mini_video(tmp_path), is_video=True)
+    for cls in (VABenchModule, AvenueAVEditModule):
+        mod = cls()
+        assert mod.test_mode is True
+        mod.on_mount()
+        assert mod._scorers == {}
+        assert mod.process(sample) is sample
+
+    gs = GSCompQAModule()
+    assert gs.test_mode is True
+    gs.on_mount()
+    assert gs._nlpd is None
+    ply = tmp_path / "scene.ply"
+    ply.write_bytes(b"")
+    s = Sample(path=ply, is_video=False)
+    assert gs.process(s) is s
+
+
+def test_ttscore_handles_none_metadata_gracefully(tmp_path: Path):
+    from ayase.modules.ttscore import TTScoreModule
+
+    sample = Sample(path=_write_mini_video(tmp_path), is_video=True)
+    mod = TTScoreModule()
+    mod._models = {"content_ids": object()}
+    sample.metadata = None
+    result = mod.process(sample)
+    assert result is sample
+
+
+def test_on_dispose_clears_heavy_references():
+    from ayase.modules.iqa_t1 import IQAT1Module
+    from ayase.modules.ivebench import IVEBenchModule
+    from ayase.modules.visualquality_r1 import VisualQualityR1Module
+
+    disposed = []
+
+    class DummySub:
+        def on_dispose(self):
+            disposed.append(True)
+
+    ive = IVEBenchModule()
+    ive._lpips = DummySub()
+    ive._judge = DummySub()
+    ive.on_dispose()
+    assert ive._lpips is None and ive._judge is None and len(disposed) == 2
+
+    iqa = IQAT1Module()
+    iqa._model = object()
+    iqa._processor = object()
+    iqa.on_dispose()
+    assert iqa._model is None and iqa._processor is None
+
+    vq = VisualQualityR1Module()
+    vq._model = object()
+    vq._processor = object()
+    vq.on_dispose()
+    assert vq._model is None and vq._processor is None

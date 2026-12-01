@@ -36,6 +36,7 @@ class TTScoreModule(PipelineModule):
     name = "ttscore"
     description = "Text-conditioned content and prosody token log-likelihood"
     input_type = "audio"
+    implementation_status = "unimplemented"
     default_config = {"device": "auto", "content_model_path": None, "prosody_model_path": None,
                       "max_tokens": 1024}
     requires_external_backend = True
@@ -54,6 +55,7 @@ class TTScoreModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._models = {}
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -83,26 +85,34 @@ class TTScoreModule(PipelineModule):
                     logger.warning("TTScore %s backend failed: %s", axis, exc)
 
     def process(self, sample: Sample) -> Sample:
-        data = sample.metadata.get("ttscore_tokens")
-        if not self._models or not isinstance(data, dict):
-            return sample
-        phonemes = data.get("phoneme_ids")
-        if not isinstance(phonemes, (tuple, list)) or not 0 < len(phonemes) <= self.config["max_tokens"]:
-            return sample
-        for axis, model in self._models.items():
-            try:
-                labels = data.get(axis)
-                if not isinstance(labels, (tuple, list)) or not 0 < len(labels) <= self.config["max_tokens"]:
-                    continue
-                score = _token_score(model, phonemes, labels, self._device)
-                if score is None:
-                    continue
-                if sample.quality_metrics is None:
-                    sample.quality_metrics = QualityMetrics()
-                if axis == "content_ids":
-                    sample.quality_metrics.ttscore_intelligibility = score
-                else:
-                    sample.quality_metrics.ttscore_prosody = score
-            except Exception as exc:
-                logger.warning("TTScore could not score %s for %s: %s", axis, sample.path, exc)
+        try:
+            data = (sample.metadata or {}).get("ttscore_tokens")
+            if not self._models or not isinstance(data, dict):
+                return sample
+            max_tokens = int(self.config["max_tokens"])
+            phonemes = data.get("phoneme_ids")
+            if not isinstance(phonemes, (tuple, list)) or not 0 < len(phonemes) <= max_tokens:
+                return sample
+            for axis, model in self._models.items():
+                try:
+                    labels = data.get(axis)
+                    if not isinstance(labels, (tuple, list)) or not 0 < len(labels) <= max_tokens:
+                        continue
+                    score = _token_score(model, phonemes, labels, self._device)
+                    if score is None:
+                        continue
+                    if sample.quality_metrics is None:
+                        sample.quality_metrics = QualityMetrics()
+                    if axis == "content_ids":
+                        sample.quality_metrics.ttscore_intelligibility = score
+                    else:
+                        sample.quality_metrics.ttscore_prosody = score
+                except Exception as exc:
+                    logger.warning("TTScore could not score %s for %s: %s", axis, sample.path, exc)
+        except Exception as exc:
+            logger.warning("TTScore failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._models.clear()
+        super().on_dispose()

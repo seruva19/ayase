@@ -59,6 +59,7 @@ class CMIRMModule(PipelineModule):
     name = "cmi_rm"
     description = "CMI-RM musicality and compositionally conditioned music alignment"
     input_type = "audio"
+    implementation_status = "implemented"
     default_config = {"lyrics": "", "device": "auto", "max_duration": 30.0}
     provenance = {"*": "published", "cmi_rm_overall": "adapted"}
     sources = {"*": "https://github.com/Haiwen-Xia/CMI-RewardBench"}
@@ -162,3 +163,7 @@ class CMIRMModule(PipelineModule):
         except Exception as exc:
             logger.warning("CMI-RM could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = None
+        super().on_dispose()

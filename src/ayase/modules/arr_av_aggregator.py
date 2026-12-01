@@ -24,6 +24,7 @@ class ARRAVAggregatorModule(PipelineModule):
     name = "arr_av_aggregator"
     description = "Adaptive Reward Routing-inspired balanced audiovisual reward"
     input_type = "video"
+    implementation_status = "implemented"
     default_config = {"axes": _AXES, "preference_weights": _PRIORS}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2609.37200 · https://arxiv.org/abs/2609.29816"}

@@ -111,6 +111,7 @@ class SAVUSpatialAVModule(PipelineModule):
     name = "savu_spatial_av"
     description = "SAVU-inspired spatial perception, cross-modal alignment, and reasoning"
     input_type = "video"
+    implementation_status = "approximate"
     default_config = {"device_map": "auto", "audio_layout": "stereo", "cue_windows": 8,
                       "num_frames": 16, "max_seconds": None, "max_new_tokens": 384}
     provenance = "adapted"
@@ -225,3 +226,7 @@ class SAVUSpatialAVModule(PipelineModule):
         except Exception as exc:
             logger.warning("SAVU could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()

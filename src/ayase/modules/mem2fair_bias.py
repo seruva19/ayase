@@ -53,6 +53,7 @@ class Mem2FairBiasModule(BatchMetricModule):
     name = "mem2fair_t2v_bias"
     description = "Per-prompt demographic skew audit for neutral generated-video prompts"
     input_type = "batch"
+    implementation_status = "implemented"
     stage_accumulator_safe = True
     default_config = {"distance": "tv", "minimum_observations": 2, "neutral_prompts": None,
                       "attributes": tuple(_GROUPS), "use_classifier": True}

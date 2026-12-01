@@ -90,6 +90,8 @@ class HDRQModule(PipelineModule):
     name = "hdr_q_beyond8bits"
     description = "HDR-Q score adapter and native high-bit-depth clipping diagnostics"
     input_type = "video"
+    implementation_status = "approximate"
+    metric_status = {"hdr_q_score": "unimplemented"}
     default_config = {"num_frames": 8, "threshold_codes": 2, "model_path": None,
                       "device": "auto", "model_side": 384}
     provenance = "adapted"
@@ -110,6 +112,7 @@ class HDRQModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._model = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode or not self.config["model_path"]:
@@ -190,3 +193,7 @@ class HDRQModule(PipelineModule):
         except Exception as exc:
             logger.warning("HDR-Q could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = None
+        super().on_dispose()

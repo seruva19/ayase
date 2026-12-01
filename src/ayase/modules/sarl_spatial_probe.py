@@ -72,6 +72,7 @@ class SARLSpatialProbeModule(PipelineModule):
     name = "sarl_spatial_probe"
     description = "Held-out linear probes of multichannel audio spatial cues"
     input_type = "audio"
+    implementation_status = "approximate"
     default_config = {"ridge_alpha": 1.0, "labels": None}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2606.05544"}

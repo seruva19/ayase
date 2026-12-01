@@ -40,6 +40,7 @@ class CompressedVQAAEVModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._swin = self._swin_transform = self._siglip = self._processor = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -192,3 +193,7 @@ class CompressedVQAAEVModule(PipelineModule):
             sample.quality_metrics.compressedvqa_aev_fr = fr
             sample.quality_metrics.compressedvqa_aev_nr = nr
         return sample
+
+    def on_dispose(self) -> None:
+        self._swin = self._swin_transform = self._siglip = self._processor = None
+        super().on_dispose()

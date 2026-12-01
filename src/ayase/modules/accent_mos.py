@@ -22,6 +22,7 @@ class AccentMOSModule(PipelineModule):
     name = "accent_mos"
     description = "VoiceMOS accent similarity between candidate and reference speech"
     input_type = "audio +ref"
+    implementation_status = "implemented"
     default_config = {"device": "auto", "use_ssl_ensemble": True}
     provenance = "adapted"
     sources = {"*": "https://github.com/voicemos-challenge/vmc2026-baselines/tree/main/track3"}
@@ -40,6 +41,7 @@ class AccentMOSModule(PipelineModule):
         super().__init__(config)
         self._model = None
         self._ssl = []
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -115,3 +117,11 @@ class AccentMOSModule(PipelineModule):
         except Exception as exc:
             logger.warning("Accent MOS could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        if isinstance(self._ssl, (dict, list)):
+            self._ssl.clear()
+        else:
+            self._ssl = None
+        self._model = None
+        super().on_dispose()

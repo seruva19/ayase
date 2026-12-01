@@ -32,6 +32,7 @@ class DiTRewardModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._pipe = self._head = None
+        self._device = "cpu"
 
     def _load_head(self, path):
         from safetensors.torch import load_file
@@ -149,3 +150,7 @@ class DiTRewardModule(PipelineModule):
         except Exception as exc:
             logger.warning("DiT-Reward failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._pipe = self._head = None
+        super().on_dispose()

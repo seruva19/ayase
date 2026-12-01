@@ -111,6 +111,7 @@ class IVEBenchModule(ReferenceBasedModule):
     description = "Video-edit quality, instruction compliance, and preservation of the source"
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
+    sources = {"*": "IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench"}
     default_config = {
         "max_frames": 1024,
         "frame_size": 256,
@@ -244,3 +245,12 @@ class IVEBenchModule(ReferenceBasedModule):
         except Exception as exc:
             logger.warning("IVEBench failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        if self._lpips is not None:
+            self._lpips.on_dispose()
+            self._lpips = None
+        if self._judge is not None:
+            self._judge.on_dispose()
+            self._judge = None
+        super().on_dispose()

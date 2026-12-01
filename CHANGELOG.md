@@ -10,12 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The module catalog documents available metrics, output fields, and backend requirements.
+- **chronolock_privacy**: audit ChronoLock-style proactive video protection on visual imperceptibility, intra-chunk temporal disruption, and inter-chunk boundary discontinuity.
 - **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
 - **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
 - **worldscore**: import official static and dynamic scorecards and expose their component scores.
 - **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
 - **visual_chronometer**: estimate physical FPS with the published VC-Common demo checkpoint.
-- **mm_pcqa**: run projection and PointNet++ fusion with a local author-trained WPC checkpoint.
+- **mm_pcqa**: run projection and PointNet++ fusion with the mirrored Hugging Face author WPC checkpoint.
 - **p1204**: provision the legacy bitstream parser for H.264, HEVC and VP9 MOS.
 - **hdr_vdp** and **compressed_vqa_hdr**: run the published HDR reference metrics with native-depth decoding.
 - **kvq** and **aigvqa**: load published saliency and two-stream video quality checkpoints.
@@ -166,10 +167,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **miescore**: add an explicitly approximate multi-source image-edit judge with separate quality, instruction-following, and attribute-preservation scores; uses a configurable vision API rather than the author's trained model.
 
-- **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
-- **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
-- **worldscore**: import official static and dynamic scorecards and expose their component scores.
-- **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
 - **visual_chronometer**: register physical-FPS estimation as `unimplemented`, explaining the available demo checkpoint and missing inference backend without substituting motion heuristics.
 
 - **cmms**: expose the published metric as `unimplemented` until compatible trained regression weights are available; metric help distinguishes implemented, approximate, and unimplemented modules.
@@ -440,7 +437,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **silent_lip_stability**: added THEval's Silero-VAD-conditioned silent-mouth lip-opening MAD for detecting involuntary mouth motion during silence.
 - **lip_dynamics**: added THEval's pairwise lip-landmark variation metric for measuring mouth-shape diversity in talking-head video.
 - **eyebrow_dynamics**: added THEval's inter-eye-normalized eyebrow micro-expression intensity metric.
-- **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
 - **head_motion_dynamics**: added THEval's head-pose, derivative, and face-translation complexity equation using the pinned MediaPipe pose transform.
 - **mouth_quality**: added localized MUSIQ scoring over padded lip-region crops to expose mouth defects hidden by whole-frame quality scores.
 - **video_edit_motion_fidelity**: added MTBench-style dense trajectory matching between a source and edited video using HF-hosted CoTracker3.

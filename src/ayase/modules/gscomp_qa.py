@@ -47,6 +47,7 @@ class GSCompQAModule(PipelineModule):
     name = "gscomp_qa"
     description = "Full-reference Gaussian compression quality from matched renders or scene parameters"
     input_type = "3d +ref"
+    implementation_status = "approximate"
     default_config = {"max_gaussians": 50000, "subsample": 16}
     provenance = "adapted"
     sources = {"*": "https://github.com/pedrogcmartin/GScomp-QA"}
@@ -60,6 +61,8 @@ class GSCompQAModule(PipelineModule):
         self._mount_lock = Lock()
 
     def setup(self):
+        if self.test_mode:
+            return
         from ayase.modules.nlpd_metric import NLPDModule
 
         self._nlpd = NLPDModule(self.config)

@@ -40,6 +40,7 @@ class MTAVGBench2Module(PipelineModule):
     name = "mtavg_bench2"
     description = "Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing"
     input_type = "video"
+    implementation_status = "approximate"
     default_config = {"device_map": "auto", "num_frames": 48, "max_seconds": None,
                       "speaker_cosine_threshold": 0.62, "max_new_tokens": 384}
     provenance = "adapted"
@@ -252,3 +253,7 @@ class MTAVGBench2Module(PipelineModule):
         except Exception as exc:
             logger.warning("MTAVG could not score %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._judge = self._processor = self._speaker = self._face = self._vad = None
+        super().on_dispose()

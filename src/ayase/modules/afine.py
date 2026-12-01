@@ -67,15 +67,15 @@ class AFINEModule(PipelineModule):
             return sample
 
         try:
-            import cv2
             import torch
+            from ayase.image import load_representative_frame
 
             ref_tensor = None
             if mode == "fr":
-                ref = cv2.imread(str(reference), cv2.IMREAD_COLOR)
+                ref = load_representative_frame(reference, color="rgb")
                 if ref is None:
                     return sample
-                ref_tensor = self._as_tensor(ref[..., ::-1])
+                ref_tensor = self._as_tensor(ref)
 
             frames = self._load_frames(sample)
             if not frames:

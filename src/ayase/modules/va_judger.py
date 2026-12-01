@@ -49,6 +49,7 @@ class VAJudgerModule(PipelineModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._model = self._processor = None
+        self._device = "cpu"
 
     def setup(self):
         if self.test_mode:
@@ -154,3 +155,7 @@ class VAJudgerModule(PipelineModule):
         except Exception as exc:
             logger.warning("VA-Judger failed for %s: %s", sample.path, exc)
         return sample
+
+    def on_dispose(self) -> None:
+        self._model = self._processor = None
+        super().on_dispose()
