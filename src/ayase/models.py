@@ -1620,6 +1620,10 @@ class QualityMetrics(BaseModel):
     nrve_instruction_acc: Optional[float] = None
     nrve_deformation_plausibility: Optional[float] = None
     nrve_temporal_coherence: Optional[float] = None
+    humanscore_anatomy: Optional[float] = None
+    humanscore_kinematics: Optional[float] = None
+    humanscore_kinetics: Optional[float] = None
+    humanscore_overall: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

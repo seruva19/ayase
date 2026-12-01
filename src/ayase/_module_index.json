@@ -3641,6 +3641,30 @@
       "human_fidelity_score": "own"
     }
   },
+  "humanscore_biomechanics": {
+    "aliases": [],
+    "class_name": "HumanScoreBiomechanicsModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.humanscore_biomechanics",
+    "metric_groups": {
+      "humanscore_anatomy": "pose",
+      "humanscore_kinematics": "pose",
+      "humanscore_kinetics": "pose",
+      "humanscore_overall": "pose"
+    },
+    "output_fields": [
+      "humanscore_anatomy",
+      "humanscore_kinematics",
+      "humanscore_kinetics",
+      "humanscore_overall"
+    ],
+    "provenance": {
+      "humanscore_anatomy": "adapted",
+      "humanscore_kinematics": "adapted",
+      "humanscore_kinetics": "adapted",
+      "humanscore_overall": "adapted"
+    }
+  },
   "hyperiqa": {
     "aliases": [],
     "class_name": "HyperIQAModule",

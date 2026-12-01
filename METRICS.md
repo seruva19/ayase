@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:24 · **421 modules** · **694 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:32 · **422 modules** · **698 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **416/421 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **417/422 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**421** modules · **817** output fields · **694** metrics · **303** tiered · **84** with GPU code detected · **21** categories
+**422** modules · **821** output fields · **698** metrics · **304** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-79-metrics) (79) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-103-metrics) (103) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-79-metrics) (79) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-103-metrics) (103) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -6122,7 +6122,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
 - **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
 
 ### `tmd_overall` [↑](#categories)
@@ -6137,7 +6137,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
 - **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
 
 ### `tmd_rhythmic_alignment` [↑](#categories)
@@ -6152,7 +6152,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
 - **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
 
 ### `trajan_score` [↑](#categories)
@@ -6509,7 +6509,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Config**: `auto_download=True`
 
 
-## Pose & Gesture (4 metrics)
+## Pose & Gesture (8 metrics)
 
 ### `akd` [↑](#categories)
 > AKD, average keypoint distance vs source (FOMM; lower=better) · ↓ lower=better
@@ -6526,6 +6526,70 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Source**: <a href="https://arxiv.org/abs/1906.04160" target="_blank">arXiv</a> · <a href="https://github.com/AliaksandrSiarohin/pose-evaluation" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_pose_fidelity.py`](tests/modules/per_module/test_pose_fidelity.py)
 - **Config**: `fps=25`, `max_frames=600`, `visibility_threshold=0.5`, `pck_threshold=0.1`
+
+### `humanscore_anatomy` [↑](#categories)
+> ↑ higher=better · 0-1
+
+**[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: solutions → tasks
+- **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2604.20157" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py)
+- **Config**: `pose_fps=24.0`, `max_pose_frames=1800`, `pose_visibility=0.5`, `min_joint_angle=20.0`, `acceleration_limit=7200.0`, `floor_tolerance=0.15`, `vertical_limit=0.2`, `skate_limit=0.2`
+
+### `humanscore_kinematics` [↑](#categories)
+> ↑ higher=better · 0-1
+
+**[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: solutions → tasks
+- **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2604.20157" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py)
+- **Config**: `pose_fps=24.0`, `max_pose_frames=1800`, `pose_visibility=0.5`, `min_joint_angle=20.0`, `acceleration_limit=7200.0`, `floor_tolerance=0.15`, `vertical_limit=0.2`, `skate_limit=0.2`
+
+### `humanscore_kinetics` [↑](#categories)
+> ↑ higher=better · 0-1
+
+**[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: solutions → tasks
+- **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2604.20157" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py)
+- **Config**: `pose_fps=24.0`, `max_pose_frames=1800`, `pose_visibility=0.5`, `min_joint_angle=20.0`, `acceleration_limit=7200.0`, `floor_tolerance=0.15`, `vertical_limit=0.2`, `skate_limit=0.2`
+
+### `humanscore_overall` [↑](#categories)
+> ↑ higher=better · 0-1
+
+**[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: solutions → tasks
+- **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2604.20157" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py)
+- **Config**: `pose_fps=24.0`, `max_pose_frames=1800`, `pose_visibility=0.5`, `min_joint_angle=20.0`, `acceleration_limit=7200.0`, `floor_tolerance=0.15`, `vertical_limit=0.2`, `skate_limit=0.2`
 
 ### `mkr` [↑](#categories)
 > MKR, missing keypoint rate vs source (FOMM; 0-1, lower=better) · ↓ lower=better · 0-1
@@ -8338,7 +8402,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
+- **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
 - **Config**: `sample_rate=22050`, `max_pose_frames=1800`, `pose_fps=24.0`, `pose_visibility=0.5`, `sigma_seconds=0.1`, `hit_window_seconds=0.1`
 
 ### `utmos_score` [↑](#categories)
