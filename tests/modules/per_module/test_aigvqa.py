@@ -25,15 +25,34 @@ def test_aigvqa_video(video_sample):
     assert result is video_sample
 
 
-def test_aigvqa_requires_external_backend_real_or_none(video_sample):
-    # External-backend: no self-contained AIGVQA backend, so real-or-none must hold
-    # (aigvqa_score is left unset rather than filled by a proxy).
-    from ayase.modules.aigvqa import AIGVQAModule
-    video_sample.quality_metrics = QualityMetrics()
-    m = AIGVQAModule()
-    assert m.requires_external_backend is True
-    m.setup()  # non-test-mode setup path: must resolve to unavailable
-    assert m._backend == "unavailable"
-    assert m._ml_available is False
-    result = m.process(video_sample)
-    assert result.quality_metrics.aigvqa_score is None
+def test_aigvqa_uses_caption_and_native_score(video_sample, monkeypatch):
+    from ayase.models import CaptionMetadata
+    from ayase.modules import aigvqa
+
+    module = aigvqa.AIGVQAModule()
+    module._regressor = (None, None)
+    video_sample.caption = None
+    assert module.process(video_sample).quality_metrics is None
+    video_sample.caption = CaptionMetadata(text="A green cube", length=12)
+
+    def predict(model, tokenizer, path, caption, subsample):
+        assert caption == "A green cube"
+        assert subsample == 8
+        return 0.63
+
+    monkeypatch.setattr(aigvqa, "_predict", predict)
+    assert module.process(video_sample) is video_sample
+    assert video_sample.quality_metrics.aigvqa_score == 0.63
+
+
+def test_aigvqa_fragment_shape_and_temporal_order():
+    import numpy as np
+    import pytest
+    pytest.importorskip("torch")
+
+    from ayase.modules.aigvqa import _fragments
+
+    frames = [np.full((116, 128, 3), value, dtype=np.uint8) for value in (0, 100, 200)]
+    fragments = _fragments(frames)
+    assert fragments.shape == (4, 3, 8, 224, 224)
+    assert fragments[0, 0, 0, 0, 0] < fragments[-1, 0, -1, 0, 0]

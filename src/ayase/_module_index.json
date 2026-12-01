@@ -263,7 +263,7 @@
       "aigvqa_score"
     ],
     "provenance": {
-      "aigvqa_score": "utility"
+      "aigvqa_score": "adapted"
     }
   },
   "anatomy_check": {
@@ -4436,13 +4436,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.kvq",
     "metric_groups": {
-      "kvq_score": "nr_quality"
+      "kvq_score": "nr_quality",
+      "kvq_unweighted_score": "nr_quality"
     },
     "output_fields": [
-      "kvq_score"
+      "kvq_score",
+      "kvq_unweighted_score"
     ],
     "provenance": {
-      "kvq_score": "utility"
+      "kvq_score": "adapted",
+      "kvq_unweighted_score": "adapted"
     }
   },
   "laion_aesthetic": {

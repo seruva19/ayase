@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 21:52 · **386 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 22:11 · **389 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**386** models · **151** HuggingFace · **42** pyiqa · **9** sources
+**389** models · **153** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (118)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (50)](#local-weight-files) · [Other Models (50)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (119)](#huggingface-models) · [Weight Files (34)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (51)](#local-weight-files) · [Other Models (50)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -164,6 +164,11 @@
 
 - **Used by**: `finevq_raw`
 - **Task**: FineVQ overall quality regression
+
+### <a href="https://huggingface.co/IntMeGroup/ICCVW_mos0_8B" target="_blank">`IntMeGroup/ICCVW_mos0_8B`</a> [↑](#categories)
+
+- **Used by**: `aigvqa`
+- **Task**: AIGVQA overall MOS regression with pretrained temporal evaluator
 
 ### <a href="https://huggingface.co/JZHWS/slowfast" target="_blank">`JZHWS/slowfast`</a> [↑](#categories)
 
@@ -735,6 +740,11 @@
 - [`cvvdp_ml_saliency/cvvdp.ckpt`](https://huggingface.co/gfxdisp/cvvdp_ml/blob/b202a7893f6663a6a46f76f7b06c62d1235bc3ab/cvvdp_ml_saliency/cvvdp.ckpt) — used by `cvvdp_ml_saliency`; ColorVideoVDP-ML-Saliency learned quality pooling; 168 KB; MIT; checkpoint pinned at revision b202a7893f6663a6a46f76f7b06c62d1235bc3ab with SHA-256 cbce3d92e92a0362d73a58afd937cf0f2d0195db87c898a9d2abff10846cf506
 - [`cvvdp_ml_transformer/cvvdp.ckpt`](https://huggingface.co/gfxdisp/cvvdp_ml/blob/b202a7893f6663a6a46f76f7b06c62d1235bc3ab/cvvdp_ml_transformer/cvvdp.ckpt) — used by `cvvdp_ml_transformer`; ColorVideoVDP-ML-Transformer learned quality pooling; 38.1 MB; MIT; checkpoint pinned at revision b202a7893f6663a6a46f76f7b06c62d1235bc3ab with SHA-256 26c9d643fe4164b76059dc93777a00f4a1f847fd3179456c2d3ceb2b80904df0
 
+### <a href="https://huggingface.co/lero233/KVQ" target="_blank">`lero233/KVQ`</a> [↑](#categories)
+> Pre-trained weight files for ayase modules
+
+- [`KVQ.pth`](https://huggingface.co/lero233/KVQ/resolve/356ea3956b3be3f81e4addef18a605e6488d85cb/KVQ.pth) — used by `kvq`; KVQ saliency-weighted quality checkpoint
+
 ### <a href="https://huggingface.co/microsoft/wavlm-large" target="_blank">`microsoft/wavlm-large`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
 
@@ -1046,6 +1056,11 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 
 - **Used by**: `song_eval`
 - **Task**: SongEval Generator aesthetic head weights
+
+### <a href="https://huggingface.co/IntMeGroup/ICCVW_mos0_8B/resolve/84c33af0671acab43847faf1ace46adbaf1306b2/lora_weights.pth" target="_blank">`lora_weights.pth`</a> [↑](#categories)
+
+- **Used by**: `aigvqa`
+- **Task**: Author-published AIGVQA LoRA overlay
 
 ## Other Models
 

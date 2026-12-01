@@ -1215,6 +1215,7 @@ class QualityMetrics(BaseModel):
     # Video-native VQA
     finevq_native_score: Optional[float] = None  # FineVQ native regression output
     finevq_raw_mean: Optional[float] = None  # FineVQ fine-grained UGC VQA (CVPR 2025)
+    kvq_unweighted_score: Optional[float] = None  # KVQ local quality before saliency weighting
     kvq_score: Optional[float] = None  # KVQ saliency-guided VQA (CVPR 2025)
     rqvqa_score: Optional[float] = None  # RQ-VQA raw regression score (higher=better)
     svr60_score: Optional[float] = None  # VIDEVAL 60-feature fusion NR-VQA

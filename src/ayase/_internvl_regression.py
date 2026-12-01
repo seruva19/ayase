@@ -100,6 +100,11 @@ def _source_classes(source):
 
 
 def load_regressor(project, checkpoint, config):
+    source = _verified_source(project, config.get("models_dir", "models"))
+    return load_checkpoint(source, checkpoint, config)
+
+
+def load_checkpoint(source, checkpoint, config, *, overlay=None):
     import torch
     from huggingface_hub import snapshot_download
 
@@ -107,7 +112,6 @@ def load_regressor(project, checkpoint, config):
 
     repo, revision = checkpoint
     models_dir = config.get("models_dir", "models")
-    source = _verified_source(project, models_dir)
     weights = Path(snapshot_download(
         repo, revision=revision, cache_dir=str(Path(models_dir) / "hf"),
         allow_patterns=["*.safetensors", "model.safetensors.index.json", "config.json",
@@ -123,7 +127,15 @@ def load_regressor(project, checkpoint, config):
         str(weights), config=cls_config, local_files_only=True, use_safetensors=True,
         use_flash_attn=False, torch_dtype=dtype, output_loading_info=True,
     )
-    missing = [key for key in report["missing_keys"] if key in dict(model.named_parameters())]
+    if overlay is not None:
+        state = torch.load(overlay, map_location="cpu", weights_only=True)
+        overlay_report = model.load_state_dict(state, strict=False)
+        if overlay_report.unexpected_keys:
+            raise ValueError(f"Unexpected InternVL overlay keys: {overlay_report.unexpected_keys[:8]}")
+    else:
+        state = {}
+    parameters = dict(model.named_parameters())
+    missing = [key for key in report["missing_keys"] if key in parameters and key not in state]
     if missing or report["mismatched_keys"] or report.get("error_msgs"):
         raise ValueError(f"Incomplete InternVL checkpoint: {missing[:8]} {report['mismatched_keys'][:8]}")
     tokenizer = tokenizer_type.from_pretrained(str(weights), local_files_only=True)

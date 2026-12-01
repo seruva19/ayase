@@ -78,6 +78,8 @@ _INTERNVL_REGRESSION_REQUIREMENTS = (
 
 _ENTRIES = (
     _pypi("aigv_assessor", *_INTERNVL_REGRESSION_REQUIREMENTS),
+    _pypi("aigvqa", *_INTERNVL_REGRESSION_REQUIREMENTS),
+    _pypi("kvq", "timm==0.9.16", "einops==0.8.1"),
     _pypi("finevq_raw", *_INTERNVL_REGRESSION_REQUIREMENTS),
     BackendDependency(
         "worldphy_reward",
