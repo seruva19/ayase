@@ -64,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **savu_spatial_av** and **sarl_spatial_probe**: assess spatial AV evidence and probe labeled multichannel audio.
 - **arr_av_aggregator**: balance calibrated AV quality, alignment, and synchronization rewards.
 - **ttscore**: expose teacher-forced speech assessment for compatible local predictors and tokens.
+- **codec_arena**: add a source-conditioned five-facet protocol for the pending CodecArena checkpoint.
 
 ### Fixed
 

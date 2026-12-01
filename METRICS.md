@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:52 · **462 modules** · **794 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:57 · **462 modules** · **794 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -14095,9 +14095,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (63 modules)
+## External backend required — pending real backend (64 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **73** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **79** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -14126,6 +14126,13 @@ These modules ship in the package and stay registered, but currently have **no t
   - `clip_slowfast_vq_score`: `own` — backend unavailable — source: ModularBVQA (Wen et al., CVPR 2024) claimed — https://github.com/winwinwenwen77/ModularBVQA
 - **[`cmms`](src/ayase/modules/cmms.py)** — CMMS learned token-space image quality (trained head unavailable) · Readiness: `unimplemented` — setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `cmms_score`
   - `cmms_score`: `published` — backend unavailable — source: CMMS — https://arxiv.org/abs/2603.08064
+- **[`codec_arena`](src/ayase/modules/codec_arena.py)** — CodecArena full-reference identity, object, text, texture and temporal fidelity · Readiness: `unimplemented` — Native single-reconstruction protocol implemented for the pending author checkpoint. · Review evidence: unreviewed · Metrics: `codec_arena_identity`, `codec_arena_objects`, `codec_arena_overall`, `codec_arena_temporal`, `codec_arena_text`, `codec_arena_texture` · Needs: torch, transformers
+  - `codec_arena_identity`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
+  - `codec_arena_objects`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
+  - `codec_arena_overall`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
+  - `codec_arena_temporal`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
+  - `codec_arena_text`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
+  - `codec_arena_texture`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
 - **[`compressed_vqa_hdr`](src/ayase/modules/compressed_vqa_hdr.py)** — CompressedVQA-HDR FR quality (ICME 2025) · Readiness: `unimplemented` — Only imports compressedvqa_hdr.predict and passes file paths; neither base runtime nor managed dependency catalog provisions that package, source, model or callable. There is no executable standard-install backend and no approximation. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `compressed_vqa_hdr` · Needs: compressedvqa_hdr
   - `compressed_vqa_hdr`: `utility` — backend unavailable — source: CompressedVQA-HDR — https://github.com/sunwei925/CompressedVQA-HDR
 - **[`contrique`](src/ayase/modules/contrique.py)** — Contrastive no-reference IQA · Readiness: `unimplemented` — Only pyiqa.create_metric(contrique) generic loader is implemented; no supported released model entry/trained regressor provisioner backs this name. Bundled BrightRate encoder is not used here. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `contrique_score` · Needs: pyiqa, torch

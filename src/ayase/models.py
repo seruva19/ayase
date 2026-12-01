@@ -1717,6 +1717,12 @@ class QualityMetrics(BaseModel):
     arr_balanced_av_score: Optional[float] = None
     ttscore_intelligibility: Optional[float] = None
     ttscore_prosody: Optional[float] = None
+    codec_arena_identity: Optional[float] = None
+    codec_arena_objects: Optional[float] = None
+    codec_arena_text: Optional[float] = None
+    codec_arena_texture: Optional[float] = None
+    codec_arena_temporal: Optional[float] = None
+    codec_arena_overall: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

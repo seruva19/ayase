@@ -1747,6 +1747,36 @@
       "cnniqa_score": "adapted"
     }
   },
+  "codec_arena": {
+    "aliases": [],
+    "class_name": "CodecArenaModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.codec_arena",
+    "metric_groups": {
+      "codec_arena_identity": "fr_quality",
+      "codec_arena_objects": "fr_quality",
+      "codec_arena_overall": "fr_quality",
+      "codec_arena_temporal": "fr_quality",
+      "codec_arena_text": "fr_quality",
+      "codec_arena_texture": "fr_quality"
+    },
+    "output_fields": [
+      "codec_arena_identity",
+      "codec_arena_objects",
+      "codec_arena_overall",
+      "codec_arena_temporal",
+      "codec_arena_text",
+      "codec_arena_texture"
+    ],
+    "provenance": {
+      "codec_arena_identity": "published",
+      "codec_arena_objects": "published",
+      "codec_arena_overall": "published",
+      "codec_arena_temporal": "published",
+      "codec_arena_text": "published",
+      "codec_arena_texture": "published"
+    }
+  },
   "codec_compatibility": {
     "aliases": [],
     "class_name": "CodecCompatibilityModule",
