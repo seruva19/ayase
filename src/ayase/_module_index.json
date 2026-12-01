@@ -5900,14 +5900,17 @@
     "import_path": "ayase.modules.scene_detection",
     "metric_groups": {
       "avg_scene_duration": "scene",
+      "scene_detection_count": "scene",
       "scene_stability": "temporal"
     },
     "output_fields": [
       "avg_scene_duration",
+      "scene_detection_count",
       "scene_stability"
     ],
     "provenance": {
       "avg_scene_duration": "utility",
+      "scene_detection_count": "utility",
       "scene_stability": "own"
     }
   },

@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-11-27 01:47 · **393 modules** · **620 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 11:55 · **398 modules** · **625 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **388/393 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **393/398 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**393** modules · **731** output fields · **620** metrics · **296** tiered · **82** with GPU code detected · **21** categories
+**398** modules · **738** output fields · **625** metrics · **299** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,26 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-73-metrics) (73) · [Full-Reference Quality](#full-reference-quality-75-metrics) (75) · [Text-Video Alignment](#text-video-alignment-92-metrics) (92) · [Temporal Consistency](#temporal-consistency-37-metrics) (37) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-13-metrics) (13) · [Audio Quality](#audio-quality-89-metrics) (89) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-17-metrics) (17) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-112-fields) (112) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-74-metrics) (74) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-92-metrics) (92) · [Temporal Consistency](#temporal-consistency-38-metrics) (38) · [Motion & Dynamics](#motion--dynamics-75-metrics) (75) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-13-metrics) (13) · [Audio Quality](#audio-quality-89-metrics) (89) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-5-metrics) (5) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-7-metrics) (7) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-114-fields) (114) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (73 metrics)
+## No-Reference Quality (74 metrics)
+
+### `afine_score` [↑](#categories)
+> A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
+
+**[`afine`](src/ayase/modules/afine.py)** — A-FINE adaptive fidelity-naturalness IQA (CVPR 2025)
+
+- **Input**: img/vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: A-FINE (Chen et al., CVPR 2025), PyIQA FR and NR models — https://github.com/chaofengc/IQA-PyTorch/blob/main/pyiqa/default_model_configs.py
+- **Packages**: opencv-python, pyiqa, torch
+- **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_afine.py`](tests/modules/per_module/test_afine.py), [`test_image_iqa_metrics.py`](tests/modules/test_image_iqa_metrics.py)
+- **Config**: `subsample=4`, `mode=auto`, `device=auto`
 
 ### `arniqa_score` [↑](#categories)
 > ARNIQA (higher=better) · ↑ higher=better
@@ -1280,7 +1295,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `iqa_fps=2.0`, `iqa_rsize=512`, `iqa_csize=320`, `vqa_rsize=480`, `vqa_patch_size=6`, `vqa_clip_len=32`, `vqa_num_clips=4`, `vqa_frame_interval=2`, `fusion_iqa_weight=0.5`, `device=auto`
 
 
-## Full-Reference Quality (75 metrics)
+## Full-Reference Quality (76 metrics)
 
 ### `ahiq` [↑](#categories)
 > Attention Hybrid IQA (higher=better) · ↑ higher=better
@@ -1454,6 +1469,22 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_cw_ssim.py`](tests/modules/per_module/test_cw_ssim.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `subsample=8`
+
+### `deepdc_score` [↑](#categories)
+> Full-reference DeepDC distance (lower=better) · ↓ lower=better
+
+**[`deepdc`](src/ayase/modules/deepdc.py)** — DeepDC distribution conformance FR-IQA via pyiqa (2024, lower=better)
+
+- **Input**: img/vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: unavailable → pyiqa
+- **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: DeepDC (Zhu et al. 2024) via pyiqa — https://github.com/chaofengc/IQA-PyTorch
+- **Packages**: pyiqa, torch
+- **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_deepdc.py`](tests/modules/per_module/test_deepdc.py)
+- **Config**: `subsample=8`, `device=auto`
 
 ### `dists` [↑](#categories)
 > DISTS (0-1, lower=more similar) · ↓ lower=better · 0-1, lower=more similar
@@ -3952,7 +3983,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
 
 
-## Temporal Consistency (37 metrics)
+## Temporal Consistency (38 metrics)
 
 ### `background_consistency` [↑](#categories)
 > ↑ higher=better
@@ -4370,6 +4401,23 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Provenance**: `utility` — source: Ref4D-VideoBench — https://github.com/TAILab-W/Ref4D-VideoBench
 - **Source**: <a href="https://github.com/TAILab-W/Ref4D-VideoBench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_result_adapters.py`](tests/modules/per_module/test_result_adapters.py)
+
+### `scene_stability` [↑](#categories)
+
+Used by: [`vtss`](src/ayase/modules/vtss.py)
+
+**[`scene_detection`](src/ayase/modules/scene_detection.py)** — Scene stability metric — penalises rapid cuts (0-1, higher=more stable)
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: transnetv2 → unavailable
+- **Provenance**: `own`
+- **Packages**: opencv-python, torch, transnetv2_pytorch
+- **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `threshold=0.5`, `device=auto`
 
 ### `semantic_consistency` [↑](#categories)
 > Segmentation temporal IoU 0-1 (higher=better) · ↑ higher=better
@@ -8752,7 +8800,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `subsample=4`, `face_model=buffalo_l`, `det_size=640`, `n_forward_passes=100`, `alpha=130.0`, `r=0.88`
 
 
-## Scene & Content (17 metrics)
+## Scene & Content (19 metrics)
 
 ### `action_confidence` [↑](#categories)
 > Top-1 action confidence (0-100) · 0-100
@@ -8785,6 +8833,22 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://huggingface.co/MCG-NJU/videomae-large-finetuned-kinetics" target="_blank">HF</a>
 - **Tests**: covered by [`test_action_recognition.py`](tests/modules/per_module/test_action_recognition.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py), [`test_model_extraction_accuracy.py`](tests/test_model_extraction_accuracy.py)
 - **Config**: `model_name=MCG-NJU/videomae-large-finetuned-kinetics`, `caption_matching=False`, `matching_mode=weighted`, `clip_model=openai/clip-vit-base-patch32`, `top_k=5`
+
+### `avg_scene_duration` [↑](#categories)
+> Average scene duration in seconds
+
+**[`scene_detection`](src/ayase/modules/scene_detection.py)** — Scene stability metric — penalises rapid cuts (0-1, higher=more stable)
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: transnetv2 → unavailable
+- **Provenance**: `utility` — source: TransNetV2 — https://github.com/soCzech/TransNetV2
+- **Packages**: opencv-python, torch, transnetv2_pytorch
+- **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `threshold=0.5`, `device=auto`
 
 ### `color_score` [↑](#categories)
 > ↑ higher=better
@@ -8984,6 +9048,22 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `own`
 - **Tests**: covered by [`test_scene_complexity.py`](tests/modules/per_module/test_scene_complexity.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py), +2 more
 - **Config**: `subsample=2`, `spatial_weight=0.5`, `temporal_weight=0.5`
+
+### `scene_detection_count` [↑](#categories)
+> Number of TransNetV2 scenes
+
+**[`scene_detection`](src/ayase/modules/scene_detection.py)** — Scene stability metric — penalises rapid cuts (0-1, higher=more stable)
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Backend**: transnetv2 → unavailable
+- **Provenance**: `utility`
+- **Packages**: opencv-python, torch, transnetv2_pytorch
+- **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Config**: `threshold=0.5`, `device=auto`
 
 ### `video_type` [↑](#categories)
 > Content type (real, animated, game, etc.) · type: str
@@ -9889,7 +9969,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (112 fields)
+## Dataset-Level Metrics (114 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -10718,6 +10798,18 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Provenance**: `own`
 - **Tests**: covered by [`test_dataset_analytics.py`](tests/modules/per_module/test_dataset_analytics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py)
 
+### `sfid` [↑](#categories)
+> Spatial FID (lower=better) · ↓ lower=better · type: float
+
+**[`sfid`](src/ayase/modules/sfid.py)** — Spatial Fréchet Inception Distance on InceptionV3 Mixed_6e features (lower=better)
+
+- **Input**: batch +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Torchvision ImageNet Inception Mixed_6e; one representative frame per video — source: OpenAI guided-diffusion sFID evaluator, https://github.com/openai/guided-diffusion/tree/main/evaluations
+- **Tests**: covered by [`test_sfid.py`](tests/modules/per_module/test_sfid.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py)
+
 ### `stream_D` [↑](#categories)
 > STREAM-S spatial diversity (prdc recall) · type: float
 
@@ -11150,6 +11242,18 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Provenance**: `published` — source: VBench-2.0, Zheng et al. 2025 — https://github.com/Vchitect/VBench/tree/45e79ec14e69a2187202c675d2dbce1a71843d53/VBench-2.0
 - **Tests**: covered by [`test_vbench2.py`](tests/modules/per_module/test_vbench2.py), [`test_regressions.py`](tests/test_regressions.py)
 
+### `vendi` [↑](#categories)
+> Vendi Score diversity (higher=better) · ↑ higher=better · type: float
+
+**[`vendi`](src/ayase/modules/vendi.py)** — Vendi Score dataset diversity from similarity-matrix entropy (higher=better)
+
+- **Input**: any +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — ImageNet Inception pool features by default, with mean pooling for video — source: Friedman & Dieng, TMLR 2023, https://github.com/vertaix/Vendi-Score
+- **Tests**: covered by [`test_vendi.py`](tests/modules/per_module/test_vendi.py)
+
 ### `worldmodelbench_aesthetics_adherence` [↑](#categories)
 > type: float
 
@@ -11318,17 +11422,15 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (67 modules)
+## External backend required — pending real backend (62 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **70** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **66** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
 - **[`aed_apd_deep3d`](src/ayase/modules/aed_apd_deep3d.py)** — AED/APD via published Deep3DFaceRecon extractor (external backend) · Readiness: `unimplemented` — No Deep3DFaceRecon executable backend: setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none)
   - `aed`: `published` — backend unavailable — source: AED, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
   - `apd`: `published` — backend unavailable — source: APD, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
-- **[`afine`](src/ayase/modules/afine.py)** — A-FINE adaptive fidelity-naturalness IQA (CVPR 2025) · Readiness: `unimplemented` — Calls unsupported pyiqa.create_metric("afine"). Both local0.1.14.1 and current upstream config lack that exact key; upstream offers afine_fr/afine_nr instead. No alternative concrete backend. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `afine_score` · Needs: opencv-python, pyiqa, torch
-  - `afine_score`: `published` — backend unavailable — source: A-FINE (Chen et al., CVPR 2025), pyiqa ``afine`` FR model — https://github.com/chaofengc/IQA-PyTorch/blob/main/pyiqa/default_model_configs.py
 - **[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality (AIGV-Assessor InternVL model) · Readiness: `unimplemented` — No executable default AIGV backend: the HF checkpoint auto_map references configuration_internvl_chat/modeling_internvl_chat modules absent from that checkpoint manifest, and no source acquisition/registration is provided here. Generic AutoProcessor(images=...) and arbitrary flattened-output clipping also do not implement the custom InternVL scorer. No fallback produces numbers. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `aigv_alignment_est`, `aigv_dynamic_est`, `aigv_static_est`, `aigv_temporal_est` · Needs: torch, transformers
   - `aigv_alignment_est`: `own` — backend unavailable
   - `aigv_dynamic_est`: `own` — backend unavailable
@@ -11361,8 +11463,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `crave_score`: `utility` — backend unavailable — source: CRAVE (2025) — https://github.com/littlespray/CRAVE
 - **[`crfiqa`](src/ayase/modules/crfiqa.py)** — CR-FIQA face quality via classifiability (CVPR 2023) · Readiness: `unimplemented` — Only imports a generic crfiqa module then calls module.predict(path); no architecture, trained CR-FIQA checkpoint, packaged dependency or managed provisioning exists. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `crfiqa_score` · Needs: crfiqa, gc
   - `crfiqa_score`: `utility` — backend unavailable — source: CR-FIQA (Boutros et al., CVPR 2023) — https://github.com/fdbtrs/CR-FIQA
-- **[`deepdc`](src/ayase/modules/deepdc.py)** — DeepDC distribution conformance NR-IQA via pyiqa (2024, lower=better) · Readiness: `unimplemented` — Actual pyiqa DeepDC is full-reference and its wrapper asserts ref is not None; Ayase labels it NR and calls self._model(tensor) with no reference, so intended field cannot be emitted. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `deepdc_score` · Needs: pyiqa, torch
-  - `deepdc_score`: `adapted` — backend unavailable — source: DeepDC (Zhu et al. 2024) via pyiqa — https://github.com/chaofengc/IQA-PyTorch — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend.
 - **[`deepvqa`](src/ayase/modules/deepvqa.py)** — DeepVQA spatiotemporal masking FR-VQA (ECCV 2018) · Readiness: `unimplemented` — No model load or score calculation: setup warns and compute_reference_score always returns None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `deepvqa_score`
   - `deepvqa_score`: `utility` — backend unavailable
 - **[`deepwsd`](src/ayase/modules/deepwsd.py)** — DeepWSD Wasserstein distance FR image quality · Readiness: `unimplemented` — Native import/predict adapter and/or speculative pyiqa metric name do not resolve to a bundled/provisioned intended backend; current upstream pyiqa default configuration lacks this key. No executable alternative algorithm is present. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `deepwsd_score` · Needs: opencv-python, pyiqa, torch
@@ -11423,11 +11523,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `rapique_score`: `utility` — backend unavailable
 - **[`resnet_svr_vq`](src/ayase/modules/resnet_svr_vq.py)** — ResNet18-feature + SVR video quality regressor (own, TLVQM-inspired) · Readiness: `unimplemented` — Requires custom cnn_tlvqm.pth ResNet18 state and tlvqm_svr.pkl joblib regressor, but neither trained artifact is provided/downloaded/resolved by a managed source. setup exits unavailable when absent; executable feature code with unavailable custom trained head is not a complete own metric. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `resnet_svr_score` · Needs: joblib, opencv-python, torch, torchvision
   - `resnet_svr_score`: `own` — backend unavailable — source: CNN-TLVQM, Korhonen ACM MM 2019 — name only — https://github.com/jarikorhonen/cnn-tlvqm
-- **[`scene_detection`](src/ayase/modules/scene_detection.py)** — Scene stability metric — penalises rapid cuts (0-1, higher=more stable) · Readiness: `unimplemented` — Imports TransNetV2 but passes decoded ndarray to predict_video rather than video filename (standard package API); no compatible trained default interface established, catches and skips scores. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `avg_scene_duration`, `scene_stability` · Needs: opencv-python, transnetv2
-  - `avg_scene_duration`: `utility` — backend unavailable — source: TransNetV2 — https://github.com/soCzech/TransNetV2
-  - `scene_stability`: `own` — backend unavailable
-- **[`sfid`](src/ayase/modules/sfid.py)** — sFID spatial Fréchet Inception Distance (InceptionV3 spatial features, lower=better) · Readiness: `unimplemented` — Default feature backend is not executable: torch.hub.load targets mseitzer/pytorch-fid, which has no hubconf.py. In addition, intended Mixed_7c per-location 2048-D statistics materially differ from published guided-diffusion sFID mixed_6/conv first-seven-channels flattened per image. No valid fallback exists. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none) · Needs: scipy, torch, torchvision
-  - `sfid`: `adapted` — backend unavailable — source: sFID (Nash et al., ICML 2021), guided-diffusion evaluator — FID-Inception via https://github.com/mseitzer/pytorch-fid — 1 frame per sample (video → representative frame); without a reference the metric is not emitted
 - **[`siamvqa`](src/ayase/modules/siamvqa.py)** — SiamVQA Siamese high-resolution VQA (real model only) · Readiness: `unimplemented` — setup never loads trained SiamVQA backend and process always returns sample. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `siamvqa_score`
 - **[`sr4kvqa`](src/ayase/modules/sr4kvqa.py)** — SR4KVQA super-resolution 4K quality (2024) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `sr4kvqa_score`
 - **[`srgr`](src/ayase/modules/srgr.py)** — SRGR: semantic-weighted gesture PCK (BEAT, external backend) · Readiness: `unimplemented` — No BEAT semantic annotations/gesture PCK backend is implemented; setup/process explicitly leave SRGR unset. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `srgr`
@@ -11441,8 +11536,6 @@ These modules ship in the package and stay registered, but currently have **no t
 - **[`tts_system_dist`](src/ayase/modules/tts_system_dist.py)** — TTSDS2 dataset distribution score (external backend required) · Readiness: `unimplemented` — Even with managed ttsds dependency available, setup does not create/evaluate a TTSDS2 distribution and process is unconditional no-op. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `tts_system_dist_score`
   - `tts_system_dist_score`: `published` — backend unavailable — source: TTSDS2, Minixhofer et al. 2025 — https://arxiv.org/abs/2506.19441
 - **[`vbliinds`](src/ayase/modules/vbliinds.py)** — V-BLIINDS blind NR-VQA via DCT-domain GGD + motion coherency (Saad 2014) · Readiness: `unimplemented` — setup stays unavailable; process unchanged and _compute returnsNone, no published feature/regression backend. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `vbliinds_score`
-- **[`vendi`](src/ayase/modules/vendi.py)** — Vendi Score dataset diversity (NeurIPS 2022, batch metric) · Readiness: `unimplemented` — Entropy formula itself is implemented correctly, but default required feature extraction calls torch.hub.load on mseitzer/pytorch-fid with no upstream hubconf.py. setup exits before the package/numpy entropy fallback; no executable default embedding path remains. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none) · Needs: torch, torchvision, vendi_score
-  - `vendi`: `adapted` — backend unavailable — source: Vendi Score, Friedman & Dieng TMLR 2023 — https://github.com/vertaix/Vendi-Score (Inception pool embeddings) — embeddings are the FID-Inception pool (2048-d) as in published Vendi; for video — mean over up to 8 frames; cosine kernel
 - **[`verse_bench`](src/ayase/modules/verse_bench.py)** — Ayase-native Verse-Bench dataset-level benchmark wrapper · Readiness: `unimplemented` — Concrete benchmark loop exists but requires manually materialized dataset_root and all inferencer assets; setup merely sees vendor directory. Several inferencers load local models_path files without automatic resolution; no all-component provisioner in this module. Own aggregate also fills missing metrics from-999 sentinels. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: Pillow, aesthetic, audio_box, dino, fd, kl, moviepy, syncformer, syncnet, wer
   - `verse_bench_breakdown_est`: `own` — backend unavailable — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
   - `verse_bench_metrics`: `published` — backend unavailable — source: Verse-Bench (UniVerse-1, arXiv:2509.06155) — https://arxiv.org/abs/2509.06155

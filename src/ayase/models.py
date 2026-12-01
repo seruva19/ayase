@@ -1062,6 +1062,7 @@ class QualityMetrics(BaseModel):
         None  # Scene stability score (0-1, 1=single continuous scene)
     )
     avg_scene_duration: Optional[float] = None  # Average scene duration in seconds
+    scene_detection_count: Optional[float] = None  # Number of TransNetV2 scenes
 
     # RAFT optical flow (Data-Juicer)
     raft_motion_score: Optional[float] = None  # RAFT optical flow magnitude

@@ -20,22 +20,27 @@ logger = logging.getLogger(__name__)
 
 class SceneDetectionModule(PipelineModule):
     name = "scene_detection"
-    implementation_status = "unimplemented"
-    implementation_notes = "Imports TransNetV2 but passes decoded ndarray to predict_video rather than video filename (standard package API); no compatible trained default interface established, catches and skips scores."
-    implementation_review = "Source inspection; confidence medium; pretrained inference not validated."
+    implementation_status = "implemented"
+    input_type = "vid"
     deprecated = True
     provenance = {
         "avg_scene_duration": "utility",
         "scene_stability": "own",
+        "scene_detection_count": "utility",
     }
     sources = {
         "avg_scene_duration": "TransNetV2 — https://github.com/soCzech/TransNetV2",
     }
     description = "Scene stability metric — penalises rapid cuts (0-1, higher=more stable)"
-    default_config = {"threshold": 0.5}
+    default_config = {"threshold": 0.5, "device": "auto"}
+    models = [
+        {"id": "transnetv2-pytorch==1.0.5", "type": "pip_package", "task": "Shot boundaries"},
+    ]
+    metric_info = {"scene_detection_count": "Number of TransNetV2 scenes in the video"}
     metric_groups = {
         "avg_scene_duration": "scene",
         "scene_stability": "temporal",
+        "scene_detection_count": "scene",
     }
 
     def __init__(self, config: Optional[dict] = None) -> None:
@@ -45,64 +50,77 @@ class SceneDetectionModule(PipelineModule):
         self._backend = None
 
     def setup(self) -> None:
-        try:
-            from transnetv2 import TransNetV2 as TransNet
+        if self.test_mode:
+            return
 
-            self._model = TransNet()
+        try:
+            from transnetv2_pytorch import TransNetV2
+            from ayase.runtime import resolve_torch_device
+
+            self._model = TransNetV2(device=resolve_torch_device(self.config["device"]))
             self._ml_available = True
             self._backend = "transnetv2"
             logger.info("TransNetV2 model loaded")
-        except ImportError:
+        except Exception as exc:
             self._ml_available = False
             self._backend = "unavailable"
             logger.warning(
-                "scene_detection: TransNetV2 not installed; scene fields left unset."
+                "scene_detection: TransNetV2 unavailable: %s", exc
             )
 
     def process(self, sample: Sample) -> Sample:
-        if sample.quality_metrics is None:
-            sample.quality_metrics = QualityMetrics()
         if not sample.is_video or not self._ml_available:
             return sample
 
         try:
-            cuts, duration = self._detect_transnet(sample)
-
-            if duration > 0:
-                cuts_per_second = cuts / duration
-                # 1.0 for zero cuts, decays toward 0 as cuts increase
-                sample.quality_metrics.scene_stability = 1.0 / (1.0 + cuts_per_second * 5.0)
-                segments = cuts + 1
-                sample.quality_metrics.avg_scene_duration = duration / segments
-            else:
-                sample.quality_metrics.scene_stability = 1.0
+            scenes, duration = self._detect_transnet(sample)
+            if scenes == 0 or duration <= 0:
+                return sample
+            if sample.quality_metrics is None:
+                sample.quality_metrics = QualityMetrics()
+            metrics = sample.quality_metrics
+            metrics.scene_stability = 1.0 / (1.0 + 5.0 * (scenes - 1) / duration)
+            metrics.avg_scene_duration = duration / scenes
+            metrics.scene_detection_count = float(scenes)
         except Exception as e:
             logger.warning("Scene stability scoring failed: %s", e)
         return sample
 
     def _detect_transnet(self, sample: Sample) -> tuple:
-        """Returns (num_cuts, duration_seconds)."""
+        """Return the number of scenes and the decoded duration in seconds."""
         import cv2
 
         cap = cv2.VideoCapture(str(sample.path))
-        frames = []
+        predict_frames = getattr(self._model, "predict_frames", None)
         try:
-            fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-            while True:
-                ret, frame = cap.read()
-                if not ret:
-                    break
-                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                frames.append(rgb)
+            fps = cap.get(cv2.CAP_PROP_FPS)
+            if not np.isfinite(fps) or fps <= 0:
+                return 0, 0.0
+
+            if callable(predict_frames):
+                frames = []
+                while True:
+                    ok, frame = cap.read()
+                    if not ok:
+                        break
+                    resized = cv2.resize(frame, (48, 27), interpolation=cv2.INTER_AREA)
+                    frames.append(cv2.cvtColor(resized, cv2.COLOR_BGR2RGB))
+                if not frames:
+                    return 0, 0.0
+                predictions, _ = self._predict_decoded(frames, predict_frames)
+            else:
+                _, predictions, _ = self._model.predict_video(str(sample.path))
         finally:
             cap.release()
 
-        if not frames:
+        predictions = np.asarray(predictions).reshape(-1)
+        if not len(predictions) or not np.isfinite(predictions).all():
             return 0, 0.0
+        scenes = self._model.predictions_to_scenes(predictions, self.config["threshold"])
+        return len(scenes), len(predictions) / fps
 
-        video = np.array(frames)
-        predictions, _ = self._model.predict_video(video)
-        threshold = self.config.get("threshold", 0.5)
-        num_cuts = int(np.sum(predictions > threshold))
-        duration = len(frames) / fps
-        return num_cuts, duration
+    def _predict_decoded(self, frames, predict_frames):
+        import torch
+
+        video = torch.from_numpy(np.stack(frames)).to(self._model.device)
+        return predict_frames(video, quiet=True)
