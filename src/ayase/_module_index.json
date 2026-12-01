@@ -827,6 +827,30 @@
       "avc_temporal_score": "adapted"
     }
   },
+  "avenue_av_edit": {
+    "aliases": [],
+    "class_name": "AvenueAVEditModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.avenue_av_edit",
+    "metric_groups": {
+      "avenue_crossmodal_leakage": "audio",
+      "avenue_edit_execution": "alignment",
+      "avenue_non_target_preservation": "alignment",
+      "avenue_overall": "alignment"
+    },
+    "output_fields": [
+      "avenue_crossmodal_leakage",
+      "avenue_edit_execution",
+      "avenue_non_target_preservation",
+      "avenue_overall"
+    ],
+    "provenance": {
+      "avenue_crossmodal_leakage": "adapted",
+      "avenue_edit_execution": "adapted",
+      "avenue_non_target_preservation": "adapted",
+      "avenue_overall": "adapted"
+    }
+  },
   "avgen_bench": {
     "aliases": [],
     "class_name": "AVGenBenchModule",

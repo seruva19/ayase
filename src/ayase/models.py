@@ -1697,6 +1697,10 @@ class QualityMetrics(BaseModel):
     duplex_response_latency_ms: Optional[float] = None
     duplex_barge_in_recovery: Optional[float] = None
     duplex_backchannel_jsd: Optional[float] = None
+    avenue_edit_execution: Optional[float] = None
+    avenue_non_target_preservation: Optional[float] = None
+    avenue_crossmodal_leakage: Optional[float] = None
+    avenue_overall: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:25 · **456 modules** · **776 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:31 · **457 modules** · **780 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **451/456 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **452/457 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**456** modules · **900** output fields · **776** metrics · **306** tiered · **97** with GPU code detected · **21** categories
+**457** modules · **904** output fields · **780** metrics · **306** tiered · **97** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-125-metrics) (125) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-126-metrics) (126) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -2786,7 +2786,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (125 metrics)
+## Text-Video Alignment (128 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -2867,6 +2867,51 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/Tsuki0512/AVC-Reward" target="_blank">GitHub</a> · <a href="https://huggingface.co/Tsuki0512/AVC-Reward" target="_blank">HF</a>
 - **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `device_map=auto`, `dtype=auto`, `max_new_tokens=4096`
+
+### `avenue_edit_execution` [↑](#categories)
+> 0–1
+
+**[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
+
+- **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Packages**: librosa, opencv-python, scikit-image
+- **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Config**: `edit_target=both`, `max_frames=12`
+
+### `avenue_non_target_preservation` [↑](#categories)
+> 0–1
+
+**[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
+
+- **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Packages**: librosa, opencv-python, scikit-image
+- **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Config**: `edit_target=both`, `max_frames=12`
+
+### `avenue_overall` [↑](#categories)
+> 0–1
+
+**[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
+
+- **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Packages**: librosa, opencv-python, scikit-image
+- **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Config**: `edit_target=both`, `max_frames=12`
 
 ### `avgen_bench_high_physics_score` [↑](#categories)
 > ↑ higher=better · 0-100
@@ -7725,7 +7770,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (125 metrics)
+## Audio Quality (126 metrics)
 
 ### `accent_similarity_mos` [↑](#categories)
 > ↑ higher=better · 1–5
@@ -8141,6 +8186,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/v-iashin/Synchformer" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_av_sync.py`](tests/modules/per_module/test_av_sync.py), [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_assets.py`](tests/modules/per_module/test_avgen_bench_assets.py), +4 more
 - **Config**: `warning_threshold_ms=80.0`
+
+### `avenue_crossmodal_leakage` [↑](#categories)
+> 0–1
+
+**[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
+
+- **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Packages**: librosa, opencv-python, scikit-image
+- **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Config**: `edit_target=both`, `max_frames=12`
 
 ### `avgen_bench_audio_score` [↑](#categories)
 > Audio production quality (0-100) · ↑ higher=better · 0-100
@@ -13797,7 +13857,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 Modules that perform validation, embedding, deduplication, or dataset-level analysis without writing individual QualityMetrics fields.
 
 - **[`asr_transcribe`](src/ayase/modules/asr_transcribe.py)** — Shared Whisper ASR transcription cache · Input: img/vid · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility: faster-whisper/Whisper model loading, real transcription, sidecars and stat-keyed shared cache; edit-distance helpers are executable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · GPU code detected · Tests: covered by [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_metric_introspection_accuracy.py`](tests/test_metric_introspection_accuracy.py)
-- **[`audio`](src/ayase/modules/audio.py)** — Validates audio stream quality and presence · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete audio validation utility calls resolved ffprobe/ffmpeg, reads actual streams/sample rates/bitrates and optional volumedetect silence checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio.py`](tests/modules/per_module/test_audio.py), [`test_audio_distill_mos.py`](tests/modules/per_module/test_audio_distill_mos.py), [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), +15 more
+- **[`audio`](src/ayase/modules/audio.py)** — Validates audio stream quality and presence · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete audio validation utility calls resolved ffprobe/ffmpeg, reads actual streams/sample rates/bitrates and optional volumedetect silence checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio.py`](tests/modules/per_module/test_audio.py), [`test_audio_distill_mos.py`](tests/modules/per_module/test_audio_distill_mos.py), [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), +16 more
 - **[`audio_text_alignment`](src/ayase/modules/audio_text_alignment.py)** — Multimodal alignment check (Audio-Text) using CLAP · Input: audio +cap · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility: real pretrained CLAP normalized audio/text cosine generates validation issue; no declared quality field is written. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_audio_text_alignment.py`](tests/modules/per_module/test_audio_text_alignment.py)
 - **[`background_diversity`](src/ayase/modules/background_diversity.py)** — Checks background complexity (entropy) to detect concept bleeding · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Own rembg segmentation plus masked HSV Shannon entropy and two-frame background PSNR diagnostics are complete. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Tests: covered by [`test_background_diversity.py`](tests/modules/per_module/test_background_diversity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **[`bd_rate`](src/ayase/modules/bd_rate.py)** — BD-Rate codec comparison (dataset-level, negative%=better) · Input: batch · Estimated speed: ⚡ fast · Readiness: `implemented` — Published cubic log-rate polynomial integration over common quality interval, exponential percent rate difference, validated curves and dataset aggregation. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_bd_rate.py`](tests/modules/per_module/test_bd_rate.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
