@@ -1701,6 +1701,14 @@ class QualityMetrics(BaseModel):
     avenue_non_target_preservation: Optional[float] = None
     avenue_crossmodal_leakage: Optional[float] = None
     avenue_overall: Optional[float] = None
+    msav_video_score: Optional[float] = None
+    msav_audio_score: Optional[float] = None
+    msav_shot_continuity: Optional[float] = None
+    msav_overall: Optional[float] = None
+    mtavg_acting_score: Optional[float] = None
+    mtavg_atmosphere_score: Optional[float] = None
+    mtavg_cinematography_score: Optional[float] = None
+    mtavg_turn_taking_score: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None

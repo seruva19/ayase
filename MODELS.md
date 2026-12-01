@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:32 · **377 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 20:41 · **378 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**377** models · **146** HuggingFace · **42** pyiqa · **9** sources
+**378** models · **146** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (48)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (113)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (49)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -321,10 +321,10 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">`Qwen/Qwen2.5-Omni-7B`</a> [↑](#categories)
 > any-to-any · other
 
-- **Used by**: `aqascore`
+- **Used by**: `aqascore`, `mtavg_bench2`
 - **Parameters**: 10.7B · **Downloads**: 198K
 - **Disk**: ~40.0 GB
-- **Task**: Optional audio question-answering evaluator
+- **Task**: Omni cinematic rubric
 - **Notes**: Heavy opt-in backend; default module config leaves it disabled.
 - **Source**: <a href="https://arxiv.org/abs/2503.20215" target="_blank">arXiv</a>
 
@@ -884,7 +884,7 @@
 ### <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb" target="_blank">`speechbrain/spkrec-ecapa-voxceleb`</a> [↑](#categories)
 > apache-2.0
 
-- **Used by**: `accent_mos`, `voice_identity`, `voice_identity_drift`
+- **Used by**: `accent_mos`, `mtavg_bench2`, `voice_identity`, `voice_identity_drift`
 - **Downloads**: 2.4M
 - **Task**: ECAPA-TDNN speaker embeddings trained on VoxCeleb
 - **Notes**: Shared with the voice_identity module; weights are downloaded at runtime.
@@ -1398,6 +1398,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Used by**: `t2v_compbench_official`
 - **Task**: Official LLaVA, GroundingDINO/SAM/Depth Anything, and DOT evaluators
 - **Notes**: Pinned source, private runtimes, and checkpoints are managed by Ayase
+
+### `MediaPipe Face Landmarker` [↑](#categories)
+
+- **Used by**: `mtavg_bench2`
+- **Task**: Face, mouth and gaze evidence
 
 ### <a href="https://github.com/TAILab-W/Ref4D-VideoBench" target="_blank">`TAILab-W/Ref4D-VideoBench@6f79f08b359053f2697e1b91b9e38be29baf4d7e`</a> [↑](#categories)
 
@@ -2106,7 +2111,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 ### `silero-vad` [↑](#categories)
 > Official package; MIT license
 
-- **Used by**: `full_duplex_bench`, `silent_lip_stability`, `speech_pause_rhythm`
+- **Used by**: `full_duplex_bench`, `mtavg_bench2`, `silent_lip_stability`, `speech_pause_rhythm`
 - **Install**: `pip install silero-vad`
 
 ### `stlpips-pytorch` [↑](#categories)

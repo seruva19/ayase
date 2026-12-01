@@ -5148,6 +5148,30 @@
       "ms_ssim": "published"
     }
   },
+  "msavbench": {
+    "aliases": [],
+    "class_name": "MSAVBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.msavbench",
+    "metric_groups": {
+      "msav_audio_score": "audio",
+      "msav_overall": "production",
+      "msav_shot_continuity": "production",
+      "msav_video_score": "production"
+    },
+    "output_fields": [
+      "msav_audio_score",
+      "msav_overall",
+      "msav_shot_continuity",
+      "msav_video_score"
+    ],
+    "provenance": {
+      "msav_audio_score": "adapted",
+      "msav_overall": "adapted",
+      "msav_shot_continuity": "adapted",
+      "msav_video_score": "adapted"
+    }
+  },
   "mscn_entropy": {
     "aliases": [
       "st_greed"
@@ -5215,6 +5239,30 @@
       "msvbench_overall": "adapted",
       "msvbench_scene_consistency": "adapted",
       "msvbench_shot_alignment": "adapted"
+    }
+  },
+  "mtavg_bench2": {
+    "aliases": [],
+    "class_name": "MTAVGBench2Module",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.mtavg_bench2",
+    "metric_groups": {
+      "mtavg_acting_score": "production",
+      "mtavg_atmosphere_score": "production",
+      "mtavg_cinematography_score": "production",
+      "mtavg_turn_taking_score": "audio"
+    },
+    "output_fields": [
+      "mtavg_acting_score",
+      "mtavg_atmosphere_score",
+      "mtavg_cinematography_score",
+      "mtavg_turn_taking_score"
+    ],
+    "provenance": {
+      "mtavg_acting_score": "adapted",
+      "mtavg_atmosphere_score": "adapted",
+      "mtavg_cinematography_score": "adapted",
+      "mtavg_turn_taking_score": "adapted"
     }
   },
   "multi_subject_identity": {

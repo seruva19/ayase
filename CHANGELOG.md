@@ -60,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **speechllm_judge**: judge speech quality and authenticity and suggest improvements.
 - **full_duplex_bench**: measure turn timing, interruptions, and backchannel placement in two-track dialogue.
 - **avenue_av_edit**: score targeted audiovisual edits and measure changes to the other modality.
+- **msavbench** and **mtavg_bench2**: assess cross-cut audiovisual continuity and multi-talker cinematic performance.
 
 ### Fixed
 

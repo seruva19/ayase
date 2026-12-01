@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 20:31 · **457 modules** · **780 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 20:39 · **459 modules** · **788 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **452/457 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **454/459 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**457** modules · **904** output fields · **780** metrics · **306** tiered · **97** with GPU code detected · **21** categories
+**459** modules · **912** output fields · **788** metrics · **306** tiered · **98** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-126-metrics) (126) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-128-metrics) (128) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-128-metrics) (128) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-12-metrics) (12) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7770,7 +7770,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (126 metrics)
+## Audio Quality (128 metrics)
 
 ### `accent_similarity_mos` [↑](#categories)
 > ↑ higher=better · 1–5
@@ -8733,6 +8733,36 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/microsoft/CLAP" target="_blank">GitHub</a> · <a href="https://huggingface.co/microsoft/msclap" target="_blank">HF</a>
 - **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py)
 - **Config**: `model_name=sarulab-speech/human-clap-wsce-mae`, `processor_name=laion/clap-htsat-fused`, `sample_rate=48000`, `warning_threshold=0.25`, `device=auto`, `version=2023`
+
+### `msav_audio_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Packages**: opencv-python, scenedetect, scipy
+- **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `scene_threshold=27.0`, `window_seconds=0.25`
+
+### `mtavg_turn_taking_score` [↑](#categories)
+> ↑ higher=better · 0.2–1
+
+**[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
+
+- **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
+- **Packages**: silero_vad, speechbrain, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `device_map=auto`, `num_frames=48`, `speaker_cosine_threshold=0.62`, `max_new_tokens=384`
 
 ### `muq_eval_mi_score` [↑](#categories)
 > ↑ higher=better
@@ -11547,7 +11577,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `stereo_format=auto`, `subsample=10`, `max_frames=30`, `max_disparity_percent=3.0`, `warning_threshold=50.0`
 
 
-## Production Quality (11 metrics)
+## Production Quality (17 metrics)
 
 ### `banding_severity` [↑](#categories)
 > Colour banding 0-100 (lower=better) · ↓ lower=better
@@ -11694,6 +11724,96 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `own`
 - **Tests**: covered by [`test_production_quality.py`](tests/modules/per_module/test_production_quality.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
 - **Config**: `max_frames=150`
+
+### `msav_overall` [↑](#categories)
+> 0–1
+
+**[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Packages**: opencv-python, scenedetect, scipy
+- **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `scene_threshold=27.0`, `window_seconds=0.25`
+
+### `msav_shot_continuity` [↑](#categories)
+> 0–1
+
+**[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Packages**: opencv-python, scenedetect, scipy
+- **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `scene_threshold=27.0`, `window_seconds=0.25`
+
+### `msav_video_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Packages**: opencv-python, scenedetect, scipy
+- **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `scene_threshold=27.0`, `window_seconds=0.25`
+
+### `mtavg_acting_score` [↑](#categories)
+> ↑ higher=better · 0.2–1
+
+**[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
+
+- **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
+- **Packages**: silero_vad, speechbrain, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `device_map=auto`, `num_frames=48`, `speaker_cosine_threshold=0.62`, `max_new_tokens=384`
+
+### `mtavg_atmosphere_score` [↑](#categories)
+> ↑ higher=better · 0.2–1
+
+**[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
+
+- **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
+- **Packages**: silero_vad, speechbrain, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `device_map=auto`, `num_frames=48`, `speaker_cosine_threshold=0.62`, `max_new_tokens=384`
+
+### `mtavg_cinematography_score` [↑](#categories)
+> ↑ higher=better · 0.2–1
+
+**[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
+
+- **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
+- **Packages**: silero_vad, speechbrain, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
+- **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
+- **Config**: `device_map=auto`, `num_frames=48`, `speaker_cosine_threshold=0.62`, `max_new_tokens=384`
 
 ### `white_balance_score` [↑](#categories)
 > White balance accuracy 0-100 · ↑ higher=better · 0-100
