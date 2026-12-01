@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 13:18 · **407 modules** · **645 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 13:28 · **408 modules** · **648 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **402/407 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **403/408 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**407** modules · **765** output fields · **645** metrics · **302** tiered · **82** with GPU code detected · **21** categories
+**408** modules · **768** output fields · **648** metrics · **302** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-42-metrics) (42) · [Motion & Dynamics](#motion--dynamics-81-metrics) (81) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-42-metrics) (42) · [Motion & Dynamics](#motion--dynamics-84-metrics) (84) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -4659,7 +4659,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=12`, `permanence_weight=0.4`, `stability_weight=0.3`, `causal_weight=0.3`
 
 
-## Motion & Dynamics (81 metrics)
+## Motion & Dynamics (84 metrics)
 
 ### `bas_score` [↑](#categories)
 > BAS beat alignment score (higher=better) · ↑ higher=better
@@ -5861,6 +5861,54 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Source**: <a href="https://github.com/AMAP-ML/VMBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: no dedicated test reference found
 - **Config**: `model_name=q-future/one-align`, `dtype=float16`, `device=auto`, `window_size=5`, `max_frames=64`, `batch_windows=8`, `warn_threshold=0.6`
+
+### `worldbench_gravity_r2` [↑](#categories)
+> ↑ higher=better · 0–1 fit
+
+**[`worldbench_physics`](src/ayase/modules/worldbench_physics.py)** — Controlled-scene free-fall fit and visible target persistence
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Adapted controlled-scene OpenCV component tracking and quadratic fit; not WorldBench's SAM2/reference-mask evaluation.
+- **Field readiness**: `approximate`
+- **Review evidence**: Synthetic CPU validation; controlled-scene assumptions apply.
+- **Backend**: opencv_components
+- **Provenance**: `adapted` — Additional quadratic-fit quality for 2-D pixel centroids from OpenCV components; WorldBench uses SAM2 and calibrated 3-D positions. — source: WorldBench (Upadhyay et al., arXiv:2601.21282): https://arxiv.org/abs/2601.21282
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2601.21282" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py)
+- **Config**: `gravity_m_per_s2=9.80665`, `max_frames=300`, `foreground_threshold=30`, `min_area_pixels=25`, `max_area_fraction=0.25`, `max_area_ratio=2.0`, `max_match_distance=80.0`
+
+### `worldbench_gravity_rel_err` [↑](#categories)
+> ↓ lower=better
+
+**[`worldbench_physics`](src/ayase/modules/worldbench_physics.py)** — Controlled-scene free-fall fit and visible target persistence
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Adapted controlled-scene OpenCV component tracking and quadratic fit; not WorldBench's SAM2/reference-mask evaluation.
+- **Field readiness**: `approximate`
+- **Review evidence**: Synthetic CPU validation; controlled-scene assumptions apply.
+- **Backend**: opencv_components
+- **Provenance**: `adapted` — Uses signed vertical 2-D acceleration and a supplied constant pixel scale rather than WorldBench's SAM2 and camera calibration. — source: WorldBench (Upadhyay et al., arXiv:2601.21282): https://arxiv.org/abs/2601.21282
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2601.21282" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py)
+- **Config**: `gravity_m_per_s2=9.80665`, `max_frames=300`, `foreground_threshold=30`, `min_area_pixels=25`, `max_area_fraction=0.25`, `max_area_ratio=2.0`, `max_match_distance=80.0`
+
+### `worldbench_permanence_score` [↑](#categories)
+> ↑ higher=better · 0–1, higher=more visible
+
+**[`worldbench_physics`](src/ayase/modules/worldbench_physics.py)** — Controlled-scene free-fall fit and visible target persistence
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Adapted controlled-scene OpenCV component tracking and quadratic fit; not WorldBench's SAM2/reference-mask evaluation.
+- **Field readiness**: `approximate`
+- **Review evidence**: Synthetic CPU validation; controlled-scene assumptions apply.
+- **Backend**: opencv_components
+- **Provenance**: `adapted` — Visible, area-consistent tracking fraction; does not detect hidden objects or implement WorldBench's reference-mask evaluation. — source: WorldBench (Upadhyay et al., arXiv:2601.21282): https://arxiv.org/abs/2601.21282
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2601.21282" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py)
+- **Config**: `gravity_m_per_s2=9.80665`, `max_frames=300`, `foreground_threshold=30`, `min_area_pixels=25`, `max_area_fraction=0.25`, `max_area_ratio=2.0`, `max_match_distance=80.0`
 
 
 ## Pose & Gesture (4 metrics)

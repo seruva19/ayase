@@ -7903,6 +7903,27 @@
       "world_consistency_score": "own"
     }
   },
+  "worldbench_physics": {
+    "aliases": [],
+    "class_name": "WorldBenchPhysicsModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.worldbench_physics",
+    "metric_groups": {
+      "worldbench_gravity_r2": "motion",
+      "worldbench_gravity_rel_err": "motion",
+      "worldbench_permanence_score": "motion"
+    },
+    "output_fields": [
+      "worldbench_gravity_r2",
+      "worldbench_gravity_rel_err",
+      "worldbench_permanence_score"
+    ],
+    "provenance": {
+      "worldbench_gravity_r2": "adapted",
+      "worldbench_gravity_rel_err": "adapted",
+      "worldbench_permanence_score": "adapted"
+    }
+  },
   "worldmodelbench": {
     "aliases": [],
     "class_name": "WorldModelBenchModule",
