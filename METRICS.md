@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:41 · **424 modules** · **701 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:47 · **425 modules** · **702 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **419/424 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **420/425 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**424** modules · **824** output fields · **701** metrics · **304** tiered · **84** with GPU code detected · **21** categories
+**425** modules · **825** output fields · **702** metrics · **304** tiered · **85** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-80-metrics) (80) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-81-metrics) (81) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (80 metrics)
+## No-Reference Quality (81 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -429,6 +429,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_ilniqe.py`](tests/modules/per_module/test_ilniqe.py), [`test_perceptual_metrics.py`](tests/modules/test_perceptual_metrics.py)
 - **Config**: `subsample=3`, `warning_threshold=50.0`
+
+### `iqa_t1_score` [↑](#categories)
+> ↑ higher=better · 1–5, higher is better
+
+**[`iqa_t1`](src/ayase/modules/iqa_t1.py)** — IQA-T1 mean opinion score with deterministic visual evidence tools
+
+- **Input**: both · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses three of the source toolbox's tools and averages image scores on video. — source: IQA-T1 https://arxiv.org/abs/2607.12375
+- **Packages**: Pillow, opencv-python, torch, transformers
+- **Source**: <a href="https://arxiv.org/abs/2607.12375" target="_blank">arXiv</a> · <a href="https://huggingface.co/zibuyu-02/IQA-T1" target="_blank">HF</a>
+- **Tests**: covered by [`test_iqa_t1.py`](tests/modules/per_module/test_iqa_t1.py)
+- **Config**: `model_id=zibuyu-02/IQA-T1`, `device=auto`, `subsample=4`, `max_new_tokens=512`, `max_tool_calls=3`
 
 ### `liqe_score` [↑](#categories)
 > LIQE lightweight IQA (higher=better) · ↑ higher=better

@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:42 · **350 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 17:48 · **351 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**350** models · **128** HuggingFace · **42** pyiqa · **9** sources
+**351** models · **129** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~916 GB
+**Estimated total download size (all models):** ~934 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (95)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (39)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (96)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (39)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -838,6 +838,15 @@
 - **Task**: MuQ-Eval A1 attention-pooling and MOS prediction heads
 - **Notes**: MIT model repository; upstream recommended A1 checkpoint
 - **Source**: <a href="https://arxiv.org/abs/2603.22677" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/zibuyu-02/IQA-T1" target="_blank">`zibuyu-02/IQA-T1`</a> [↑](#categories)
+> mit
+
+- **Used by**: `iqa_t1`
+- **Parameters**: 4.8B · **Downloads**: 150
+- **Disk**: ~18.0 GB
+- **Task**: IQA-T1 Qwen3-VL quality judge
+- **Source**: <a href="https://arxiv.org/abs/2607.12375" target="_blank">arXiv</a>
 
 ## Weight File Repos
 

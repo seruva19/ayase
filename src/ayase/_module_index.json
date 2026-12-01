@@ -3933,6 +3933,21 @@
     "output_fields": [],
     "provenance": {}
   },
+  "iqa_t1": {
+    "aliases": [],
+    "class_name": "IQAT1Module",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.iqa_t1",
+    "metric_groups": {
+      "iqa_t1_score": "nr_quality"
+    },
+    "output_fields": [
+      "iqa_t1_score"
+    ],
+    "provenance": {
+      "iqa_t1_score": "adapted"
+    }
+  },
   "ivebench": {
     "aliases": [],
     "class_name": "IVEBenchModule",
