@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **motion_collapse_edit**: compare source and edited video motion to detect freezing and fabricated movement.
 - **phys_last_exam**: score observable physical relationships in six controlled video setups.
 - **worldbench_physics**: fit visible free-fall trajectories and report calibrated gravity error and object permanence.
+- **rqi_sr**: compare perceptual SR gains with an explicit reference-fidelity tolerance.
 
 ### Fixed
 

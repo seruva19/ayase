@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 13:28 · **408 modules** · **648 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 13:36 · **409 modules** · **649 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **403/408 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **404/409 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**408** modules · **768** output fields · **648** metrics · **302** tiered · **82** with GPU code detected · **21** categories
+**409** modules · **769** output fields · **649** metrics · **302** tiered · **82** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-76-metrics) (76) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-42-metrics) (42) · [Motion & Dynamics](#motion--dynamics-84-metrics) (84) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-42-metrics) (42) · [Motion & Dynamics](#motion--dynamics-84-metrics) (84) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -587,7 +587,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: NIQE (Mittal et al., 2013) via pyiqa — https://github.com/chaofengc/IQA-PyTorch
 - **Packages**: pyiqa, torch
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_niqe.py`](tests/modules/per_module/test_niqe.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), [`test_reference_and_meta_metrics.py`](tests/modules/test_reference_and_meta_metrics.py), +1 more
+- **Tests**: covered by [`test_niqe.py`](tests/modules/per_module/test_niqe.py), [`test_rqi_sr.py`](tests/modules/per_module/test_rqi_sr.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +2 more
 - **Config**: `subsample=2`, `warning_threshold=7.0`
 
 ### `nrqm` [↑](#categories)
@@ -1310,7 +1310,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `iqa_fps=2.0`, `iqa_rsize=512`, `iqa_csize=320`, `vqa_rsize=480`, `vqa_patch_size=6`, `vqa_clip_len=32`, `vqa_num_clips=4`, `vqa_frame_interval=2`, `fusion_iqa_weight=0.5`, `device=auto`
 
 
-## Full-Reference Quality (76 metrics)
+## Full-Reference Quality (77 metrics)
 
 ### `ahiq` [↑](#categories)
 > Attention Hybrid IQA (higher=better) · ↑ higher=better
@@ -2235,6 +2235,20 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/Samsung/360tools" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py)
 - **Config**: `subsample=8`
+
+### `rqi_sr_score` [↑](#categories)
+> ↓ lower=better
+
+**[`rqi_sr`](src/ayase/modules/rqi_sr.py)** — Relative super-resolution quality with a fidelity tolerance
+
+- **Input**: img +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Standalone normalized NR gain and FR excess-distance penalty. — source: Su et al., CVPR 2026, https://openaccess.thecvf.com/content/CVPR2026/html/Su_Bridging_the_Perception_Gap_in_Image_Super-Resolution_Evaluation_CVPR_2026_paper.html
+- **Packages**: pyiqa, torch
+- **Tests**: covered by [`test_rqi_sr.py`](tests/modules/per_module/test_rqi_sr.py)
+- **Config**: `nr_metric=musiq`, `fr_metric=dists`, `device=auto`, `fidelity_tolerance=0.1`, `fidelity_weight=1.0`, `max_aspect_mismatch=0.02`
 
 ### `speedqa_score` [↑](#categories)
 > SpEED-QA entropic differencing (higher=better) · ↑ higher=better

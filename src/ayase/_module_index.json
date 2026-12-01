@@ -5953,6 +5953,21 @@
     "output_fields": [],
     "provenance": {}
   },
+  "rqi_sr": {
+    "aliases": [],
+    "class_name": "RQISRModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.rqi_sr",
+    "metric_groups": {
+      "rqi_sr_score": "fr_quality"
+    },
+    "output_fields": [
+      "rqi_sr_score"
+    ],
+    "provenance": {
+      "rqi_sr_score": "adapted"
+    }
+  },
   "rqvqa": {
     "aliases": [],
     "class_name": "RQVQAModule",
