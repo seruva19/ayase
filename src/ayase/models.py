@@ -1454,6 +1454,7 @@ class QualityMetrics(BaseModel):
     mm_pcqa_score: Optional[float] = None  # MM-PCQA multi-modal (higher=better)
 
     # Streaming QoE
+    p1204_mean_inter_qp: Optional[float] = None  # P.1204.3 non-intra block QP
     p1204_mos: Optional[float] = None  # ITU-T P.1204.3 bitstream MOS (1-5)
 
     # Face quality (recognition-aware)

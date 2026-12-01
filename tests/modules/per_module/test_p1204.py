@@ -66,11 +66,11 @@ def test_p1204_rmos_helpers():
 
 
 def test_p1204_predict_parametric_and_rf():
-    """Load the real JSON RF + parametric coefficients from the Hub and run the
+    """Load cached JSON RF and parametric coefficients and run the
     full parametric-baseline + RF-residual prediction on a synthetic feature
     vector. Verifies the model is code-complete and produces a MOS in [1, 5].
 
-    Skipped when the model cannot be downloaded (offline)."""
+    Skipped when the model has not been cached."""
     huggingface_hub = pytest.importorskip("huggingface_hub")
     import json as _json
 
@@ -79,18 +79,21 @@ def test_p1204_predict_parametric_and_rf():
     try:
         reg = huggingface_hub.hf_hub_download(
             repo_id="AkaneTendo25/ayase-assets",
+            local_files_only=True,
             filename="p1204/models/p1204_3/mode3_pc_20trees_depth_8_reg.json",
         )
         fs = huggingface_hub.hf_hub_download(
             repo_id="AkaneTendo25/ayase-assets",
+            local_files_only=True,
             filename="p1204/models/p1204_3/mode3_pc_20trees_depth_8_fs.json",
         )
         cfg = huggingface_hub.hf_hub_download(
             repo_id="AkaneTendo25/ayase-assets",
+            local_files_only=True,
             filename="p1204/models/p1204_3/config.json",
         )
     except Exception as exc:  # offline / hub unavailable
-        pytest.skip(f"P.1204.3 model not downloadable: {exc}")
+        pytest.skip(f"P.1204.3 model not cached: {exc}")
 
     m = P1204Module()
     m._forest = _RandomForest.from_json(reg, fs)
@@ -145,3 +148,37 @@ def test_p1204_real_path_with_parser(video_sample):
     # produced it must be a valid MOS.
     if mos is not None:
         assert 1.0 <= mos <= 5.0
+
+@pytest.mark.parametrize(("codec", "depth", "variant"), [("h264", 8, "h264"), ("hevc", 10, "hevc_10bit")])
+def test_p1204_legacy_frame_protocol(video_sample, monkeypatch, codec, depth, variant):
+    from ayase import managed_p1204
+    from ayase.modules.p1204 import P1204Module
+
+    rows = [{"type": "sequence_info", "video_bit_depth": depth}]
+    rows.extend({
+        "type": "frame_info", "frame_type": 1 if i == 0 else 2, "is_idr": i == 0,
+        "size": 500 - i * 4, "qp_bb_avg": 24 + i, "qp_avg": 25 + i,
+        "qp_min": 20 + i, "qp_max": 32 + i, "motion_avg": i,
+    } for i in range(5))
+    monkeypatch.setattr(managed_p1204, "parse_legacy", lambda *args: rows)
+    module = P1204Module()
+    module._parser_command = ["fake-parser"]
+    module._wsl_prefix = []
+    module._backend = "real"
+    module._ml_available = True
+    module._forest = object()
+    module._params = {}
+    monkeypatch.setattr(module, "_ffprobe", lambda path: {
+        "codec": codec, "bitrate": 150_000, "width": 192, "height": 128, "avg_frame_rate": 12,
+    })
+
+    def predict(features):
+        assert features["video_codec"] == variant
+        assert features["mean_Av_QPBB_non-i"] == 26.5
+        return 3.75
+
+    monkeypatch.setattr(module, "_predict", predict)
+    video_sample.quality_metrics = None
+    assert module.process(video_sample) is video_sample
+    assert video_sample.quality_metrics.p1204_mos == 3.75
+    assert video_sample.quality_metrics.p1204_mean_inter_qp == 26.5

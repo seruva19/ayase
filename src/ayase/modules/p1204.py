@@ -21,23 +21,11 @@ Face Hub (``p1204/models/p1204_3/``):
 * ``mode3_{pc,mobile}_20trees_depth_8_fs.json`` -- a 20-element boolean
   feature-selection mask applied before the regressor.
 
-The RF model is therefore fully loaded and ready. The *bitstream features* it
-consumes, however, require the companion patched-FFmpeg parser
-``bitstream_mode3_videoparser`` (https://github.com/Telecommunication-Telemedia-
-Assessment/bitstream_mode3_videoparser), which is a compiled C++/FFmpeg binary
-and is **not** pip-installable. When that parser is not available the module
-degrades to an honest ``unavailable`` state (model loaded, but no features can
-be extracted) and emits no score -- it never fabricates bitstream features from
-pixels under the P.1204.3 name. Point the env var
-``AYASE_P1204_VIDEOPARSER`` at the built ``parser.sh`` to enable the real path.
+Ayase provisions the versioned videoparser-ng legacy binary for the host.
+Windows runs the Linux build via WSL. An optional expert override,
+``AYASE_P1204_VIDEOPARSER``, accepts the original project's Bash entry point.
 
 p1204_mos -- 1-5, higher = better
-
-Backend requirements
-The bitstream feature parser ``bitstream_mode3_videoparser`` requires its patched
-FFmpeg build. Set ``AYASE_P1204_VIDEOPARSER=/path/to/parser.sh`` and provide
-``ffprobe`` on ``PATH``; without them, the module remains unavailable.
-Source: https://github.com/Telecommunication-Telemedia-Assessment/bitstream_mode3_videoparser
 """
 
 import bz2
@@ -197,25 +185,68 @@ _RF_COLUMNS = sorted(
 )
 
 
+
+_LEGACY_FIELDS = {
+    "FrameSize": "size",
+    "FrameType": "frame_type",
+    "IsIDR": "is_idr",
+    "Av_QP": "qp_avg",
+    "Av_QPBB": "qp_bb_avg",
+    "max_QP": "qp_max",
+    "min_QP": "qp_min",
+    "Av_Motion": "motion_avg",
+    "Av_MotionDif": "motion_diff_avg",
+    "Av_MotionX": "motion_x_avg",
+    "Av_MotionY": "motion_y_avg",
+    "StdDev_Motion": "motion_stdev",
+    "StdDev_MotionDif": "motion_diff_stdev",
+    "StdDev_MotionX": "motion_x_stdev",
+    "StdDev_MotionY": "motion_y_stdev",
+}
+
+
+def _legacy_frames(rows):
+    sequence = next((row for row in rows if row.get("type") == "sequence_info"), None)
+    if sequence is None or sequence.get("video_bit_depth") not in (8, 10):
+        return []
+    frames = []
+    for row in rows:
+        if row.get("type") != "frame_info":
+            continue
+        if row.get("decode_error") or any(key not in row for key in ("size", "frame_type", "qp_bb_avg")):
+            return []
+        frames.append({
+            **{name: row.get(key) for name, key in _LEGACY_FIELDS.items()},
+            "Seq": {"BitDepth": sequence["video_bit_depth"]},
+        })
+    return frames
+
+
 class P1204Module(PipelineModule):
     name = "p1204"
     supports_expert_backend = True
-    implementation_status = "unimplemented"
-    implementation_notes = "Model/RF formulas exist and download parameters, but setup requires user-provided AYASE_P1204_VIDEOPARSER and Bash parser script; no automated parser provisioning means intended bitstream features unavailable in standard install."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    provenance = "published"
-    sources = {
-        "p1204_mos": "ITU-T P.1204.3 — https://github.com/Telecommunication-Telemedia-Assessment/bitstream_mode3_p1204_3",
-    }
-    requires_external_backend = True  # no turnkey real backend in a standard install
+    implementation_status = "implemented"
+    provenance = "adapted"
+    sources = {"*": "https://github.com/Telecommunication-Telemedia-Assessment/bitstream_mode3_p1204_3"}
+    deviations = {"*": "Uses videoparser-ng's P.1204 legacy build for per-frame statistics."}
     description = "ITU-T P.1204.3 bitstream NR quality (2020)"
+    models = [
+        {"id": _HF_REPO, "type": "huggingface", "task": "P.1204.3 coefficients and random forest"},
+        {"id": "videoparser-ng 0.18.1 legacy", "type": "other",
+         "url": "https://github.com/aveq-research/videoparser-ng/releases/tag/v0.18.1",
+         "task": "P.1204-compatible bitstream feature parser"},
+    ]
     default_config = {
+        "wsl_distribution": None,
         "device_type": "pc",  # pc | tv | tablet | mobile
         "device_resolution": "3840x2160",  # 3840x2160 | 2560x1440
     }
     metric_groups = {
         "p1204_mos": "codec",
+        "p1204_mean_inter_qp": "codec",
     }
+
+    metric_info = {"p1204_mean_inter_qp": "GOP-averaged block QP for non-intra frames"}
 
     def __init__(self, config=None):
         super().__init__(config)
@@ -232,6 +263,7 @@ class P1204Module(PipelineModule):
         self._forest: Optional[_RandomForest] = None
         self._params: Optional[dict] = None
         self._parser_script: Optional[str] = None
+        self._parser_command = self._wsl_prefix = None
 
     # ------------------------------------------------------------------ setup
     def setup(self) -> None:
@@ -253,24 +285,20 @@ class P1204Module(PipelineModule):
             )
             return
 
-        # (2) The bitstream FEATURES require the compiled videoparser, which is
-        #     not pip-installable. Without it we stay honestly unavailable.
-        parser = os.environ.get("AYASE_P1204_VIDEOPARSER", "").strip()
-        if parser and Path(parser).is_file():
-            self._parser_script = parser
+        try:
+            from ayase.managed_p1204 import provision_parser
+
+            parser = os.environ.get("AYASE_P1204_VIDEOPARSER", "").strip()
+            if parser and Path(parser).is_file():
+                self._parser_script = str(Path(parser).resolve())
+            else:
+                self._parser_command, self._wsl_prefix = provision_parser(
+                    self.config.get("models_dir", "models"), self.config["wsl_distribution"],
+                )
             self._backend = "real"
             self._ml_available = True
-            return
-
-        self._backend = "unavailable"
-        self._ml_available = False
-        logger.info(
-            "P.1204.3 model loaded but bitstream features unavailable: the "
-            "compiled 'bitstream_mode3_videoparser' parser is required "
-            "(https://github.com/Telecommunication-Telemedia-Assessment/"
-            "bitstream_mode3_videoparser). Set AYASE_P1204_VIDEOPARSER to its "
-            "built parser.sh to enable scoring. No score emitted."
-        )
+        except Exception as exc:
+            logger.warning("P.1204.3 parser unavailable: %s", exc)
 
     def _load_model(self) -> None:
         from huggingface_hub import hf_hub_download
@@ -302,17 +330,23 @@ class P1204Module(PipelineModule):
             return sample
         if not sample.is_video:
             return sample
-        if self._forest is None or self._params is None or self._parser_script is None:
+        if self._forest is None or self._params is None:
             return sample
 
-        mos = self._compute_mos(sample)
-        if mos is not None:
+        scores = self._compute_scores(sample)
+        if scores is not None:
+            mos, qp = scores
             if sample.quality_metrics is None:
                 sample.quality_metrics = QualityMetrics()
             sample.quality_metrics.p1204_mos = float(np.clip(mos, 1.0, 5.0))
+            sample.quality_metrics.p1204_mean_inter_qp = qp
         return sample
 
     def _compute_mos(self, sample: Sample) -> Optional[float]:
+        scores = self._compute_scores(sample)
+        return scores[0] if scores is not None else None
+
+    def _compute_scores(self, sample: Sample):
         try:
             probe = self._ffprobe(str(sample.path))
             if probe is None or probe["codec"] not in ("h264", "hevc", "vp9"):
@@ -326,18 +360,18 @@ class P1204Module(PipelineModule):
             feat = self._extract_features(frames, probe)
             if feat is None:
                 return None
-            return self._predict(feat)
+            mos = self._predict(feat)
+            return (mos, feat["mean_Av_QPBB_non-i"]) if mos is not None and np.isfinite(mos) else None
         except Exception as exc:
             logger.info("P.1204.3 scoring failed for %s: %s", sample.path, exc)
             return None
 
     # ------------------------------------------------------- feature pipeline
-    @staticmethod
-    def _ffprobe(path: str) -> Optional[dict]:
+    def _ffprobe(self, path: str) -> Optional[dict]:
         from ayase.managed_ffmpeg import resolve_media_tool
 
         cmd = [
-            str(resolve_media_tool('ffprobe')),
+            str(resolve_media_tool("ffprobe", models_dir=self.config.get("models_dir", "models"))),
             "-v",
             "quiet",
             "-print_format",
@@ -346,7 +380,7 @@ class P1204Module(PipelineModule):
             "-show_format",
             path,
         ]
-        out = subprocess.run(cmd, capture_output=True, text=True)
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
         if out.returncode != 0:
             return None
         data = json.loads(out.stdout)
@@ -380,30 +414,27 @@ class P1204Module(PipelineModule):
 
     def _run_parser(self, video_path: str) -> List[dict]:
         """Run the compiled bitstream parser and return its per-frame stats."""
+        if self._parser_command:
+            from ayase.managed_p1204 import parse_legacy
+
+            rows = parse_legacy(self._parser_command, self._wsl_prefix, video_path)
+            return _legacy_frames(rows)
+        if self._parser_script is None:
+            return []
         import tempfile
 
-        tmp = Path(tempfile.gettempdir()) / (
-            Path(video_path).stem + "_p1204.json.bz2"
-        )
-        cmd = [
-            "bash",
-            self._parser_script,
-            video_path,
-            "--output",
-            str(tmp),
-        ]
-        ret = subprocess.run(cmd, capture_output=True, text=True)
-        if ret.returncode != 0 or not tmp.is_file():
-            logger.info(
-                "P.1204.3 bitstream parser failed (%s): %s",
-                self._parser_script,
-                ret.stderr[:200],
+        root = Path(self.config.get("models_dir", "models")).expanduser().resolve() / "p1204"
+        root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="parse-", dir=root) as work:
+            output = Path(work) / "frames.json.bz2"
+            result = subprocess.run(
+                ["bash", self._parser_script, str(Path(video_path).resolve()), "--output", str(output)],
+                capture_output=True, text=True, timeout=300,
             )
-            return []
-        opener = bz2.open if str(tmp).endswith(".bz2") else open
-        with opener(tmp, "rt") as fp:
-            frames = json.load(fp)
-        return frames
+            if result.returncode or not output.is_file():
+                return []
+            with bz2.open(output, "rt") as fp:
+                return json.load(fp)
 
     def _extract_features(self, frames: List[dict], probe: dict) -> Optional[dict]:
         # bit depth from the parsed sequence header

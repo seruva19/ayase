@@ -5853,13 +5853,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.p1204",
     "metric_groups": {
+      "p1204_mean_inter_qp": "codec",
       "p1204_mos": "codec"
     },
     "output_fields": [
+      "p1204_mean_inter_qp",
       "p1204_mos"
     ],
     "provenance": {
-      "p1204_mos": "published"
+      "p1204_mean_inter_qp": "adapted",
+      "p1204_mos": "adapted"
     }
   },
   "palate": {

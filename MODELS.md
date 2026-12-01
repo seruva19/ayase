@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 22:24 · **392 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 22:39 · **393 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**392** models · **153** HuggingFace · **42** pyiqa · **9** sources
+**393** models · **153** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (119)](#huggingface-models) · [Weight Files (34)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (51)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (119)](#huggingface-models) · [Weight Files (34)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -39,7 +39,7 @@
 
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets" target="_blank">`AkaneTendo25/ayase-assets`</a> [↑](#categories)
 
-- **Used by**: `id_sim`, `vbench2`, `vebench`
+- **Used by**: `id_sim`, `p1204`, `vbench2`, `vebench`
 - **VRAM**: ~6 GB total evaluator peak · **Disk**: 5.65 GB
 - **Task**: Six VE-Bench evaluator checkpoints
 - **Notes**: Pinned revision 377ac94f1fadca1e35b7171c7860ccad6ae9fd1a; SHA-256-verified files under vebench/ckpts/
@@ -1349,6 +1349,11 @@ Model backends declared by modules that are not distributed through the sources 
 
 - **Used by**: `object_integrity`
 - **Task**: RTMPose-m body8 keypoint estimator (upstream mmpose backend)
+
+### <a href="https://github.com/aveq-research/videoparser-ng/releases/tag/v0.18.1" target="_blank">`videoparser-ng 0.18.1 legacy`</a> [↑](#categories)
+
+- **Used by**: `p1204`
+- **Task**: P.1204-compatible bitstream feature parser
 
 ### <a href="https://raw.githubusercontent.com/voicemos-challenge/vmc2026-baselines/f9482fbb81d0429e090b491dd7aa7870a4b040f0/track3/official-egs/acc_sim_adamw_lr1e-3/model_acc_sim_step20000.pt" target="_blank">`voicemos-2026-acc-sim`</a> [↑](#categories)
 
