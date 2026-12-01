@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:37 · **448 modules** · **753 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:43 · **449 modules** · **755 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **443/448 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **444/449 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**448** modules · **877** output fields · **753** metrics · **306** tiered · **95** with GPU code detected · **21** categories
+**449** modules · **879** output fields · **755** metrics · **306** tiered · **95** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-103-metrics) (103) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-105-metrics) (105) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7725,7 +7725,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (103 metrics)
+## Audio Quality (105 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -8646,6 +8646,34 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/ludlows/PESQ" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audio_pesq.py`](tests/modules/per_module/test_audio_pesq.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `target_sr=16000`, `warning_threshold=3.0`
+
+### `savg_doa_visual_error_deg` [↑](#categories)
+> ↓ lower=better
+
+**[`savgbench`](src/ayase/modules/savgbench.py)** — Horizontal stereo sound and visual source alignment
+
+- **Input**: vid · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **Source**: <a href="https://github.com/SonyResearch/SAVGBench" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_savgbench.py`](tests/modules/per_module/test_savgbench.py)
+- **Config**: `max_frames=20`, `sample_rate=16000`, `horizontal_fov_deg=120.0`, `tolerance_width_fraction=0.1`, `silence_rms=0.0001`
+
+### `savg_spatial_alignment_score` [↑](#categories)
+> ↑ higher=better
+
+**[`savgbench`](src/ayase/modules/savgbench.py)** — Horizontal stereo sound and visual source alignment
+
+- **Input**: vid · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **Source**: <a href="https://github.com/SonyResearch/SAVGBench" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_savgbench.py`](tests/modules/per_module/test_savgbench.py)
+- **Config**: `max_frames=20`, `sample_rate=16000`, `horizontal_fov_deg=120.0`, `tolerance_width_fraction=0.1`, `silence_rms=0.0001`
 
 ### `scoreq_score` [↑](#categories)
 > ↑ higher=better · native output

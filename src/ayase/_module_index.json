@@ -6487,6 +6487,24 @@
       "save_av_forgery_score": "adapted"
     }
   },
+  "savgbench": {
+    "aliases": [],
+    "class_name": "SAVGBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.savgbench",
+    "metric_groups": {
+      "savg_doa_visual_error_deg": "audio",
+      "savg_spatial_alignment_score": "audio"
+    },
+    "output_fields": [
+      "savg_doa_visual_error_deg",
+      "savg_spatial_alignment_score"
+    ],
+    "provenance": {
+      "savg_doa_visual_error_deg": "adapted",
+      "savg_spatial_alignment_score": "adapted"
+    }
+  },
   "scene": {
     "aliases": [],
     "class_name": "SceneModule",

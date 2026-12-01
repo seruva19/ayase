@@ -1669,6 +1669,8 @@ class QualityMetrics(BaseModel):
     vabench_av_sync: Optional[float] = None
     vabench_stereo_spatial: Optional[float] = None
     vabench_overall: Optional[float] = None
+    savg_spatial_alignment_score: Optional[float] = None
+    savg_doa_visual_error_deg: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None
