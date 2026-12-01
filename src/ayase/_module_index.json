@@ -1486,6 +1486,30 @@
       "chipqa_score": "published"
     }
   },
+  "chronolock_privacy": {
+    "aliases": [],
+    "class_name": "ChronoLockPrivacyModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.chronolock_privacy",
+    "metric_groups": {
+      "chronolock_boundary_discontinuity": "safety",
+      "chronolock_imperceptibility": "safety",
+      "chronolock_protection_score": "safety",
+      "chronolock_temporal_disruption": "safety"
+    },
+    "output_fields": [
+      "chronolock_boundary_discontinuity",
+      "chronolock_imperceptibility",
+      "chronolock_protection_score",
+      "chronolock_temporal_disruption"
+    ],
+    "provenance": {
+      "chronolock_boundary_discontinuity": "adapted",
+      "chronolock_imperceptibility": "adapted",
+      "chronolock_protection_score": "adapted",
+      "chronolock_temporal_disruption": "adapted"
+    }
+  },
   "chronomagic": {
     "aliases": [],
     "class_name": "ChronoMagicModule",

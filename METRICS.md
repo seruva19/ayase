@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 23:27 · **479 modules** · **825 metrics**
+> **Version 0.2.2** · Generated 2026-12-02 01:19 · **481 modules** · **829 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **469/479 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **471/481 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**479** modules · **952** output fields · **825** metrics · **307** tiered · **101** with GPU code detected · **21** categories
+**481** modules · **956** output fields · **829** metrics · **307** tiered · **101** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-99-metrics) (99) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-100-metrics) (100) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (99 metrics)
+## No-Reference Quality (100 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -69,9 +69,9 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
 - **Provenance**: `published` — source: A-FINE (Chen et al., CVPR 2025), PyIQA FR and NR models — https://github.com/chaofengc/IQA-PyTorch/blob/main/pyiqa/default_model_configs.py
-- **Packages**: opencv-python, pyiqa, torch
+- **Packages**: pyiqa, torch
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_afine.py`](tests/modules/per_module/test_afine.py), [`test_image_iqa_metrics.py`](tests/modules/test_image_iqa_metrics.py)
+- **Tests**: covered by [`test_afine.py`](tests/modules/per_module/test_afine.py), [`test_image_iqa_metrics.py`](tests/modules/test_image_iqa_metrics.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `subsample=4`, `mode=auto`, `device=auto`
 
 ### `aigv_static_est` [↑](#categories)
@@ -474,13 +474,13 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`gscomp_qa`](src/ayase/modules/gscomp_qa.py)** — Full-reference Gaussian compression quality from matched renders or scene parameters
 
 - **Input**: 3d +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Uses the published benchmark's NLPD render baseline or a Gaussian parameter proxy. — source: https://github.com/pedrogcmartin/GScomp-QA
 - **Packages**: plyfile, scipy
 - **Source**: <a href="https://github.com/pedrogcmartin/GScomp-QA" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_gaussian_assessment.py`](tests/modules/per_module/test_gaussian_assessment.py)
+- **Tests**: covered by [`test_gaussian_assessment.py`](tests/modules/per_module/test_gaussian_assessment.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `max_gaussians=50000`, `subsample=16`
 
 ### `hpsv2_const_quality` [↑](#categories)
@@ -544,7 +544,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — Uses three of the source toolbox's tools and averages image scores on video. — source: IQA-T1 https://arxiv.org/abs/2607.12375
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.12375" target="_blank">arXiv</a> · <a href="https://huggingface.co/zibuyu-02/IQA-T1" target="_blank">HF</a>
-- **Tests**: covered by [`test_iqa_t1.py`](tests/modules/per_module/test_iqa_t1.py)
+- **Tests**: covered by [`test_iqa_t1.py`](tests/modules/per_module/test_iqa_t1.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `model_id=zibuyu-02/IQA-T1`, `device=auto`, `subsample=4`, `max_new_tokens=512`, `max_tool_calls=3`
 
 ### `kvq_score` [↑](#categories)
@@ -779,6 +779,22 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/aiming-lab/MJ-Video" target="_blank">GitHub</a> · <a href="https://huggingface.co/MJ-Bench/MJ-VIDEO-2B" target="_blank">HF</a>
 - **Tests**: covered by [`test_mj_video.py`](tests/modules/per_module/test_mj_video.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `model_name=MJ-Bench/MJ-VIDEO-2B`, `tokenizer_base_url=https://huggingface.co/internlm/internlm2-chat-1_8b/resolve`, `tokenizer_revision=main`, `num_segments=8`, `max_new_tokens=1024`, `do_sample=True`, `gating_temperature=1.0`, `gating_hidden_dim=1024`, `gating_n_hidden=3`
+
+### `mm_pcqa_score` [↑](#categories)
+> MM-PCQA multi-modal (higher=better) · ↑ higher=better
+
+**[`mm_pcqa`](src/ayase/modules/mm_pcqa.py)** — MM-PCQA multimodal point-cloud quality with trained WPC fusion
+
+- **Input**: point cloud · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Source and both modalities wired with mirrored author WPC checkpoint.
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — CPU orthographic rasterization and deterministic patch anchors. — source: https://github.com/zzc-1998/MM-PCQA
+- **Packages**: open3d, scipy, torch
+- **VRAM**: ~200 MB
+- **Source**: <a href="https://github.com/zzc-1998/MM-PCQA" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/mm_pcqa/WPC.pth" target="_blank">HF</a>
+- **Tests**: covered by [`test_mm_pcqa.py`](tests/modules/per_module/test_mm_pcqa.py)
+- **Config**: `n_views=4`, `render_size=224`, `device=auto`
 
 ### `mouth_quality_score` [↑](#categories)
 > THEval MUSIQ on mouth crops (higher=better) · ↑ higher=better
@@ -1490,7 +1506,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — Uses deterministic generation and averages image scores on sampled videos. — source: VisualQuality-R1 https://arxiv.org/abs/2505.14460
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2505.14460" target="_blank">arXiv</a> · <a href="https://huggingface.co/TianheWu/VisualQuality-R1-7B" target="_blank">HF</a>
-- **Tests**: covered by [`test_visualquality_r1.py`](tests/modules/per_module/test_visualquality_r1.py)
+- **Tests**: covered by [`test_visualquality_r1.py`](tests/modules/per_module/test_visualquality_r1.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `subsample=4`, `device=auto`, `max_new_tokens=512`, `model_id=TianheWu/VisualQuality-R1-7B`
 
 ### `vqa2_score` [↑](#categories)
@@ -3067,13 +3083,13 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `edit_target=both`, `max_frames=12`
 
 ### `avenue_non_target_preservation` [↑](#categories)
@@ -3082,13 +3098,13 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `edit_target=both`, `max_frames=12`
 
 ### `avenue_overall` [↑](#categories)
@@ -3097,13 +3113,13 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `edit_target=both`, `max_frames=12`
 
 ### `avgen_bench_high_physics_score` [↑](#categories)
@@ -3707,10 +3723,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
 
 ### `ivebench_overall` [↑](#categories)
@@ -3722,10 +3738,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
 
 ### `ivebench_video_fidelity` [↑](#categories)
@@ -3737,10 +3753,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
 
 ### `ivebench_video_quality` [↑](#categories)
@@ -3752,10 +3768,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
 
 ### `long_code_approx_causality_score` [↑](#categories)
@@ -4258,8 +4274,8 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`sg_pvr`](src/ayase/modules/sg_pvr.py)** — Scene-graph-assisted verification of video-caption claims
 
 - **Input**: video +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented` — Local VideoPhy VLM adaptation; strict JSON claim decomposition, temporally grounded scene graph and complete per-claim verification, without score fallback.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Local VideoPhy VLM adaptation; strict JSON claim decomposition, temporally grounded scene graph and complete per-claim verification, without score fallback.
+- **Field readiness**: `approximate`
 - **Review evidence**: Offline mocked protocol tests; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses Ayase's local VideoPhy LLaVA-NeXT-Video judge, sampled-frame graph grounding, strict JSON and an unweighted mean of per-claim scores; this is not the authors' exact model or evaluation protocol. — source: SG-PVR, arXiv:2606.11838 — https://arxiv.org/abs/2606.11838
 - **VRAM**: ~14 GB
@@ -5393,10 +5409,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
 - **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
 - **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
 
@@ -5409,10 +5425,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
 - **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
 - **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
 
@@ -5425,10 +5441,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
 - **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
 - **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
 
@@ -5441,10 +5457,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Readiness**: `implemented`
 - **Field readiness**: `implemented`
 - **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
+- **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
 - **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
 - **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
 
@@ -5539,8 +5555,8 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`phys_last_exam`](src/ayase/modules/phys_last_exam.py)** — Controlled visual measurements of selected physical relationships
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Backend**: opencv
 - **Provenance**: `adapted` — Uses thresholded silhouette coverage and event screening under caller-supplied scene assumptions rather than the benchmark's consistency screening. — source: World Models' Last Exam in Physics — https://arxiv.org/abs/2610.08791
@@ -5593,7 +5609,7 @@ Used by: [`vtss`](src/ayase/modules/vtss.py)
 - **Provenance**: `own`
 - **Packages**: opencv-python, torch, transnetv2_pytorch
 - **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more
 - **Config**: `threshold=0.5`, `device=auto`
 
 ### `semantic_consistency` [↑](#categories)
@@ -6756,8 +6772,8 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`phys_last_exam`](src/ayase/modules/phys_last_exam.py)** — Controlled visual measurements of selected physical relationships
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Backend**: opencv
 - **Provenance**: `adapted` — Uses custom measurements of six constrained visual setups; it does not implement the benchmark's 40 task-specific evaluators or composite score. — source: World Models' Last Exam in Physics — https://github.com/Einsia/phys-last-exam
@@ -7391,8 +7407,8 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
@@ -7407,8 +7423,8 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
@@ -7423,8 +7439,8 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
@@ -7439,8 +7455,8 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`humanscore_biomechanics`](src/ayase/modules/humanscore_biomechanics.py)** — Human pose anatomy, joint continuity and foot-skating proxies
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
@@ -8506,13 +8522,13 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py)
+- **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `edit_target=both`, `max_frames=12`
 
 ### `avgen_bench_audio_score` [↑](#categories)
@@ -9053,8 +9069,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
@@ -9068,8 +9084,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
@@ -9316,8 +9332,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`sarl_spatial_probe`](src/ayase/modules/sarl_spatial_probe.py)** — Held-out linear probes of multichannel audio spatial cues
 
 - **Input**: audio · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Transparent interchannel and decay features instead of a fixed pretrained encoder. — source: https://arxiv.org/abs/2606.05544
 - **Source**: <a href="https://arxiv.org/abs/2606.05544" target="_blank">arXiv</a>
@@ -9330,8 +9346,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`sarl_spatial_probe`](src/ayase/modules/sarl_spatial_probe.py)** — Held-out linear probes of multichannel audio spatial cues
 
 - **Input**: audio · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Transparent interchannel and decay features instead of a fixed pretrained encoder. — source: https://arxiv.org/abs/2606.05544
 - **Source**: <a href="https://arxiv.org/abs/2606.05544" target="_blank">arXiv</a>
@@ -9344,8 +9360,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savgbench`](src/ayase/modules/savgbench.py)** — Horizontal stereo sound and visual source alignment
 
 - **Input**: vid · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/SonyResearch/SAVGBench" target="_blank">GitHub</a>
@@ -9358,8 +9374,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savgbench`](src/ayase/modules/savgbench.py)** — Horizontal stereo sound and visual source alignment
 
 - **Input**: vid · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/SonyResearch/SAVGBench" target="_blank">GitHub</a>
@@ -9372,8 +9388,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savu_spatial_av`](src/ayase/modules/savu_spatial_av.py)** — SAVU-inspired spatial perception, cross-modal alignment, and reasoning
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Stereo/FOA acoustic and visual motion evidence with a local clip-level Omni rubric. — source: https://arxiv.org/abs/2610.10624
 - **Packages**: opencv-python, torch, transformers
@@ -9387,8 +9403,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savu_spatial_av`](src/ayase/modules/savu_spatial_av.py)** — SAVU-inspired spatial perception, cross-modal alignment, and reasoning
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Stereo/FOA acoustic and visual motion evidence with a local clip-level Omni rubric. — source: https://arxiv.org/abs/2610.10624
 - **Packages**: opencv-python, torch, transformers
@@ -9402,8 +9418,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savu_spatial_av`](src/ayase/modules/savu_spatial_av.py)** — SAVU-inspired spatial perception, cross-modal alignment, and reasoning
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Stereo/FOA acoustic and visual motion evidence with a local clip-level Omni rubric. — source: https://arxiv.org/abs/2610.10624
 - **Packages**: opencv-python, torch, transformers
@@ -9883,12 +9899,12 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py)
+- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
 
 ### `vabench_overall` [↑](#categories)
@@ -9897,12 +9913,12 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py)
+- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
 
 ### `vabench_stereo_spatial` [↑](#categories)
@@ -9910,12 +9926,12 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py)
+- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
 
 ### `vabench_t2a` [↑](#categories)
@@ -9923,12 +9939,12 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py)
+- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
 
 ### `vabench_t2v` [↑](#categories)
@@ -9936,12 +9952,12 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py)
+- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
 
 ### `vabench_v2a` [↑](#categories)
@@ -9949,12 +9965,12 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted`
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py)
+- **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
 
 ### `visqol` [↑](#categories)
@@ -11354,7 +11370,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `utility` — source: TransNetV2 — https://github.com/soCzech/TransNetV2
 - **Packages**: opencv-python, torch, transnetv2_pytorch
 - **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more
 - **Config**: `threshold=0.5`, `device=auto`
 
 ### `color_score` [↑](#categories)
@@ -11569,7 +11585,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `utility`
 - **Packages**: opencv-python, torch, transnetv2_pytorch
 - **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_scene_detection.py`](tests/modules/per_module/test_scene_detection.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more
 - **Config**: `threshold=0.5`, `device=auto`
 
 ### `video_type` [↑](#categories)
@@ -11627,7 +11643,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `isc_splits=10`
 
 
-## HDR & Color (17 metrics)
+## HDR & Color (16 metrics)
 
 ### `brightrate_score` [↑](#categories)
 > BrightRate HDR UGC NR-VQA (higher=better) · ↑ higher=better
@@ -11681,23 +11697,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`hdr_q_beyond8bits`](src/ayase/modules/hdr_q.py)** — HDR-Q score adapter and native high-bit-depth clipping diagnostics
 
 - **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
-- **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
-- **Packages**: opencv-python, torch
-- **Source**: <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">GitHub</a>
-- **Tests**: no dedicated test reference found
-- **Config**: `num_frames=8`, `threshold_codes=2`, `device=auto`, `model_side=384`
-
-### `hdr_q_score` [↑](#categories)
-> ↑ higher=better · 0–100
-
-**[`hdr_q_beyond8bits`](src/ayase/modules/hdr_q.py)** — HDR-Q score adapter and native high-bit-depth clipping diagnostics
-
-- **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
 - **Packages**: opencv-python, torch
@@ -11711,8 +11712,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`hdr_q_beyond8bits`](src/ayase/modules/hdr_q.py)** — HDR-Q score adapter and native high-bit-depth clipping diagnostics
 
 - **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
 - **Packages**: opencv-python, torch
@@ -12221,8 +12222,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
@@ -12236,8 +12237,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
@@ -12251,8 +12252,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
@@ -12266,8 +12267,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
@@ -12281,8 +12282,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
@@ -12296,8 +12297,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
-- **Field readiness**: `implemented`
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
@@ -12556,7 +12557,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `subsample=4`, `edge_threshold=0.15`
 
 
-## Safety & Ethics (15 metrics)
+## Safety & Ethics (19 metrics)
 
 ### `ai_generated_probability` [↑](#categories)
 > AI-generated content likelihood 0-1 · 0-1
@@ -12587,6 +12588,70 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `own`
 - **Tests**: covered by [`test_bias_detection.py`](tests/modules/per_module/test_bias_detection.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py)
 - **Config**: `subsample=10`, `max_frames=30`, `warning_threshold=0.7`
+
+### `chronolock_boundary_discontinuity` [↑](#categories)
+> 0–1, higher=stronger
+
+**[`chronolock_privacy`](src/ayase/modules/chronolock_privacy.py)** — ChronoLock proactive T2V video-protection imperceptibility and temporal disruption
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Backend**: opencv_numpy
+- **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2606.21146" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_chronolock_privacy.py`](tests/modules/per_module/test_chronolock_privacy.py)
+- **Config**: `max_frames=64`, `max_size=256`, `chunk_size=8`, `linf_budget=0.06274509803921569`, `min_energy=0.004`
+
+### `chronolock_imperceptibility` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`chronolock_privacy`](src/ayase/modules/chronolock_privacy.py)** — ChronoLock proactive T2V video-protection imperceptibility and temporal disruption
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Backend**: opencv_numpy
+- **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2606.21146" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_chronolock_privacy.py`](tests/modules/per_module/test_chronolock_privacy.py)
+- **Config**: `max_frames=64`, `max_size=256`, `chunk_size=8`, `linf_budget=0.06274509803921569`, `min_energy=0.004`
+
+### `chronolock_protection_score` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`chronolock_privacy`](src/ayase/modules/chronolock_privacy.py)** — ChronoLock proactive T2V video-protection imperceptibility and temporal disruption
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Backend**: opencv_numpy
+- **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2606.21146" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_chronolock_privacy.py`](tests/modules/per_module/test_chronolock_privacy.py)
+- **Config**: `max_frames=64`, `max_size=256`, `chunk_size=8`, `linf_budget=0.06274509803921569`, `min_energy=0.004`
+
+### `chronolock_temporal_disruption` [↑](#categories)
+> 0–1, higher=stronger
+
+**[`chronolock_privacy`](src/ayase/modules/chronolock_privacy.py)** — ChronoLock proactive T2V video-protection imperceptibility and temporal disruption
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Backend**: opencv_numpy
+- **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
+- **Packages**: opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2606.21146" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_chronolock_privacy.py`](tests/modules/per_module/test_chronolock_privacy.py)
+- **Config**: `max_frames=64`, `max_size=256`, `chunk_size=8`, `linf_budget=0.06274509803921569`, `min_energy=0.004`
 
 ### `deepfake_probability` [↑](#categories)
 > Synthetic/deepfake likelihood 0-1 · 0-1
@@ -14593,7 +14658,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (56 modules)
+## External backend required — pending real backend (55 modules)
 
 These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **68** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
@@ -14661,8 +14726,6 @@ These modules ship in the package and stay registered, but currently have **no t
 - **[`mdtvsfa`](src/ayase/modules/mdtvsfa.py)** — Multi-Dimensional fragment-based VQA · Readiness: `unimplemented` — Generic pyiqa.create_metric(mdtvsfa) adapter only, with no bundled/pinned trained MDTVSFA implementation or managed provisioner for unsupported metric name. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `mdtvsfa_score` · Needs: pyiqa, torch
   - `mdtvsfa_score`: `published` — backend unavailable — source: MDTVSFA (Li, Yang, Ma, IJCV 2021) — https://github.com/lidq92/MDTVSFA
 - **[`memoryvqa`](src/ayase/modules/memoryvqa.py)** — Memory-VQA human memory system VQA (Neurocomputing 2025; real model only, disabled if unavailable) · Readiness: `unimplemented` — setup explicitly disables module because no public loadable Memory-VQA checkpoint is wired; process returns unchanged. No frame-pooling memory proxy remains. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `memoryvqa_score`
-- **[`mm_pcqa`](src/ayase/modules/mm_pcqa.py)** — MM-PCQA multimodal point-cloud quality with trained WPC fusion · Readiness: `unimplemented` — Source and both modalities wired. Automatic access to the author WPC checkpoint remains unavailable. · Review evidence: unreviewed · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `mm_pcqa_score` · Needs: open3d, scipy, torch
-  - `mm_pcqa_score`: `adapted` — backend unavailable — source: https://github.com/zzc-1998/MM-PCQA — CPU orthographic rasterization and deterministic patch anchors.
 - **[`mouth_opening_distance`](src/ayase/modules/mouth_opening_distance.py)** — MOD: mouth-opening distance vs GT (DiffPoseTalk, external backend) · Readiness: `unimplemented` — No FLAME mouth-vertex backend/decoder is implemented; setup/process leave MOD unset rather than substituting 2D landmarks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `mod`
   - `mod`: `published` — backend unavailable — source: MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk
 - **[`nr_gvqm`](src/ayase/modules/nr_gvqm.py)** — NR-GVQM no-reference gaming video quality (ISM 2018; real model only, disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `nr_gvqm_score`
@@ -14725,4 +14788,5 @@ These reserved fields are excluded from delivered metric counts; other outputs o
 - `vqa_t_score` — **unimplemented**, module `basic`: Inherited BasicQualityModule computes actual Laplacian variance, mean gray brightness, gray std contrast and HSV saturation; the warning composite is an own utility. The vqa_t_score metadata entry is not an output write.
 - `vqa_t_score` — **unimplemented**, module `basic_quality`: Complete utility measurements: Laplacian variance, gray mean/std and HSV saturation. Composite is validation-only; advertised vqa_t_score is never assigned by this module.
 - `chronomagic_mt_score` — **unimplemented**, module `chronomagic`: Partial module: CHScore has an automatic CoTracker2 backend. MTScore is unimplemented in a standard install and requires an expert-provided InternVideo2 source checkout and checkpoint; no substitute MTScore is emitted.
+- `hdr_q_score` — **unimplemented**, module `hdr_q_beyond8bits`: Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
 - `world_align_dynamic_score` — **unimplemented**, module `world_align_4d`: MiDaS depth and RANSAC planar alignment with residual-flow masking; no semantic subject tracking, 3D reconstruction, or VLM judge.
