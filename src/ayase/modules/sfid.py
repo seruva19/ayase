@@ -1,14 +1,7 @@
-"""sFID — spatial Fréchet Inception Distance.
+"""Measure dataset distance using spatial Inception features.
 
-Dataset-level distribution metric. Unlike FID (which uses the global 2048-d
-Inception pool features), sFID uses the *pre-pool spatial* activation of the
-canonical FID Inception network — the 8x8x2048 ``Mixed_7c`` map — and treats
-each spatial location as a separate 2048-d sample, mirroring the
-guided-diffusion evaluator used for every published sFID number. Weights are
-``fid_inception_v3`` via ``torch.hub``/pytorch-fid (the TF ``pt_inception``
-port). When torch is unavailable the metric is left unset.
-
-sfid_score — LOWER = better (closer distributions)
+Lower is better. The first seven Mixed_6e channels form a 2023-dimensional
+descriptor per image. This variant uses torchvision ImageNet weights.
 """
 
 import logging
@@ -25,15 +18,14 @@ logger = logging.getLogger(__name__)
 
 class SFIDModule(BatchMetricModule):
     name = "sfid"
-    implementation_status = "unimplemented"
-    implementation_notes = "Default feature backend is not executable: torch.hub.load targets mseitzer/pytorch-fid, which has no hubconf.py. In addition, intended Mixed_7c per-location 2048-D statistics materially differ from published guided-diffusion sFID mixed_6/conv first-seven-channels flattened per image. No valid fallback exists."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_status = "implemented"
+    input_type = "batch"
     provenance = "adapted"
     sources = {
-        "sfid": "sFID (Nash et al., ICML 2021), guided-diffusion evaluator — FID-Inception via https://github.com/mseitzer/pytorch-fid",
+        "sfid": "OpenAI guided-diffusion sFID evaluator, https://github.com/openai/guided-diffusion/tree/main/evaluations",
     }
     deviations = {
-        "sfid": "1 frame per sample (video → representative frame); without a reference the metric is not emitted",
+        "sfid": "Torchvision ImageNet Inception Mixed_6e; one representative frame per video",
     }
     description = "sFID spatial Fréchet Inception Distance (InceptionV3 spatial features, lower=better)"
     default_config = {
@@ -42,13 +34,13 @@ class SFIDModule(BatchMetricModule):
     }
     models = [
         {
-            "id": "mseitzer/pytorch-fid:fid_inception_v3",
-            "type": "torch_hub",
-            "task": "Canonical FID InceptionV3 — pre-pool spatial features for sFID",
+            "id": "inception_v3",
+            "type": "torchvision",
+            "task": "ImageNet InceptionV3 Mixed_6e spatial features",
         },
     ]
     metric_info = {
-        "sfid": "Spatial Fréchet Inception Distance on FID-Inception pre-pool features (lower=better)",
+        "sfid": "Spatial Fréchet Inception Distance on InceptionV3 Mixed_6e features (lower=better)",
     }
 
     def __init__(self, config=None):
@@ -65,26 +57,23 @@ class SFIDModule(BatchMetricModule):
             return
 
         try:
-            import torch
             from torchvision import transforms
+            from torchvision.models import Inception_V3_Weights, inception_v3
+            from torchvision.models.feature_extraction import create_feature_extractor
             from ayase.runtime import resolve_torch_device, shared_runtime_resource
 
             self._device = resolve_torch_device(self.device_config)
 
+            weights = Inception_V3_Weights.DEFAULT
+
             def load_inception():
-                # Canonical FID weights (pt_inception port), retargeted to emit
-                # the pre-pool 8x8x2048 spatial map (block 6 = Mixed_7c).
-                model = torch.hub.load(
-                    "mseitzer/pytorch-fid", "fid_inception_v3"
+                model = inception_v3(weights=weights).eval()
+                return create_feature_extractor(
+                    model, return_nodes={"Mixed_6e": "spatial"}
                 ).to(self._device).eval()
-                model.output_blocks = [6]
-                model.last_included_block = 6
-                return model
 
             self._model = shared_runtime_resource(
-                self,
-                ("sfid_fid_inception_spatial", str(self._device)),
-                load_inception,
+                self, ("sfid_mixed_6e", str(self._device)), load_inception
             )
             self._transform = transforms.Compose([
                 transforms.ToPILImage(),
@@ -93,8 +82,9 @@ class SFIDModule(BatchMetricModule):
                     interpolation=transforms.InterpolationMode.BICUBIC,
                 ),
                 transforms.ToTensor(),
+                transforms.Normalize(mean=weights.transforms().mean, std=weights.transforms().std),
             ])
-            self._backend = "fid_inception_spatial"
+            self._backend = "inception_mixed_6e"
             logger.info("sFID initialised with FID-Inception spatial features on %s", self._device)
         except ImportError:
             logger.warning("sFID unavailable: requires torch and torchvision; sfid left unset.")
@@ -102,31 +92,24 @@ class SFIDModule(BatchMetricModule):
             logger.warning("sFID Inception setup failed (%s); metric disabled", e)
 
     def extract_features(self, sample: Sample) -> Optional[np.ndarray]:
-        if self._backend != "fid_inception_spatial" or self._model is None:
+        if self._model is None:
             return None
-        frame = load_representative_frame(sample.path, color="rgb")
-        if frame is None:
+        try:
+            frame = load_representative_frame(sample.path, color="rgb")
+            return self._extract_spatial(frame) if frame is not None else None
+        except Exception as exc:
+            logger.warning("sFID frame extraction failed: %s", exc)
             return None
-        return self._extract_spatial(frame)
 
     def _extract_spatial(self, frame: np.ndarray) -> Optional[np.ndarray]:
-        """Return the per-location spatial vectors of one image.
-
-        The canonical sFID protocol treats every position of the pre-pool
-        8x8x2048 map as a separate 2048-d sample, so this returns (64, 2048)
-        vectors rather than one flattened descriptor.
-        """
+        """Flatten the first seven spatial channels into one descriptor."""
         try:
             import torch
 
             tensor = self._transform(np.ascontiguousarray(frame, dtype=np.uint8))
             tensor = tensor.unsqueeze(0).to(self._device)
-            with torch.no_grad():
-                spatial = self._model(tensor)  # (1, 2048, 8, 8)
-                if isinstance(spatial, (list, tuple)):
-                    spatial = spatial[0]
-                # (B, C, H, W) -> (B*H*W, C): each spatial location a sample.
-                spatial = spatial.permute(0, 2, 3, 1).reshape(-1, spatial.shape[1])
+            with torch.inference_mode():
+                spatial = self._model(tensor)["spatial"][0, :7].flatten()
             return spatial.detach().cpu().numpy().astype(np.float64)
         except Exception as e:
             logger.debug("sFID spatial extraction failed: %s", e)
@@ -135,15 +118,27 @@ class SFIDModule(BatchMetricModule):
     def compute_distribution_metric(
         self, features: List, reference_features: Optional[List] = None
     ) -> Optional[float]:
-        gen = np.concatenate(features).astype(np.float64)
-        if not (reference_features and len(reference_features) >= 2):
-            logger.info(
-                "sfid: no reference features provided; "
-                "metric is undefined without a reference set"
-            )
+        if len(features) < 2 or reference_features is None or len(reference_features) < 2:
             return None
-        ref = np.concatenate(reference_features).astype(np.float64)
-        return self._frechet_distance(gen, ref)
+        try:
+            gen = np.stack(features).astype(np.float64)
+            ref = np.stack(reference_features).astype(np.float64)
+            if gen.ndim != 2 or ref.ndim != 2 or gen.shape[1] != ref.shape[1]:
+                return None
+            if not np.isfinite(gen).all() or not np.isfinite(ref).all():
+                return None
+            return self._frechet_distance(gen, ref)
+        except (ValueError, TypeError) as exc:
+            logger.warning("sFID invalid features: %s", exc)
+            return None
+
+    def on_dispose(self) -> None:
+        try:
+            super().on_dispose()
+        finally:
+            self._model = None
+            self._transform = None
+            self._backend = "unavailable"
 
     def _frechet_distance(self, x: np.ndarray, y: np.ndarray) -> Optional[float]:
         mu_x = np.mean(x, axis=0)

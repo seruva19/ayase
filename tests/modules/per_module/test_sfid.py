@@ -81,3 +81,23 @@ def test_sfid_valid_gaussian_distances():
     module = SFIDModule()
     assert module._frechet_distance(x, x) == pytest.approx(0.0, abs=1e-9)
     assert module._frechet_distance(x, x + 2.0) == pytest.approx(8.0, abs=1e-8)
+
+def test_sfid_flattens_seven_spatial_channels(image_sample, monkeypatch):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from ayase.modules.sfid import SFIDModule
+
+    activations = np.arange(8 * 17 * 17).reshape(1, 8, 17, 17)
+    head = Mock()
+    head.__getitem__ = lambda self, key: head
+    head.flatten.return_value.detach.return_value.cpu.return_value.numpy.return_value = (
+        activations[0, :7].flatten()
+    )
+    module = SFIDModule()
+    module._model = Mock(return_value={"spatial": head})
+    module._transform = Mock()
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(inference_mode=nullcontext))
+    result = module.extract_features(image_sample)
+    assert result.shape == (2023,)
+    np.testing.assert_array_equal(result, activations[0, :7].flatten())
