@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 13:43 · **343 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 17:42 · **350 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**343** models · **126** HuggingFace · **42** pyiqa · **9** sources
+**350** models · **128** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~880 GB
+**Estimated total download size (all models):** ~916 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (93)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (19)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (56)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (36)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (95)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (39)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -267,10 +267,10 @@
 ### <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">`Qwen/Qwen2.5-VL-7B-Instruct`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
-- **Used by**: `camerabench`, `spectra_reward`
+- **Used by**: `camerabench`, `spectra_reward`, `wbench`
 - **Parameters**: 8.3B · **Downloads**: 3.9M
 - **Disk**: ~30.9 GB
-- **Task**: Image-conditioned prompt likelihood
+- **Task**: Video judge
 - **Source**: <a href="https://arxiv.org/abs/2309.00071" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507" target="_blank">`Qwen/Qwen3-30B-A3B-Instruct-2507`</a> [↑](#categories)
@@ -489,7 +489,7 @@
 ### <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">`facebook/dinov2-base`</a> [↑](#categories)
 > image-feature-extraction · apache-2.0
 
-- **Used by**: `divid`, `entity_consistency`, `vendi`
+- **Used by**: `divid`, `entity_consistency`, `iworld_bench`, `msvbench`, `vendi`
 - **Parameters**: 87M · **Downloads**: 4.3M
 - **Disk**: ~330 MB
 - **Task**: DINOv2 embeddings
@@ -541,6 +541,15 @@
 - **Task**: SigLIP image embedding similarity
 - **Source**: <a href="https://arxiv.org/abs/2303.15343" target="_blank">arXiv</a>
 
+### <a href="https://huggingface.co/google/siglip2-base-patch16-224" target="_blank">`google/siglip2-base-patch16-224`</a> [↑](#categories)
+> zero-shot-image-classification · apache-2.0
+
+- **Used by**: `compressedvqa_aev`
+- **Parameters**: 375M · **Downloads**: 1.2M
+- **Disk**: ~1.4 GB
+- **Task**: Prompt-based perceptual quality
+- **Source**: <a href="https://arxiv.org/abs/2502.14786" target="_blank">arXiv</a>
+
 ### <a href="https://huggingface.co/google/siglip2-so400m-patch16-naflex" target="_blank">`google/siglip2-so400m-patch16-naflex`</a> [↑](#categories)
 > zero-shot-image-classification · apache-2.0
 
@@ -586,9 +595,10 @@
 ### <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">`llava-hf/LLaVA-NeXT-Video-7B-hf`</a> [↑](#categories)
 > video-text-to-text · llama2
 
-- **Used by**: `vlm_phy`
+- **Used by**: `ivebench`, `longvqubench`, `msvbench`, `nrvbench_acc`, `phyworldbench`, `sg_pvr`, `viva_edit_reward`, `vlm_phy`
 - **Parameters**: 7.1B · **Downloads**: 22K
 - **Disk**: ~26.3 GB
+- **Task**: Paired video edit reward judge
 - **Source**: <a href="https://arxiv.org/abs/2405.21075" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/llava-hf/llava-1.5-7b-hf" target="_blank">`llava-hf/llava-1.5-7b-hf`</a> [↑](#categories)
@@ -695,6 +705,16 @@
 - **Used by**: `cmmd`
 - **Downloads**: 751K
 - **Task**: CLIP image encoder for CMMD features
+
+### <a href="https://huggingface.co/pandabear139/WorldPhyReward" target="_blank">`pandabear139/WorldPhyReward`</a> [↑](#categories)
+> video-text-to-text · apache-2.0
+
+- **Used by**: `worldphy_reward`
+- **Parameters**: 9.4B · **Downloads**: 56
+- **Disk**: ~35.1 GB
+- **Task**: Seven-dimension robotic video physics and instruction judging
+- **Notes**: Linux CUDA/BF16; official Qwen3.5-9B protocol, Apache-2.0 model license
+- **Source**: <a href="https://arxiv.org/abs/2611.34130" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/q-future/VQA-UGC-Scorer-llava_qwen" target="_blank">`q-future/VQA-UGC-Scorer-llava_qwen`</a> [↑](#categories)
 > apache-2.0
@@ -1206,6 +1226,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Disk**: 8B
 - **Notes**: Loaded through optional DiffSynth or served through an endpoint.
 
+### <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">`DirectorBench`</a> [↑](#categories)
+
+- **Used by**: `directorbench`
+- **Task**: 40-checkpoint evaluation
+
 ### <a href="https://github.com/IntelLabs/cgvqm" target="_blank">`IntelLabs/cgvqm`</a> [↑](#categories)
 
 - **Used by**: `cgvqm`
@@ -1320,6 +1345,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Task**: Hosted multimodal rubric judge (configured model: gpt-4.1 by default)
 - **Notes**: Requires API credentials; no paper weights or trained regression head.
 
+### `gpt-4o` [↑](#categories)
+
+- **Used by**: `directorbench`
+- **Task**: Default DirectorBench LLM and VLM
+
 ### `gpt-4o-2024-11-20` [↑](#categories)
 
 - **Used by**: `opens2v`
@@ -1385,6 +1415,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Task**: Optional checklist generation
 - **Notes**: Google limits Gemini 2.5 access to prior active users; no shutdown date was announced as of 2026-10-25.
 
+### <a href="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task" target="_blank">`pose_landmarker_full.task`</a> [↑](#categories)
+
+- **Used by**: `humanscore_biomechanics`, `tmd_bench`
+- **Task**: BlazePose body landmarks
+
 ### <a href="https://download.openmmlab.com/mmpose/v1/projects/rtmpose/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth" target="_blank">`rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`</a> [↑](#categories)
 
 - **Used by**: `object_integrity`
@@ -1424,7 +1459,7 @@ Model backends declared by modules that are not distributed through the sources 
 | `mad` | Most apparent distortion FR-IQA | research | — | `mad`, `mad_metric` |
 | `maniqa` | Optional no-reference quality | Apache-2.0 | Yes | `maniqa`, `rqi_sr` |
 | `msswd` | Multi-scale sliced Wasserstein distance | research | — | `msswd` |
-| `musiq` | Default no-reference quality | Apache-2.0 (Google) | Yes | `musiq`, `rqi_sr` |
+| `musiq` | Default no-reference quality | Apache-2.0 (Google) | Yes | `longvqubench`, `musiq`, `rqi_sr` |
 | `musiq-spaq` | MUSIQ pretrained on SPAQ — the THEval mouth-crop scorer | research | — | `mouth_quality` |
 | `nima` | Neural image assessment (aesthetic + technical) | Apache-2.0 (Google) | Yes | `nima` |
 | `niqe` | Optional no-reference quality | BSD-2-Clause (OpenCV) | Yes | `niqe`, `rqi_sr` |
@@ -1518,6 +1553,11 @@ Bundled with `pip install torchvision`. Weights download on first use.
 > torchvision
 
 - **Used by**: `vsfa`, `watermark_classifier`
+
+### `swin_b` [↑](#categories)
+> torchvision
+
+- **Used by**: `compressedvqa_aev`
 
 ### `torchvision/vgg16` [↑](#categories)
 > torchvision
@@ -1638,6 +1678,10 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 - **Used by**: `aesthetic`
 - **Install**: `pip install aesthetic-predictor-v2-5`
 
+### `audiobox_aesthetics` [↑](#categories)
+
+- **Used by**: `tmd_bench`
+
 ### `cdpam==0.0.6` [↑](#categories)
 > Official package with bundled scratchJNDdefault_best_model.pth; checkpoint SHA-256 453c8b6edee1a94f0120236156436ff28fe4d8d884485e4a67695c8e8570bdfe; source provenance: pranaymanocha/PerceptualAudio commit 4bd0a842b3d7a196b0e15398b761525482b11640
 
@@ -1738,7 +1782,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 
 ### `lpips` [↑](#categories)
 
-- **Used by**: `i2i_learned`, `image_lpips`
+- **Used by**: `i2i_learned`, `image_lpips`, `ivebench`
 - **Install**: `pip install lpips`
 
 ### `mauve-text==0.4.0` [↑](#categories)
@@ -1749,7 +1793,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 ### `mediapipe` [↑](#categories)
 > MediaPipe (face/pose/hand detection)
 
-- **Used by**: `anatomy_check`, `beat_alignment`, `beat_consistency`, `concept_presence`, `face_fidelity`, `face_landmark_quality`, `fd_gk`, `gesture_diversity`, `human_fidelity`, `lmd`, `pose_fidelity`
+- **Used by**: `anatomy_check`, `beat_alignment`, `beat_consistency`, `concept_presence`, `face_fidelity`, `face_landmark_quality`, `fd_gk`, `gesture_diversity`, `human_fidelity`, `humanscore_biomechanics`, `lmd`, `pose_fidelity`, `tmd_bench`
 - **Install**: `pip install mediapipe`
 
 ### `microsoft/Distill-MOS:distill_mos_v7.pt` [↑](#categories)

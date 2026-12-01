@@ -1741,6 +1741,24 @@
       "compressed_vqa_hdr": "utility"
     }
   },
+  "compressedvqa_aev": {
+    "aliases": [],
+    "class_name": "CompressedVQAAEVModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.compressedvqa_aev",
+    "metric_groups": {
+      "compressedvqa_aev_fr": "fr_quality",
+      "compressedvqa_aev_nr": "nr_quality"
+    },
+    "output_fields": [
+      "compressedvqa_aev_fr",
+      "compressedvqa_aev_nr"
+    ],
+    "provenance": {
+      "compressedvqa_aev_fr": "adapted",
+      "compressedvqa_aev_nr": "adapted"
+    }
+  },
   "compression_artifacts": {
     "aliases": [],
     "class_name": "CompressionArtifactsModule",
@@ -6372,6 +6390,21 @@
     "output_fields": [],
     "provenance": {
       "sfid": "adapted"
+    }
+  },
+  "sg_pvr": {
+    "aliases": [],
+    "class_name": "SGPVRModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.sg_pvr",
+    "metric_groups": {
+      "sg_pvr_score": "alignment"
+    },
+    "output_fields": [
+      "sg_pvr_score"
+    ],
+    "provenance": {
+      "sg_pvr_score": "adapted"
     }
   },
   "siamvqa": {

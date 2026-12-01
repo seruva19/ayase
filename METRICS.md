@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 17:32 · **422 modules** · **698 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 17:41 · **424 modules** · **701 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **417/422 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **419/424 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**422** modules · **821** output fields · **698** metrics · **304** tiered · **84** with GPU code detected · **21** categories
+**424** modules · **824** output fields · **701** metrics · **304** tiered · **84** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-79-metrics) (79) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-103-metrics) (103) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-80-metrics) (80) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (79 metrics)
+## No-Reference Quality (80 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -217,6 +217,21 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Source**: <a href="https://github.com/Q-Future/Compare2Score" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_compare2score.py`](tests/modules/per_module/test_compare2score.py), [`test_image_iqa_metrics.py`](tests/modules/test_image_iqa_metrics.py)
 - **Config**: `subsample=4`
+
+### `compressedvqa_aev_nr` [↑](#categories)
+> 0–1
+
+**[`compressedvqa_aev`](src/ayase/modules/compressedvqa_aev.py)** — Multi-stage Swin compression fidelity and no-reference prompted video quality
+
+- **Input**: video +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses public frozen backbones with feature similarity and prompted quality pooling in place of the unavailable challenge regression heads. — source: CompressedVQA-AEV https://arxiv.org/abs/2607.04606
+- **Packages**: Pillow, opencv-python, torch, torchvision, transformers
+- **Source**: <a href="https://arxiv.org/abs/2607.04606" target="_blank">arXiv</a> · <a href="https://huggingface.co/google/siglip2-base-patch16-224" target="_blank">HF</a>
+- **Tests**: covered by [`test_compressedvqa_aev.py`](tests/modules/per_module/test_compressedvqa_aev.py)
+- **Config**: `num_frames=8`, `siglip_model=google/siglip2-base-patch16-224`, `device=auto`, `nr_scale_weight=0.25`
 
 ### `cover_score` [↑](#categories)
 > COVER overall (higher=better) · ↑ higher=better
@@ -1370,7 +1385,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `iqa_fps=2.0`, `iqa_rsize=512`, `iqa_csize=320`, `vqa_rsize=480`, `vqa_patch_size=6`, `vqa_clip_len=32`, `vqa_num_clips=4`, `vqa_frame_interval=2`, `fusion_iqa_weight=0.5`, `device=auto`
 
 
-## Full-Reference Quality (77 metrics)
+## Full-Reference Quality (78 metrics)
 
 ### `ahiq` [↑](#categories)
 > Attention Hybrid IQA (higher=better) · ↑ higher=better
@@ -1480,6 +1495,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/researchmm/CKDN" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_ckdn.py`](tests/modules/per_module/test_ckdn.py), [`test_image_iqa_metrics.py`](tests/modules/test_image_iqa_metrics.py)
 - **Config**: `subsample=4`
+
+### `compressedvqa_aev_fr` [↑](#categories)
+> 0–1
+
+**[`compressedvqa_aev`](src/ayase/modules/compressedvqa_aev.py)** — Multi-stage Swin compression fidelity and no-reference prompted video quality
+
+- **Input**: video +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate`
+- **Field readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses public frozen backbones with feature similarity and prompted quality pooling in place of the unavailable challenge regression heads. — source: CompressedVQA-AEV https://arxiv.org/abs/2607.04606
+- **Packages**: Pillow, opencv-python, torch, torchvision, transformers
+- **Source**: <a href="https://arxiv.org/abs/2607.04606" target="_blank">arXiv</a> · <a href="https://huggingface.co/google/siglip2-base-patch16-224" target="_blank">HF</a>
+- **Tests**: covered by [`test_compressedvqa_aev.py`](tests/modules/per_module/test_compressedvqa_aev.py)
+- **Config**: `num_frames=8`, `siglip_model=google/siglip2-base-patch16-224`, `device=auto`, `nr_scale_weight=0.25`
 
 ### `cvvdp_ml_saliency_score` [↑](#categories)
 > Saliency-weighted ColorVideoVDP JOD (max 10) · ↑ higher=better · 10=reference quality; can be negative
@@ -2603,7 +2633,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_xpsnr.py`](tests/modules/per_module/test_xpsnr.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
 
 
-## Text-Video Alignment (103 metrics)
+## Text-Video Alignment (104 metrics)
 
 ### `avbench_alignment_score` [↑](#categories)
 > AVBench audio-video matching (0-1) · ↑ higher=better · 0–1, higher means more consistent
@@ -3648,6 +3678,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a> · <a href="https://huggingface.co/openai/clip-vit-base-patch32" target="_blank">HF</a>
 - **Tests**: covered by [`test_sd_reference.py`](tests/modules/per_module/test_sd_reference.py)
 - **Config**: `clip_model=openai/clip-vit-base-patch32`, `sdxl_model=stabilityai/stable-diffusion-xl-base-1.0`, `num_sd_images=5`, `num_video_frames=0`, `sd_steps=20`, `cache_dir=.ayase_sd_cache`
+
+### `sg_pvr_score` [↑](#categories)
+> ↑ higher=better · 0-1
+
+**[`sg_pvr`](src/ayase/modules/sg_pvr.py)** — Scene-graph-assisted verification of video-caption claims
+
+- **Input**: video +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented` — Local VideoPhy VLM adaptation; strict JSON claim decomposition, temporally grounded scene graph and complete per-claim verification, without score fallback.
+- **Field readiness**: `implemented`
+- **Review evidence**: Offline mocked protocol tests; pretrained inference not validated.
+- **Provenance**: `adapted` — Uses Ayase's local VideoPhy LLaVA-NeXT-Video judge, sampled-frame graph grounding, strict JSON and an unweighted mean of per-claim scores; this is not the authors' exact model or evaluation protocol. — source: SG-PVR, arXiv:2606.11838 — https://arxiv.org/abs/2606.11838
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://arxiv.org/abs/2606.11838" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_sg_pvr.py`](tests/modules/per_module/test_sg_pvr.py)
+- **Config**: `model_name=llava-hf/LLaVA-NeXT-Video-7B-hf`, `num_frames=8`, `backend=auto`, `max_new_tokens=2048`
 
 ### `soft_tifa_am_score` [↑](#categories)
 > GenEval2 arithmetic atom probability mass · ↑ higher=better
@@ -6297,7 +6342,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Packages**: torch, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/Hritikbansal/videophy" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_vlm_phy.py`](tests/modules/per_module/test_vlm_phy.py)
+- **Tests**: covered by [`test_sg_pvr.py`](tests/modules/per_module/test_sg_pvr.py), [`test_vlm_phy.py`](tests/modules/per_module/test_vlm_phy.py)
 - **Config**: `model_name=llava-hf/LLaVA-NeXT-Video-7B-hf`, `num_frames=8`, `backend=auto`, `max_new_tokens=8`
 
 ### `vlm_sa_likert` [↑](#categories)
@@ -6313,7 +6358,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Packages**: torch, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/Hritikbansal/videophy" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
-- **Tests**: covered by [`test_vlm_phy.py`](tests/modules/per_module/test_vlm_phy.py)
+- **Tests**: covered by [`test_sg_pvr.py`](tests/modules/per_module/test_sg_pvr.py), [`test_vlm_phy.py`](tests/modules/per_module/test_vlm_phy.py)
 - **Config**: `model_name=llava-hf/LLaVA-NeXT-Video-7B-hf`, `num_frames=8`, `backend=auto`, `max_new_tokens=8`
 
 ### `vmbench_mss` [↑](#categories)
