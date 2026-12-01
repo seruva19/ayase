@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:44 · **367 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 19:50 · **368 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**367** models · **138** HuggingFace · **42** pyiqa · **9** sources
+**368** models · **139** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (105)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (46)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (106)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (46)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -434,6 +434,15 @@
 - **Used by**: `vbench2`
 - **Disk**: 2.26 GB
 - **Task**: VBench 2.0 anatomy and identity checkpoints
+
+### <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">`WuqnEl/MuseCritic`</a> [↑](#categories)
+> apache-2.0
+
+- **Used by**: `muse_critic`
+- **Parameters**: 23M · **Downloads**: 97
+- **Disk**: ~86 MB
+- **Task**: Long-form song critique and reward
+- **Source**: <a href="https://arxiv.org/abs/2608.11755" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/ai-forever/kandinsky-video-motion-predictor" target="_blank">`ai-forever/kandinsky-video-motion-predictor`</a> [↑](#categories)
 

@@ -52,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **va_judger**: score video, audio, prompt alignment, coherence, and sync with VA-Judger.
 - **vabench**: report core audiovisual alignment and synchronization scores, stereo balance, and reference-image alignment.
 - **savgbench**: estimate horizontal alignment between visible activity and stereo audio.
+- **muse_critic**: generate song critiques and report five continuous aesthetics scores.
 
 ### Fixed
 

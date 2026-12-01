@@ -5163,6 +5163,36 @@
       "muq_eval_mi_score": "published"
     }
   },
+  "muse_critic": {
+    "aliases": [],
+    "class_name": "MuseCriticModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.muse_critic",
+    "metric_groups": {
+      "musecritic_coherence": "audio",
+      "musecritic_memorability": "audio",
+      "musecritic_musicality": "audio",
+      "musecritic_overall": "audio",
+      "musecritic_structure": "audio",
+      "musecritic_vocal_naturalness": "audio"
+    },
+    "output_fields": [
+      "musecritic_coherence",
+      "musecritic_memorability",
+      "musecritic_musicality",
+      "musecritic_overall",
+      "musecritic_structure",
+      "musecritic_vocal_naturalness"
+    ],
+    "provenance": {
+      "musecritic_coherence": "published",
+      "musecritic_memorability": "published",
+      "musecritic_musicality": "published",
+      "musecritic_overall": "adapted",
+      "musecritic_structure": "published",
+      "musecritic_vocal_naturalness": "published"
+    }
+  },
   "musiq": {
     "aliases": [],
     "class_name": "MUSIQModule",

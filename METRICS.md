@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 19:43 · **449 modules** · **755 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 19:50 · **450 modules** · **761 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **444/449 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **445/450 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**449** modules · **879** output fields · **755** metrics · **306** tiered · **95** with GPU code detected · **21** categories
+**450** modules · **885** output fields · **761** metrics · **306** tiered · **96** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-105-metrics) (105) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-125-metrics) (125) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-111-metrics) (111) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-11-metrics) (11) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-125-fields) (125) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -7725,7 +7725,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (105 metrics)
+## Audio Quality (111 metrics)
 
 ### `active_speaker_best_conf` [↑](#categories)
 
@@ -8518,6 +8518,96 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://huggingface.co/OpenMuQ/MuQ-large-msd-iter" target="_blank">HF</a>
 - **Tests**: covered by [`test_muq_eval.py`](tests/modules/per_module/test_muq_eval.py)
 - **Config**: `sample_rate=24000`, `clip_duration=10.0`, `warning_threshold=3.0`, `device=auto`
+
+### `musecritic_coherence` [↑](#categories)
+> 1–5
+
+**[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Packages**: torch
+- **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
+- **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
+- **Config**: `device=auto`, `max_new_tokens=4096`
+
+### `musecritic_memorability` [↑](#categories)
+> 1–5
+
+**[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Packages**: torch
+- **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
+- **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
+- **Config**: `device=auto`, `max_new_tokens=4096`
+
+### `musecritic_musicality` [↑](#categories)
+> 1–5
+
+**[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Packages**: torch
+- **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
+- **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
+- **Config**: `device=auto`, `max_new_tokens=4096`
+
+### `musecritic_overall` [↑](#categories)
+> 1–5
+
+**[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — source: https://github.com/WuqnEl/MuseCritic
+- **Packages**: torch
+- **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
+- **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
+- **Config**: `device=auto`, `max_new_tokens=4096`
+
+### `musecritic_structure` [↑](#categories)
+> 1–5
+
+**[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Packages**: torch
+- **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
+- **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
+- **Config**: `device=auto`, `max_new_tokens=4096`
+
+### `musecritic_vocal_naturalness` [↑](#categories)
+> 1–5
+
+**[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
+
+- **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Packages**: torch
+- **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
+- **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
+- **Config**: `device=auto`, `max_new_tokens=4096`
 
 ### `nisqa_coloration` [↑](#categories)
 > Coloration sub-score

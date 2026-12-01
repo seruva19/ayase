@@ -1671,6 +1671,12 @@ class QualityMetrics(BaseModel):
     vabench_overall: Optional[float] = None
     savg_spatial_alignment_score: Optional[float] = None
     savg_doa_visual_error_deg: Optional[float] = None
+    musecritic_coherence: Optional[float] = None
+    musecritic_musicality: Optional[float] = None
+    musecritic_memorability: Optional[float] = None
+    musecritic_structure: Optional[float] = None
+    musecritic_vocal_naturalness: Optional[float] = None
+    musecritic_overall: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None
