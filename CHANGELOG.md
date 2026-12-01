@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **infographic_eval** and **omnicontext_eval**: assess infographic data and image-set consistency.
 - **AV-HuBERT**: enable visual-only WER, alignment and leakage scoring, and a SAVe-inspired forgery proxy.
 - **va_judger**: score video, audio, prompt alignment, coherence, and sync with VA-Judger.
+- **vabench**: report core audiovisual alignment and synchronization scores, stereo balance, and reference-image alignment.
 
 ### Fixed
 

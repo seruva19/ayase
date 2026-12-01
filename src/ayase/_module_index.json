@@ -7667,6 +7667,36 @@
       "va_judger_visual": "adapted"
     }
   },
+  "vabench": {
+    "aliases": [],
+    "class_name": "VABenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.vabench",
+    "metric_groups": {
+      "vabench_av_sync": "audio",
+      "vabench_overall": "audio",
+      "vabench_stereo_spatial": "audio",
+      "vabench_t2a": "audio",
+      "vabench_t2v": "audio",
+      "vabench_v2a": "audio"
+    },
+    "output_fields": [
+      "vabench_av_sync",
+      "vabench_overall",
+      "vabench_stereo_spatial",
+      "vabench_t2a",
+      "vabench_t2v",
+      "vabench_v2a"
+    ],
+    "provenance": {
+      "vabench_av_sync": "adapted",
+      "vabench_overall": "adapted",
+      "vabench_stereo_spatial": "adapted",
+      "vabench_t2a": "adapted",
+      "vabench_t2v": "adapted",
+      "vabench_v2a": "adapted"
+    }
+  },
   "vbench2": {
     "aliases": [],
     "class_name": "VBench2Module",

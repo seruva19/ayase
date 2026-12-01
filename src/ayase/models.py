@@ -1663,6 +1663,12 @@ class QualityMetrics(BaseModel):
     va_judger_semantic: Optional[float] = None
     va_judger_av_sync: Optional[float] = None
     va_judger_overall: Optional[float] = None
+    vabench_t2v: Optional[float] = None
+    vabench_t2a: Optional[float] = None
+    vabench_v2a: Optional[float] = None
+    vabench_av_sync: Optional[float] = None
+    vabench_stereo_spatial: Optional[float] = None
+    vabench_overall: Optional[float] = None
     wise_consistency: Optional[float] = None
     wise_realism: Optional[float] = None
     wise_aesthetic: Optional[float] = None
