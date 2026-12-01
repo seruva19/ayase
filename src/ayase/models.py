@@ -1642,6 +1642,7 @@ class QualityMetrics(BaseModel):
     poster_prompt_fidelity: Optional[float] = None
     poster_aesthetics: Optional[float] = None
     poster_overall: Optional[float] = None
+    deqa_doc_score: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

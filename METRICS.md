@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:24 · **433 modules** · **716 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 18:29 · **434 modules** · **717 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **428/433 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **429/434 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**433** modules · **839** output fields · **716** metrics · **305** tiered · **89** with GPU code detected · **21** categories
+**434** modules · **840** output fields · **717** metrics · **306** tiered · **90** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,11 +53,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-89-metrics) (89) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-90-metrics) (90) · [Full-Reference Quality](#full-reference-quality-78-metrics) (78) · [Text-Video Alignment](#text-video-alignment-104-metrics) (104) · [Temporal Consistency](#temporal-consistency-55-metrics) (55) · [Motion & Dynamics](#motion--dynamics-95-metrics) (95) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-93-metrics) (93) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-11-metrics) (11) · [OCR & Text](#ocr--text-11-metrics) (11) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (89 metrics)
+## No-Reference Quality (90 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -280,6 +280,21 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Source**: <a href="https://github.com/zwx8981/DBCNN" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_dbcnn.py`](tests/modules/per_module/test_dbcnn.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `subsample=8`
+
+### `deqa_doc_score` [↑](#categories)
+> ↑ higher=better · 1–5, higher is better
+
+**[`deqa_doc`](src/ayase/modules/deqa_doc.py)** — DeQA-Doc high-resolution document image quality
+
+- **Input**: image · **Estimated speed**: 🐌 slow · GPU code detected
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Uses one upstream scoring prompt with the official overall checkpoint. — source: DeQA-Doc https://github.com/Junjie-Gao19/DeQA-Doc at 8659aa53221aec1a81775d80cb31be66b72fde36
+- **Packages**: Pillow, src, torch, transformers
+- **Source**: <a href="https://github.com/Junjie-Gao19/DeQA-Doc" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_deqa_doc.py`](tests/modules/per_module/test_deqa_doc.py)
+- **Config**: `device=auto`, `backend_timeout=600`
 
 ### `deqa_score` [↑](#categories)
 > DeQA-Score Mix3 image quality MOS (1-5, higher=better) · ↑ higher=better · 1-5

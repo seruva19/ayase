@@ -2244,6 +2244,21 @@
       "depth_quality": "own"
     }
   },
+  "deqa_doc": {
+    "aliases": [],
+    "class_name": "DeQADocModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.deqa_doc",
+    "metric_groups": {
+      "deqa_doc_score": "nr_quality"
+    },
+    "output_fields": [
+      "deqa_doc_score"
+    ],
+    "provenance": {
+      "deqa_doc_score": "adapted"
+    }
+  },
   "deqa_score": {
     "aliases": [],
     "class_name": "DeQAScoreModule",

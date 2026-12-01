@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 18:22 · **359 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 18:30 · **360 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**359** models · **133** HuggingFace · **42** pyiqa · **9** sources
+**360** models · **133** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (100)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (43)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (100)](#huggingface-models) · [Weight Files (33)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (20)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (49)](#local-weight-files) · [Other Models (44)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -1491,6 +1491,11 @@ Model backends declared by modules that are not distributed through the sources 
 
 - **Used by**: `object_integrity`
 - **Task**: RTMPose-m body8 keypoint estimator (upstream mmpose backend)
+
+### <a href="https://modelscope.cn/models/zhalala/DeQA-Doc" target="_blank">`zhalala/DeQA-Doc`</a> [↑](#categories)
+
+- **Used by**: `deqa_doc`
+- **Task**: DeQA-Doc overall 1024-pixel image quality
 
 ## pyiqa Metrics (42)
 

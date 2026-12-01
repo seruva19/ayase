@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **visualquality_r1** and **q_insight**: rate image quality and aggregate ratings across sampled video frames.
 - **zoom_iqa**, **gamma_iqa**, and **miqa**: add region-aware perceptual and machine-oriented image quality.
 - **poster_reward**: score generated posters with Lite or two-stage analysis and scoring.
+- **deqa_doc**: estimate overall quality for high-resolution document images.
 
 ### Fixed
 
