@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 16:32 · **414 modules** · **668 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 16:45 · **415 modules** · **672 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **409/414 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **410/415 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**414** modules · **791** output fields · **668** metrics · **303** tiered · **84** with GPU code detected · **21** categories
+**415** modules · **795** output fields · **672** metrics · **303** tiered · **84** with GPU code detected · **22** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -10636,6 +10636,69 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **VRAM**: ~800 MB
 - **Tests**: covered by [`test_vtss.py`](tests/modules/per_module/test_vtss.py), [`test_curation_metrics.py`](tests/modules/test_curation_metrics.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
+
+
+## Other (4 metrics)
+
+### `ivebench_instruction_compliance` [↑](#categories)
+> 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
+
+### `ivebench_overall` [↑](#categories)
+> 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
+
+### `ivebench_video_fidelity` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
+
+### `ivebench_video_quality` [↑](#categories)
+> ↑ higher=better · 0–1
+
+**[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
+
+- **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted`
+- **VRAM**: ~14 GB
+- **Source**: <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
+- **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py)
+- **Config**: `max_frames=1024`, `frame_size=256`, `judge_frames=8`, `weights=(1.0, 1.0, 1.0)`
 
 
 ## Dataset-Level Metrics (124 fields)

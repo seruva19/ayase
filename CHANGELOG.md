@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **world_embedding_bench**: measure physical prediction and retrieval from frozen video embeddings.
 - **phyworldbench**: judge physical realism and adherence to counterfactual instructions.
 - **iworld_bench**: measure endpoint sharpness, camera-path tolerance, and visual loop recall.
+- **ivebench**: evaluate long video edits for quality, instruction compliance, and source preservation.
 
 ### Fixed
 

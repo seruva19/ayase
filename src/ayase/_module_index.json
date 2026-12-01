@@ -3861,6 +3861,30 @@
     "output_fields": [],
     "provenance": {}
   },
+  "ivebench": {
+    "aliases": [],
+    "class_name": "IVEBenchModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.ivebench",
+    "metric_groups": {
+      "ivebench_instruction_compliance": "alignment",
+      "ivebench_overall": "alignment",
+      "ivebench_video_fidelity": "alignment",
+      "ivebench_video_quality": "alignment"
+    },
+    "output_fields": [
+      "ivebench_instruction_compliance",
+      "ivebench_overall",
+      "ivebench_video_fidelity",
+      "ivebench_video_quality"
+    ],
+    "provenance": {
+      "ivebench_instruction_compliance": "adapted",
+      "ivebench_overall": "adapted",
+      "ivebench_video_fidelity": "adapted",
+      "ivebench_video_quality": "adapted"
+    }
+  },
   "iworld_bench": {
     "aliases": [],
     "class_name": "IWorldBenchModule",

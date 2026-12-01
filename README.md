@@ -2,7 +2,7 @@
 
 Ayase measures the quality and content of images and videos. Choose the metrics
 that matter to you, run them on your files, and save a report with scores and
-validation issues. 414 modules produce 668 metrics across 22 categories,
+validation issues. 415 modules produce 672 metrics across 23 categories,
 covering visual quality, text alignment, motion, audio, safety, and more.
 
 ## Install
