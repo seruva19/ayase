@@ -1645,6 +1645,9 @@ class QualityMetrics(BaseModel):
     deqa_doc_score: Optional[float] = None
     edit_reward_score: Optional[float] = None
     edit_reward_harness_score: Optional[float] = None
+    evr_consistency_score: Optional[float] = None
+    evr_harmony_score: Optional[float] = None
+    evr_overall: Optional[float] = None
     iworld_trajectory_tolerance: Optional[float] = None
     iworld_memory_recall: Optional[float] = None
     iworld_sharpness_retention: Optional[float] = None

@@ -2658,6 +2658,27 @@
       "evoquality_score": "adapted"
     }
   },
+  "evr_multiref": {
+    "aliases": [],
+    "class_name": "EVRMultiRefModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.evr_multiref",
+    "metric_groups": {
+      "evr_consistency_score": "alignment",
+      "evr_harmony_score": "alignment",
+      "evr_overall": "alignment"
+    },
+    "output_fields": [
+      "evr_consistency_score",
+      "evr_harmony_score",
+      "evr_overall"
+    ],
+    "provenance": {
+      "evr_consistency_score": "adapted",
+      "evr_harmony_score": "adapted",
+      "evr_overall": "adapted"
+    }
+  },
   "exposure": {
     "aliases": [],
     "class_name": "ExposureModule",

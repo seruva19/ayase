@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **poster_reward**: score generated posters with Lite or two-stage analysis and scoring.
 - **deqa_doc**: estimate overall quality for high-resolution document images.
 - **edit_reward**: score image edits against their source and instruction with optional rubric scoring.
+- **evr_multiref**: verify consistency and harmony of edits against multiple references.
 
 ### Fixed
 
