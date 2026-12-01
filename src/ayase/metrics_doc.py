@@ -1124,12 +1124,14 @@ def generate_metrics_doc(run_tests: bool = True, include_plugins: bool = False) 
     field_readers: Dict[str, List[str]] = defaultdict(list)  # field → [module names]
     dataset_field_writers: Dict[str, List[str]] = defaultdict(list)
     speed_counts: Counter = Counter()
+    readiness_counts: Counter = Counter()
     gpu_count = 0
 
     for name in delivered_modules:
         cls = ModuleRegistry.get_module(name)
         if cls is None or cls.name == "unnamed_module":
             continue
+        readiness_counts[cls.resolved_implementation_status()] += 1
         meta = cls.get_metadata()
         source = _get_source(cls)
 
@@ -1358,6 +1360,13 @@ def generate_metrics_doc(run_tests: bool = True, include_plugins: bool = False) 
         f"**{total_modules}** modules · **{len(unique_outputs)}** output fields "
         f"· **{len(delivered_qm_fields)}** metrics · **{tiered_count}** tiered "
         f"· **{gpu_count}** with GPU code detected · **{total_categories}** categories"
+    )
+    a("")
+    a(
+        f"Readiness: **{readiness_counts.get('implemented', 0)}** `implemented` "
+        f"· **{readiness_counts.get('approximate', 0)}** `approximate` "
+        f"· **{len(external_backend_modules)}** `unimplemented` "
+        "(excluded from delivered counts above)"
     )
     a("")
     a(
