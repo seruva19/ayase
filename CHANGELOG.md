@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **isovr_interventions**: generate reproducible video and audio perturbation pairs for metric calibration.
 - **worldphy_reward**: score seven robotics-video criteria with the official WorldPhyReward checkpoint.
 - **wbench**: evaluate five interactive-video dimensions for single or multiple turns.
+- **world_embedding_bench**: measure physical prediction and retrieval from frozen video embeddings.
 
 ### Fixed
 

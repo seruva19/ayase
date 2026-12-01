@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 16:00 · **411 modules** · **663 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 16:11 · **412 modules** · **663 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **406/411 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **407/412 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**411** modules · **783** output fields · **663** metrics · **303** tiered · **83** with GPU code detected · **21** categories
+**412** modules · **786** output fields · **663** metrics · **303** tiered · **83** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-48-metrics) (48) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-121-fields) (121) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-75-metrics) (75) · [Full-Reference Quality](#full-reference-quality-77-metrics) (77) · [Text-Video Alignment](#text-video-alignment-93-metrics) (93) · [Temporal Consistency](#temporal-consistency-48-metrics) (48) · [Motion & Dynamics](#motion--dynamics-92-metrics) (92) · [Pose & Gesture](#pose--gesture-4-metrics) (4) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-14-metrics) (14) · [Audio Quality](#audio-quality-92-metrics) (92) · [Face & Identity](#face--identity-76-metrics) (76) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-12-metrics) (12) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-5-metrics) (5) · [OCR & Text](#ocr--text-10-metrics) (10) · [Safety & Ethics](#safety--ethics-10-metrics) (10) · [Image-to-Video Reference](#image-to-video-reference-5-metrics) (5) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-124-fields) (124) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -10560,7 +10560,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (121 fields)
+## Dataset-Level Metrics (124 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -11928,6 +11928,42 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — ImageNet Inception pool features by default, with mean pooling for video — source: Friedman & Dieng, TMLR 2023, https://github.com/vertaix/Vendi-Score
 - **Tests**: covered by [`test_vendi.py`](tests/modules/per_module/test_vendi.py)
+
+### `web_physics_r2` [↑](#categories)
+> type: float
+
+**[`world_embedding_bench`](src/ayase/modules/world_embedding_bench.py)** — Out-of-fold physical regression R²
+
+- **Input**: batch +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
+- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
+
+### `web_physics_rmse` [↑](#categories)
+> type: float
+
+**[`world_embedding_bench`](src/ayase/modules/world_embedding_bench.py)** — Out-of-fold physical regression RMSE in target units
+
+- **Input**: batch +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
+- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
+
+### `web_retrieval_ndcg` [↑](#categories)
+> type: float
+
+**[`world_embedding_bench`](src/ayase/modules/world_embedding_bench.py)** — Mean cosine retrieval nDCG at configured k
+
+- **Input**: batch +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate`
+- **Review evidence**: unreviewed
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
+- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
 
 ### `worldmodelbench_aesthetics_adherence` [↑](#categories)
 > type: float

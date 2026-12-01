@@ -7948,6 +7948,27 @@
       "world_consistency_score": "own"
     }
   },
+  "world_embedding_bench": {
+    "aliases": [],
+    "class_name": "WorldEmbeddingBenchModule",
+    "dataset_output_fields": [
+      "web_physics_r2",
+      "web_physics_rmse",
+      "web_retrieval_ndcg"
+    ],
+    "import_path": "ayase.modules.world_embedding_bench",
+    "metric_groups": {
+      "web_physics_r2": "dataset",
+      "web_physics_rmse": "dataset",
+      "web_retrieval_ndcg": "dataset"
+    },
+    "output_fields": [],
+    "provenance": {
+      "web_physics_r2": "adapted",
+      "web_physics_rmse": "adapted",
+      "web_retrieval_ndcg": "adapted"
+    }
+  },
   "worldbench_physics": {
     "aliases": [],
     "class_name": "WorldBenchPhysicsModule",

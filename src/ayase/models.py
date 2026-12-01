@@ -2133,6 +2133,9 @@ class DatasetStats(BaseModel):
     kad: Optional[float] = None  # Kernel Audio Distance (lower=better)
     msswd: Optional[float] = None  # Multi-Scale Sliced Wasserstein (lower=better)
     sfid: Optional[float] = None  # Spatial FID (lower=better)
+    web_physics_r2: Optional[float] = None
+    web_physics_rmse: Optional[float] = None
+    web_retrieval_ndcg: Optional[float] = None
     divid_semantic: Optional[float] = None  # Semantic diversity
     divid_style: Optional[float] = None  # Visual style diversity
     divid_subject: Optional[float] = None  # Foreground subject diversity
