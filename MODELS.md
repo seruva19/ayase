@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 22:11 · **389 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-01 22:24 · **392 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**389** models · **153** HuggingFace · **42** pyiqa · **9** sources
+**392** models · **153** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (119)](#huggingface-models) · [Weight Files (34)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (51)](#local-weight-files) · [Other Models (50)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (119)](#huggingface-models) · [Weight Files (34)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (21)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (57)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (51)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -794,6 +794,16 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `cycle_reward`
 - **Task**: CycleReward combined I2T/T2I preference checkpoint
 
+### <a href="https://dl.dropboxusercontent.com/scl/fi/3po4q1e3ojfmvs6f83ow6/FR_HDR_VQA.npy?rlkey=pqb6jvzj2g2qdjpt7tnq8uueo" target="_blank">`FR_HDR_VQA.npy`</a> [↑](#categories)
+
+- **Used by**: `compressed_vqa_hdr`
+- **Task**: FR logistic score profile
+
+### <a href="https://dl.dropboxusercontent.com/scl/fi/6745joi51g3fuubg2n87i/FR_HDR_VQA.pth?rlkey=atdpom6x6lmosk9tjqijbm44r" target="_blank">`FR_HDR_VQA.pth`</a> [↑](#categories)
+
+- **Used by**: `compressed_vqa_hdr`
+- **Task**: Swin-B FR quality regressor
+
 ### <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">`HDR-Q`</a> [↑](#categories)
 
 - **Used by**: `hdr_q_beyond8bits`
@@ -1269,6 +1279,11 @@ Model backends declared by modules that are not distributed through the sources 
 - **Task**: ID-Reveal temporal embedding network
 - **Disk**: 29 MB
 - **Notes**: GRIP-UNINA license: non-commercial research use only
+
+### <a href="https://master.dl.sourceforge.net/project/hdrvdp/hdrvdp/3.0.7/hdrvdp-3.0.7.zip?download=1" target="_blank">`hdrvdp-3.0.7`</a> [↑](#categories)
+
+- **Used by**: `hdr_vdp`
+- **Task**: Official HDR-VDP-3 Octave toolbox
 
 ### `https://github.com/taco-group/COVER/raw/release/Model/COVER.pth` [↑](#categories)
 

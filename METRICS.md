@@ -1,17 +1,17 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-01 22:11 · **474 modules** · **814 metrics**
+> **Version 0.2.2** · Generated 2026-12-01 22:24 · **476 modules** · **818 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **464/474 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **466/476 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**474** modules · **941** output fields · **814** metrics · **306** tiered · **101** with GPU code detected · **21** categories
+**476** modules · **945** output fields · **818** metrics · **306** tiered · **101** with GPU code detected · **21** categories
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -53,7 +53,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-97-metrics) (97) · [Full-Reference Quality](#full-reference-quality-79-metrics) (79) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-96-metrics) (96) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-15-metrics) (15) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-97-metrics) (97) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-96-metrics) (96) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-17-metrics) (17) · [Codec & Technical](#codec--technical-4-metrics) (4) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-15-metrics) (15) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -1640,7 +1640,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `iqa_fps=2.0`, `iqa_rsize=512`, `iqa_csize=320`, `vqa_rsize=480`, `vqa_patch_size=6`, `vqa_clip_len=32`, `vqa_num_clips=4`, `vqa_frame_interval=2`, `fusion_iqa_weight=0.5`, `device=auto`
 
 
-## Full-Reference Quality (79 metrics)
+## Full-Reference Quality (81 metrics)
 
 ### `ahiq` [↑](#categories)
 > Attention Hybrid IQA (higher=better) · ↑ higher=better
@@ -1750,6 +1750,36 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/researchmm/CKDN" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_ckdn.py`](tests/modules/per_module/test_ckdn.py), [`test_image_iqa_metrics.py`](tests/modules/test_image_iqa_metrics.py)
 - **Config**: `subsample=4`
+
+### `compressed_vqa_hdr` [↑](#categories)
+> CompressedVQA-HDR (higher=better)
+
+**[`compressed_vqa_hdr`](src/ayase/modules/compressed_vqa_hdr.py)** — CompressedVQA-HDR full-reference video quality (ICME 2025)
+
+- **Input**: video +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — RGB48 decoding and timestamp-aligned input instead of the author's 8-bit decoder. — source: https://github.com/sunwei925/CompressedVQA-HDR
+- **Packages**: torch
+- **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_compressed_vqa_hdr.py`](tests/modules/per_module/test_compressed_vqa_hdr.py)
+- **Config**: `subsample=8`, `device=auto`
+
+### `compressed_vqa_hdr_raw` [↑](#categories)
+> Uncalibrated HDR FR regression
+
+**[`compressed_vqa_hdr`](src/ayase/modules/compressed_vqa_hdr.py)** — CompressedVQA-HDR full-reference video quality (ICME 2025)
+
+- **Input**: video +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — RGB48 decoding and timestamp-aligned input instead of the author's 8-bit decoder. — source: https://github.com/sunwei925/CompressedVQA-HDR
+- **Packages**: torch
+- **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_compressed_vqa_hdr.py`](tests/modules/per_module/test_compressed_vqa_hdr.py)
+- **Config**: `subsample=8`, `device=auto`
 
 ### `compressedvqa_aev_fr` [↑](#categories)
 > 0–1
@@ -11520,7 +11550,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `isc_splits=10`
 
 
-## HDR & Color (15 metrics)
+## HDR & Color (17 metrics)
 
 ### `brightrate_score` [↑](#categories)
 > BrightRate HDR UGC NR-VQA (higher=better) · ↑ higher=better
@@ -11658,6 +11688,34 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/seruva19/ayase" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_4k_vqa.py`](tests/modules/per_module/test_4k_vqa.py), [`test_docs_integrity.py`](tests/test_docs_integrity.py)
 - **Config**: `tile_size=512`, `subsample=10`
+
+### `hdr_vdp` [↑](#categories)
+> HDR-VDP visual difference predictor (higher=better)
+
+**[`hdr_vdp`](src/ayase/modules/hdr_vdp.py)** — HDR-VDP-3 visual difference and quality (higher is better)
+
+- **Input**: image+video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Arithmetic pooling of image scores over matched video timestamps. — source: https://hdrvdp.sourceforge.net/wiki/
+- **Packages**: scipy
+- **Tests**: covered by [`test_hdr_vdp.py`](tests/modules/per_module/test_hdr_vdp.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
+- **Config**: `subsample=5`, `pixels_per_degree=60`
+
+### `hdr_vdp_jod` [↑](#categories)
+> HDR-VDP-3 Just Objectionable Differences
+
+**[`hdr_vdp`](src/ayase/modules/hdr_vdp.py)** — HDR-VDP-3 visual difference and quality (higher is better)
+
+- **Input**: image+video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Arithmetic pooling of image scores over matched video timestamps. — source: https://hdrvdp.sourceforge.net/wiki/
+- **Packages**: scipy
+- **Tests**: covered by [`test_hdr_vdp.py`](tests/modules/per_module/test_hdr_vdp.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
+- **Config**: `subsample=5`, `pixels_per_degree=60`
 
 ### `hdrmax_score` [↑](#categories)
 > HDRMAX / HDR-VMAF family score (higher=better) · ↑ higher=better
@@ -14426,9 +14484,9 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (60 modules)
+## External backend required — pending real backend (58 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **72** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **70** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
 - **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
   - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
@@ -14459,8 +14517,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `codec_arena_temporal`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
   - `codec_arena_text`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
   - `codec_arena_texture`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
-- **[`compressed_vqa_hdr`](src/ayase/modules/compressed_vqa_hdr.py)** — CompressedVQA-HDR FR quality (ICME 2025) · Readiness: `unimplemented` — Only imports compressedvqa_hdr.predict and passes file paths; neither base runtime nor managed dependency catalog provisions that package, source, model or callable. There is no executable standard-install backend and no approximation. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `compressed_vqa_hdr` · Needs: compressedvqa_hdr
-  - `compressed_vqa_hdr`: `utility` — backend unavailable — source: CompressedVQA-HDR — https://github.com/sunwei925/CompressedVQA-HDR
 - **[`contrique`](src/ayase/modules/contrique.py)** — Contrastive no-reference IQA · Readiness: `unimplemented` — Only pyiqa.create_metric(contrique) generic loader is implemented; no supported released model entry/trained regressor provisioner backs this name. Bundled BrightRate encoder is not used here. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `contrique_score` · Needs: pyiqa, torch
   - `contrique_score`: `utility` — backend unavailable — source: CONTRIQUE (Madhusudana et al., TIP 2022) — https://github.com/pavancm/CONTRIQUE
 - **[`conviqt`](src/ayase/modules/conviqt.py)** — CONVIQT contrastive self-supervised NR-VQA (TIP 2023) · Readiness: `unimplemented` — Native import/predict adapter and/or speculative pyiqa metric name do not resolve to a bundled/provisioned intended backend; current upstream pyiqa default configuration lacks this key. No executable alternative algorithm is present. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `conviqt_score` · Needs: conviqt, pyiqa, torch
@@ -14485,8 +14541,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `funque_score`: `utility` — backend unavailable — source: FUNQUE (Venkataramanan et al.) — per the paper's design — https://github.com/abhinaukumar/funque
 - **[`gamival`](src/ayase/modules/gamival.py)** — GAMIVAL cloud gaming NR-VQA: 1156 NSS + 1024 NDNetGaming CNN -> SVR (2023) · Readiness: `unimplemented` — setup always selects unavailable and _compute_gamival returns None; missing NSS branch and trained SVR are explicit. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `gamival_score` · Needs: gc, opencv-python, tensorflow
   - `gamival_score`: `utility` — backend unavailable — source: GAMIVAL (Yu et al., IEEE SPL 2023) — stub — https://github.com/utlive/GAMIVAL
-- **[`hdr_vdp`](src/ayase/modules/hdr_vdp.py)** — HDR-VDP visual difference predictor (higher=better) · Readiness: `unimplemented` — Only hypothetical external hdrvdp Python predictor is imported; no implementation/weights/package provisioner is present. Score is left unset without it; no neural or contrast proxy. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `hdr_vdp` · Needs: hdrvdp
-  - `hdr_vdp`: `utility` — backend unavailable — source: HDR-VDP-3 (Mantiuk et al.) — per the paper's design — https://github.com/gfxdisp/HDR-VDP-3
 - **[`internvqa`](src/ayase/modules/internvqa.py)** — InternVQA compressed-video quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — setup explicitly marks unavailable because no trained InternVQA checkpoint/inference is wired; process returns sample and helper returns no value. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `internvqa_score`
 - **[`lmmvqa`](src/ayase/modules/lmmvqa.py)** — LMM-VQA spatiotemporal quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable placeholder with no loadable trained LMM-VQA checkpoint and no score computation/fallback; process returns unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lmmvqa_score`
 - **[`lve`](src/ayase/modules/lve.py)** — LVE: lip-vertex error vs GT (MeshTalk, external backend) · Readiness: `unimplemented` — No license-gated 3D lip-vertex/face decoder is implemented; setup/process leave LVE unset. No landmark-distance substitute. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lve`

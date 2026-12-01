@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **hdr_vdp** and **compressed_vqa_hdr**: run the published HDR reference metrics with native-depth decoding.
 - **kvq** and **aigvqa**: load published saliency and two-stream video quality checkpoints.
 - **aigv_assessor** and **finevq_raw**: enable the author-published InternVL regressors.
 - **dsg**: local scene graph decomposition and dependency-aware visual verification.

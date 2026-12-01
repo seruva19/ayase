@@ -1296,6 +1296,7 @@ class QualityMetrics(BaseModel):
     plain_ssim: Optional[float] = None  # PU-SSIM perceptually uniform HDR (0-1, higher=better)
     max_fall: Optional[float] = None  # MaxFALL frame average light level (nits)
     max_cll: Optional[float] = None  # MaxCLL content light level (nits)
+    hdr_vdp_jod: Optional[float] = None  # HDR-VDP-3 Just Objectionable Differences
     hdr_vdp: Optional[float] = None  # HDR-VDP visual difference predictor (higher=better)
     delta_ictcp: Optional[float] = None  # Delta ICtCp HDR color difference (lower=better)
     hdr_technical_score: Optional[float] = None  # HDR/SDR-aware technical quality (0-1)
@@ -1409,6 +1410,7 @@ class QualityMetrics(BaseModel):
 
     # FR-VQA (new models)
     rankdvqa_score: Optional[float] = None  # RankDVQA ranking-based FR (higher=better)
+    compressed_vqa_hdr_raw: Optional[float] = None  # Uncalibrated HDR FR regression
     compressed_vqa_hdr: Optional[float] = None  # CompressedVQA-HDR (higher=better)
     deepvqa_score: Optional[float] = None  # DeepVQA spatiotemporal FR (higher=better)
     st_mad: Optional[float] = None  # ST-MAD spatiotemporal MAD (lower=better)

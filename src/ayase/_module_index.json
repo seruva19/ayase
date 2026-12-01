@@ -1873,13 +1873,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.compressed_vqa_hdr",
     "metric_groups": {
-      "compressed_vqa_hdr": "fr_quality"
+      "compressed_vqa_hdr": "fr_quality",
+      "compressed_vqa_hdr_raw": "fr_quality"
     },
     "output_fields": [
-      "compressed_vqa_hdr"
+      "compressed_vqa_hdr",
+      "compressed_vqa_hdr_raw"
     ],
     "provenance": {
-      "compressed_vqa_hdr": "utility"
+      "compressed_vqa_hdr": "adapted",
+      "compressed_vqa_hdr_raw": "adapted"
     }
   },
   "compressedvqa_aev": {
@@ -3780,13 +3783,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.hdr_vdp",
     "metric_groups": {
-      "hdr_vdp": "hdr"
+      "hdr_vdp": "hdr",
+      "hdr_vdp_jod": "hdr"
     },
     "output_fields": [
-      "hdr_vdp"
+      "hdr_vdp",
+      "hdr_vdp_jod"
     ],
     "provenance": {
-      "hdr_vdp": "utility"
+      "hdr_vdp": "adapted",
+      "hdr_vdp_jod": "adapted"
     }
   },
   "hdrmax": {
