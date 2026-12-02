@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 01:21 · **400 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-02 02:59 · **408 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**400** models · **157** HuggingFace · **42** pyiqa · **9** sources
+**408** models · **174** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (120)](#huggingface-models) · [Weight Files (37)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (23)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (53)](#local-weight-files) · [Other Models (52)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (119)](#huggingface-models) · [Weight Files (55)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (23)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (47)](#local-weight-files) · [Other Models (49)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -612,15 +612,6 @@
 - **Task**: Depth and camera reconstruction
 - **Source**: <a href="https://arxiv.org/abs/2503.11651" target="_blank">arXiv</a>
 
-### <a href="https://dl.fbaipublicfiles.com/audiobox-aesthetics/checkpoint.pt" target="_blank">`facebook/audiobox-aesthetics`</a> [↑](#categories)
-> audio-classification · cc-by-4.0
-
-- **Used by**: `avgen_bench`
-- **Parameters**: 104M · **Downloads**: 400K
-- **Disk**: ~396 MB
-- **Task**: AVGen audio production quality
-- **Source**: <a href="https://arxiv.org/abs/2502.05139" target="_blank">arXiv</a>
-
 ### <a href="https://huggingface.co/facebook/dino-vitb16" target="_blank">`facebook/dino-vitb16`</a> [↑](#categories)
 > image-feature-extraction · apache-2.0
 
@@ -1044,22 +1035,39 @@
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets" target="_blank">`AkaneTendo25/ayase-assets`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
 
-- [`24-01-04T16-39-21.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/synchformer/24-01-04T16-39-21.pt) — used by `av_desync`, `av_sync`; From `AkaneTendo25/ayase-assets` repo
+- [`24-01-04T16-39-21.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/synchformer/24-01-04T16-39-21.pt) — used by `av_desync`, `av_sync`, `avgen_bench`; Continuous audiovisual offset prediction; From `AkaneTendo25/ayase-assets` repo
 - [`CLIPIQA+_ViTL14_512-e66488f2.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/CLIPIQA+_ViTL14_512-e66488f2.pth) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`CONTRIQUE_checkpoint25.tar`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/CONTRIQUE_checkpoint25.tar) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
+- [`VSFA.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/vsfa/VSFA.pt) — used by `vsfa`; From `AkaneTendo25/ayase-assets` repo
 - [`ViT-B-32.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/ViT-B-32.safetensors) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`ViT-B-32.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/i2v_similarity/ViT-B-32.safetensors) — used by `i2v_similarity`; From `AkaneTendo25/ayase-assets` repo
 - [`ViT-L-14.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/ViT-L-14.safetensors) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`alex.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/i2v_similarity/alex.pth) — used by `i2v_similarity`; From `AkaneTendo25/ayase-assets` repo
+- [`avgen_bench/buffalo_l.zip`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/avgen_bench/buffalo_l.zip) — used by `avgen_bench`; AVGen face detection and recognition; InsightFace pretrained model pack is restricted to noncommercial research.
+- [`avgen_bench/nmp.onnx`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/avgen_bench/nmp.onnx) — used by `avgen_bench`; AVGen music note and chord extraction
+- [`bootstapir_checkpoint_v2.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/trajan/bootstapir_checkpoint_v2.pt) — used by `trajan`; From `AkaneTendo25/ayase-assets` repo
 - [`brightrate_brightvq.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/brightrate_brightvq.pt) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`convnext_tiny_1k_224_ema.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/dover/convnext_tiny_1k_224_ema.pth) — used by `cover`, `dover`; ConvNeXt-Tiny aesthetic backbone; From `AkaneTendo25/ayase-assets` repo
+- [`cover/COVER.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cover/COVER.pth) — used by `cover`; COVER evaluator weights
 - [`dino_vitbase16_pretrain.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/dreamsim/dino_vitbase16_pretrain.pth) — used by `dreamsim`; From `AkaneTendo25/ayase-assets` repo
 - [`dinov2_vitb14_pretrain.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/i2v_similarity/dinov2_vitb14_pretrain.pth) — used by `i2v_similarity`; From `AkaneTendo25/ayase-assets` repo
+- [`distill_mos_v7.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_distill_mos/distill_mos_v7.pt) — used by `audio_distill_mos`; From `AkaneTendo25/ayase-assets` repo
 - [`expression_following/face_landmarker.task`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/409c832ac7a30524a48ab642455bf963c2a95d1f/expression_following/face_landmarker.task) — used by `expression_following`, `expression_similarity`, `eyebrow_dynamics`, `face_motion_preservation`, `gaze_dynamics`, `head_motion_dynamics`, `head_pose_similarity`, `lip_dynamics`, `mouth_quality`, `silent_lip_stability`; MediaPipe face landmarks; Shared pinned Face Landmarker bundle; upstream Blendshape V2 model card is Apache-2.0 and outputs are not gaze angles
 - [`frames_modelparameters.mat`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/frames_modelparameters.mat) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`imagebind_huge.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/imagebind/imagebind_huge.pth) — used by `imagebind_score`; From `AkaneTendo25/ayase-assets` repo
+- [`lip_sync/syncnet_v2.model`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/syncnet_v2.model) — used by `avgen_bench`, `lip_sync_syncnet`, `lip_sync_verse`; SyncNet v2 lip-sync model; 54.6 MB; Checkpoint bytes are identity-pinned; checkpoint license is not established.
 - [`mm_pcqa/WPC.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/mm_pcqa/WPC.pth) — used by `mm_pcqa`; Author-trained MM-PCQA WPC regression model; 202 MB
+- [`model-99.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lot_pass/model-99.pth) — used by `lot_pass_i2v_watermark`; From `AkaneTendo25/ayase-assets` repo
+- [`model_acc_sim_step20000.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/accent_mos/model_acc_sim_step20000.pt) — used by `accent_mos`; From `AkaneTendo25/ayase-assets` repo
+- [`morpheus/collision_mass_mlp.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/morpheus/collision_mass_mlp.pt) — used by `morpheus`; Released Morpheus collision mass estimator; Mirrored from pinned Morpheus source archive
+- [`pose_landmarker_full.task`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/tmd_bench/pose_landmarker_full.task) — used by `tmd_bench`; From `AkaneTendo25/ayase-assets` repo
+- [`rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth) — used by `object_integrity`; From `AkaneTendo25/ayase-assets` repo
+- [`rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth) — used by `object_integrity`; From `AkaneTendo25/ayase-assets` repo
 - [`sac+logos+ava1-l14-linearMSE.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/aesthetic_scoring/sac+logos+ava1-l14-linearMSE.pth) — used by `aesthetic_scoring`; From `AkaneTendo25/ayase-assets` repo
+- [`sae_weights.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/meva_music/sae_weights.safetensors) — used by `meva_music`; From `AkaneTendo25/ayase-assets` repo
+- [`scoreq/adapt_nr_synthetic.onnx`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_synthetic.onnx) — used by `scoreq`; SCOREQ no-reference MOS for data_domain=synthetic; SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models
+- [`scoreq/adapt_nr_telephone.onnx`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_telephone.onnx) — used by `scoreq`; SCOREQ no-reference MOS for data_domain=natural; SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models
+- [`train_param.json`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lot_pass/train_param.json) — used by `lot_pass_i2v_watermark`; From `AkaneTendo25/ayase-assets` repo
 - [`worldmodelbench/worldmodelbench.json`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/worldmodelbench/worldmodelbench.json) — used by `worldmodelbench`; Mirrored benchmark definition and VILA runtime source; WorldModelBench 00b7aa17a05f9fd1ab5c8f66bcf476d04c9c33bf; VILA 0f1426e8da9181e6e6653e10bc15f62d515fa2f6; S2Wrapper 9c008a37540e761f53574b488979db6e49a64312
 
 ### <a href="https://huggingface.co/BestWishYsh/OpenS2V-Weight" target="_blank">`BestWishYsh/OpenS2V-Weight`</a> [↑](#categories)
@@ -1084,6 +1092,11 @@
 > Pre-trained weight files for ayase modules
 
 - [`wavlm_large_finetune.pth`](https://huggingface.co/bezzam/wavlm_large_finetune_seed_tts_eval/resolve/main/wavlm_large_finetune.pth) — used by `speaker_sim`; WavLM-TDNN speaker verification checkpoint (SIM-o); 1.3 GB; License: cc-by-sa-3.0; CC BY-SA 3.0 (UniSpeech); copy of the checkpoint linked by seed-tts-eval / F5-TTS
+
+### <a href="https://huggingface.co/facebook/audiobox-aesthetics" target="_blank">`facebook/audiobox-aesthetics`</a> [↑](#categories)
+> Pre-trained weight files for ayase modules
+
+- [`checkpoint.pt`](https://huggingface.co/facebook/audiobox-aesthetics/resolve/main/checkpoint.pt) — used by `avgen_bench`; AVGen audio production quality; License: cc-by-4.0
 
 ### <a href="https://huggingface.co/facebook/cotracker" target="_blank">`facebook/cotracker`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
@@ -1155,11 +1168,6 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `audio_isc`, `audio_kl`
 - **Task**: PANNs Cnn14-16k AudioSet classifier — the audioldm_eval KL backbone
 
-### <a href="https://github.com/hjbahng/cyclereward/releases/download/v1.0.0/CycleReward-Combo.pth" target="_blank">`CycleReward-Combo.pth`</a> [↑](#categories)
-
-- **Used by**: `cycle_reward`
-- **Task**: CycleReward combined I2T/T2I preference checkpoint
-
 ### <a href="https://dl.dropboxusercontent.com/scl/fi/3po4q1e3ojfmvs6f83ow6/FR_HDR_VQA.npy?rlkey=pqb6jvzj2g2qdjpt7tnq8uueo" target="_blank">`FR_HDR_VQA.npy`</a> [↑](#categories)
 
 - **Used by**: `compressed_vqa_hdr`
@@ -1175,64 +1183,20 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `hdr_q_beyond8bits`
 - **Task**: HDR perceptual quality scalar
 
-### <a href="https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_l.zip" target="_blank">`InsightFace/buffalo_l`</a> [↑](#categories)
-
-- **Used by**: `avgen_bench`
-- **Task**: AVGen face detection and recognition
-- **Notes**: InsightFace pretrained model pack is restricted to noncommercial research.
-
 ### `Synchformer` [↑](#categories)
 
 - **Used by**: `audio_visual_sync`, `av_desync`, `av_sync`
 - **Task**: Optional learned A/V offset backend when local weights are configured
-
-### <a href="https://a3s.fi/swift/v1/AUTH_a235c0f452d648828f745589cde1219a/sync/sync_models/24-01-04T16-39-21/24-01-04T16-39-21.pt" target="_blank">`Synchformer/24-01-04T16-39-21`</a> [↑](#categories)
-
-- **Used by**: `avgen_bench`
-- **Task**: Continuous audiovisual offset prediction
-
-### <a href="https://download.pytorch.org/models/r3d_18-b3b3357e.pth" target="_blank">`cgvqm/r3d_18-b3b3357e.pth`</a> [↑](#categories)
-
-- **Used by**: `cgvqm`
-- **Task**: Kinetics-400 R3D-18 features used by upstream CGVQM
-
-### <a href="https://raw.githubusercontent.com/physics-from-video/Morpheus/ee3b6aec1474a9b905eba9a52efb5ea6cfd9f0bc/morpheus/scoring/collision_mass_mlp.pt" target="_blank">`collision_mass_mlp.pt`</a> [↑](#categories)
-
-- **Used by**: `morpheus`
-- **Task**: Released Morpheus collision mass estimator
-- **Notes**: Acquired inside the pinned Morpheus source archive
-
-### <a href="https://github.com/ljh0v0/FVMD-frechet-video-motion-distance/releases/download/pips2_weights/pips2_weights.pth" target="_blank">`fvmd/pips2_weights.pth`</a> [↑](#categories)
-
-- **Used by**: `fvmd`
-- **Task**: Official FVMD PIPs++ point tracker
-- **VRAM**: ~511 MiB measured for two 16-frame windows on H100 · **Disk**: 421,766,633 bytes
-- **Notes**: Official FVMD 1.0.0 release checkpoint; SHA-256 pinned in module
-
-### <a href="https://www.dropbox.com/s/ge9e5ujwgetktms/i3d_torchscript.pt?dl=1" target="_blank">`i3d_torchscript.pt`</a> [↑](#categories)
-
-- **Used by**: `fvd`, `kvd`
-- **Task**: I3D Kinetics-400 video feature extractor (shared with FVD)
 
 ### <a href="https://zenodo.org/records/3987831/files/Wavegram_Logmel_Cnn14_mAP%3D0.439.pth" target="_blank">`kad/Wavegram_Logmel_Cnn14_mAP=0.439.pth`</a> [↑](#categories)
 
 - **Used by**: `kad`
 - **Task**: PANNs Wavegram-Logmel audio embedding checkpoint
 
-### <a href="https://github.com/mseitzer/pytorch-fid/releases/download/fid_weights/pt_inception-2015-12-05-6726825d.pth" target="_blank">`pt_inception-2015-12-05-6726825d.pth`</a> [↑](#categories)
-
-- **Used by**: `fid`
-- **Task**: Canonical FID InceptionV3 (pt_inception port)
-
 ### <a href="https://github.com/photosynthesis-team/QUASAR/releases/tag/embeds" target="_blank">`quasar_centroids.npz`</a> [↑](#categories)
 
 - **Used by**: `quasar`
 - **Task**: PIPAL and AVA anchors averaged from official no-position embeddings
-
-### <a href="https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt" target="_blank">`sam2.1_hiera_large.pt`</a> [↑](#categories)
-
-- **Used by**: `morpheus`
-- **Task**: SAM2.1 Hiera-L checkpoint
 
 ### <a href="https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/sfd_face.pth" target="_blank">`sfd_face.pth`</a> [↑](#categories)
 
@@ -1241,49 +1205,10 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Disk**: 89.8 MB
 - **Notes**: Author-hosted checkpoint bytes are identity-pinned; checkpoint license is not established.
 
-### <a href="https://raw.githubusercontent.com/spotify/basic-pitch/v0.4.0/basic_pitch/saved_models/icassp_2022/nmp.onnx" target="_blank">`spotify/basic-pitch:nmp.onnx`</a> [↑](#categories)
-
-- **Used by**: `avgen_bench`
-- **Task**: AVGen music note and chord extraction
-
-### <a href="https://download.pytorch.org/torchaudio/models/squim_objective_dns2020.pth" target="_blank">`squim_objective_dns2020.pth`</a> [↑](#categories)
-
-- **Used by**: `audio_squim_objective`
-- **Task**: Reference-free estimation of STOI, WB-PESQ, and SI-SDR
-- **Disk**: 29,584,237 bytes (28.213727 MiB)
-- **Notes**: DNS 2020 weights; SHA-256 2c54586fea83fb5eb5394d710038ee89f55cab7011a5bf730bebed4c8777e828; license https://github.com/microsoft/DNS-Challenge/blob/interspeech2020/master/LICENSE
-
 ### <a href="https://dl.fbaipublicfiles.com/jepa/vith16/ssv2-probe.pth.tar" target="_blank">`ssv2-probe.pth.tar`</a> [↑](#categories)
 
 - **Used by**: `jedi_official`
 - **Task**: Official Something-Something-v2 attentive probe
-
-### <a href="https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/syncnet_v2.model" target="_blank">`syncnet_v2.model`</a> [↑](#categories)
-
-- **Used by**: `avgen_bench`
-- **Task**: Lip synchronization track scoring
-- **Notes**: Oxford model page grants research use under CC BY 4.0.
-
-### <a href="https://raw.githubusercontent.com/google/uvq/811b6b1b7c085a9ac59ee5e3a03c560be18fe91c/uvq1p5_pytorch/checkpoints/aggregation_net.pth" target="_blank">`uvq1p5/aggregation_net.pth`</a> [↑](#categories)
-
-- **Used by**: `uvq`
-- **Task**: Google UVQ 1.5 aggregation network
-- **Disk**: 0.3 MB
-- **Notes**: Apache-2.0; pinned to google/uvq commit 811b6b1b7c085a9ac59ee5e3a03c560be18fe91c
-
-### <a href="https://raw.githubusercontent.com/google/uvq/811b6b1b7c085a9ac59ee5e3a03c560be18fe91c/uvq1p5_pytorch/checkpoints/content_net.pth" target="_blank">`uvq1p5/content_net.pth`</a> [↑](#categories)
-
-- **Used by**: `uvq`
-- **Task**: Google UVQ 1.5 content network
-- **Disk**: 15.3 MB
-- **Notes**: Apache-2.0; pinned to google/uvq commit 811b6b1b7c085a9ac59ee5e3a03c560be18fe91c
-
-### <a href="https://raw.githubusercontent.com/google/uvq/811b6b1b7c085a9ac59ee5e3a03c560be18fe91c/uvq1p5_pytorch/checkpoints/distortion_net.pth" target="_blank">`uvq1p5/distortion_net.pth`</a> [↑](#categories)
-
-- **Used by**: `uvq`
-- **Task**: Google UVQ 1.5 distortion network
-- **Disk**: 15.3 MB
-- **Notes**: Apache-2.0; pinned to google/uvq commit 811b6b1b7c085a9ac59ee5e3a03c560be18fe91c
 
 ### <a href="https://dl.fbaipublicfiles.com/jepa/vith16/vith16.pth.tar" target="_blank">`vith16.pth.tar`</a> [↑](#categories)
 
@@ -1295,6 +1220,23 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `wmreward`
 - **Task**: Official V-JEPA 2 ViT-g encoder and predictor
 - **Disk**: 16.46 GB
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_squim/squim_objective_dns2020.pth" target="_blank">`audio_squim/squim_objective_dns2020.pth`</a> [↑](#categories)
+
+- **Used by**: `audio_squim_objective`
+- **Task**: Reference-free estimation of STOI, WB-PESQ, and SI-SDR
+- **Disk**: 29,584,237 bytes (28.213727 MiB)
+- **Notes**: DNS 2020 weights; SHA-256 2c54586fea83fb5eb5394d710038ee89f55cab7011a5bf730bebed4c8777e828; license https://github.com/microsoft/DNS-Challenge/blob/interspeech2020/master/LICENSE
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cgvqm/r3d_18-b3b3357e.pth" target="_blank">`cgvqm/r3d_18-b3b3357e.pth`</a> [↑](#categories)
+
+- **Used by**: `cgvqm`
+- **Task**: Kinetics-400 R3D-18 features used by upstream CGVQM
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cycle_reward/CycleReward-Combo.pth" target="_blank">`cycle_reward/CycleReward-Combo.pth`</a> [↑](#categories)
+
+- **Used by**: `cycle_reward`
+- **Task**: CycleReward combined I2T/T2I preference checkpoint
 
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/depth_map_quality/midas_v21_small_256.pt" target="_blank">`depth_map_quality/midas_v21_small_256.pt`</a> [↑](#categories)
 
@@ -1333,12 +1275,22 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `fast_vqa`
 - **Task**: FAST-VQA motion-aware video quality checkpoint
 
-### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/syncnet_v2.model" target="_blank">`lip_sync/syncnet_v2.model`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/fid/pt_inception-2015-12-05-6726825d.pth" target="_blank">`fid/pt_inception-2015-12-05-6726825d.pth`</a> [↑](#categories)
 
-- **Used by**: `lip_sync_syncnet`, `lip_sync_verse`
-- **Task**: SyncNet v2 lip-sync model
-- **Disk**: 54.6 MB
-- **Notes**: Checkpoint bytes are identity-pinned; checkpoint license is not established.
+- **Used by**: `fid`
+- **Task**: Canonical FID InceptionV3 (pt_inception port)
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/fvd/i3d_torchscript.pt" target="_blank">`fvd/i3d_torchscript.pt`</a> [↑](#categories)
+
+- **Used by**: `fvd`, `kvd`
+- **Task**: I3D Kinetics-400 video feature extractor (shared with FVD)
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/fvmd/pips2_weights.pth" target="_blank">`fvmd/pips2_weights.pth`</a> [↑](#categories)
+
+- **Used by**: `fvmd`
+- **Task**: Official FVMD PIPs++ point tracker
+- **VRAM**: ~511 MiB measured for two 16-frame windows on H100 · **Disk**: 421,766,633 bytes
+- **Notes**: Official FVMD 1.0.0 release checkpoint; SHA-256 pinned in module
 
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/motion_smoothness/flownet.pkl" target="_blank">`motion_smoothness/flownet.pkl`</a> [↑](#categories)
 
@@ -1433,21 +1385,47 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `song_eval`
 - **Task**: SongEval Generator aesthetic head weights
 
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/uvq1p5/aggregation_net.pth" target="_blank">`uvq1p5/aggregation_net.pth`</a> [↑](#categories)
+
+- **Used by**: `uvq`
+- **Task**: Google UVQ 1.5 aggregation network
+- **Disk**: 0.3 MB
+- **Notes**: Apache-2.0; pinned to google/uvq commit 811b6b1b7c085a9ac59ee5e3a03c560be18fe91c
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/uvq1p5/content_net.pth" target="_blank">`uvq1p5/content_net.pth`</a> [↑](#categories)
+
+- **Used by**: `uvq`
+- **Task**: Google UVQ 1.5 content network
+- **Disk**: 15.3 MB
+- **Notes**: Apache-2.0; pinned to google/uvq commit 811b6b1b7c085a9ac59ee5e3a03c560be18fe91c
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/uvq1p5/distortion_net.pth" target="_blank">`uvq1p5/distortion_net.pth`</a> [↑](#categories)
+
+- **Used by**: `uvq`
+- **Task**: Google UVQ 1.5 distortion network
+- **Disk**: 15.3 MB
+- **Notes**: Apache-2.0; pinned to google/uvq commit 811b6b1b7c085a9ac59ee5e3a03c560be18fe91c
+
 ### <a href="https://huggingface.co/IntMeGroup/ICCVW_mos0_8B/resolve/84c33af0671acab43847faf1ace46adbaf1306b2/lora_weights.pth" target="_blank">`lora_weights.pth`</a> [↑](#categories)
 
 - **Used by**: `aigvqa`
 - **Task**: Author-published AIGVQA LoRA overlay
 
+### <a href="https://huggingface.co/facebook/sam2.1-hiera-large/resolve/main/sam2.1_hiera_large.pt" target="_blank">`sam2.1_hiera_large.pt`</a> [↑](#categories)
+
+- **Used by**: `morpheus`
+- **Task**: SAM2.1 Hiera-L checkpoint
+
 ## Other Models
 
 Model backends declared by modules that are not distributed through the sources above.
 
-### <a href="https://dl.fbaipublicfiles.com/avhubert/model/lrs3_vox/vsr/base_vox_433h.pt" target="_blank">`AV-HuBERT VSR base`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/av_hubert/base_vox_433h.pt" target="_blank">`av_hubert/base_vox_433h.pt`</a> [↑](#categories)
 
 - **Used by**: `lip_reading_wer`
 - **Notes**: Non-commercial research only. https://facebookresearch.github.io/av_hubert/
 
-### <a href="https://dl.fbaipublicfiles.com/avhubert/model/lrs3_vox/noise-pretrain/base_vox_iter5.pt" target="_blank">`AV-HuBERT noise-augmented base`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/av_hubert/base_vox_iter5.pt" target="_blank">`av_hubert/base_vox_iter5.pt`</a> [↑](#categories)
 
 - **Used by**: `av_hubert_lipsync`, `save_av_deepfake`
 - **Notes**: Non-commercial research only. https://facebookresearch.github.io/av_hubert/
@@ -1488,7 +1466,7 @@ Model backends declared by modules that are not distributed through the sources 
 - **Task**: Official LLaVA, GroundingDINO/SAM/Depth Anything, and DOT evaluators
 - **Notes**: Pinned source, private runtimes, and checkpoints are managed by Ayase
 
-### <a href="https://drive.usercontent.google.com/download?export=download&confirm=t&id=1rlm4BNoKEMn4dl8oUFJ6n5f0CIS3yxVq" target="_blank">`LoT-Pass model-99.pth`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lot_pass/model-99.pth" target="_blank">`lot_pass/model-99.pth`</a> [↑](#categories)
 
 - **Used by**: `lot_pass_i2v_watermark`
 - **Task**: Official 32-bit ConvNeXt watermark decoder
@@ -1509,18 +1487,6 @@ Model backends declared by modules that are not distributed through the sources 
 - **Used by**: `vbench2`
 - **Task**: VBench 2.0 evaluator and dimension-specific checkpoints
 - **Notes**: Apache-2.0 source; install the upstream VBench-2.0 package
-
-### <a href="https://zenodo.org/records/15739280/files/adapt_nr_synthetic.onnx" target="_blank">`adapt_nr_synthetic.onnx`</a> [↑](#categories)
-
-- **Used by**: `scoreq`
-- **Task**: SCOREQ no-reference MOS for data_domain=synthetic
-- **Notes**: SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models
-
-### <a href="https://zenodo.org/records/15739280/files/adapt_nr_telephone.onnx" target="_blank">`adapt_nr_telephone.onnx`</a> [↑](#categories)
-
-- **Used by**: `scoreq`
-- **Task**: SCOREQ no-reference MOS for data_domain=natural
-- **Notes**: SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models
 
 ### `buffalo_l` [↑](#categories)
 
@@ -1646,15 +1612,10 @@ Model backends declared by modules that are not distributed through the sources 
 - **Disk**: 29 MB
 - **Notes**: GRIP-UNINA license: non-commercial research use only
 
-### <a href="https://master.dl.sourceforge.net/project/hdrvdp/hdrvdp/3.0.7/hdrvdp-3.0.7.zip?download=1" target="_blank">`hdrvdp-3.0.7`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/hdr_vdp/hdrvdp-3.0.7.zip" target="_blank">`hdr_vdp/hdrvdp-3.0.7.zip`</a> [↑](#categories)
 
 - **Used by**: `hdr_vdp`
 - **Task**: Official HDR-VDP-3 Octave toolbox
-
-### `https://github.com/taco-group/COVER/raw/release/Model/COVER.pth` [↑](#categories)
-
-- **Used by**: `cover`
-- **Task**: COVER evaluator weights
 
 ### `imagebind_huge` [↑](#categories)
 
@@ -1670,7 +1631,7 @@ Model backends declared by modules that are not distributed through the sources 
 - **Disk**: 326 MB
 - **Notes**: Default public InsightFace model pack; non-commercial research use only. A caller-supplied compatible licensed FaceAnalysis pack may be selected.
 
-### <a href="https://github.com/lidq92/VSFA/raw/master/models/VSFA.pt" target="_blank">`lidq92/VSFA models/VSFA.pt`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/vsfa/VSFA.pt" target="_blank">`vsfa/VSFA.pt`</a> [↑](#categories)
 
 - **Used by**: `vsfa`
 - **Task**: Trained VSFA head (ANN+GRU+q) on KoNViD-1k
@@ -1696,22 +1657,22 @@ Model backends declared by modules that are not distributed through the sources 
 - **Task**: Optional checklist generation
 - **Notes**: Google limits Gemini 2.5 access to prior active users; no shutdown date was announced as of 2026-10-25.
 
-### <a href="https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-small/sae_weights.safetensors" target="_blank">`musicdiscovery-sae-small-layer-11`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/meva_music/sae_weights.safetensors" target="_blank">`meva_music/sae_weights.safetensors`</a> [↑](#categories)
 
 - **Used by**: `meva_music`
 - **Task**: Top-32 sparse encoder for MusicGen-small layer 11
 
-### <a href="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task" target="_blank">`pose_landmarker_full.task`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/tmd_bench/pose_landmarker_full.task" target="_blank">`pose_landmarker_full.task`</a> [↑](#categories)
 
 - **Used by**: `humanscore_biomechanics`, `tmd_bench`
 - **Task**: BlazePose body landmarks
 
-### <a href="https://download.openmmlab.com/mmpose/v1/projects/rtmpose/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth" target="_blank">`rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth" target="_blank">`object_integrity/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`</a> [↑](#categories)
 
 - **Used by**: `object_integrity`
 - **Task**: RTMDet-m person detector (upstream mmdet backend)
 
-### <a href="https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth" target="_blank">`rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth" target="_blank">`object_integrity/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth`</a> [↑](#categories)
 
 - **Used by**: `object_integrity`
 - **Task**: RTMPose-m body8 keypoint estimator (upstream mmpose backend)
@@ -1721,7 +1682,7 @@ Model backends declared by modules that are not distributed through the sources 
 - **Used by**: `p1204`
 - **Task**: P.1204-compatible bitstream feature parser
 
-### <a href="https://raw.githubusercontent.com/voicemos-challenge/vmc2026-baselines/f9482fbb81d0429e090b491dd7aa7870a4b040f0/track3/official-egs/acc_sim_adamw_lr1e-3/model_acc_sim_step20000.pt" target="_blank">`voicemos-2026-acc-sim`</a> [↑](#categories)
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/accent_mos/model_acc_sim_step20000.pt" target="_blank">`accent_mos/model_acc_sim_step20000.pt`</a> [↑](#categories)
 
 - **Used by**: `accent_mos`
 - **Task**: Official VoiceMOS accent similarity MOS head
@@ -2112,7 +2073,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 - **Used by**: `anatomy_check`, `beat_alignment`, `beat_consistency`, `concept_presence`, `face_fidelity`, `face_landmark_quality`, `fd_gk`, `gesture_diversity`, `human_fidelity`, `humanscore_biomechanics`, `lmd`, `pose_fidelity`, `tmd_bench`
 - **Install**: `pip install mediapipe`
 
-### `microsoft/Distill-MOS:distill_mos_v7.pt` [↑](#categories)
+### `audio_distill_mos/distill_mos_v7.pt` [↑](#categories)
 > Bundled in distillmos 0.9.1; release commit b8d46ee2748176155619cda5315ab4d5ef6af28d; SHA-256 b18b3ac60227267cfb91e5d00ce22cc7b73716fd92f269484da1446e27031a40
 
 - **Used by**: `audio_distill_mos`

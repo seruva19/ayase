@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 01:19 · **481 modules** · **829 metrics**
+> **Version 0.2.2** · Generated 2026-12-02 02:55 · **481 modules** · **829 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -12,6 +12,8 @@
 ## Summary
 
 **481** modules · **956** output fields · **829** metrics · **307** tiered · **101** with GPU code detected · **21** categories
+
+Readiness: **431** `implemented` · **50** `approximate` · **55** `unimplemented` (excluded from delivered counts above)
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -131,7 +133,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -274,7 +276,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Provenance**: `published` — source: COVER (He et al., CVPRW 2024) — https://github.com/vztu/COVER
 - **Packages**: torch
 - **VRAM**: ~800 MB
-- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cover/COVER.pth" target="_blank">HF</a>
 - **Tests**: covered by [`test_cover.py`](tests/modules/per_module/test_cover.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `quality_threshold=30.0`
 
@@ -290,7 +292,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Provenance**: `published` — source: COVER (He et al., CVPRW 2024) — https://github.com/taco-group/COVER
 - **Packages**: torch
 - **VRAM**: ~800 MB
-- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cover/COVER.pth" target="_blank">HF</a>
 - **Tests**: covered by [`test_cover.py`](tests/modules/per_module/test_cover.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `quality_threshold=30.0`
 
@@ -3134,7 +3136,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -3150,7 +3152,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -3166,7 +3168,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -3182,7 +3184,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -6747,7 +6749,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Packages**: mmdet, mmpose, rtmlib
 - **Source**: <a href="https://github.com/AMAP-ML/VMBench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
-- **Config**: `backend=auto`, `max_frames=0`, `det_input_size=[640, 640]`, `pose_input_size=[192, 256]`, `det_checkpoint=https://download.openmmlab.com/mmpose/v1/projects/rtmpose/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`, `pose_checkpoint=https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth`, `det_cat_id=0`, `bbox_thr=0.3`, `nms_thr=0.3`, `warn_threshold=0.6`, `device=auto`
+- **Config**: `backend=auto`, `max_frames=0`, `det_input_size=[640, 640]`, `pose_input_size=[192, 256]`, `det_checkpoint=https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`, `pose_checkpoint=https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth`, `det_cat_id=0`, `bbox_thr=0.3`, `nms_thr=0.3`, `warn_threshold=0.6`, `device=auto`
 
 ### `perceptible_amplitude_score` [↑](#categories)
 > VMBench PAS (0-1, subject motion degree) · ↑ higher=better · subject-vs-background tracked motion; 0-1
@@ -7843,7 +7845,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: COVER (He et al., CVPRW 2024) — https://github.com/taco-group/COVER
 - **Packages**: torch
 - **VRAM**: ~800 MB
-- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cover/COVER.pth" target="_blank">HF</a>
 - **Tests**: covered by [`test_cover.py`](tests/modules/per_module/test_cover.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `quality_threshold=30.0`
 
@@ -7859,7 +7861,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `published` — source: COVER (He et al., CVPRW 2024) — https://github.com/taco-group/COVER
 - **Packages**: torch
 - **VRAM**: ~800 MB
-- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/taco-group/COVER" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cover/COVER.pth" target="_blank">HF</a>
 - **Tests**: covered by [`test_cover.py`](tests/modules/per_module/test_cover.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py)
 - **Config**: `quality_threshold=30.0`
 
@@ -8543,7 +8545,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -8559,7 +8561,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -8575,7 +8577,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -8591,7 +8593,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -8607,7 +8609,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
@@ -9438,7 +9440,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: scoreq → unavailable
 - **Provenance**: `published` — source: SCOREQ (Ragano et al., NeurIPS 2024) — https://github.com/alessandroragano/scoreq
-- **Source**: <a href="https://github.com/alessandroragano/scoreq" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/alessandroragano/scoreq" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_telephone.onnx" target="_blank">HF</a>
 - **Tests**: covered by [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py)
 - **Config**: `sample_rate=16000`, `data_domain=natural`
 
@@ -10227,7 +10229,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Backend**: unavailable
 - **Provenance**: `adapted` — Runs the pinned released full-suite component and Scheme-2 arithmetic, while Ayase validates judge JSON before numeric coercion, rejects boolean/non-finite raw values, and treats zero selected OCR/Music evidence as absent instead of fabricating a numeric dimension. Promptless custom MP4s retain prompt-independent native heads; judge rows without prompts, Face rows without positive labels, and canonical Music rows outside the selected category are preflighted before specialist provisioning. Missing dimensions are explicitly renormalized and reported through coverage; repaired edge cases do not claim historical leaderboard parity. — source: Microsoft AVGen-Bench full-suite source at https://github.com/microsoft/AVGen-Bench/tree/1049eabac472d479fe5feeb1ee202961f8e0982a
 - **VRAM**: ~14 GB
-- **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
+- **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
 
