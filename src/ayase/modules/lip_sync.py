@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 _MODELS_BASE = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
 _SYNCNET_REL = "lip_sync/syncnet_v2.model"
 _S3FD_REL = "lip_sync/sfd_face.pth"
-_S3FD_URL = "https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/sfd_face.pth"
+_S3FD_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/sfd_face.pth"
 # Exact sizes of the original files (the mirror copy of syncnet_v2.model is identical);
 # a different size means a broken download.
 _SYNCNET_SIZE = 54_573_114

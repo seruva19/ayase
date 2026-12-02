@@ -290,8 +290,8 @@ class AVGenBenchModule(PipelineModule):
         },
         {
             "id": "sfd_face.pth",
-            "type": "local",
-            "url": "https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/sfd_face.pth",
+            "type": "huggingface",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/sfd_face.pth",
             "task": "SyncNet S3FD face detection",
             "auto_download": True,
             "notes": "A separate pretrained-weight grant was not established.",

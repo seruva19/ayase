@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Mirrored 31 additional upstream model checkpoints to `AkaneTendo25/ayase-assets` and switched 25 evaluation modules to resolve downloads from Hugging Face via `resolve_assets_url()`.
+- Mirrored 44 upstream model checkpoints to `AkaneTendo25/ayase-assets` (including Gamma IQA, MIQA, PANNs, S3FD, CompressedVQA-HDR, PALATE DINOv2, SAM ViT-H, JEDi V-JEPA, and WMReward V-JEPA 2) and switched all evaluation modules to resolve model downloads from Hugging Face via `resolve_assets_url()`.
 
 ### Added
 

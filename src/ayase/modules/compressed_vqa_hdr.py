@@ -9,17 +9,15 @@ import numpy as np
 
 from ayase._hdr_frames import HDRFrameReader, paired_times
 from ayase.base_modules import ReferenceBasedModule
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import QualityMetrics, Sample
 
 logger = logging.getLogger(__name__)
 _SOURCE_REV = "76bff6d5c078d51be06eddf1ed11591f3678145a"
 _SOURCE_URL = f"https://raw.githubusercontent.com/sunwei925/CompressedVQA-HDR/{_SOURCE_REV}/FR/FR_model.py"
 _SOURCE_SHA = "96bf6652bf7a38db3f58670b22e068a89cd1cb74966b5e52b088a4b1d281ef30"
-_MODEL_URL = ("https://dl.dropboxusercontent.com/scl/fi/6745joi51g3fuubg2n87i/FR_HDR_VQA.pth"
-              "?rlkey=atdpom6x6lmosk9tjqijbm44r")
-_PROFILE_URL = ("https://dl.dropboxusercontent.com/scl/fi/3po4q1e3ojfmvs6f83ow6/FR_HDR_VQA.npy"
-                "?rlkey=pqb6jvzj2g2qdjpt7tnq8uueo")
+_MODEL_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/compressed_vqa_hdr/FR_HDR_VQA.pth"
+_PROFILE_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/compressed_vqa_hdr/FR_HDR_VQA.npy"
 _PROFILE_SHA = "3e79d72a78c80903b17ae390fcdf85c30f9e8dcbe00ce02a278e306ec7c6ce3b"
 
 
@@ -28,13 +26,17 @@ def _verify(path, expected):
         raise ValueError(f"CompressedVQA-HDR checksum mismatch: {path}")
 
 
-def _load_native(models_dir, device):
+def _load_native(models_dir, device, config=None):
     import torch
 
     name = f"compressed_vqa_hdr/{_SOURCE_REV}"
     source = download_model_file(f"{name}/FR_model.py", _SOURCE_URL, models_dir)
-    profile = download_model_file(f"{name}/FR_HDR_VQA.npy", _PROFILE_URL, models_dir)
-    weights = download_model_file(f"{name}/FR_HDR_VQA.pth", _MODEL_URL, models_dir)
+    profile = download_model_file(
+        f"{name}/FR_HDR_VQA.npy", resolve_assets_url(_PROFILE_URL, config), models_dir
+    )
+    weights = download_model_file(
+        f"{name}/FR_HDR_VQA.pth", resolve_assets_url(_MODEL_URL, config), models_dir
+    )
     _verify(source, _SOURCE_SHA)
     _verify(profile, _PROFILE_SHA)
     if weights.stat().st_size != 349570825:
@@ -84,8 +86,8 @@ class CompressedVQAHDRModule(ReferenceBasedModule):
     metric_field = "compressed_vqa_hdr"
     default_config = {"subsample": 8, "device": "auto"}
     models = [
-        {"id": "FR_HDR_VQA.pth", "type": "local", "url": _MODEL_URL, "task": "Swin-B FR quality regressor"},
-        {"id": "FR_HDR_VQA.npy", "type": "local", "url": _PROFILE_URL, "task": "FR logistic score profile"},
+        {"id": "FR_HDR_VQA.pth", "type": "huggingface", "url": _MODEL_URL, "task": "Swin-B FR quality regressor"},
+        {"id": "FR_HDR_VQA.npy", "type": "huggingface", "url": _PROFILE_URL, "task": "FR logistic score profile"},
     ]
     metric_groups = {"compressed_vqa_hdr": "fr_quality", "compressed_vqa_hdr_raw": "fr_quality"}
     metric_info = {
@@ -107,7 +109,7 @@ class CompressedVQAHDRModule(ReferenceBasedModule):
             models_dir = self.config.get("models_dir", "models")
             self._device = resolve_torch_device(self.config["device"])
             reader = HDRFrameReader(models_dir)
-            self._model, self._profile = _load_native(models_dir, self._device)
+            self._model, self._profile = _load_native(models_dir, self._device, self.config)
             self._reader = reader
         except Exception as exc:
             logger.warning("CompressedVQA-HDR setup failed: %s", exc)

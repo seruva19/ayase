@@ -51,7 +51,8 @@ ASSETS: Mapping[str, Tuple[str, str]] = {
         "groundingdino",
     ),
     "Grounded-Segment-Anything/sam_vit_h_4b8939.pth": (
-        "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth", "sam"
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/t2v_compbench/sam_vit_h_4b8939.pth",
+        "sam",
     ),
     "dot/checkpoints/cvo_raft_patch_8.pth": (
         "https://huggingface.co/16lemoing/dot/resolve/main/cvo_raft_patch_8.pth", "dot"
@@ -204,12 +205,14 @@ def ensure_assets(
         groups.add("sam")
     if "motion_binding" in selected:
         groups.add("dot")
+    from ayase.config import resolve_assets_url
+
     for relative, (url, group) in ASSETS.items():
         target = root / relative
         if group in groups:
             with _SetupLock(target.with_suffix(target.suffix + ".lock")):
                 if not target.is_file() or target.stat().st_size == 0:
-                    downloader(url, target)
+                    downloader(resolve_assets_url(url), target)
 
 
 def ensure_environments(

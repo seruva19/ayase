@@ -14,15 +14,12 @@ import numpy as np
 
 from ayase.audio import load_audio
 from ayase.base_modules import BatchMetricModule
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import Sample
 
 logger = logging.getLogger(__name__)
 
-_PANN_WAVEGRAM_URL = (
-    "https://zenodo.org/records/3987831/files/"
-    "Wavegram_Logmel_Cnn14_mAP%3D0.439.pth"
-)
+_PANN_WAVEGRAM_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_panns/Wavegram_Logmel_Cnn14_mAP=0.439.pth"
 
 
 class KADModule(BatchMetricModule):
@@ -52,7 +49,7 @@ class KADModule(BatchMetricModule):
         },
         {
             "id": "kad/Wavegram_Logmel_Cnn14_mAP=0.439.pth",
-            "type": "local",
+            "type": "huggingface",
             "url": _PANN_WAVEGRAM_URL,
             "task": "PANNs Wavegram-Logmel audio embedding checkpoint",
             "auto_download": True,
@@ -100,7 +97,7 @@ class KADModule(BatchMetricModule):
 
             checkpoint = download_model_file(
                 "kad/Wavegram_Logmel_Cnn14_mAP=0.439.pth",
-                _PANN_WAVEGRAM_URL,
+                resolve_assets_url(_PANN_WAVEGRAM_URL, self.config),
                 self.models_dir,
             )
 

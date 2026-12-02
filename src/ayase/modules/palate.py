@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 PALATE_REVISION = "34568dd9c5bc8952fb9ae70e334ae57b485aedb0"
 DINOV2_REVISION = "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
 DINOV2_ARCHIVE = "https://codeload.github.com/facebookresearch/dinov2/zip/" + DINOV2_REVISION
-MODEL_URL = "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth?versionId=h4N1HKx3dh9OZaDGSn.oQQ2aSCK9RZFa"
+MODEL_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/palate/dinov2_vitl14_pretrain.pth"
 MODEL_SHA256 = "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
 MODEL_SIZE = 1_217_586_395
 _IMAGES = frozenset({".bmp", ".jpeg", ".jpg", ".png", ".webp"})
@@ -240,7 +240,8 @@ def _ensure_source(destination: Path) -> Path:
     return destination
 
 
-def _download_model(destination: Path) -> Path:
+def _download_model(destination: Path, config: Optional[dict] = None) -> Path:
+    from ayase.config import resolve_assets_url
     from ayase.managed_runtime import _SetupLock
 
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -248,7 +249,7 @@ def _download_model(destination: Path) -> Path:
         if not destination.is_file():
             part = destination.with_suffix(".part")
             try:
-                urllib.request.urlretrieve(MODEL_URL, part)
+                urllib.request.urlretrieve(resolve_assets_url(MODEL_URL, config), part)
                 part.replace(destination)
             finally:
                 part.unlink(missing_ok=True)
@@ -483,7 +484,11 @@ class PALATEModule(PipelineModule):
         if not model.is_file() and (model_override or not self.config["auto_download"]):
             raise FileNotFoundError("DINOv2 checkpoint unavailable")
         if not model_override:
-            model = _download_model(model)
+            model = (
+                _download_model(model, config=self.config)
+                if self.config.get("assets_repo")
+                else _download_model(model)
+            )
         return source, model
 
     def _invoke(self, train, test, generated):

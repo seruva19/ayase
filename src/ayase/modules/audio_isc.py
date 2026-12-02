@@ -54,8 +54,8 @@ class AudioISCModule(BatchMetricModule):
     models = [
         {
             "id": "Cnn14_16k_mAP=0.438.pth",
-            "type": "local",
-            "url": "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth",
+            "type": "huggingface",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_panns/Cnn14_16k_mAP=0.438.pth",
             "task": "PANNs Cnn14-16k AudioSet classifier — the audioldm_eval ISC backbone",
             "auto_download": True,
         },
@@ -127,7 +127,7 @@ class AudioISCModule(BatchMetricModule):
             import torch
             import torchlibrosa  # noqa: F401
             from ayase.third_party.panns_cnn14 import Cnn14
-            from ayase.config import download_model_file
+            from ayase.config import download_model_file, resolve_assets_url
         except ImportError:
             logger.warning(
                 "audio_isc backend panns_cnn14 requires torch + torchlibrosa "
@@ -143,7 +143,10 @@ class AudioISCModule(BatchMetricModule):
             if not ckpt:
                 ckpt = download_model_file(
                     "panns/Cnn14_16k_mAP=0.438.pth",
-                    "https://zenodo.org/records/3987831/files/Cnn14_16k_mAP%3D0.438.pth",
+                    resolve_assets_url(
+                        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_panns/Cnn14_16k_mAP=0.438.pth",
+                        self.config,
+                    ),
                     self.config.get("models_dir", "models"),
                 )
             # audioldm_eval's 16 kHz configuration (eval.py).

@@ -11,7 +11,7 @@ from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
 
-WEIGHTS_URL = "https://dl.fbaipublicfiles.com/vjepa2/vitg.pt"
+WEIGHTS_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/wmreward/vitg.pt"
 WEIGHTS_SHA256 = "67129f011434e605d894e69f2c8e13d9db118deabe59d54bf6e0fa62c2c5cb8e"
 IMAGE_SIZE = 256
 WINDOW_SIZE = 16
@@ -59,7 +59,7 @@ class WMRewardModule(PipelineModule):
     models = [
         {
             "id": "wmreward/vitg.pt",
-            "type": "local",
+            "type": "huggingface",
             "url": WEIGHTS_URL,
             "task": "Official V-JEPA 2 ViT-g encoder and predictor",
             "size": "16.46 GB",
@@ -112,7 +112,7 @@ class WMRewardModule(PipelineModule):
         try:
             import torch
 
-            from ayase.config import download_model_file
+            from ayase.config import download_model_file, resolve_assets_url
             from ayase.managed_runtime import _SetupLock
 
             device = self.config["device"]
@@ -127,7 +127,9 @@ class WMRewardModule(PipelineModule):
                 directory.mkdir(parents=True, exist_ok=True)
                 with _SetupLock(directory / "vitg.lock"):
                     checkpoint = download_model_file(
-                        "wmreward/vitg.pt", WEIGHTS_URL, str(models_dir)
+                        "wmreward/vitg.pt",
+                        resolve_assets_url(WEIGHTS_URL, self.config),
+                        str(models_dir),
                     )
                     self._verify_checkpoint(checkpoint, directory / "vitg.pt.verified.json")
             self._encoder, self._predictor = _load_vitg(checkpoint, device)

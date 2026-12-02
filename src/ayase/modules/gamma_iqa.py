@@ -16,10 +16,7 @@ logger = logging.getLogger(__name__)
 _REPOSITORY = "https://github.com/zht8506/Assess-Any-Image"
 _REVISION = "cc2d68dbbdbf29439ed858ca048c2e55e9d45136"
 _RAW = f"https://raw.githubusercontent.com/zht8506/Assess-Any-Image/{_REVISION}/infer_demo"
-_WEIGHT = (
-    "https://drive.usercontent.google.com/download?"
-    "id=1ng3MNZfjWZjYI3mpLdaRI5zoi6Uk6eKB&export=download&confirm=t"
-)
+_WEIGHT = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/gamma_iqa/gamma_weight.pth"
 _SOURCES = {
     "gamma_arch.py": "dbf0bdf9d213bfec5164dc86d96ef82732ae59a151ed00cb29c9fd740b1fe142",
     "clip_model.py": "e488a5708f3f33339c4c8da3cbaf194aec1218f28bbfef8b1fee3c2dd4131a0f",
@@ -79,7 +76,7 @@ class GammaIQAModule(PipelineModule):
     sources = {"*": f"Gamma {_REPOSITORY} at {_REVISION}"}
     deviations = {"*": "Deterministic crop sampling and minimum 224-pixel short edge."}
     default_config = {"device": "auto", "timeout": 180}
-    models = [{"id": "gamma_weight.pth", "type": "other", "url": _WEIGHT,
+    models = [{"id": "gamma_weight.pth", "type": "huggingface", "url": _WEIGHT,
                "task": "Gamma MoAE image quality", "auto_download": True}]
     metric_info = {"gamma_iqa_score": "Gamma mixture-of-experts score, higher is better"}
     metric_groups = {"gamma_iqa_score": "nr_quality"}
@@ -93,7 +90,7 @@ class GammaIQAModule(PipelineModule):
         if self.test_mode:
             return
         try:
-            from ayase.config import download_model_file
+            from ayase.config import download_model_file, resolve_assets_url
             from ayase.modules._iqa_checkpoint import cached_checkpoint
             from ayase.runtime import resolve_torch_device
 
@@ -105,7 +102,12 @@ class GammaIQAModule(PipelineModule):
                 )
                 if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
                     raise ValueError(f"Gamma source integrity check failed for {name}")
-            checkpoint = cached_checkpoint(directory, "gamma/gamma_weight.pth", _WEIGHT, 1091012343)
+            checkpoint = cached_checkpoint(
+                directory,
+                "gamma/gamma_weight.pth",
+                resolve_assets_url(_WEIGHT, self.config),
+                1091012343,
+            )
             self._device = resolve_torch_device(self.config["device"])
             self._assets = source.parent, checkpoint
         except Exception as exc:

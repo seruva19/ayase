@@ -8,11 +8,25 @@ from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
 
-_DRIVE = "https://drive.usercontent.google.com/download?id={}&export=download&confirm=t"
 _MODELS = {
-    "detection": ("resnet50", "det", "1qLiznF02he6VHEGUDkNr9p0M2-4xO3kr", 282584701),
-    "segmentation": ("resnet18", "ins", "1umqAI4MiqfPK7dPiro6im_vDA_zrNfRO", 134260178),
-    "classification": ("resnet50", "cls", "1y8cV_iOOVNIa66WaAxESqqaOLiCv-GAY", 282584701),
+    "detection": (
+        "resnet50",
+        "det",
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/miqa/miqa_resnet50_det_composite_metric.pth.tar",
+        282584701,
+    ),
+    "segmentation": (
+        "resnet18",
+        "ins",
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/miqa/miqa_resnet18_ins_composite_metric.pth.tar",
+        134260178,
+    ),
+    "classification": (
+        "resnet50",
+        "cls",
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/miqa/miqa_resnet50_cls_composite_metric.pth.tar",
+        282584701,
+    ),
 }
 
 
@@ -25,9 +39,9 @@ class MIQAModule(PipelineModule):
     sources = {"*": "MIQA https://github.com/XiaoqiWang/MIQA"}
     default_config = {"task": "detection", "device": "auto"}
     models = [
-        {"id": f"miqa_{arch}_{key}_composite_metric.pth.tar", "type": "other",
-         "url": _DRIVE.format(identifier), "task": f"MIQA {task} utility", "auto_download": True}
-        for task, (arch, key, identifier, _) in _MODELS.items()
+        {"id": f"miqa_{arch}_{key}_composite_metric.pth.tar", "type": "huggingface",
+         "url": url, "task": f"MIQA {task} utility", "auto_download": True}
+        for task, (arch, key, url, _) in _MODELS.items()
     ]
     metric_info = {"miqa_machine_score": "Native task-conditioned MIQA utility, higher is better"}
     metric_groups = {"miqa_machine_score": "nr_quality"}
@@ -44,14 +58,15 @@ class MIQAModule(PipelineModule):
             import torch
             from torchvision import models, transforms
 
+            from ayase.config import resolve_assets_url
             from ayase.modules._iqa_checkpoint import cached_checkpoint
             from ayase.runtime import resolve_torch_device
 
-            arch, key, identifier, size = _MODELS[self.config["task"]]
+            arch, key, url, size = _MODELS[self.config["task"]]
             path = cached_checkpoint(
                 self.config.get("models_dir", "models"),
                 f"miqa/miqa_{arch}_{key}_composite_metric.pth.tar",
-                _DRIVE.format(identifier), size,
+                resolve_assets_url(url, self.config), size,
             )
             state = torch.load(path, map_location="cpu", weights_only=True)
             state = state.get("state_dict", state)

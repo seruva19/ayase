@@ -90,15 +90,15 @@ class OfficialJEDiModule(PipelineModule):
         },
         {
             "id": "vith16.pth.tar",
-            "type": "local",
-            "url": "https://dl.fbaipublicfiles.com/jepa/vith16/vith16.pth.tar",
+            "type": "huggingface",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/jedi/vith16.pth.tar",
             "task": "Official V-JEPA ViT-H/16 encoder checkpoint",
             "auto_download": True,
         },
         {
             "id": "ssv2-probe.pth.tar",
-            "type": "local",
-            "url": "https://dl.fbaipublicfiles.com/jepa/vith16/ssv2-probe.pth.tar",
+            "type": "huggingface",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/jedi/ssv2-probe.pth.tar",
             "task": "Official Something-Something-v2 attentive probe",
             "auto_download": True,
         },
@@ -200,13 +200,17 @@ class OfficialJEDiModule(PipelineModule):
         return self._managed_python
 
     def _prepare_assets(self) -> None:
-        from ayase.config import download_model_file
+        from ayase.config import download_model_file, resolve_assets_url
 
         root = Path(self._model_dir or Path(self.config["models_dir"]) / "jedi")
         root.mkdir(parents=True, exist_ok=True)
-        for filename in ("vith16.pth.tar", "ssv2-probe.pth.tar"):
+        checkpoint_urls = {
+            "vith16.pth.tar": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/jedi/vith16.pth.tar",
+            "ssv2-probe.pth.tar": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/jedi/ssv2-probe.pth.tar",
+        }
+        for filename, url in checkpoint_urls.items():
             download_model_file(
-                filename, "https://dl.fbaipublicfiles.com/jepa/vith16/" + filename, str(root)
+                filename, resolve_assets_url(url, self.config), str(root)
             )
         self._model_dir = str(root.resolve())
         self._config_path = self._config_path or str(download_model_file(
