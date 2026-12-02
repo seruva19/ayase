@@ -1018,7 +1018,7 @@ class QualityMetrics(BaseModel):
     # Additional IQA/VQA
     musiq_score: Optional[float] = None  # MUSIQ multi-scale IQA (higher=better)
     contrique_score: Optional[float] = None  # CONTRIQUE contrastive IQA (higher=better)
-    mdtvsfa_score: Optional[float] = None  # MDTVSFA fragment-based VQA (higher=better)
+    mdtvsfa_score: Optional[float] = None  # MDTVSFA mixed-dataset mapped quality (higher=better)
 
     # pyiqa NR-IQA (no-reference)
     nima_score: Optional[float] = None  # NIMA aesthetic+technical (1-10, higher=better)
@@ -1397,7 +1397,7 @@ class QualityMetrics(BaseModel):
     stablevqa_score: Optional[float] = None  # StableVQA video stability (higher=better)
     maxvqa_score: Optional[float] = None  # MaxVQA explainable quality (higher=better)
     bvqi_score: Optional[float] = None  # BVQI zero-shot blind VQA (higher=better)
-    clip_slowfast_vq_score: Optional[float] = None  # ModularBVQA resolution-aware (higher=better)
+    clip_slowfast_vq_score: Optional[float] = None  # ModularBVQA joint LSVQ quality (higher=better)
     ptmvqa_score: Optional[float] = None  # PTM-VQA multi-PTM fusion (higher=better)
     discovqa_score: Optional[float] = None  # DisCoVQA distortion-content (higher=better)
     zoomvqa_score: Optional[float] = None  # Zoom-VQA multi-level (higher=better)
@@ -1423,6 +1423,7 @@ class QualityMetrics(BaseModel):
 
     # AIGC-specific VQA
     crave_score: Optional[float] = None  # CRAVE next-gen AIGC (higher=better)
+    crave_branch_scores: Optional[Dict[str, float]] = None
     aigvqa_score: Optional[float] = None  # AIGVQA multi-dimensional (higher=better)
     world_consistency_score: Optional[float] = None  # WCS object permanence (higher=better)
     prove_rc_s_score: Optional[float] = None  # PROVE removal spatial coherence (higher=better)

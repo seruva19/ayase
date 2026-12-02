@@ -1,536 +1,206 @@
-"""CLIP+SlowFast blind VQA with Laplacian/slowfast rectifiers — own
-implementation inspired by ModularBVQA; published pipeline not reproduced.
+"""Predict blind video quality with the single-scale ModularBVQA LSVQ model.
 
-CVPR 2024 — decomposes VQA into base quality predictor + spatial
-rectifier (resolution-aware) + temporal rectifier (framerate-aware).
-
-Architecture (faithful to the paper):
-  - Base Quality Predictor: CLIP ViT-B extracts per-frame features,
-    averaged and mapped to a base quality score via a learned head.
-  - Spatial Rectifier: Uses Laplacian pyramid features to capture
-    spatial resolution / sharpness characteristics. The paper conditions
-    on resolution via multi-scale Laplacian energy, not raw pixel counts.
-  - Temporal Rectifier: Uses SlowFast-style temporal features — frame
-    differences computed at both slow (stride-1) and fast (stride-4)
-    rates — to capture frame-rate-dependent temporal quality.
-
-Requires the upstream pretrained checkpoint
-(``ViTbCLIP_SpatialTemporal_modular_LSVQ.pth``) via ``weights_path``. The
-base/spatial/temporal heads are randomly initialised until those weights are
-loaded, so — per the no-heuristic policy — the module is DISABLED (leaves
-``clip_slowfast_vq_score`` unset) whenever a matching checkpoint is not available,
-rather than emitting a fabricated score from untrained heads.
-
-GitHub: https://github.com/winwinwenwen77/ModularBVQA
-
-clip_slowfast_vq_score — higher = better quality (0-1); pretrained checkpoint only.
+Eight one-second segments provide CLIP ViT-B/16 keyframes, five-level
+Laplacian ResNet-18 statistics and 32-frame SlowFast fast-path descriptors.
+The learned spatial and temporal affine corrections yield the raw joint score.
 """
 
 import logging
-import hashlib
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
+from PIL import Image
 
-from ayase.image import arrays_to_pil
-from ayase.models import Sample, QualityMetrics
+from ayase.config import download_model_file, resolve_assets_url
+from ayase.models import QualityMetrics, Sample
+from ayase.modules.rqvqa import _build_slowfast
 from ayase.pipeline import PipelineModule
-from ayase.runtime import cached_openai_clip_image_features, shared_openai_clip_resource
+from ayase.runtime import resolve_torch_device
 
 logger = logging.getLogger(__name__)
+_WEIGHTS = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/modular_bvqa/ViTbCLIP_SpatialTemporal_modular_LSVQ.pth"
+_SLOWFAST = (
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/rqvqa/SLOWFAST_8x8_R50.pyth"
+)
 
-# Number of Laplacian pyramid levels for spatial rectifier
-_LAPLACIAN_LEVELS = 4
-# SlowFast temporal strides
-_SLOW_STRIDE = 1
-_FAST_STRIDE = 4
+
+def _laplacian_levels(rgb):
+    """Five positive Laplacian residuals from the upstream cubic resize pyramid."""
+    import cv2
+
+    h, w = rgb.shape[:2]
+    target = (int(w * 224 / min(h, w)), int(h * 224 / min(h, w)))
+    if min(h, w) > 230:
+        dw, dh = (w - target[0]) // 5, (h - target[1]) // 5
+        sizes = [(w - i * dw, h - i * dh) for i in range(6)]
+        current = rgb
+    else:
+        sizes = [target] * 6
+        current = cv2.resize(rgb, target, interpolation=cv2.INTER_CUBIC)
+    for size in sizes[1:]:
+        blurred = cv2.GaussianBlur(current, (5, 5), 5)
+        residual = cv2.subtract(current, blurred)
+        yield cv2.resize(residual, (w, h), interpolation=cv2.INTER_CUBIC)
+        current = cv2.resize(blurred, size, interpolation=cv2.INTER_CUBIC)
+
+
+def _quality_head():
+    from torch import nn
+    from ayase._vendor.clip.model import VisionTransformer
+
+    model = nn.Module()
+    model.feature_extraction = VisionTransformer(224, 16, 768, 12, 12, 512)
+    model.base_quality = nn.Sequential(nn.Linear(512, 128), nn.ReLU(), nn.Linear(128, 1))
+    model.spatial_rec = nn.Sequential(
+        nn.Linear(8 * 5 * 256, 128), nn.ReLU(), nn.Linear(128, 2), nn.Dropout(0.2)
+    )
+    model.temporal_rec = nn.Sequential(
+        nn.Linear(8 * 256, 128), nn.ReLU(), nn.Linear(128, 2), nn.Dropout(0.2)
+    )
+    return model
+
+
+def _joint_quality(base, spatial, temporal):
+    scale = ((1 + spatial[0]) * (1 + temporal[0])).abs().sqrt()
+    return base * scale + (spatial[1] + temporal[1]) / 2
 
 
 class ModularBVQAModule(PipelineModule):
     name = "clip_slowfast_vq"
-    supports_expert_backend = True
-    implementation_status = "unimplemented"
-    implementation_notes = "Own learned heads require caller-supplied weights_path, no released/provisioned head checkpoint is wired; loader even accepts a partial subset of heads. Default cannot produce a trained intended score."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    provenance = "own"
-    sources = {
-        "clip_slowfast_vq_score": "ModularBVQA (Wen et al., CVPR 2024) claimed — https://github.com/winwinwenwen77/ModularBVQA",
-    }
-    description = (
-        "CLIP+SlowFast blind VQA with Laplacian rectifiers "
-        "(own, ModularBVQA-inspired)"
+    implementation_status = "implemented"
+    implementation_notes = "Single-scale LSVQ joint prediction with strict ViT-B/16 and rectifier loading, Laplacian ResNet-18 and Kinetics SlowFast."
+    implementation_review = (
+        "Strict LSVQ head and SlowFast loading; CPU synthetic video joint score -0.03832."
     )
-    default_config = {
-        "subsample": 8,
-        "frame_size": 224,
-        "weights_path": "",  # path to ViTbCLIP_SpatialTemporal_modular_LSVQ.pth
+    provenance = "published"
+    sources = {
+        "clip_slowfast_vq_score": "ModularBVQA, CVPR 2024 — https://github.com/winwinwenwen77/ModularBVQA"
     }
-    metric_groups = {
-        "clip_slowfast_vq_score": "nr_quality",
+    deviations = {
+        "clip_slowfast_vq_score": "For short clips the final segment is repeated to fill the eight trained rectifier positions."
     }
+    description = "ModularBVQA single-scale joint video quality"
+    default_config = {"weights_path": ""}
+    metric_groups = {"clip_slowfast_vq_score": "nr_quality"}
+    metric_info = {
+        "clip_slowfast_vq_score": "Raw LSVQ-trained joint quality prediction (higher is better)"
+    }
+    models = [
+        {"id": "ViTbCLIP_SpatialTemporal_modular_LSVQ.pth", "type": "other", "url": _WEIGHTS},
+        {"id": "SLOWFAST_8x8_R50.pyth", "type": "other", "url": _SLOWFAST},
+        {"id": "resnet18", "type": "torchvision", "task": "ImageNet V1 Laplacian features"},
+    ]
 
     def __init__(self, config=None):
         super().__init__(config)
-        self.subsample = self.config.get("subsample", 8)
-        self.frame_size = self.config.get("frame_size", 224)
-        self.weights_path = self.config.get("weights_path", "")
-        self._ml_available = False
-        self._backbone = None
-        self._clip_model = None
-        self._clip_preprocess = None
-        self._base_head = None
-        self._spatial_rectifier = None
-        self._temporal_rectifier = None
-        self._device = "cpu"
-        self._transform = None
-        self._use_clip = False
-        self._pretrained_loaded = False
-        self._backend = None
+        self._model = self._lp = self._motion = None
 
-    def setup(self) -> None:
+    def setup(self):
         if self.test_mode:
             return
-
-        # ModularBVQA only produces a genuine score when the upstream pretrained
-        # checkpoint is loaded. Without it the base/spatial/temporal heads are
-        # randomly initialised, so any score would be fabricated. Refuse to run
-        # in that case rather than emit meaningless numbers.
-        wpath = Path(self.weights_path) if self.weights_path else None
-        if wpath is None or not wpath.exists():
-            self._backend = "unavailable"
-            self._ml_available = False
-            logger.warning(
-                "ModularBVQA: no pretrained checkpoint configured (weights_path); "
-                "module disabled (clip_slowfast_vq_score left unset). Set weights_path to "
-                "a genuine ModularBVQA checkpoint to enable."
-            )
-            return
-
-        try:
-            import torch
-            import torch.nn as nn
-            import torchvision.models as models
-            import torchvision.transforms as transforms
-
-            self._device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-            # Try CLIP-ViT first (correct backbone per paper), fall back to ResNet-50
-            feat_dim = self._try_load_clip()
-
-            if feat_dim == 0:
-                # Fall back to ResNet-50
-                resnet = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
-                self._backbone = nn.Sequential(*list(resnet.children())[:-1])
-                self._backbone.eval()
-                self._backbone.to(self._device)
-                feat_dim = 2048
-
-            # Base quality predictor: spatial features -> base quality
-            self._base_head = nn.Sequential(
-                nn.Linear(feat_dim, 256),
-                nn.ReLU(inplace=True),
-                nn.Dropout(0.1),
-                nn.Linear(256, 1),
-                nn.Sigmoid(),
-            ).to(self._device)
-            self._base_head.eval()
-
-            # Spatial rectifier: Laplacian pyramid features
-            # Input: base_quality (1) + laplacian energy per level (_LAPLACIAN_LEVELS)
-            #        + laplacian std per level (_LAPLACIAN_LEVELS) + overall sharpness (1)
-            spatial_feat_dim = 1 + _LAPLACIAN_LEVELS * 2 + 1
-            self._spatial_rectifier = nn.Sequential(
-                nn.Linear(spatial_feat_dim, 64),
-                nn.ReLU(inplace=True),
-                nn.Linear(64, 32),
-                nn.ReLU(inplace=True),
-                nn.Linear(32, 1),
-                nn.Tanh(),  # Output in [-1, 1] as additive adjustment
-            ).to(self._device)
-            self._spatial_rectifier.eval()
-
-            # Temporal rectifier: SlowFast-style features
-            # Input: base_quality (1) + slow pathway stats (3: mean, std, max)
-            #        + fast pathway stats (3: mean, std, max) + fps_norm (1)
-            #        + slow-fast ratio (1)
-            temporal_feat_dim = 1 + 3 + 3 + 1 + 1
-            self._temporal_rectifier = nn.Sequential(
-                nn.Linear(temporal_feat_dim, 64),
-                nn.ReLU(inplace=True),
-                nn.Linear(64, 32),
-                nn.ReLU(inplace=True),
-                nn.Linear(32, 1),
-                nn.Tanh(),  # Output in [-1, 1] as additive adjustment
-            ).to(self._device)
-            self._temporal_rectifier.eval()
-
-            # Try loading pretrained weights
-            self._try_load_pretrained(feat_dim, spatial_feat_dim, temporal_feat_dim)
-
-            if not self._pretrained_loaded:
-                # Checkpoint present but no matching weights loaded -> heads stay
-                # random-init. Do not fabricate a score.
-                self._backend = "unavailable"
-                self._ml_available = False
-                logger.warning(
-                    "ModularBVQA: checkpoint at %s did not yield matching head "
-                    "weights; module disabled (clip_slowfast_vq_score left unset).",
-                    wpath,
-                )
-                return
-
-            self._transform = transforms.Compose([
-                transforms.ToPILImage(),
-                transforms.Resize(self.frame_size + 32),
-                transforms.CenterCrop(self.frame_size),
-                transforms.ToTensor(),
-                transforms.Normalize(
-                    mean=[0.485, 0.456, 0.406],
-                    std=[0.229, 0.224, 0.225],
-                ),
-            ])
-
-            self._ml_available = True
-            backend = "CLIP-ViT" if self._use_clip else "ResNet-50"
-            self._backend = f"port-{'clip' if self._use_clip else 'resnet'}"
-            logger.info(
-                "ModularBVQA initialised on %s (%s + Laplacian spatial + SlowFast temporal) (pretrained)",
-                self._device, backend,
-            )
-
-        except ImportError:
-            logger.warning(
-                "ModularBVQA requires torch and torchvision. "
-                "Install with: pip install torch torchvision"
-            )
-        except Exception as e:
-            logger.warning("ModularBVQA setup failed: %s", e)
-
-    def _try_load_clip(self) -> int:
-        """Try loading CLIP ViT-B/32. Returns feature dim or 0 on failure."""
-        try:
-            model, preprocess = shared_openai_clip_resource(
-                self,
-                self.config.get("clip_model", "ViT-B/32"),
-                device=self._device,
-            )
-            self._clip_model = model
-            self._backbone = model.visual
-            self._clip_preprocess = preprocess
-            self._use_clip = True
-            logger.debug("ModularBVQA: CLIP ViT-B/32 loaded (correct backbone per paper)")
-            return 512
-        except ImportError:
-            logger.debug("CLIP not available, using ResNet-50 fallback")
-            return 0
-        except Exception as e:
-            logger.debug("CLIP loading failed: %s", e)
-            return 0
-
-    def _try_load_pretrained(self, feat_dim: int, spatial_dim: int, temporal_dim: int) -> None:
-        """Try loading upstream pretrained weights."""
         import torch
+        from torchvision import transforms as T
+        from torchvision.models import ResNet18_Weights, resnet18
 
-        if not self.weights_path:
-            return
-
-        wpath = Path(self.weights_path)
-        if not wpath.exists():
-            logger.debug("ModularBVQA pretrained weights not found: %s", wpath)
-            return
-
-        try:
-            state = torch.load(str(wpath), map_location=self._device, weights_only=False)
-
-            # The upstream checkpoint may wrap weights in different keys
-            if "state_dict" in state:
-                state = state["state_dict"]
-            elif "model" in state:
-                state = state["model"]
-
-            # Try to load matching keys into our heads
-            loaded_any = False
-            for module_name, module in [
-                ("base_head", self._base_head),
-                ("spatial_rectifier", self._spatial_rectifier),
-                ("temporal_rectifier", self._temporal_rectifier),
-            ]:
-                sub_state = {}
-                for k, v in state.items():
-                    if module_name in k:
-                        # Strip prefix
-                        short_key = k.split(module_name + ".")[-1]
-                        sub_state[short_key] = v
-                if sub_state:
-                    try:
-                        module.load_state_dict(sub_state, strict=False)
-                        loaded_any = True
-                    except Exception as e:
-                        logger.debug("Could not load %s weights: %s", module_name, e)
-
-            if loaded_any:
-                self._pretrained_loaded = True
-                logger.info("ModularBVQA: loaded pretrained weights from %s", wpath)
-            else:
-                logger.debug("ModularBVQA: checkpoint found but no matching keys")
-
-        except Exception as e:
-            logger.warning("ModularBVQA: failed to load pretrained weights: %s", e)
-
-    def process(self, sample: Sample) -> Sample:
-        if not self._ml_available:
-            return sample
-
-        try:
-            score = self._compute_quality(sample)
-
-            if score is not None:
-                if sample.quality_metrics is None:
-                    sample.quality_metrics = QualityMetrics()
-                sample.quality_metrics.clip_slowfast_vq_score = score
-                logger.debug("ModularBVQA for %s: %.4f", sample.path.name, score)
-
-        except Exception as e:
-            logger.warning("ModularBVQA failed for %s: %s", sample.path, e)
-
-        return sample
-
-    def _compute_quality(self, sample: Sample) -> Optional[float]:
-        """Base quality + spatial rectifier + temporal rectifier."""
-        if sample.is_video:
-            return self._compute_video_quality(sample)
-        else:
-            return self._compute_image_quality(sample)
-
-    @staticmethod
-    def _compute_laplacian_features(gray_frame: np.ndarray) -> np.ndarray:
-        """Compute Laplacian pyramid energy features from a grayscale frame.
-
-        Returns a feature vector of length (_LAPLACIAN_LEVELS * 2 + 1):
-          - Per-level mean absolute Laplacian energy (captures sharpness at each scale)
-          - Per-level std of Laplacian response (captures texture detail)
-          - Overall sharpness (variance of finest Laplacian)
-        """
-        import cv2
-
-        energies = []
-        stds = []
-        current = gray_frame.astype(np.float32)
-
-        for level in range(_LAPLACIAN_LEVELS):
-            # Compute Laplacian at this level
-            lap = cv2.Laplacian(current, cv2.CV_32F)
-            energy = float(np.mean(np.abs(lap)))
-            std = float(np.std(lap))
-            energies.append(energy)
-            stds.append(std)
-
-            # Downsample for next level (Gaussian pyramid)
-            if current.shape[0] > 16 and current.shape[1] > 16:
-                current = cv2.pyrDown(current)
-            # else keep same size for remaining levels
-
-        # Overall sharpness = variance of finest-level Laplacian
-        finest_lap = cv2.Laplacian(gray_frame.astype(np.float32), cv2.CV_32F)
-        overall_sharpness = float(np.var(finest_lap))
-
-        # Normalise to reasonable ranges
-        energies_norm = [e / max(max(energies), 1e-6) for e in energies]
-        stds_norm = [s / max(max(stds), 1e-6) for s in stds]
-        sharpness_norm = min(overall_sharpness / 2000.0, 1.0)
-
-        return np.array(energies_norm + stds_norm + [sharpness_norm], dtype=np.float32)
-
-    @staticmethod
-    def _compute_slowfast_features(
-        gray_frames: list,
-    ) -> np.ndarray:
-        """Compute SlowFast-style temporal features from grayscale frames.
-
-        SlowFast networks process video at two temporal rates:
-          - Slow pathway: adjacent frame differences (stride 1) — fine motion
-          - Fast pathway: strided frame differences (stride 4) — coarse motion
-
-        Returns feature vector of length 7:
-          [slow_mean, slow_std, slow_max, fast_mean, fast_std, fast_max, slow_fast_ratio]
-        """
-        if len(gray_frames) < 2:
-            return np.zeros(7, dtype=np.float32)
-
-        # Resize all frames to a common small size for efficiency
-        target_h, target_w = 120, 160
-        resized = []
-        for g in gray_frames:
-            import cv2
-            resized.append(cv2.resize(g, (target_w, target_h)).astype(np.float32))
-
-        # Slow pathway: stride-1 frame differences
-        slow_diffs = []
-        for i in range(len(resized) - _SLOW_STRIDE):
-            diff = np.mean(np.abs(resized[i + _SLOW_STRIDE] - resized[i]))
-            slow_diffs.append(diff)
-
-        # Fast pathway: stride-4 frame differences
-        fast_diffs = []
-        for i in range(len(resized) - _FAST_STRIDE):
-            diff = np.mean(np.abs(resized[i + _FAST_STRIDE] - resized[i]))
-            fast_diffs.append(diff)
-
-        # Compute statistics for each pathway
-        if slow_diffs:
-            slow_mean = float(np.mean(slow_diffs)) / 50.0  # normalise
-            slow_std = float(np.std(slow_diffs)) / 30.0
-            slow_max = float(np.max(slow_diffs)) / 80.0
-        else:
-            slow_mean = slow_std = slow_max = 0.0
-
-        if fast_diffs:
-            fast_mean = float(np.mean(fast_diffs)) / 50.0
-            fast_std = float(np.std(fast_diffs)) / 30.0
-            fast_max = float(np.max(fast_diffs)) / 80.0
-        else:
-            fast_mean = fast_std = fast_max = 0.0
-
-        # Slow-to-fast ratio captures temporal structure
-        if fast_mean > 1e-6:
-            sf_ratio = min(slow_mean / fast_mean, 2.0) / 2.0
-        else:
-            sf_ratio = 0.5
-
-        return np.array(
-            [slow_mean, slow_std, slow_max, fast_mean, fast_std, fast_max, sf_ratio],
-            dtype=np.float32,
+        self._device = resolve_torch_device(self.config.get("device", "auto"))
+        directory = self.config.get("models_dir", "models")
+        override = self.config.get("weights_path")
+        path = (
+            Path(override)
+            if override
+            else download_model_file(
+                "modular_bvqa/ViTbCLIP_SpatialTemporal_modular_LSVQ.pth",
+                resolve_assets_url(_WEIGHTS, self.config),
+                directory,
+                sha256="561e0f28fe252fe17aa19ab0b447c5b786128eb95394c2ea68ef02ce3226b792",
+            )
         )
+        head = _quality_head()
+        head.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=True)
+        motion = download_model_file(
+            "rqvqa/SLOWFAST_8x8_R50.pyth",
+            resolve_assets_url(_SLOWFAST, self.config),
+            directory,
+            sha256="454f39e1c1f985df2bee2aa27887ed53ff56e74ed8b8cca11203a1a1264d7cc2",
+        )
+        self._motion = _build_slowfast(motion, self._device, torch.float32)
+        backbone = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
+        self._lp = torch.nn.Sequential(*list(backbone.children())[:-4]).eval().to(self._device)
+        self._norm = T.Compose(
+            [T.ToTensor(), T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])]
+        )
+        self._keyframe = T.Compose([T.Resize(224), T.CenterCrop(224), self._norm])
+        self._motion_frame = T.Compose(
+            [T.Resize((224, 224)), T.ToTensor(), T.Normalize([0.45] * 3, [0.225] * 3)]
+        )
+        self._model = head.eval().to(self._device)
+        self._backend = "modularbvqa"
 
-    def _compute_video_quality(self, sample: Sample) -> Optional[float]:
-        """Video quality with Laplacian spatial and SlowFast temporal rectifiers."""
+    def _segment(self, frames, key):
         import torch
-        import cv2
-        from ayase.image import sample_frames
 
-        cap = cv2.VideoCapture(str(sample.path))
+        still = self._keyframe(Image.fromarray(key)).unsqueeze(0).to(self._device)
+        quality = self._model.base_quality(self._model.feature_extraction(still)).flatten()
+        stats = []
+        for residual in _laplacian_levels(key):
+            feat = self._lp(self._norm(residual).unsqueeze(0).to(self._device)).flatten(2)
+            stats.extend([feat.mean(2), feat.std(2)])
+        fast = [self._motion_frame(Image.fromarray(frame)) for frame in frames]
+        fast.extend([fast[-1]] * (32 - len(fast)))
+        fast = torch.stack(fast, dim=1).unsqueeze(0).to(self._device)
+        slow = fast.index_select(2, torch.linspace(0, 31, 8, device=self._device).long())
+        return quality, torch.cat(stats, dim=1), self._motion([slow, fast]).reshape(1, 256)
+
+    def _score(self, path):
+        import cv2
+        import torch
+
+        cap = cv2.VideoCapture(str(path))
         try:
-            fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+            fps = round(cap.get(cv2.CAP_PROP_FPS))
+            count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+            if fps <= 0 or count <= 0:
+                return None
+            segments = []
+            for i in range(min(8, max(1, count // fps))):
+                start = i * fps
+                cap.set(cv2.CAP_PROP_POS_FRAMES, start)
+                frames = []
+                for _ in range(min(32, count - start)):
+                    ok, bgr = cap.read()
+                    if not ok:
+                        return None
+                    frames.append(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+                middle = min(fps // 2, count - start - 1)
+                if middle < len(frames):
+                    key = frames[middle]
+                else:
+                    cap.set(cv2.CAP_PROP_POS_FRAMES, start + middle)
+                    ok, bgr = cap.read()
+                    if not ok:
+                        return None
+                    key = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                segments.append(self._segment(frames, key))
         finally:
             cap.release()
+        segments.extend([segments[-1]] * (8 - len(segments)))
+        quality, spatial, motion = zip(*segments)
+        base = torch.cat(quality).mean()
+        sp = self._model.spatial_rec(torch.cat(spatial).reshape(1, -1))[0]
+        tp = self._model.temporal_rec(torch.cat(motion).reshape(1, -1))[0]
+        return _joint_quality(base, sp, tp).item()
 
-        frames = sample_frames(
-            sample.path, max_frames=self.subsample, color="bgr", known_count_only=True
-        )
+    def process(self, sample: Sample) -> Sample:
+        if self._model is None or not sample.is_video:
+            return sample
+        try:
+            import torch
 
-        frame_features = []
-        gray_frames = []
-        laplacian_features_list = []
-
-        for frame in frames:
-            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-
-            # Extract backbone features for base quality
-            with torch.no_grad():
-                feat = self._extract_features(rgb)
-                frame_features.append(feat)
-
-            # Collect grayscale frames for SlowFast temporal features
-            gray_frames.append(gray)
-
-            # Compute per-frame Laplacian pyramid features
-            lap_feat = self._compute_laplacian_features(gray)
-            laplacian_features_list.append(lap_feat)
-
-        if not frame_features:
-            return None
-
-        # Aggregate backbone features for base quality
-        feat_stack = torch.cat(frame_features, dim=0)  # (T, D)
-        feat_mean = feat_stack.mean(dim=0, keepdim=True)  # (1, D)
-
-        # Average Laplacian features across frames
-        if laplacian_features_list:
-            avg_laplacian = np.mean(laplacian_features_list, axis=0)
-        else:
-            avg_laplacian = np.zeros(_LAPLACIAN_LEVELS * 2 + 1, dtype=np.float32)
-
-        # Compute SlowFast temporal features
-        slowfast_feat = self._compute_slowfast_features(gray_frames)
-
-        with torch.no_grad():
-            # Base quality prediction
-            base_quality = self._base_head(feat_mean)  # (1, 1)
-            base_q = base_quality.item()
-
-            # Spatial rectifier: Laplacian pyramid features
-            spatial_input = np.concatenate([[base_q], avg_laplacian])
-            spatial_tensor = torch.tensor(
-                spatial_input, device=self._device, dtype=torch.float32
-            ).unsqueeze(0)
-            spatial_adj = self._spatial_rectifier(spatial_tensor).item() * 0.2
-
-            # Temporal rectifier: SlowFast features + fps
-            fps_norm = min(fps / 60.0, 1.0)
-            temporal_input = np.concatenate([[base_q], slowfast_feat[:6], [fps_norm], slowfast_feat[6:7]])
-            temporal_tensor = torch.tensor(
-                temporal_input, device=self._device, dtype=torch.float32
-            ).unsqueeze(0)
-            temporal_adj = self._temporal_rectifier(temporal_tensor).item() * 0.15
-
-        # Final score: base + adjustments
-        score = base_q + spatial_adj + temporal_adj
-        return float(np.clip(score, 0.0, 1.0))
-
-    def _compute_image_quality(self, sample: Sample) -> Optional[float]:
-        """Image quality with Laplacian spatial rectifier only."""
-        import torch
-        import cv2
-
-        img = cv2.imread(str(sample.path))
-        if img is None:
-            return None
-
-        h, w = img.shape[:2]
-        rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-
-        # Laplacian pyramid features
-        lap_feat = self._compute_laplacian_features(gray)
-
-        with torch.no_grad():
-            feat = self._extract_features(rgb)  # (1, D)
-
-            # Base quality
-            base_quality = self._base_head(feat)
-            base_q = base_quality.item()
-
-            # Spatial rectifier with Laplacian features
-            spatial_input = np.concatenate([[base_q], lap_feat])
-            spatial_tensor = torch.tensor(
-                spatial_input, device=self._device, dtype=torch.float32
-            ).unsqueeze(0)
-            spatial_adj = self._spatial_rectifier(spatial_tensor).item() * 0.2
-
-        score = base_q + spatial_adj
-        return float(np.clip(score, 0.0, 1.0))
-
-    def _extract_features(self, rgb: np.ndarray):
-        """Extract features using CLIP or ResNet backbone."""
-        import torch
-
-        if self._use_clip:
-            contiguous = np.ascontiguousarray(rgb)
-            digest = hashlib.blake2b(contiguous.tobytes(), digest_size=16).hexdigest()
-            feat = cached_openai_clip_image_features(
-                self,
-                self._clip_model,
-                self._clip_preprocess,
-                arrays_to_pil([contiguous]),
-                model_key=self.config.get("clip_model", "ViT-B/32"),
-                device=self._device,
-                cache_key=("modularbvqa_frame", contiguous.shape, digest),
-                normalize=False,
-            )
-            return feat.float()
-        else:
-            tensor = self._transform(rgb).unsqueeze(0).to(self._device)
-            feat = self._backbone(tensor).squeeze(-1).squeeze(-1)
-            return feat
+            with torch.inference_mode():
+                score = self._score(sample.path)
+            if score is not None and np.isfinite(score):
+                sample.quality_metrics = sample.quality_metrics or QualityMetrics()
+                sample.quality_metrics.clip_slowfast_vq_score = score
+        except Exception as exc:
+            logger.warning("ModularBVQA failed for %s: %s", sample.path, exc)
+        return sample

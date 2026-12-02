@@ -1,0 +1,1 @@
+CR-FIQA by Fadi Boutros et al. is distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [original backbone](https://github.com/fdbtrs/CR-FIQA/blob/main/backbones/iresnet.py) has been trimmed to the inference architecture.

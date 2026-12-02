@@ -1,129 +1,130 @@
-"""CONVIQT — Contrastive Video Quality Estimator.
+"""Estimate video quality using contrastive spatial and temporal representations.
 
-IEEE TIP 2023 — self-supervised contrastive learning for quality
-representations using distortion identification. No MOS labels
-needed for representation learning.
-
-GitHub: https://github.com/pavancm/CONVIQT
-
-Backend tiers:
-  1. **conviqt** — native conviqt package
-  2. **pyiqa** — pyiqa wrapper
-
-conviqt_score — higher = better quality
+Scores the first complete 16-frame clip using the authors' YouTube-UGC head
+and the two-scale feature extraction protocol in their inference demo.
 """
 
 import logging
-from typing import List, Optional
 
 import numpy as np
 
-from ayase.image import load_representative_frame, sample_frames
-from ayase.models import Sample, QualityMetrics
+from ayase._contrastive_quality import (
+    ENCODER_URL,
+    frame_features,
+    ridge_parameters,
+    spatial_encoder,
+)
+from ayase.config import download_model_file, resolve_assets_url
+from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
+from ayase.runtime import resolve_torch_device
 
 logger = logging.getLogger(__name__)
+_TEMPORAL = (
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/conviqt/CONVIQT_checkpoint10.tar"
+)
+_RIDGE = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/conviqt/YouTube_UGC.save"
 
 
 class CONVIQTModule(PipelineModule):
     name = "conviqt"
-    supports_expert_backend = True
-    implementation_status = "unimplemented"
-    implementation_notes = "Native import/predict adapter and/or speculative pyiqa metric name do not resolve to a bundled/provisioned intended backend; current upstream pyiqa default configuration lacks this key. No executable alternative algorithm is present."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    requires_external_backend = True
-    provenance = "utility"
-    sources = {
-        "conviqt_score": "CONVIQT (Madhusudana et al., TIP 2023) — https://github.com/pavancm/CONVIQT",
+    implementation_status = "implemented"
+    implementation_notes = (
+        "Two-scale CONTRIQUE features, official temporal GRU and YouTube-UGC Ridge head."
+    )
+    implementation_review = (
+        "Strict encoder and GRU loading; CPU synthetic 16-frame video prediction 2.7112."
+    )
+    provenance = "published"
+    description = "CONVIQT video quality on the YouTube-UGC scale"
+    sources = {"conviqt_score": "Madhusudana et al., CONVIQT — https://github.com/pavancm/CONVIQT"}
+    metric_groups = {"conviqt_score": "nr_quality"}
+    metric_info = {
+        "conviqt_score": "YouTube-UGC Ridge prediction on the first 16 frames (higher is better)"
     }
-    description = "CONVIQT contrastive self-supervised NR-VQA (TIP 2023)"
-    default_config = {
-        "subsample": 8,
-    }
-    metric_groups = {
-        "conviqt_score": "nr_quality",
-    }
+    models = [
+        {"id": url.rsplit("/", 1)[1], "type": "other", "url": url}
+        for url in (ENCODER_URL, _TEMPORAL, _RIDGE)
+    ]
 
     def __init__(self, config=None):
         super().__init__(config)
-        self.subsample = self.config.get("subsample", 8)
-        self._model = None
-        self._ml_available = False
-        self._device = "cpu"
-        self._backend = "unavailable"
+        self._encoder = self._gru = self._ridge = None
 
-    def setup(self) -> None:
+    def setup(self):
         if self.test_mode:
             return
+        import torch
+        from torch import nn
 
-        # Tier 1: Try CONVIQT package
-        try:
-            import conviqt
-            self._model = conviqt
-            self._ml_available = True
-            self._backend = "native"
-            logger.info("CONVIQT (native) initialised")
-            return
-        except ImportError:
-            pass
-
-        # Tier 2: Try pyiqa
-        try:
-            import pyiqa
-            from ayase.runtime import resolve_torch_device
-
-            self._device = resolve_torch_device(self.config.get("device", "auto"))
-            self._model = pyiqa.create_metric("conviqt", device=self._device)
-            self._ml_available = True
-            self._backend = "pyiqa"
-            logger.info("CONVIQT (pyiqa) initialised on %s", self._device)
-            return
-        except (ImportError, Exception):
-            pass
-
-        logger.warning("CONVIQT unavailable: install conviqt or pyiqa")
+        self._device = resolve_torch_device(self.config.get("device", "auto"))
+        directory = self.config.get("models_dir", "models")
+        temporal = download_model_file(
+            "conviqt/CONVIQT_checkpoint10.tar",
+            resolve_assets_url(_TEMPORAL, self.config),
+            directory,
+            sha256="5ffe67acdb67a3347f874db19235585b401b30501f0ec87a71967ca7e790d550",
+        )
+        ridge = download_model_file(
+            "conviqt/YouTube_UGC.save",
+            resolve_assets_url(_RIDGE, self.config),
+            directory,
+            sha256="41eca5f39a578b939efbb9c5630d9b72d5317cff2ac3587e82605ac48a7cdf8e",
+        )
+        network = nn.Module()
+        network.gru = nn.GRU(2048, 1024, batch_first=True)
+        network.projector = nn.Sequential(
+            nn.Linear(1024, 1024, bias=False),
+            nn.BatchNorm1d(1024),
+            nn.ReLU(),
+            nn.Linear(1024, 128, bias=False),
+            nn.BatchNorm1d(128),
+        )
+        network.load_state_dict(
+            torch.load(temporal, map_location="cpu", weights_only=True), strict=True
+        )
+        self._gru = network.gru.eval().to(self._device)
+        self._ridge = ridge_parameters(ridge, 2048)
+        self._encoder = spatial_encoder(self.config, self._device)
+        self._backend = "conviqt"
 
     def process(self, sample: Sample) -> Sample:
-        if not self._ml_available:
+        if self._encoder is None or not sample.is_video:
             return sample
-
         try:
-            if self._backend == "native":
-                score = self._process_native(sample)
-            elif self._backend == "pyiqa":
-                score = self._process_pyiqa(sample)
-            else:
-                return sample
+            import cv2
+            import torch
+            from torch.nn.functional import normalize
 
-            if score is not None:
-                if sample.quality_metrics is None:
-                    sample.quality_metrics = QualityMetrics()
+            cap = cv2.VideoCapture(str(sample.path))
+            features = []
+            try:
+                for _ in range(16):
+                    ok, frame = cap.read()
+                    if not ok:
+                        return sample
+                    features.append(
+                        frame_features(
+                            self._encoder,
+                            cv2.cvtColor(frame, cv2.COLOR_BGR2RGB),
+                            self._device,
+                            video=True,
+                        )
+                    )
+            finally:
+                cap.release()
+            with torch.inference_mode():
+                pooled = []
+                for scale in zip(*features):
+                    sequence = torch.cat(scale).unsqueeze(0)
+                    hidden, _ = self._gru(sequence)
+                    pooled.append(normalize(hidden.mean(dim=1), dim=1))
+                clip = torch.cat(pooled, dim=1).flatten().cpu().numpy()
+            weights, intercept = self._ridge
+            score = float(clip @ weights + intercept)
+            if np.isfinite(score):
+                sample.quality_metrics = sample.quality_metrics or QualityMetrics()
                 sample.quality_metrics.conviqt_score = score
-
-        except Exception as e:
-            logger.warning(f"CONVIQT failed for {sample.path}: {e}")
-
+        except Exception as exc:
+            logger.warning("CONVIQT failed for %s: %s", sample.path, exc)
         return sample
-
-    def _process_native(self, sample: Sample) -> Optional[float]:
-        return float(self._model.predict(str(sample.path)))
-
-    def _process_pyiqa(self, sample: Sample) -> Optional[float]:
-        import torch
-
-        if sample.is_video:
-            frames = sample_frames(sample.path, max_frames=self.subsample, color="rgb")
-        else:
-            frame = load_representative_frame(sample.path, color="rgb")
-            frames = [frame] if frame is not None else []
-
-        scores: List[float] = []
-        for frame in frames:
-            if frame is None:
-                continue
-            arr = np.ascontiguousarray(frame)
-            tensor = torch.from_numpy(arr).permute(2, 0, 1).unsqueeze(0).float().div(255.0)
-            tensor = tensor.to(self._device)
-            with torch.no_grad():
-                scores.append(float(self._model(tensor).item()))
-        return float(np.mean(scores)) if scores else None
