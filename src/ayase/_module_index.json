@@ -692,21 +692,6 @@
       "utmos_v2_score": "published"
     }
   },
-  "audio_visual_sync": {
-    "aliases": [],
-    "class_name": "AudioVisualSyncCompatModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.audio_visual_sync",
-    "metric_groups": {
-      "av_sync_offset": "audio"
-    },
-    "output_fields": [
-      "av_sync_offset"
-    ],
-    "provenance": {
-      "av_sync_offset": "published"
-    }
-  },
   "audiobox_aesthetics": {
     "aliases": [],
     "class_name": "AudioboxAestheticsModule",
@@ -804,7 +789,9 @@
     }
   },
   "av_sync": {
-    "aliases": [],
+    "aliases": [
+      "audio_visual_sync"
+    ],
     "class_name": "AudioVisualSyncModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.audio_visual_sync",
@@ -978,34 +965,10 @@
     "output_fields": [],
     "provenance": {}
   },
-  "basic": {
-    "aliases": [],
-    "class_name": "BasicCompatModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.basic",
-    "metric_groups": {
-      "blur_score": "basic",
-      "brightness": "basic",
-      "contrast": "basic",
-      "saturation": "basic",
-      "vqa_t_score": "alignment"
-    },
-    "output_fields": [
-      "blur_score",
-      "brightness",
-      "contrast",
-      "saturation"
-    ],
-    "provenance": {
-      "blur_score": "published",
-      "brightness": "utility",
-      "contrast": "utility",
-      "saturation": "utility",
-      "vqa_t_score": "utility"
-    }
-  },
   "basic_quality": {
-    "aliases": [],
+    "aliases": [
+      "basic"
+    ],
     "class_name": "BasicQualityModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.basic",
@@ -1262,7 +1225,7 @@
       "bvqi_score"
     ],
     "provenance": {
-      "bvqi_score": "utility"
+      "bvqi_score": "adapted"
     }
   },
   "c3dvqa": {
@@ -1277,7 +1240,7 @@
       "c3dvqa_score"
     ],
     "provenance": {
-      "c3dvqa_score": "utility"
+      "c3dvqa_score": "published"
     }
   },
   "cambi": {
@@ -1698,7 +1661,7 @@
       "clip_slowfast_vq_score"
     ],
     "provenance": {
-      "clip_slowfast_vq_score": "own"
+      "clip_slowfast_vq_score": "published"
     }
   },
   "clip_temporal": {
@@ -1992,7 +1955,7 @@
       "contrique_score"
     ],
     "provenance": {
-      "contrique_score": "utility"
+      "contrique_score": "published"
     }
   },
   "conviqt": {
@@ -2007,7 +1970,7 @@
       "conviqt_score"
     ],
     "provenance": {
-      "conviqt_score": "utility"
+      "conviqt_score": "published"
     }
   },
   "cover": {
@@ -2055,13 +2018,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.crave",
     "metric_groups": {
+      "crave_branch_scores": "nr_quality",
       "crave_score": "nr_quality"
     },
     "output_fields": [
+      "crave_branch_scores",
       "crave_score"
     ],
     "provenance": {
-      "crave_score": "utility"
+      "crave_branch_scores": "adapted",
+      "crave_score": "adapted"
     }
   },
   "creativity": {
@@ -2091,7 +2057,7 @@
       "crfiqa_score"
     ],
     "provenance": {
-      "crfiqa_score": "utility"
+      "crfiqa_score": "published"
     }
   },
   "csim": {
@@ -2346,7 +2312,7 @@
       "deepwsd_score"
     ],
     "provenance": {
-      "deepwsd_score": "utility"
+      "deepwsd_score": "published"
     }
   },
   "delta_ictcp": {
@@ -2658,23 +2624,10 @@
     }
   },
   "dreamsim": {
-    "aliases": [],
-    "class_name": "DreamSimModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.dreamsim_metric",
-    "metric_groups": {
-      "dreamsim": "fr_quality"
-    },
-    "output_fields": [
-      "dreamsim"
+    "aliases": [
+      "dreamsim_metric"
     ],
-    "provenance": {
-      "dreamsim": "adapted"
-    }
-  },
-  "dreamsim_metric": {
-    "aliases": [],
-    "class_name": "DreamSimCompatModule",
+    "class_name": "DreamSimModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.dreamsim_metric",
     "metric_groups": {
@@ -3319,23 +3272,10 @@
     }
   },
   "flip": {
-    "aliases": [],
-    "class_name": "FLIPModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.flip_metric",
-    "metric_groups": {
-      "flip_score": "fr_quality"
-    },
-    "output_fields": [
-      "flip_score"
+    "aliases": [
+      "flip_metric"
     ],
-    "provenance": {
-      "flip_score": "adapted"
-    }
-  },
-  "flip_metric": {
-    "aliases": [],
-    "class_name": "FLIPCompatModule",
+    "class_name": "FLIPModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.flip_metric",
     "metric_groups": {
@@ -4833,23 +4773,10 @@
     }
   },
   "mad": {
-    "aliases": [],
-    "class_name": "MADModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.mad_metric",
-    "metric_groups": {
-      "mad": "fr_quality"
-    },
-    "output_fields": [
-      "mad"
+    "aliases": [
+      "mad_metric"
     ],
-    "provenance": {
-      "mad": "adapted"
-    }
-  },
-  "mad_metric": {
-    "aliases": [],
-    "class_name": "MADCompatModule",
+    "class_name": "MADModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.mad_metric",
     "metric_groups": {
@@ -5641,23 +5568,10 @@
     }
   },
   "nlpd": {
-    "aliases": [],
-    "class_name": "NLPDModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.nlpd_metric",
-    "metric_groups": {
-      "nlpd": "fr_quality"
-    },
-    "output_fields": [
-      "nlpd"
+    "aliases": [
+      "nlpd_metric"
     ],
-    "provenance": {
-      "nlpd": "adapted"
-    }
-  },
-  "nlpd_metric": {
-    "aliases": [],
-    "class_name": "NLPDCompatModule",
+    "class_name": "NLPDModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.nlpd_metric",
     "metric_groups": {
@@ -6137,23 +6051,10 @@
     }
   },
   "pi": {
-    "aliases": [],
-    "class_name": "PIModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.pi_metric",
-    "metric_groups": {
-      "pi_score": "nr_quality"
-    },
-    "output_fields": [
-      "pi_score"
+    "aliases": [
+      "pi_metric"
     ],
-    "provenance": {
-      "pi_score": "adapted"
-    }
-  },
-  "pi_metric": {
-    "aliases": [],
-    "class_name": "PICompatModule",
+    "class_name": "PIModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.pi_metric",
     "metric_groups": {
@@ -7274,26 +7175,10 @@
       "spectra_reward_score": "adapted"
     }
   },
-  "spectral": {
-    "aliases": [],
-    "class_name": "SpectralCompatModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.spectral",
-    "metric_groups": {
-      "spectral_entropy": "nr_quality",
-      "spectral_rank": "nr_quality"
-    },
-    "output_fields": [
-      "spectral_entropy",
-      "spectral_rank"
-    ],
-    "provenance": {
-      "spectral_entropy": "own",
-      "spectral_rank": "own"
-    }
-  },
   "spectral_complexity": {
-    "aliases": [],
+    "aliases": [
+      "spectral"
+    ],
     "class_name": "SpectralComplexityModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.spectral",
@@ -7746,23 +7631,10 @@
     "output_fields": [],
     "provenance": {}
   },
-  "text": {
-    "aliases": [],
-    "class_name": "TextCompatModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.text",
-    "metric_groups": {
-      "ocr_area_ratio": "text"
-    },
-    "output_fields": [
-      "ocr_area_ratio"
-    ],
-    "provenance": {
-      "ocr_area_ratio": "utility"
-    }
-  },
   "text_detection": {
-    "aliases": [],
+    "aliases": [
+      "text"
+    ],
     "class_name": "TextDetectionModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.text",
@@ -8104,23 +7976,10 @@
     }
   },
   "unique": {
-    "aliases": [],
-    "class_name": "UNIQUEModule",
-    "dataset_output_fields": [],
-    "import_path": "ayase.modules.unique_iqa",
-    "metric_groups": {
-      "unique_score": "nr_quality"
-    },
-    "output_fields": [
-      "unique_score"
+    "aliases": [
+      "unique_iqa"
     ],
-    "provenance": {
-      "unique_score": "adapted"
-    }
-  },
-  "unique_iqa": {
-    "aliases": [],
-    "class_name": "UNIQUECompatModule",
+    "class_name": "UNIQUEModule",
     "dataset_output_fields": [],
     "import_path": "ayase.modules.unique_iqa",
     "metric_groups": {
@@ -8963,7 +8822,7 @@
       "vqathinker_score"
     ],
     "provenance": {
-      "vqathinker_score": "utility"
+      "vqathinker_score": "published"
     }
   },
   "vqinsight": {

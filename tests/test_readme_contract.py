@@ -117,16 +117,10 @@ class TestMetricCount:
         # fields (metric_backends) are excluded. This is the full schema and is
         # deliberately unchanged by the requires_external_backend flag.
         field_count = len(QualityMetrics.model_fields) - len(QualityMetrics._NON_METRIC_FIELDS)
-        assert field_count == 897, f"Expected 897, got {field_count}"
+        assert field_count == 898, f"Expected 898, got {field_count}"
 
     def test_readme_metric_count_matches_code(self):
-        """README's headline "N metrics" claim = the DELIVERED metric count.
-
-        Delivered = schema metric fields minus fields owned exclusively by
-        requires_external_backend modules (which have no turnkey real backend). The full
-        schema stays 450; the README advertises only metrics that can produce
-        values today.
-        """
+        """Count metric fields served by a working default backend."""
         from ayase.metrics_doc import compute_external_backend_partition
         from ayase.pipeline import ModuleRegistry
 
@@ -138,6 +132,7 @@ class TestMetricCount:
             - len(QualityMetrics._NON_METRIC_FIELDS)
             - len(external_only_fields)
         )
+        assert delivered == 843
         readme = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
         assert (
             f"{delivered} metrics" in readme
@@ -184,7 +179,7 @@ class TestMetricsTable:
         # SCHEMA field count — every QualityMetrics metric field, delivered and
         # requires_external_backend alike. Unchanged by the requires_external_backend flag (the model keeps
         # all fields); the delivered subset is what the README headline claims.
-        assert len(README_METRICS) == 897
+        assert len(README_METRICS) == 898
 
     @pytest.mark.parametrize("field_name", README_METRICS)
     def test_readme_metric_exists_in_model(self, field_name):
@@ -847,7 +842,7 @@ class TestAyasePipeline:
     def test_init_with_modules(self):
         ayase = AyasePipeline(modules=["basic"])
         assert len(ayase._modules) == 1
-        assert ayase._modules[0].name == "basic"
+        assert ayase._modules[0].name == "basic_quality"
 
     def test_init_with_config_path(self, tmp_dir):
         toml_path = tmp_dir / "ayase.toml"

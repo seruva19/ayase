@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- QCN and PromptIQA image quality scores with calibrated KonIQ references and LIVE Challenge prompts.
+- MaxVQA axis scores, VQAThinker ratings, C3DVQA reference comparisons, BVQI dataset-relative scores and five pretrained CRAVE branch predictions.
+- Pretrained DeepWSD, MDTVSFA, CONTRIQUE, CONVIQT, CR-FIQA and ModularBVQA scores with automatic weight resolution.
+- TTSDS2 corpus-level speech quality with its weighted overall score and an eleven-benchmark breakdown.
+
+### Changed
+
+- **i2i_learned** uses pretrained DINOv2 ViT-B/14 for CLS and aligned-patch similarity.
+
+### Fixed
+
+- The metric catalog counts each of ten formerly duplicated modules once. Their legacy registry names and Python imports still resolve.
+- Repaired isolated dependency sets for OpenS2V, ITU-T P.1203, and RAM++ tagging.
+
 ## [0.2.3] - 2026-12-02
 
 ### Changed
