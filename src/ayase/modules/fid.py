@@ -63,17 +63,47 @@ class FIDModule(BatchMetricModule):
 
     def setup(self) -> None:
         try:
+            import sys
+            import torch
             from pytorch_fid.inception import InceptionV3
             from torchvision import transforms
+            from ayase.config import download_model_file, resolve_assets_url
             from ayase.runtime import resolve_torch_device, shared_model_weights
 
             self._device = resolve_torch_device(self.device_config)
+            pytorch_fid_inception = sys.modules.get("pytorch_fid.inception")
+            weights_url = resolve_assets_url(self.models[0]["url"], self.config)
+            models_dir = str(self.config.get("models_dir", "models"))
 
             def load_inception():
-                return InceptionV3(
-                    output_blocks=(InceptionV3.BLOCK_INDEX_BY_DIM[2048],),
-                    resize_input=False,
-                ).to(self._device).eval()
+                orig_url = getattr(pytorch_fid_inception, "FID_WEIGHTS_URL", None)
+                orig_loader = getattr(pytorch_fid_inception, "load_state_dict_from_url", None)
+                if orig_url is None or pytorch_fid_inception is None:
+                    return InceptionV3(
+                        output_blocks=(InceptionV3.BLOCK_INDEX_BY_DIM[2048],),
+                        resize_input=False,
+                    ).to(self._device).eval()
+                ckpt_path = download_model_file(
+                    "fid/pt_inception-2015-12-05-6726825d.pth",
+                    weights_url,
+                    models_dir,
+                )
+                try:
+                    pytorch_fid_inception.FID_WEIGHTS_URL = weights_url
+                    if orig_loader is not None:
+                        pytorch_fid_inception.load_state_dict_from_url = (
+                            lambda *_args, **_kwargs: torch.load(
+                                ckpt_path, map_location="cpu", weights_only=True
+                            )
+                        )
+                    return InceptionV3(
+                        output_blocks=(InceptionV3.BLOCK_INDEX_BY_DIM[2048],),
+                        resize_input=False,
+                    ).to(self._device).eval()
+                finally:
+                    pytorch_fid_inception.FID_WEIGHTS_URL = orig_url
+                    if orig_loader is not None:
+                        pytorch_fid_inception.load_state_dict_from_url = orig_loader
 
             self._model = shared_model_weights(
                 self,

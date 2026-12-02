@@ -178,3 +178,46 @@ def test_verse_reference_materialization_is_pinned_and_selective(monkeypatch, tm
     for subset in ("set2", "set3"):
         assert (dataset / subset / "00001.wav").is_file()
         assert (dataset / subset / "00001.jpg").is_file()
+
+
+def test_verse_bench_provision_models_fetches_roberta_and_verifies_dinov3_sha(monkeypatch, tmp_path):
+    import hashlib
+    from pathlib import Path
+    import huggingface_hub
+    import ayase.config as ayase_config
+    import ayase.modules.verse_bench as vb
+
+    payload = b"dinov3-test-weights"
+    monkeypatch.setattr(vb, "_DINOV3_WEIGHTS_SHA256", hashlib.sha256(payload).hexdigest())
+
+    seen_repos = []
+
+    def fake_snapshot_download(repo_id, revision=None, local_dir=None, **kwargs):
+        seen_repos.append((repo_id, revision, Path(local_dir).name))
+        out = Path(local_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        if repo_id == vb._DINOV3_REPO:
+            (out / "model.safetensors").write_bytes(payload)
+        return str(out)
+
+    seen_files = []
+
+    def fake_download_model_file(filename, url, models_dir):
+        seen_files.append((filename, url))
+        path = Path(models_dir) / filename
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"ok")
+        return path
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", fake_snapshot_download)
+    monkeypatch.setattr(ayase_config, "download_model_file", fake_download_model_file)
+
+    mod = vb.VerseBenchModule({"models_dir": str(tmp_path)})
+    root = mod._provision_models()
+    assert Path(root) == tmp_path / "verse_bench" / "models"
+    repo_ids = [r[0] for r in seen_repos]
+    assert vb._DINOV3_REPO in repo_ids
+    assert "FacebookAI/roberta-base" in repo_ids
+    assert "google/siglip-so400m-patch14-384" in repo_ids
+    assert "FunAudioLLM/SenseVoiceSmall" in repo_ids
+    assert len(seen_files) == len(vb._WEIGHT_FILES)

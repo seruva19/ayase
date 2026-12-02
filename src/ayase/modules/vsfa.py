@@ -49,11 +49,11 @@ def _build_vsfa_head(nn):
 def _tp_pool(q, torch, F, tau=12, beta=0.5):
     """Verbatim TP() from VSFA.py — subjectively-inspired temporal pooling.
 
-    q: (T,) per-frame quality → (1, 1, T-tau+1) pooled values.
+    q: (T,) or (T, 1) per-frame quality → (1, 1, T-tau+1) pooled values.
     """
-    q = torch.unsqueeze(torch.t(q), 0)
-    qm = -float("inf") * torch.ones((1, 1, tau - 1)).to(q.device)
-    qp = 10000.0 * torch.ones((1, 1, tau - 1)).to(q.device)
+    q = q.reshape(1, 1, -1)
+    qm = -float("inf") * torch.ones((1, 1, tau - 1), device=q.device, dtype=q.dtype)
+    qp = 10000.0 * torch.ones((1, 1, tau - 1), device=q.device, dtype=q.dtype)
     memory = -F.max_pool1d(torch.cat((qm, -q), 2), tau, stride=1)
     m = F.avg_pool1d(torch.cat((q * torch.exp(-q), qp * torch.exp(-qp)), 2), tau, stride=1)
     n = F.avg_pool1d(torch.cat((torch.exp(-q), torch.exp(-qp)), 2), tau, stride=1)

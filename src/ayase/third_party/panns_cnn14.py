@@ -158,7 +158,7 @@ class Cnn14(nn.Module):
 
     def load_checkpoint(self, checkpoint_path):
         """Load the published PANNs state dict ({'model': state_dict})."""
-        state_dict = torch.load(checkpoint_path, map_location="cpu")
+        state_dict = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         self.load_state_dict(state_dict["model"])
 
     def forward(self, input, mixup_lambda=None):

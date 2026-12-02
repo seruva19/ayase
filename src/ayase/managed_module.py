@@ -279,7 +279,7 @@ class ManagedModuleBridge:
     def _forward_dataset_metrics(self, result: Mapping[str, Any]) -> None:
         pipeline = self.module.pipeline
         if pipeline is not None:
-            previous = pipeline._active_dataset_module
+            previous = getattr(pipeline, "_active_dataset_module", None)
             pipeline._active_dataset_module = self.module
             try:
                 for name, value in result.get("dataset_metrics", {}).items():

@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Mirrored 46 upstream model checkpoints to `AkaneTendo25/ayase-assets` (including WorldScore DROID-SLAM/RAFT, Gamma IQA, MIQA, PANNs, S3FD, CompressedVQA-HDR, PALATE DINOv2, SAM ViT-H, JEDi V-JEPA, and WMReward V-JEPA 2) and switched all evaluation modules to resolve model downloads from Hugging Face via `resolve_assets_url()`.
-- **verse_bench**: pin PyTorch 2.7.1+cu128 in the managed backend for Blackwell/RTX 50-series GPU compatibility.
+- **verse_bench**: switch DINOv3 to the SHA-256 verified ungated mirror (`camenduru/dinov3-vitl16-pretrain-lvd1689m`), auto-provision `FacebookAI/roberta-base`, pin PyTorch 2.7.1+cu128 and complete managed runtime dependencies, and promote to implemented.
 
 ### Added
 
@@ -98,6 +98,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **afine**: select PyIQA's supported full-reference or no-reference model per sample.
 - **deepdc**: score samples against an explicit reference.
 - **scene_detection**: call the packaged TransNetV2 backend and report scene count and duration.
+- **vsfa**: reshape per-frame quality predictions to `(1, 1, T)` in `_tp_pool()` to prevent 3D/2D concatenation failures during live video inference.
+- **audio_isc** and **audio_kl**: pass `weights_only=False` in `panns_cnn14.load_checkpoint()` for PyTorch 2.6+ compatibility.
+- **scoreq** and **kad**: resolve managed environment dependency conflicts (`numpy==2.2.6` stack for `scoreq==1.0.1`, `torch==2.5.1+cu124` stack for `kadtk==1.1.0`).
+- **fid**: load `pt_inception-2015-12-05-6726825d.pth` via `download_model_file()` from the Hugging Face asset mirror instead of fetching from GitHub.
+- **managed_module**: read `_active_dataset_module` safely via `getattr()` when forwarding dataset metrics to minimal pipeline objects.
 
 ## [0.2.2] - 2026-11-27
 

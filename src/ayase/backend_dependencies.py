@@ -406,7 +406,17 @@ _ENTRIES = (
         pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu118"),
     ),
     _pypi("inception_score", "torch-fidelity==0.4.0"),
-    _pypi("kad", "kadtk==1.1.0"),
+    BackendDependency(
+        "kad",
+        (
+            "torch==2.5.1+cu124",
+            "torchvision==0.20.1+cu124",
+            "torchaudio==2.5.1+cu124",
+            "transformers==4.46.3",
+            "kadtk==1.1.0",
+        ),
+        pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu124"),
+    ),
     BackendDependency(
         "morpheus",
         (
@@ -489,7 +499,13 @@ _ENTRIES = (
         "a288dd0f14786c93483e45524328726ab7b1b4ce",
     ),
     _pypi("scene_detection", "transnetv2-pytorch==1.0.5"),
-    _pypi("scoreq", "scoreq==1.0.1"),
+    _pypi(
+        "scoreq",
+        "numpy==2.2.6",
+        "scipy==1.15.3",
+        "opencv-python==4.13.0.92",
+        "scoreq==1.0.1",
+    ),
     BackendDependency(
         "serfiq",
         (
@@ -586,6 +602,13 @@ _ENTRIES = (
             "pyiqa==0.1.15",
             "python_speech_features==0.6",
             "yt-dlp==2026.11.23",
+            "moviepy==1.0.3",
+            "insightface==2.1",
+            "onnxruntime==1.31.0",
+            "wget==3.2",
+            "torchlibrosa==0.1.0",
+            "h5py==3.16.0",
+            "omegaconf==2.3.0",
         ),
         pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu128"),
         conda_packages=("ffmpeg=7.1.1",),
