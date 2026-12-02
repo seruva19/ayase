@@ -17,8 +17,8 @@ _EVALUATOR = "Dev4IC/MEva-checkpoints"
 _EVALUATOR_REVISION = "c536169ac98b16449f3aa3be6355bf5620c1466b"
 _EVALUATOR_FILE = "pooled/small/f07_loss_entropy_sae_cnn_clean_best.pth"
 _SAE = (
-    "https://music-discovery-sae-checkpoints.s3.amazonaws.com/"
-    "sae-4_k_32_11/facebook/musicgen-small/sae_weights.safetensors"
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "meva_music/sae_weights.safetensors"
 )
 _SAMPLE_RATE = 32000
 _SEQUENCE_LENGTH = 1500
@@ -116,7 +116,7 @@ class MEvaMusicModule(PipelineModule):
             from safetensors.torch import load_file
             from transformers import MusicgenForConditionalGeneration
 
-            from ayase.config import download_model_file, resolve_model_path
+            from ayase.config import download_model_file, resolve_assets_url, resolve_model_path
             from ayase.runtime import resolve_torch_device
 
             directory = str(self.config.get("models_dir", "models"))
@@ -126,7 +126,9 @@ class MEvaMusicModule(PipelineModule):
                 f"https://huggingface.co/{_EVALUATOR}/resolve/{_EVALUATOR_REVISION}/{_EVALUATOR_FILE}",
                 directory,
             )
-            sae_path = download_model_file("meva/sae-4_k_32_11.safetensors", _SAE, directory)
+            sae_path = download_model_file(
+                "meva/sae-4_k_32_11.safetensors", resolve_assets_url(_SAE, self.config), directory
+            )
             regressor = _build_regressor(torch.nn)
             state = torch.load(evaluator_path, map_location="cpu", weights_only=True)
             regressor.load_state_dict({key.removeprefix("module."): value for key, value in state.items()})

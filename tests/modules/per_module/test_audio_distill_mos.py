@@ -280,9 +280,8 @@ def test_audio_distill_mos_checkpoint_metadata_is_exact():
     assert model["type"] == "pip_package"
     assert model["install"] == "pip install distillmos==0.9.1"
     assert model["url"] == (
-        "https://raw.githubusercontent.com/microsoft/Distill-MOS/"
-        "b8d46ee2748176155619cda5315ab4d5ef6af28d/"
-        "distillmos/weights/distill_mos_v7.pt"
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+        "audio_distill_mos/distill_mos_v7.pt"
     )
     assert model["size"] == "16,907,522 bytes (16.124269 MiB)"
     assert model["license"] == "MIT"

@@ -15,8 +15,8 @@ from ayase.pipeline import PipelineModule
 logger = logging.getLogger(__name__)
 
 _POSE_URL = (
-    "https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
-    "pose_landmarker_full/float16/1/pose_landmarker_full.task"
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "tmd_bench/pose_landmarker_full.task"
 )
 
 
@@ -162,10 +162,10 @@ class TMDBenchModule(PipelineModule):
             import mediapipe as mp
 
             if not hasattr(mp, "solutions"):
-                from ayase.config import download_model_file
+                from ayase.config import download_model_file, resolve_assets_url
 
                 self._pose_model = download_model_file(
-                    "mediapipe/pose_landmarker_full.task", _POSE_URL,
+                    "mediapipe/pose_landmarker_full.task", resolve_assets_url(_POSE_URL, self.config),
                     self.config.get("models_dir", "models"),
                 )
         except Exception as exc:

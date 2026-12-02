@@ -80,15 +80,15 @@ class SCOREQModule(PipelineModule):
         },
         {
             "id": "adapt_nr_telephone.onnx",
-            "type": "other",
-            "url": "https://zenodo.org/records/15739280/files/adapt_nr_telephone.onnx",
+            "type": "huggingface",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_telephone.onnx",
             "task": "SCOREQ no-reference MOS for data_domain=natural",
             "notes": "SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models",
         },
         {
             "id": "adapt_nr_synthetic.onnx",
-            "type": "other",
-            "url": "https://zenodo.org/records/15739280/files/adapt_nr_synthetic.onnx",
+            "type": "huggingface",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_synthetic.onnx",
             "task": "SCOREQ no-reference MOS for data_domain=synthetic",
             "notes": "SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models",
         },
@@ -116,13 +116,24 @@ class SCOREQModule(PipelineModule):
             models_dir = self.models_dir
             native_scoreq, native_version, native_source = _load_native_scoreq_class()
 
+            from ayase.config import resolve_assets_url
+
+            scoreq_config = self.config
+            _SCOREQ_MIRROR = {
+                "adapt_nr_telephone.onnx": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_telephone.onnx",
+                "adapt_nr_synthetic.onnx": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_synthetic.onnx",
+            }
+
             class AyaseCachedScoreq(native_scoreq):
-                """Native SCOREQ with only its hard-coded cache path redirected."""
+                """Native SCOREQ with cache path and mirrored HF asset URLs."""
 
                 def _download_model(self, filename, url, cache_dir_name):
+                    target_url = _SCOREQ_MIRROR.get(filename, url)
                     return str(
                         download_model_file(
-                            f"scoreq/{cache_dir_name}/{filename}", url, models_dir
+                            f"scoreq/{cache_dir_name}/{filename}",
+                            resolve_assets_url(target_url, scoreq_config),
+                            models_dir,
                         )
                     )
 

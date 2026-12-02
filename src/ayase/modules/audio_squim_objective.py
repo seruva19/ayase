@@ -46,7 +46,8 @@ logger = logging.getLogger(__name__)
 
 _SAMPLE_RATE = 16000
 _WEIGHTS_URL = (
-    "https://download.pytorch.org/torchaudio/models/squim_objective_dns2020.pth"
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "audio_squim/squim_objective_dns2020.pth"
 )
 _WEIGHTS_SHA256 = "2c54586fea83fb5eb5394d710038ee89f55cab7011a5bf730bebed4c8777e828"
 _IMAGE_SUFFIXES = {

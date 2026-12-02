@@ -13,8 +13,10 @@ from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
 _SOURCE_REV = "5b2b9e6487892d959883d603a87243a5d96ef09a"
-_CHECKPOINT = ("IntMeGroup/ICCVW_mos0_8B", "84c33af0671acab43847faf1ace46adbaf1306b2")
-_OVERLAY_URL = f"https://huggingface.co/{_CHECKPOINT[0]}/resolve/{_CHECKPOINT[1]}/lora_weights.pth"
+_CHECKPOINT_REPO = "IntMeGroup/ICCVW_mos0_8B"
+_CHECKPOINT_REV = "84c33af0671acab43847faf1ace46adbaf1306b2"
+_CHECKPOINT = (_CHECKPOINT_REPO, _CHECKPOINT_REV)
+_OVERLAY_URL = f"https://huggingface.co/{_CHECKPOINT_REPO}/resolve/{_CHECKPOINT_REV}/lora_weights.pth"
 _OVERLAY_SHA = "fc16e14ad22cbb61f95f262bfd50f03aa6e0341641ff90f485ebff34763e5ce7"
 _SOURCE_SHA = dict(
     _COMMON_SHA256,

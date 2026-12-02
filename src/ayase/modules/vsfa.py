@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 # Official trained checkpoint (models/VSFA.pt in lidq92/VSFA), mirrored on HF.
 _HF_REPO = "AkaneTendo25/ayase-assets"
 _HF_FILENAME = "vsfa/VSFA.pt"
-_OFFICIAL_URL = "https://github.com/lidq92/VSFA/raw/master/models/VSFA.pt"
+_OFFICIAL_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/vsfa/VSFA.pt"
 
 
 def _build_vsfa_head(nn):
@@ -198,10 +198,12 @@ class VSFAModule(PipelineModule):
     def _download_official(self):
         """Fetch models/VSFA.pt from the official repo into models_dir."""
         try:
-            from ayase.config import download_model_file
+            from ayase.config import download_model_file, resolve_assets_url
 
             models_dir = self.config.get("models_dir", "models")
-            return download_model_file("vsfa/VSFA.pt", _OFFICIAL_URL, models_dir)
+            return download_model_file(
+                "vsfa/VSFA.pt", resolve_assets_url(_OFFICIAL_URL, self.config), models_dir
+            )
         except Exception as e:
             logger.debug("Official VSFA.pt download failed: %s", e)
             return None

@@ -59,9 +59,8 @@ _MAX_HOP_SAMPLES = 16000
 _CHECKPOINT_COMMIT = "b8d46ee2748176155619cda5315ab4d5ef6af28d"
 _CHECKPOINT_SHA256 = "b18b3ac60227267cfb91e5d00ce22cc7b73716fd92f269484da1446e27031a40"
 _CHECKPOINT_URL = (
-    "https://raw.githubusercontent.com/microsoft/Distill-MOS/"
-    + _CHECKPOINT_COMMIT
-    + "/distillmos/weights/distill_mos_v7.pt"
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "audio_distill_mos/distill_mos_v7.pt"
 )
 _IMAGE_SUFFIXES = {
     ".avif",

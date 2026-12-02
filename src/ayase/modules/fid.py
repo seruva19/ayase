@@ -43,7 +43,7 @@ class FIDModule(BatchMetricModule):
         {
             "id": "pt_inception-2015-12-05-6726825d.pth",
             "type": "local",
-            "url": "https://github.com/mseitzer/pytorch-fid/releases/download/fid_weights/pt_inception-2015-12-05-6726825d.pth",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/fid/pt_inception-2015-12-05-6726825d.pth",
             "task": "Canonical FID InceptionV3 (pt_inception port)",
             "auto_download": True,
         },

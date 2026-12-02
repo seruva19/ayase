@@ -30,14 +30,14 @@ import cv2
 import numpy as np
 
 from ayase.base_modules import BatchMetricModule
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import Sample
 
 logger = logging.getLogger(__name__)
 
 PIPS_WEIGHTS_URL = (
-    "https://github.com/ljh0v0/FVMD-frechet-video-motion-distance/"
-    "releases/download/pips2_weights/pips2_weights.pth"
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "fvmd/pips2_weights.pth"
 )
 PIPS_WEIGHTS_SHA256 = "74dd05ba7f85a34784851f50fede610a99f9acdeb20620b134596837021de3d1"
 
@@ -102,7 +102,9 @@ class FVMDModule(BatchMetricModule):
 
             self.device = torch.device(resolve_torch_device(self.device_config))
             checkpoint = download_model_file(
-                "fvmd/pips2_weights.pth", PIPS_WEIGHTS_URL, self.models_dir
+                "fvmd/pips2_weights.pth",
+                resolve_assets_url(PIPS_WEIGHTS_URL, self.config),
+                self.models_dir,
             )
             digest = self._sha256(checkpoint)
             if digest != PIPS_WEIGHTS_SHA256:

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Mirrored 31 additional upstream model checkpoints to `AkaneTendo25/ayase-assets` and switched 25 evaluation modules to resolve downloads from Hugging Face via `resolve_assets_url()`.
+
 ### Added
 
 - The module catalog documents available metrics, output fields, and backend requirements.

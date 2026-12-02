@@ -30,7 +30,7 @@ MORPHEUS_SHA = "ee3b6aec1474a9b905eba9a52efb5ea6cfd9f0bc"
 SAM2_SHA = "412c70ccf2e9ff47798d052d93cd5aab1eb39351"
 DEPTH_REVISION = "27ccb0920352c0c37b3a96441873c8d37bd52fb6"
 SAM2_CHECKPOINT_URL = (
-    "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt"
+    "https://huggingface.co/facebook/sam2.1-hiera-large/resolve/main/sam2.1_hiera_large.pt"
 )
 _SOURCE_ARCHIVE = f"https://codeload.github.com/physics-from-video/Morpheus/zip/{MORPHEUS_SHA}"
 _SAM2_ARCHIVE = f"https://codeload.github.com/physics-from-video/sam2_local/zip/{SAM2_SHA}"
@@ -214,7 +214,7 @@ class MorpheusModule(PipelineModule):
     models = [
         {"id": "sam2.1_hiera_large.pt", "type": "local", "url": SAM2_CHECKPOINT_URL, "task": "SAM2.1 Hiera-L checkpoint"},
         {"id": "nielsr/depth-anything-large", "type": "huggingface", "revision": DEPTH_REVISION, "auto_download": True, "task": "Depth Anything V1 normalized display-depth estimation"},
-        {"id": "collision_mass_mlp.pt", "type": "local", "url": f"https://raw.githubusercontent.com/physics-from-video/Morpheus/{MORPHEUS_SHA}/morpheus/scoring/collision_mass_mlp.pt", "auto_download": True, "notes": "Acquired inside the pinned Morpheus source archive", "task": "Released Morpheus collision mass estimator"},
+        {"id": "collision_mass_mlp.pt", "type": "huggingface", "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/morpheus/collision_mass_mlp.pt", "auto_download": True, "notes": "Mirrored from pinned Morpheus source archive", "task": "Released Morpheus collision mass estimator"},
     ]
     metric_info = {
         "morpheus_physical_score": "Morpheus Physical Invariance Score (0-1, higher=better; author MAX-window recipes)",

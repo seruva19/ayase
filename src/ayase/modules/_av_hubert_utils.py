@@ -56,11 +56,11 @@ def alignment_scores(visual, audio, silence, shift_frames=8):
 _SOURCE_REVISION = "258fb50e155134eec2c4b49c2ae8de267075fd18"
 _RAW = f"https://raw.githubusercontent.com/facebookresearch/av_hubert/{_SOURCE_REVISION}"
 _LICENSE = "https://facebookresearch.github.io/av_hubert/"
-_VISUAL = "https://dl.fbaipublicfiles.com/avhubert/model/lrs3_vox/vsr/base_vox_433h.pt"
-_JOINT = "https://dl.fbaipublicfiles.com/avhubert/model/lrs3_vox/noise-pretrain/base_vox_iter5.pt"
+_VISUAL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/av_hubert/base_vox_433h.pt"
+_JOINT = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/av_hubert/base_vox_iter5.pt"
 _FACE = (
-    "https://storage.googleapis.com/mediapipe-models/face_landmarker/"
-    "face_landmarker/float16/1/face_landmarker.task"
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "expression_following/face_landmarker.task"
 )
 _BLOBS = {
     "__init__.py": "9495f2bbc3c205747b1bd284405a657017f91ed3",
@@ -202,7 +202,7 @@ class AVHubertBackend:
         import hashlib
         from pathlib import Path
 
-        from ayase.config import download_model_file
+        from ayase.config import download_model_file, resolve_assets_url
         from ayase.managed_runtime import ensure_managed_environment
         from ayase.modules._iqa_checkpoint import cached_checkpoint
 
@@ -217,10 +217,13 @@ class AVHubertBackend:
             "avhubert-base", _REQUIREMENTS, models_dir=root, python_version="3.10",
             no_deps_requirements=(_FAIRSEQ,),
         )
-        face = cached_checkpoint(root, "avhubert/face_landmarker.task", _FACE, 3758596)
+        face = cached_checkpoint(
+            root, "avhubert/face_landmarker.task", resolve_assets_url(_FACE, self.config), 3758596
+        )
+        model_url = resolve_assets_url(_VISUAL if self.mode == "transcript" else _JOINT, self.config)
         model = cached_checkpoint(
             root, ("avhubert/base_vsr433.pt" if self.mode == "transcript" else "avhubert/base_joint.pt"),
-            _VISUAL if self.mode == "transcript" else _JOINT,
+            model_url,
             1928063847 if self.mode == "transcript" else 1240185081,
         )
         self.assets = python, source, model, face

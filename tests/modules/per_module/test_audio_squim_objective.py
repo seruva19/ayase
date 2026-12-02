@@ -186,7 +186,8 @@ def test_audio_squim_objective_checkpoint_metadata_is_exact():
     assert model["id"] == "squim_objective_dns2020.pth"
     assert model["type"] == "local"
     assert model["url"] == (
-        "https://download.pytorch.org/torchaudio/models/squim_objective_dns2020.pth"
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+        "audio_squim/squim_objective_dns2020.pth"
     )
     assert model["size"] == "29,584,237 bytes (28.213727 MiB)"
     assert model["license"] == "CC BY 4.0"

@@ -19,7 +19,7 @@ from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
 
-_I3D_URL = "https://www.dropbox.com/s/ge9e5ujwgetktms/i3d_torchscript.pt?dl=1"
+_I3D_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/fvd/i3d_torchscript.pt"
 
 
 class KVDModule(BatchMetricModule):

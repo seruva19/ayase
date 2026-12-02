@@ -12,26 +12,25 @@ from typing import Optional, Tuple
 
 import cv2
 
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
 
 _UVQ_COMMIT = "811b6b1b7c085a9ac59ee5e3a03c560be18fe91c"
-_UVQ_RAW_ROOT = f"https://raw.githubusercontent.com/google/uvq/{_UVQ_COMMIT}"
 _WEIGHTS = {
     "content": (
         "uvq1p5/content_net.pth",
-        f"{_UVQ_RAW_ROOT}/uvq1p5_pytorch/checkpoints/content_net.pth",
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/uvq1p5/content_net.pth",
     ),
     "distortion": (
         "uvq1p5/distortion_net.pth",
-        f"{_UVQ_RAW_ROOT}/uvq1p5_pytorch/checkpoints/distortion_net.pth",
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/uvq1p5/distortion_net.pth",
     ),
     "aggregation": (
         "uvq1p5/aggregation_net.pth",
-        f"{_UVQ_RAW_ROOT}/uvq1p5_pytorch/checkpoints/aggregation_net.pth",
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/uvq1p5/aggregation_net.pth",
     ),
 }
 
@@ -117,7 +116,9 @@ class UVQModule(PipelineModule):
                 return
 
             paths = {
-                component: download_model_file(relative_path, url, self.models_dir)
+                component: download_model_file(
+                    relative_path, resolve_assets_url(url, self.config), self.models_dir
+                )
                 for component, (relative_path, url) in _WEIGHTS.items()
             }
 

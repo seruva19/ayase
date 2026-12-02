@@ -6,15 +6,20 @@ from pathlib import Path
 
 import numpy as np
 
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.image import load_image_array
 from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
-_DRIVE = "https://drive.usercontent.google.com/download?export=download&confirm=t&id="
-_PARAMS_URL = _DRIVE + "18zOaxC1SFJVoJQjBcgr1Q2ZMYx53MW_P"
-_CHECKPOINT_URL = _DRIVE + "1rlm4BNoKEMn4dl8oUFJ6n5f0CIS3yxVq"
+_PARAMS_URL = (
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "lot_pass/train_param.json"
+)
+_CHECKPOINT_URL = (
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "lot_pass/model-99.pth"
+)
 _MODEL_SIZE = 777068046
 _REPOSITORY = (
     "https://github.com/MrCrims/"
@@ -82,11 +87,15 @@ class LoTPassWatermarkModule(PipelineModule):
                 root = Path(directory).resolve() / "lot_pass"
                 root.mkdir(parents=True, exist_ok=True)
                 with _SetupLock(root / ".download.lock"):
-                    params_file = download_model_file("lot_pass/train_param.json", _PARAMS_URL, directory)
+                    params_file = download_model_file(
+                        "lot_pass/train_param.json", resolve_assets_url(_PARAMS_URL, self.config), directory
+                    )
                     params = json.loads(params_file.read_text(encoding="utf-8"))
                     self._bit_count = int(params["message_length"])
                     self._resolution = int(params["resolution"])
-                    checkpoint = download_model_file("lot_pass/model-99.pth", _CHECKPOINT_URL, directory)
+                    checkpoint = download_model_file(
+                        "lot_pass/model-99.pth", resolve_assets_url(_CHECKPOINT_URL, self.config), directory
+                    )
                 if checkpoint.stat().st_size != _MODEL_SIZE:
                     raise ValueError("Unexpected LoT-Pass checkpoint size")
             state = torch.load(checkpoint, map_location="cpu", weights_only=True)

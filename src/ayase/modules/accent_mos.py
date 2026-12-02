@@ -6,7 +6,7 @@ import logging
 import math
 
 from ayase.audio import load_audio
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
 
@@ -14,7 +14,10 @@ logger = logging.getLogger(__name__)
 _REVISION = "f9482fbb81d0429e090b491dd7aa7870a4b040f0"
 _ROOT = f"https://raw.githubusercontent.com/voicemos-challenge/vmc2026-baselines/{_REVISION}/track3"
 _SOURCE_HASH = "9fd3415563bb865c4d29d70f3d9d19afcea7b65351a9ba7cfd7dccf8fca3387a"
-_WEIGHTS = f"{_ROOT}/official-egs/acc_sim_adamw_lr1e-3/model_acc_sim_step20000.pt"
+_WEIGHTS = (
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "accent_mos/model_acc_sim_step20000.pt"
+)
 _ENCODERS = ("microsoft/wavlm-large", "facebook/wav2vec2-xls-r-300m")
 
 
@@ -64,7 +67,9 @@ class AccentMOSModule(PipelineModule):
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             weights = download_model_file(
-                f"accent-mos/{_REVISION}/model_acc_sim_step20000.pt", _WEIGHTS, directory,
+                f"accent-mos/{_REVISION}/model_acc_sim_step20000.pt",
+                resolve_assets_url(_WEIGHTS, self.config),
+                directory,
             )
             model = module.Model(use_projection=True, freeze_ssl=False, mlp_heads=["acc_sim"])
             model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))

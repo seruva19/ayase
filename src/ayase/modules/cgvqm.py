@@ -14,12 +14,12 @@ import cv2
 import numpy as np
 
 from ayase.base_modules import ReferenceBasedModule
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import QualityMetrics, Sample
 
 logger = logging.getLogger(__name__)
 
-_R3D_18_URL = "https://download.pytorch.org/models/r3d_18-b3b3357e.pth"
+_R3D_18_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cgvqm/r3d_18-b3b3357e.pth"
 
 
 class CGVQMModule(ReferenceBasedModule):
@@ -97,7 +97,7 @@ class CGVQMModule(ReferenceBasedModule):
 
             backbone_path = download_model_file(
                 "cgvqm/r3d_18-b3b3357e.pth",
-                _R3D_18_URL,
+                resolve_assets_url(_R3D_18_URL, self.config),
                 self.models_dir,
             )
             backbone = resnet18.r3d_18(weights=None)

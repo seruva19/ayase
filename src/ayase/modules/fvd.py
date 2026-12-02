@@ -21,7 +21,7 @@ from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
 
-_I3D_URL = "https://www.dropbox.com/s/ge9e5ujwgetktms/i3d_torchscript.pt?dl=1"
+_I3D_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/fvd/i3d_torchscript.pt"
 
 
 class FVDModule(BatchMetricModule):
@@ -98,12 +98,13 @@ class FVDModule(BatchMetricModule):
     def _setup_i3d(self) -> None:
         import torch
         from ayase.runtime import shared_model_weights
-        from ayase.config import download_model_file
+        from ayase.config import download_model_file, resolve_assets_url
 
         models_dir = self.config.get("models_dir", "models")
+        i3d_url = resolve_assets_url(_I3D_URL, self.config)
         ckpt = download_model_file(
             "fvd/i3d_torchscript.pt",
-            _I3D_URL,
+            i3d_url,
             models_dir,
         )
         # The historical URL without ``?dl=1`` returned a Dropbox HTML page,
@@ -117,7 +118,7 @@ class FVDModule(BatchMetricModule):
             ckpt.unlink()
             ckpt = download_model_file(
                 "fvd/i3d_torchscript.pt",
-                _I3D_URL,
+                i3d_url,
                 models_dir,
             )
 

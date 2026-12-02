@@ -63,7 +63,8 @@ logger = logging.getLogger(__name__)
 
 # BootsTAPIR torch checkpoint (point tracker producing support/target tracks).
 _BOOTSTAPIR_URL = (
-    "https://storage.googleapis.com/dm-tapnet/bootstap/bootstapir_checkpoint_v2.pt"
+    "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+    "trajan/bootstapir_checkpoint_v2.pt"
 )
 _BOOTSTAPIR_REL = "trajan/bootstapir_checkpoint_v2.pt"
 
@@ -906,10 +907,12 @@ class TRAJANModule(PipelineModule):
         self._torch = torch
 
         models_dir = self.config.get("models_dir", "models")
-        from ayase.config import download_model_file
+        from ayase.config import download_model_file, resolve_assets_url
 
-        # BootsTAPIR torch checkpoint (upstream DeepMind torch port).
-        tapir_ckpt = download_model_file(_BOOTSTAPIR_REL, _BOOTSTAPIR_URL, models_dir)
+        # BootsTAPIR torch checkpoint (mirrored from DeepMind torch port).
+        tapir_ckpt = download_model_file(
+            _BOOTSTAPIR_REL, resolve_assets_url(_BOOTSTAPIR_URL, self.config), models_dir
+        )
         tapir = backend.TAPIR(pyramid_level=1, softmax_temperature=10.0, extra_convs=True)
         sd = torch.load(str(tapir_ckpt), map_location="cpu", weights_only=False)
         missing, unexpected = tapir.load_state_dict(sd, strict=False)

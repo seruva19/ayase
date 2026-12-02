@@ -14,12 +14,12 @@ import numpy as np
 
 from ayase._hdr_frames import HDRFrameReader, paired_times
 from ayase.base_modules import ReferenceBasedModule
-from ayase.config import download_model_file
+from ayase.config import download_model_file, resolve_assets_url
 from ayase.models import QualityMetrics, Sample
 
 logger = logging.getLogger(__name__)
 _TOOLBOX = "hdrvdp-3.0.7"
-_TOOLBOX_URL = f"https://master.dl.sourceforge.net/project/hdrvdp/hdrvdp/3.0.7/{_TOOLBOX}.zip?download=1"
+_TOOLBOX_URL = f"https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/hdr_vdp/{_TOOLBOX}.zip"
 _TOOLBOX_SHA = "baa5c25cca2e38176345a2a5423793459fbf571282396640c5e4ac85bf8381b3"
 _WIN_OCTAVE = "octave-9.4.0-w64.zip"
 _WIN_OCTAVE_URL = f"https://ftp.gnu.org/gnu/octave/windows/{_WIN_OCTAVE}"
@@ -82,7 +82,7 @@ def _resolve_octave(config):
 
 def _toolbox(config):
     models_dir = config.get("models_dir", "models")
-    archive = download_model_file(f"hdrvdp/{_TOOLBOX}.zip", _TOOLBOX_URL, models_dir)
+    archive = download_model_file(f"hdrvdp/{_TOOLBOX}.zip", resolve_assets_url(_TOOLBOX_URL, config), models_dir)
     if hashlib.sha256(archive.read_bytes()).hexdigest() != _TOOLBOX_SHA:
         raise ValueError("HDR-VDP toolbox checksum mismatch")
     return _extract(archive, archive.parent / _TOOLBOX, "hdrvdp3.m").parent

@@ -32,19 +32,19 @@ _DATASET = "dorni/Verse-Bench"
 _DATA_REV = "56201b95f1522285bdb7bcadfa3078786dfd5781"
 _WEIGHT_FILES = {
     "aesthetic_predictor_v2_5.pth": (
-        "https://raw.githubusercontent.com/discus0434/aesthetic-predictor-v2-5/main/models/"
-        "aesthetic_predictor_v2_5.pth"
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+        "aesthetic_scoring/aesthetic_predictor_v2_5.pth"
     ),
     "ckpt_koniq10k.pt": (
         "https://huggingface.co/chaofengc/IQA-PyTorch-Weights/resolve/"
         "d5d22ac561ea65ddf6e38d965d300f003b2be7f6/ckpt_koniq10k.pt"
     ),
-    "audiobox-aesthetics/checkpoint.pt": "https://dl.fbaipublicfiles.com/audiobox-aesthetics/checkpoint.pt",
+    "audiobox-aesthetics/checkpoint.pt": "https://huggingface.co/facebook/audiobox-aesthetics/resolve/main/checkpoint.pt",
     "630k-audioset-fusion-best.pt": "https://huggingface.co/lukewys/laion_clap/resolve/main/630k-audioset-fusion-best.pt",
-    "syncnet_v2.model": "https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/syncnet_v2.model",
+    "syncnet_v2.model": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/syncnet_v2.model",
     "24-01-04T16-39-21.pt": (
-        "https://a3s.fi/swift/v1/AUTH_a235c0f452d648828f745589cde1219a/"
-        "sync/sync_models/24-01-04T16-39-21/24-01-04T16-39-21.pt"
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+        "synchformer/24-01-04T16-39-21.pt"
     ),
 }
 
@@ -278,8 +278,9 @@ class VerseBenchModule(PipelineModule):
             ("FunAudioLLM/SenseVoiceSmall", "SenseVoiceSmall", None),
         ):
             snapshot_download(repo, revision=revision, local_dir=str(root / name))
+        from ayase.config import resolve_assets_url
         for filename, url in _WEIGHT_FILES.items():
-            download_model_file(filename, url, str(root))
+            download_model_file(filename, resolve_assets_url(url, self.config), str(root))
         return str(root)
 
     def _validate_benchmark_assets(self, dataset_root: Path) -> bool:

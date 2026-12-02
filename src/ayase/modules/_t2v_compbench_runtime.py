@@ -47,7 +47,7 @@ PINNED_BLOBS: Mapping[str, str] = {
 
 ASSETS: Mapping[str, Tuple[str, str]] = {
     "Grounded-Segment-Anything/GroundingDINO/weights/groundingdino_swint_ogc.pth": (
-        "https://github.com/IDEA-Research/GroundingDINO/releases/download/v0.1.0-alpha/groundingdino_swint_ogc.pth",
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/t2v_compbench/groundingdino_swint_ogc.pth",
         "groundingdino",
     ),
     "Grounded-Segment-Anything/sam_vit_h_4b8939.pth": (

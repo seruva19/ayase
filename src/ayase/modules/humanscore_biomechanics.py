@@ -181,11 +181,11 @@ class HumanScoreBiomechanicsModule(PipelineModule):
             if hasattr(mp, "solutions") and hasattr(mp.solutions, "pose"):
                 self._backend = "solutions"
             else:
-                from ayase.config import download_model_file
+                from ayase.config import download_model_file, resolve_assets_url
                 from ayase.modules.tmd_bench import _POSE_URL
 
                 self._pose_model = download_model_file(
-                    "mediapipe/pose_landmarker_full.task", _POSE_URL,
+                    "mediapipe/pose_landmarker_full.task", resolve_assets_url(_POSE_URL, self.config),
                     self.config.get("models_dir", "models"),
                 )
                 self._backend = "tasks"

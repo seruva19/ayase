@@ -45,8 +45,9 @@ class COVERModule(PipelineModule):
     }
     models = [
         {
-            "id": "https://github.com/taco-group/COVER/raw/release/Model/COVER.pth",
-            "type": "other",
+            "id": "cover/COVER.pth",
+            "type": "huggingface",
+            "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cover/COVER.pth",
             "task": "COVER evaluator weights",
         },
     ]
@@ -140,7 +141,7 @@ class COVERModule(PipelineModule):
             logger.warning("COVER setup failed: %s", e)
 
     _COVER_WEIGHTS_URL = (
-        "https://github.com/taco-group/COVER/raw/release/Model/COVER.pth"
+        "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/cover/COVER.pth"
     )
 
     # Original: https://dl.fbaipublicfiles.com/convnext/convnext_tiny_1k_224_ema.pth

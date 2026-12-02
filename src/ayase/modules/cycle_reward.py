@@ -46,8 +46,8 @@ class CycleRewardModule(PipelineModule):
             "id": "CycleReward-Combo.pth",
             "type": "local",
             "url": (
-                "https://github.com/hjbahng/cyclereward/releases/download/"
-                "v1.0.0/CycleReward-Combo.pth"
+                "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+                "cycle_reward/CycleReward-Combo.pth"
             ),
             "task": "CycleReward combined I2T/T2I preference checkpoint",
             "auto_download": True,
