@@ -1,19 +1,9 @@
-"""Generic text-video alignment/quality via a configurable HF model — own
-metric; not the published T2VScore pipeline.
+"""Text-video alignment and quality from a user-configured expert model.
 
-T2VScore (Wu et al., CVPR 2024) evaluates text-to-video generation with two
-components computed by trained/prompted models:
-
-  1. Text-Video Alignment (T2VScore-A) — VQA-based: questions are auto-generated
-     from the prompt and answered by a video-LLM.
-  2. Video Quality (T2VScore-Q) — a mixture-of-experts quality model trained on
-     the TVGE human-annotation dataset.
-
-A bare CLIP text-image cosine (alignment) paired with a Laplacian/brightness
-sharpness average (quality) is neither of those, so it is not emitted under the
-T2VScore name. This module runs only a real T2VScore model configured via
-``model_name``; otherwise it reports itself unavailable and leaves
-``t2v_generic_score`` / ``t2v_generic_alignment`` / ``t2v_generic_quality`` unset.
+T2VScore-A measures answers to prompt-derived questions with trajectory
+information. T2VScore-Q combines a fine-tuned FAST-VQA technical expert with
+an adapted MetaCLIP semantic expert. The authors released TVGE annotations.
+The default leaves all three scores unset pending the inference release.
 """
 
 import logging
@@ -32,8 +22,16 @@ class T2VScoreModule(PipelineModule):
     name = "t2v_generic_score"
     supports_expert_backend = True
     implementation_status = "unimplemented"
-    implementation_notes = "No default trained model: model_name=None causes setup return; generic AutoModel(clip,text) convention has no concrete supported checkpoint or provisioning."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_notes = (
+        "The authors' TVGE release contains human annotations. Their repository has no "
+        "T2VScore-A inference code or T2VScore-Q fine-tuned technical expert and "
+        "MetaCLIP adapter. A configured model uses the expert adapter interface."
+    )
+    implementation_review = (
+        "Verified showlab/T2VScore main revision b37208caa03bb85abdbd8d6e971fc3688abc6714 "
+        "contains only README.md with no release assets. The authors' jayw/t2v-gen-eval "
+        "dataset at 457d2da22c29f03f0273012372ed0368f887d9f7 lists labels.csv and videos.tar.gz."
+    )
     provenance = "own"
     sources = {
         "t2v_generic_alignment": "T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore",
@@ -43,6 +41,7 @@ class T2VScoreModule(PipelineModule):
     description = "Generic text-video alignment/quality via a configurable HF model (own)"
     default_config = {
         "model_name": None,  # path/id of a real T2VScore model; CLIP is not T2VScore
+        "revision": None,  # optional pinned revision of an expert-supplied model
         "num_frames": 8,
         "alignment_weight": 0.5,
         "quality_weight": 0.5,
@@ -93,7 +92,7 @@ class T2VScoreModule(PipelineModule):
             self._device_str = resolve_torch_device(self.device_config)
             self.device = torch.device(self._device_str)
             self._t2v_model = AutoModel.from_pretrained(
-                model_name, trust_remote_code=self.trust_remote_code
+                model_name, revision=self.config.get("revision"), trust_remote_code=self.trust_remote_code
             ).to(self.device).eval()
             self._ml_available = True
             self._backend = "t2vscore"

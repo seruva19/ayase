@@ -31,7 +31,7 @@ class DisCoVQAModule(PipelineModule):
     name = "discovqa"
     implementation_status = "unimplemented"
     implementation_notes = "setup only warns, process returns sample; no trained DisCoVQA architecture/weights executed."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_review = "Verified VQAssessment/DisCoVQA revision 2ddb91028375546d5007a28c0a4bfe944766a7f2. Its only branch contains the README and figures, with no inference code, weights or release assets."
     provenance = "utility"
     sources = {
         "discovqa_score": "DisCoVQA (Wu et al. 2023) — stub — https://github.com/VQAssessment/DisCoVQA",

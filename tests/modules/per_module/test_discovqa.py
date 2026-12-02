@@ -23,3 +23,13 @@ def test_discovqa_video(video_sample):
     m.on_mount()
     result = m.process(video_sample)
     assert result is video_sample
+
+
+def test_discovqa_does_not_fabricate_a_score(video_sample):
+    from ayase.modules.discovqa import DisCoVQAModule
+
+    module = DisCoVQAModule({"test_mode": True})
+    module.on_mount()
+    assert module.process(video_sample) is video_sample
+    assert video_sample.quality_metrics is None
+    assert module.implementation_status == "unimplemented"
