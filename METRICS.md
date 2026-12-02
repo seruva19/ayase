@@ -1,19 +1,19 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 16:28 · **482 modules** · **829 metrics**
+> **Version 0.2.2** · Generated 2026-12-02 17:46 · **483 modules** · **829 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **472/482 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **473/483 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**482** modules · **960** output fields · **829** metrics · **308** tiered · **101** with GPU code detected · **21** categories
+**483** modules · **963** output fields · **829** metrics · **309** tiered · **101** with GPU code detected · **21** categories
 
-Readiness: **432** `implemented` · **50** `approximate` · **54** `unimplemented` (excluded from delivered counts above)
+Readiness: **433** `implemented` · **50** `approximate` · **53** `unimplemented` (excluded from delivered counts above)
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -55,7 +55,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-100-metrics) (100) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-132-fields) (132) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-100-metrics) (100) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-135-fields) (135) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -13040,7 +13040,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (132 fields)
+## Dataset-Level Metrics (135 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -14457,6 +14457,42 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Provenance**: `adapted` — ImageNet Inception pool features by default, with mean pooling for video — source: Friedman & Dieng, TMLR 2023, https://github.com/vertaix/Vendi-Score
 - **Tests**: covered by [`test_vendi.py`](tests/modules/per_module/test_vendi.py)
 
+### `verse_bench_breakdown_est` [↑](#categories)
+> type: float
+
+**[`verse_bench`](src/ayase/modules/verse_bench.py)** — Subscore dict: S_joint, S_video, S_audio, S_other, Overall Score
+
+- **Input**: batch · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented` — Pinned benchmark metadata, reference preparation, and model provisioning (including SHA-256 verified DINOv3, RoBERTa, SigLIP, SenseVoice, and HF-mirrored checkpoints) are wired and verified end-to-end across all vendored inferencers on GPU.
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `own` — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
+- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more
+
+### `verse_bench_metrics` [↑](#categories)
+> Raw Verse-Bench component metrics · type: float
+
+**[`verse_bench`](src/ayase/modules/verse_bench.py)** — Raw metric dict: AS, ID, FD, KL, CS, CE, CU, PC, PQ, WER, LSE-C, LSE-D, AV-A
+
+- **Input**: batch · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented` — Pinned benchmark metadata, reference preparation, and model provisioning (including SHA-256 verified DINOv3, RoBERTa, SigLIP, SenseVoice, and HF-mirrored checkpoints) are wired and verified end-to-end across all vendored inferencers on GPU.
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `published` — source: Verse-Bench (UniVerse-1, arXiv:2509.06155) — https://arxiv.org/abs/2509.06155
+- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more
+
+### `verse_bench_overall_est` [↑](#categories)
+> Verse-Bench final score · type: float
+
+**[`verse_bench`](src/ayase/modules/verse_bench.py)** — Weighted aggregate score (0-1, higher=better) from S_joint(50%), S_video(20%), S_audio(20%), S_other(10%)
+
+- **Input**: batch · **Estimated speed**: 🐌 slow
+- **Readiness**: `implemented` — Pinned benchmark metadata, reference preparation, and model provisioning (including SHA-256 verified DINOv3, RoBERTa, SigLIP, SenseVoice, and HF-mirrored checkpoints) are wired and verified end-to-end across all vendored inferencers on GPU.
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `own` — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
+- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more
+
 ### `web_physics_r2` [↑](#categories)
 > type: float
 
@@ -14709,7 +14745,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (54 modules)
+## External backend required — pending real backend (53 modules)
 
 These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **68** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
@@ -14819,10 +14855,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `utmost_qmos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_valence`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
 - **[`vbliinds`](src/ayase/modules/vbliinds.py)** — V-BLIINDS blind NR-VQA via DCT-domain GGD + motion coherency (Saad 2014) · Readiness: `unimplemented` — setup stays unavailable; process unchanged and _compute returnsNone, no published feature/regression backend. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `vbliinds_score`
-- **[`verse_bench`](src/ayase/modules/verse_bench.py)** — Ayase-native Verse-Bench dataset-level benchmark wrapper · Readiness: `unimplemented` — Pinned benchmark metadata, reference preparation, and model provisioning are wired. Native identity scoring requires access to the gated DINOv3 encoder. · Review evidence: unreviewed · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: Pillow, aesthetic, audio_box, dino, fd, huggingface_hub, kl, moviepy, syncformer, syncnet, urllib, wer
-  - `verse_bench_breakdown_est`: `own` — backend unavailable — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
-  - `verse_bench_metrics`: `published` — backend unavailable — source: Verse-Bench (UniVerse-1, arXiv:2509.06155) — https://arxiv.org/abs/2509.06155
-  - `verse_bench_overall_est`: `own` — backend unavailable — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
 - **[`video_memorability`](src/ayase/modules/video_memorability.py)** — Video memorability placeholder; trained regression backend unavailable · Readiness: `unimplemented` — Explicit unavailable placeholder: no trained memorability head is wired, setup sets unavailable, process returns unchanged and _compute_memorability returns None. Existing implemented status is incorrect even though no QualityMetrics output is currently discoverable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `video_memorability`
 - **[`vqathinker`](src/ayase/modules/vqathinker.py)** — VQAThinker RL-based explainable VQA (2025) · Readiness: `unimplemented` — Only imports hypothetical installed vqathinker.predict; no source/checkpoint/package managed provisioner or executable intended trained inference is supplied. No approximation produces the field by default. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `vqathinker_score` · Needs: vqathinker
   - `vqathinker_score`: `utility` — backend unavailable

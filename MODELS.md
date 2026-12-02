@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 16:29 · **416 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-02 17:40 · **430 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**416** models · **194** HuggingFace · **42** pyiqa · **9** sources
+**430** models · **202** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~1352 GB
+**Estimated total download size (all models):** ~1356 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (122)](#huggingface-models) · [Weight Files (72)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (23)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (39)](#local-weight-files) · [Other Models (45)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (127)](#huggingface-models) · [Weight Files (75)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (23)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (59)](#pip-packages) · [Local Weights (44)](#local-weight-files) · [Other Models (45)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -145,6 +145,13 @@
 - **Disk**: ~327 MB
 - **Task**: Per-frame NSFW classification
 - **Source**: <a href="https://arxiv.org/abs/2010.11929" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/FunAudioLLM/SenseVoiceSmall" target="_blank">`FunAudioLLM/SenseVoiceSmall`</a> [↑](#categories)
+> automatic-speech-recognition · other
+
+- **Used by**: `verse_bench`
+- **Downloads**: 25K
+- **Task**: SenseVoice ASR for WER computation
 
 ### <a href="https://huggingface.co/GD-ML/VMBench" target="_blank">`GD-ML/VMBench`</a> [↑](#categories)
 > apache-2.0
@@ -586,6 +593,15 @@
 - **Task**: LOVE video perception regressor
 - **Notes**: Run with the upstream LOVE repository; software license not published
 
+### <a href="https://huggingface.co/camenduru/dinov3-vitl16-pretrain-lvd1689m" target="_blank">`camenduru/dinov3-vitl16-pretrain-lvd1689m`</a> [↑](#categories)
+> image-feature-extraction · other
+
+- **Used by**: `verse_bench`
+- **Parameters**: 303M · **Downloads**: 485K
+- **Disk**: ~1.1 GB
+- **Task**: DINOv3 ViT-L/16 image identity features (SHA-256 verified mirror)
+- **Source**: <a href="https://arxiv.org/abs/2508.10104" target="_blank">arXiv</a>
+
 ### <a href="https://huggingface.co/chaenayo/id-sim_dinov2_vitb14_cls_patch" target="_blank">`chaenayo/id-sim_dinov2_vitb14_cls_patch`</a> [↑](#categories)
 > image-feature-extraction · mit
 
@@ -715,6 +731,11 @@
 - **Task**: XLS-R speech encoder
 - **Source**: <a href="https://arxiv.org/abs/2111.09296" target="_blank">arXiv</a>
 
+### `fsmn-vad` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Task**: FSMN voice activity detection (FunASR)
+
 ### <a href="https://huggingface.co/google/siglip-base-patch16-224" target="_blank">`google/siglip-base-patch16-224`</a> [↑](#categories)
 > zero-shot-image-classification · apache-2.0
 
@@ -722,6 +743,15 @@
 - **Parameters**: 203M · **Downloads**: 877K
 - **Disk**: ~775 MB
 - **Task**: SigLIP image embedding similarity
+- **Source**: <a href="https://arxiv.org/abs/2303.15343" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/google/siglip-so400m-patch14-384" target="_blank">`google/siglip-so400m-patch14-384`</a> [↑](#categories)
+> zero-shot-image-classification · apache-2.0
+
+- **Used by**: `verse_bench`
+- **Parameters**: 878M · **Downloads**: 808K
+- **Disk**: ~3.3 GB
+- **Task**: SigLIP vision encoder for Aesthetic Predictor V2.5
 - **Source**: <a href="https://arxiv.org/abs/2303.15343" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/google/siglip2-base-patch16-224" target="_blank">`google/siglip2-base-patch16-224`</a> [↑](#categories)
@@ -934,6 +964,11 @@
 - **Notes**: SHA256 ba36a405792367a15ee1ff69ac167ec4644bd2f09d87ed3286c1e0aecf10c0e6; 4,703,464,448 parameters initialized FP32 on CPU; exact 1,442-tensor transformer state plus two-tensor trained head; high host/GPU peak memory; base-model terms survive
 - **Source**: <a href="https://arxiv.org/abs/2607.09091" target="_blank">arXiv</a>
 
+### `roberta-base` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Task**: RoBERTa text encoder (CLAP submodule)
+
 ### <a href="https://huggingface.co/sarulab-speech/human-clap-wsce-mae" target="_blank">`sarulab-speech/human-clap-wsce-mae`</a> [↑](#categories)
 
 - **Used by**: `human_clap`
@@ -1060,13 +1095,14 @@
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets" target="_blank">`AkaneTendo25/ayase-assets`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
 
-- [`24-01-04T16-39-21.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/synchformer/24-01-04T16-39-21.pt) — used by `av_desync`, `av_sync`, `avgen_bench`; Continuous audiovisual offset prediction; From `AkaneTendo25/ayase-assets` repo
+- [`24-01-04T16-39-21.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/synchformer/24-01-04T16-39-21.pt) — used by `av_desync`, `av_sync`, `avgen_bench`, `verse_bench`; Continuous audiovisual offset prediction; From `AkaneTendo25/ayase-assets` repo
 - [`CLIPIQA+_ViTL14_512-e66488f2.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/CLIPIQA+_ViTL14_512-e66488f2.pth) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`CONTRIQUE_checkpoint25.tar`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/CONTRIQUE_checkpoint25.tar) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`VSFA.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/vsfa/VSFA.pt) — used by `vsfa`; From `AkaneTendo25/ayase-assets` repo
 - [`ViT-B-32.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/ViT-B-32.safetensors) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`ViT-B-32.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/i2v_similarity/ViT-B-32.safetensors) — used by `i2v_similarity`; From `AkaneTendo25/ayase-assets` repo
 - [`ViT-L-14.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/ViT-L-14.safetensors) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
+- [`aesthetic_predictor_v2_5.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/aesthetic_scoring/aesthetic_predictor_v2_5.pth) — used by `verse_bench`; From `AkaneTendo25/ayase-assets` repo
 - [`alex.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/i2v_similarity/alex.pth) — used by `i2v_similarity`; From `AkaneTendo25/ayase-assets` repo
 - [`audio_panns/Cnn14_16k_mAP=0.438.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_panns/Cnn14_16k_mAP=0.438.pth) — used by `audio_isc`, `audio_kl`; PANNs Cnn14-16k AudioSet classifier — the audioldm_eval KL backbone
 - [`audio_panns/Wavegram_Logmel_Cnn14_mAP=0.439.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_panns/Wavegram_Logmel_Cnn14_mAP=0.439.pth) — used by `kad`; PANNs Wavegram-Logmel audio embedding checkpoint
@@ -1089,7 +1125,7 @@
 - [`jedi/ssv2-probe.pth.tar`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/jedi/ssv2-probe.pth.tar) — used by `jedi_official`; Official Something-Something-v2 attentive probe
 - [`jedi/vith16.pth.tar`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/jedi/vith16.pth.tar) — used by `jedi_official`; Official V-JEPA ViT-H/16 encoder checkpoint
 - [`lip_sync/sfd_face.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/sfd_face.pth) — used by `avgen_bench`, `lip_sync_syncnet`; S3FD face detector; 89.8 MB; Author-hosted checkpoint bytes are identity-pinned; checkpoint license is not established.
-- [`lip_sync/syncnet_v2.model`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/syncnet_v2.model) — used by `avgen_bench`, `lip_sync_syncnet`, `lip_sync_verse`; SyncNet v2 lip-sync model; 54.6 MB; Checkpoint bytes are identity-pinned; checkpoint license is not established.
+- [`lip_sync/syncnet_v2.model`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lip_sync/syncnet_v2.model) — used by `avgen_bench`, `lip_sync_syncnet`, `lip_sync_verse`, `verse_bench`; SyncNet v2 lip-sync model; 54.6 MB; Checkpoint bytes are identity-pinned; checkpoint license is not established.
 - [`miqa/miqa_resnet18_ins_composite_metric.pth.tar`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/miqa/miqa_resnet18_ins_composite_metric.pth.tar) — used by `miqa`; MIQA segmentation utility
 - [`miqa/miqa_resnet50_cls_composite_metric.pth.tar`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/miqa/miqa_resnet50_cls_composite_metric.pth.tar) — used by `miqa`; MIQA classification utility
 - [`miqa/miqa_resnet50_det_composite_metric.pth.tar`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/miqa/miqa_resnet50_det_composite_metric.pth.tar) — used by `miqa`; MIQA detection utility
@@ -1135,10 +1171,15 @@
 
 - [`wavlm_large_finetune.pth`](https://huggingface.co/bezzam/wavlm_large_finetune_seed_tts_eval/resolve/main/wavlm_large_finetune.pth) — used by `speaker_sim`; WavLM-TDNN speaker verification checkpoint (SIM-o); 1.3 GB; License: cc-by-sa-3.0; CC BY-SA 3.0 (UniSpeech); copy of the checkpoint linked by seed-tts-eval / F5-TTS
 
+### <a href="https://huggingface.co/chaofengc/IQA-PyTorch-Weights" target="_blank">`chaofengc/IQA-PyTorch-Weights`</a> [↑](#categories)
+> Pre-trained weight files for ayase modules
+
+- [`ckpt_koniq10k.pt`](https://huggingface.co/chaofengc/IQA-PyTorch-Weights/resolve/d5d22ac561ea65ddf6e38d965d300f003b2be7f6/ckpt_koniq10k.pt) — used by `verse_bench`; License: cc-by-nc-sa-4.0; From `chaofengc/IQA-PyTorch-Weights` repo
+
 ### <a href="https://huggingface.co/facebook/audiobox-aesthetics" target="_blank">`facebook/audiobox-aesthetics`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
 
-- [`checkpoint.pt`](https://huggingface.co/facebook/audiobox-aesthetics/resolve/main/checkpoint.pt) — used by `avgen_bench`; AVGen audio production quality; License: cc-by-4.0
+- [`checkpoint.pt`](https://huggingface.co/facebook/audiobox-aesthetics/resolve/main/checkpoint.pt) — used by `avgen_bench`, `verse_bench`; AVGen audio production quality; License: cc-by-4.0
 
 ### <a href="https://huggingface.co/facebook/cotracker" target="_blank">`facebook/cotracker`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
@@ -1160,6 +1201,11 @@
 > Pre-trained weight files for ayase modules
 
 - [`KVQ.pth`](https://huggingface.co/lero233/KVQ/resolve/356ea3956b3be3f81e4addef18a605e6488d85cb/KVQ.pth) — used by `kvq`; KVQ saliency-weighted quality checkpoint
+
+### <a href="https://huggingface.co/lukewys/laion_clap" target="_blank">`lukewys/laion_clap`</a> [↑](#categories)
+> Pre-trained weight files for ayase modules
+
+- [`630k-audioset-fusion-best.pt`](https://huggingface.co/lukewys/laion_clap/resolve/main/630k-audioset-fusion-best.pt) — used by `verse_bench`; License: cc0-1.0; From `lukewys/laion_clap` repo
 
 ### <a href="https://huggingface.co/microsoft/wavlm-large" target="_blank">`microsoft/wavlm-large`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
@@ -1205,6 +1251,16 @@
 
 Checkpoint files downloaded directly by Ayase modules or supplied through a local model path.
 
+### `24-01-04T16-39-21.pt` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Task**: Syncformer AV sync model (AST + MotionFormer)
+
+### `630k-audioset-fusion-best.pt` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Task**: LAION CLAP fusion model for audio-text similarity and FAD
+
 ### <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">`HDR-Q`</a> [↑](#categories)
 
 - **Used by**: `hdr_q_beyond8bits`
@@ -1215,10 +1271,25 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `audio_visual_sync`, `av_desync`, `av_sync`
 - **Task**: Optional learned A/V offset backend when local weights are configured
 
+### `aesthetic_predictor_v2_5.pth` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Task**: Aesthetic Predictor V2.5 head weights
+
+### `ckpt_koniq10k.pt` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Task**: MANIQA Swin-T quality assessment (KonIQ-10k)
+
 ### <a href="https://github.com/photosynthesis-team/QUASAR/releases/tag/embeds" target="_blank">`quasar_centroids.npz`</a> [↑](#categories)
 
 - **Used by**: `quasar`
 - **Task**: PIPAL and AVA anchors averaged from official no-position embeddings
+
+### `syncnet_v2.model` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Task**: SyncNet v2 lip-sync model
 
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_squim/squim_objective_dns2020.pth" target="_blank">`audio_squim/squim_objective_dns2020.pth`</a> [↑](#categories)
 
@@ -1934,6 +2005,11 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 - **Used by**: `aesthetic`
 - **Install**: `pip install aesthetic-predictor-v2-5`
 
+### `audiobox-aesthetics` [↑](#categories)
+
+- **Used by**: `verse_bench`
+- **Install**: `pip install audiobox_aesthetics`
+
 ### `audiobox_aesthetics` [↑](#categories)
 
 - **Used by**: `tmd_bench`
@@ -2011,7 +2087,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 
 ### `hear21passt` [↑](#categories)
 
-- **Used by**: `audio_isc`, `fad`
+- **Used by**: `audio_isc`, `fad`, `verse_bench`
 - **Install**: `pip install hear21passt`
 
 ### `hpsv2` [↑](#categories)
