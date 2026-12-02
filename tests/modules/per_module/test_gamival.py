@@ -1,7 +1,5 @@
 """Tests for gamival module."""
 
-import importlib.util
-
 import pytest
 
 from ..conftest import _test_module_basics
@@ -31,49 +29,21 @@ def test_gamival_video(video_sample):
     assert result is video_sample
 
 
-def test_gamival_graceful_unavailable(video_sample):
-    """Without the real two-branch pipeline the metric stays unset (no heuristic)."""
+def test_rejects_incomplete_nss_vector():
+    import numpy as np
     from ayase.modules.gamival import GAMIVALModule
-    from ayase.pipeline import PipelineModule
 
-    video_sample.quality_metrics = QualityMetrics()
-    m = GAMIVALModule({"test_mode": False})
-    prev = PipelineModule._global_test_mode
-    PipelineModule.set_test_mode(False)
-    try:
-        m.setup()
-    finally:
-        PipelineModule.set_test_mode(prev)
-    assert m._backend == "unavailable"
-    result = m.process(video_sample)
-    assert result is video_sample
-    assert result.quality_metrics.gamival_score is None
+    with pytest.raises(ValueError, match="NSS"):
+        GAMIVALModule().score_features(np.zeros((1, 1155)), None)
 
 
-@pytest.mark.skipif(
-    importlib.util.find_spec("tensorflow") is None,
-    reason="NDNetGaming CNN branch requires TensorFlow/Keras",
-)
-def test_gamival_real_path(video_sample):
-    """Dep-guarded real-path probe.
+def test_combines_pooled_nss_and_ndnet(monkeypatch):
+    import numpy as np
+    from ayase.modules import gamival
 
-    Even when TensorFlow is importable, GAMIVAL still requires a Python port
-    of the MATLAB NSS branch and a trained SVR predictor (neither ships
-    upstream), so the honest outcome remains ``unavailable`` -- and the score
-    must never be fabricated.
-    """
-    from ayase.modules.gamival import GAMIVALModule
-    from ayase.pipeline import PipelineModule
-
-    video_sample.quality_metrics = QualityMetrics()
-    m = GAMIVALModule({"test_mode": False})
-    prev = PipelineModule._global_test_mode
-    PipelineModule.set_test_mode(False)
-    try:
-        m.setup()
-    finally:
-        PipelineModule.set_test_mode(prev)
-    assert m._backend in ("real", "unavailable")
-    result = m.process(video_sample)
-    if m._backend != "real":
-        assert result.quality_metrics.gamival_score is None
+    module = gamival.GAMIVALModule()
+    module._encoder, module._device, module._parameters = None, None, {}
+    monkeypatch.setattr("ayase.classical_vqa.frame_embeddings", lambda *args, **kw: np.ones(1024))
+    monkeypatch.setattr(gamival, "predict_rbf", lambda model, x: x)
+    x = module.score_features(np.full((3, 1156), 2.), None)
+    assert x.shape == (2180,) and np.all(x[:1156] == 2) and np.all(x[1156:] == 1)

@@ -100,3 +100,9 @@ def test_peaqb_metadata_is_adapted():
     assert AudioPEAQModule.provenance == "adapted"
     assert all("BASIC" in source for source in AudioPEAQModule.sources.values())
     assert all("48 kHz mono" in text for text in AudioPEAQModule.deviations.values())
+
+
+def test_audio_peaq_basics():
+    from ..conftest import _test_module_basics
+
+    _test_module_basics(AudioPEAQModule, "audio_peaq")

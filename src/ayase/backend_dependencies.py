@@ -79,6 +79,17 @@ _INTERNVL_REGRESSION_REQUIREMENTS = (
 
 
 _ENTRIES = (
+    BackendDependency(
+        "poi_forensics",
+        (
+            "torch==2.5.1+cu124", "torchvision==0.20.1+cu124", "torchaudio==2.5.1+cu124",
+            "segmentation-models-pytorch==0.2.1", "timm==0.4.12",
+            "efficientnet-pytorch==0.6.3", "librosa==0.9.2", "pydub==0.25.1",
+            "scikit-video==1.1.11", "scikit-image==0.22.0", "pyyaml==6.0.2",
+            "matplotlib==3.8.4", "ffmpeg-python==0.2.0", "setuptools==75.8.2", "six==1.17.0",
+        ),
+        conda_packages=("ffmpeg=7.1.1",),
+    ),
     _pypi(
         "crave",
         "transformers==4.28.1", "huggingface-hub==0.25.2", "timm==0.9.16",

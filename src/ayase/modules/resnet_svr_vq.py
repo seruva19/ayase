@@ -1,16 +1,4 @@
-"""No-reference sampled-video quality adapter inspired by CNN-TLVQM.
-
-Ayase requires a custom PyTorch ResNet-18 state dict (cnn_tlvqm.pth) and a
-joblib SVR (tlvqm_svr.pkl); these are not the published repository's MATLAB
-artifacts. It averages up to eight frame embeddings, appends four adjacent-frame
-difference statistics, maps the SVR prediction from configured MOS bounds
-(default 1--5), and clips the result to 0--1, higher-is-better. Consequently,
-results depend on compatibly trained custom artifacts and should not be treated
-as a reproduction of the published CNN-TLVQM pipeline. No proxy is emitted when
-either artifact is absent.
-
-Basis: https://github.com/jarikorhonen/cnn-tlvqm
-"""
+"""KoNViD-calibrated ResNet-18 embeddings and temporal feature differences."""
 
 import logging
 from typing import Optional
@@ -24,17 +12,22 @@ from ayase.pipeline import PipelineModule
 logger = logging.getLogger(__name__)
 
 
+_CNN = "https://huggingface.co/timm/resnet18.tv_in1k/resolve/bbd144b3e5565108aad885f145491d11bc6ce807/model.safetensors"
+_SVR = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/resnet_svr_vq/resnet18_konvid_svr.pkl"
+
+
 class TLVQMModule(PipelineModule):
     name = "resnet_svr_vq"
     supports_expert_backend = True
-    implementation_status = "unimplemented"
-    implementation_notes = "Requires custom cnn_tlvqm.pth ResNet18 state and tlvqm_svr.pkl joblib regressor, but neither trained artifact is provided/downloaded/resolved by a managed source. setup exits unavailable when absent; executable feature code with unavailable custom trained head is not a complete own metric."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    provenance = "own"
-    sources = {
-        "resnet_svr_score": "CNN-TLVQM, Korhonen ACM MM 2019 — name only — https://github.com/jarikorhonen/cnn-tlvqm",
-    }
-    description = "ResNet18-feature + SVR video quality regressor (own, TLVQM-inspired)"
+    implementation_status = "approximate"
+    implementation_notes = "Scores eight ImageNet ResNet-18 frame embeddings and four temporal differences with a KoNViD-trained RBF-SVR."
+    implementation_review = "Validated on a fixed split of 256 training and 64 held-out KoNViD clips. Held-out SRCC 0.6270."
+    provenance = "adapted"
+    sources = {"resnet_svr_score": "CNN-TLVQM, Korhonen et al. https://github.com/jarikorhonen/cnn-tlvqm"}
+    deviations = {"resnet_svr_score": "Uses ImageNet ResNet-18, four embedding-difference statistics and a newly fitted KoNViD regressor in place of the authors' MATLAB CNN and TLVQM feature set."}
+    description = "Sampled ResNet-18 and temporal-feature SVR video quality"
+    models = [{"id": "timm/resnet18.tv_in1k", "type": "huggingface", "url": _CNN},
+              {"id": "resnet18_konvid_svr.pkl", "type": "local", "url": _SVR}]
     default_config = {"subsample": 8}
     metric_groups = {
         "resnet_svr_score": "nr_quality",
@@ -62,27 +55,22 @@ class TLVQMModule(PipelineModule):
             cnn_path = models_dir / "cnn_tlvqm.pth"
             svr_path = models_dir / "tlvqm_svr.pkl"
 
-            if not (cnn_path.exists() and svr_path.exists()):
-                self._backend = "unavailable"
-                logger.info(
-                    "TLVQM: trained artefacts not found (need '%s' and '%s' from "
-                    "the CNN-TLVQM repository). Metric unavailable.",
-                    cnn_path,
-                    svr_path,
-                )
-                return
-
             import joblib
+            from safetensors.torch import load_file
             from torchvision.models import resnet18
+            from ayase.classical_vqa import checked_asset
 
             self._device = resolve_torch_device(self.config.get("device", "auto"))
-
             cnn = resnet18(weights=None)
-            cnn.fc = torch.nn.Identity()
-            cnn.load_state_dict(
-                torch.load(cnn_path, map_location=self._device, weights_only=True),
-                strict=False,
-            )
+            if cnn_path.is_file() and svr_path.is_file():
+                cnn.fc = torch.nn.Identity()
+                state = torch.load(cnn_path, map_location="cpu", weights_only=True)
+                cnn.load_state_dict({k: v for k, v in state.items() if not k.startswith("fc.")})
+            else:
+                weights = checked_asset(self, _CNN, "694f673df6520a3158624e8a89af086f59923ee4cd7436fe5bc3bc71d295ad81")
+                cnn.load_state_dict(load_file(str(weights)))
+                cnn.fc = torch.nn.Identity()
+                svr_path = checked_asset(self, _SVR, "578a0d2ca0f0df245ac0627d3701825373fd9848e76cade5509fecd25ead2842")
             self._cnn_model = cnn.to(self._device).eval()
             self._svr_model = joblib.load(svr_path)
             self._backend = "cnn_svr"

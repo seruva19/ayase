@@ -5,7 +5,7 @@ signal against an original/reference, producing:
     * ODG (Objective Difference Grade) in [-4, 0] (0 = imperceptible)
     * DI  (Distortion Index, higher = better)
 
-Backend: the ``peaqb`` / ``peaqb-fast`` BASIC-model binary on PATH. Ayase
+Backend: the ``peaqb`` / ``peaqb-fast`` BASIC-model binary from PATH or the private Linux/macOS build. Ayase
 converts both inputs to 48 kHz mono PCM before invoking the binary. The binary's
 conformance to ITU-R BS.1387 is not established here, so these adapted results
 must not be treated as reference-implementation output. When the binary is not
@@ -30,9 +30,9 @@ logger = logging.getLogger(__name__)
 class AudioPEAQModule(PipelineModule):
     name = "audio_peaq"
     supports_expert_backend = True
-    implementation_status = "unimplemented"
-    implementation_notes = "Only finds peaqb/peaqb-fast on PATH; neither setup nor managed dependency/native catalogs provide that required binary. Adapter can call an expert-installed binary, but pip-install readiness contract is incomplete. No replacement score exists."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_status = "approximate"
+    implementation_notes = "Builds pinned peaqb-fast with its bundled FFTW on Linux/macOS, or uses a compatible executable on PATH."
+    implementation_review = "Verified compiled BASIC on Colab Linux with 48 kHz PCM. macOS build unvalidated."
     provenance = "adapted"
     sources = {
         "peaq_di": "PEAQ BASIC via peaqb-fast — https://github.com/akinori-ito/peaqb-fast",
@@ -75,7 +75,17 @@ class AudioPEAQModule(PipelineModule):
                 self.target_sr,
             )
             return
+        if self.test_mode:
+            return
         peaqb = shutil.which("peaqb") or shutil.which("peaqb-fast")
+        if peaqb is None:
+            from ayase.managed_peaq import provision_peaq
+
+            try:
+                peaqb = str(provision_peaq(self.config))
+            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                logger.warning("PEAQ provisioning failed: %s", exc)
+                return
         if peaqb is not None:
             self._peaqb_path = peaqb
             self.active_backend = "peaqb"
@@ -83,7 +93,7 @@ class AudioPEAQModule(PipelineModule):
             logger.info(f"PEAQ module using peaqb at {peaqb}")
             return
         logger.warning(
-            "PEAQ unavailable: no 'peaqb'/'peaqb-fast' binary on PATH; "
+            "PEAQ unavailable: no 'peaqb'/'peaqb-fast' binary from PATH or the private Linux/macOS build; "
             "peaq_odg/peaq_di will be left unset."
         )
 

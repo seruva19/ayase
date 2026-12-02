@@ -1,102 +1,54 @@
-"""RAPIQUE — Rapid and Accurate Video Quality Prediction of UGC.
-
-IEEE OJSP 2021 — combines bandpass natural scene statistics (NSS) with deep
-CNN semantic features fed to a trained SVR for MOS prediction.
-
-Only the real RAPIQUE predictor produces ``rapique_score``. The score is produced solely by the trained pyiqa RAPIQUE metric
-when available; otherwise it is left ``None``.
-
-GitHub: https://github.com/vztu/RAPIQUE
-
-rapique_score — higher = better quality
-
-Backend requirements
-Metric: RAPIQUE (IEEE OJSP 2021).
-Unavailable because: pyiqa does NOT expose a "rapique" metric (create_metric('rapique') always fails →
-  the module's only path is unavailable); the trained SVR is not shipped.
-Source: https://github.com/vztu/RAPIQUE
-"""
-
-import logging
-from typing import Optional
+"""RAPIQUE natural-scene statistics and ResNet-50 video quality prediction."""
 
 import numpy as np
 
-from ayase.image import sample_frames
-from ayase.models import Sample, QualityMetrics
-from ayase.pipeline import PipelineModule
+from ayase.classical_vqa import OctaveVideoQualityModule, predict_rbf
 
-logger = logging.getLogger(__name__)
+_FEATURES = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/rapique/rapique_features.zip"
+_PARAMETERS = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/rapique/rapique_konvid.npz"
+_CNN = "https://huggingface.co/timm/resnet50.tv_in1k/resolve/78f3ecfdb38e06d9b8397f662e7ab8fee96026fa/model.safetensors"
+_CNN_SHA = "5d061a3c593d795bfe682d9b152bafbcf550579873492def3515b46db1189888"
 
 
-class RAPIQUEModule(PipelineModule):
+class RAPIQUEModule(OctaveVideoQualityModule):
     name = "rapique"
-    supports_expert_backend = True
-    implementation_status = "unimplemented"
-    implementation_notes = "Only generic unsupported pyiqa.create_metric(rapique) frame adapter; no full spatiotemporal NSS/deep-feature regressor or weights supplied."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    provenance = "utility"
-    requires_external_backend = True  # no turnkey real backend in a standard install
-    description = "RAPIQUE rapid NR-VQA (real pyiqa RAPIQUE metric only)"
-    default_config = {
-        "subsample": 8,
-    }
-    metric_groups = {
-        "rapique_score": "nr_quality",
-    }
+    implementation_status = "approximate"
+    implementation_notes = "Combines 1360 spatial NSS, 2048 semantic and 476 temporal features with an RBF-SVR trained on KoNViD-1k."
+    implementation_review = "Pretrained components and the upstream feature dimensions checked on Colab Linux."
+    description = "RAPIQUE natural-scene statistics and ResNet-50 video quality prediction"
+    provenance = "adapted"
+    sources = {"rapique_score": "https://github.com/vztu/RAPIQUE"}
+    deviations = {"rapique_score": "Uses Octave image operators and torchvision ImageNet preprocessing in place of MATLAB ResNet-50. The regressor was refit on 960 public KoNViD-1k feature rows."}
+    metric_field = "rapique_score"
+    metric_info = {"rapique_score": "Predicted KoNViD MOS (higher is better)"}
+    metric_groups = {"rapique_score": "nr_quality"}
+    feature_archive = (_FEATURES, "a7bada98f98e63917a117b31138a3f3ed9ebeddb04f4a6bd2da0c6b7c0e3a8a2")
+    parameters = (_PARAMETERS, "ea42e8bfc1f3c4175701643294f51e7a63290a40db8f013bc18c4b59cc33905e")
+    expression = "n=ceil(dir(p).bytes/(w*h*1.5*fps));v=calc_RAPIQUE_features(p,w,h,fps,512,zeros(n,2048),'',0)"
+    models = [{"id": "rapique_konvid.npz", "type": "local", "url": _PARAMETERS},
+              {"id": "timm/resnet50.tv_in1k", "type": "huggingface", "url": _CNN}]
 
-    def __init__(self, config=None):
-        super().__init__(config)
-        self.subsample = self.config.get("subsample", 8)
-        self._ml_available = False
-        self._backend = None
-        self._metric = None
-        self._device = "cpu"
-
-    def setup(self) -> None:
+    def setup(self):
         if self.test_mode:
             return
+        import torch
+        from torchvision.models import resnet50
+        from safetensors.torch import load_file
+        from ayase.classical_vqa import checked_asset
+        from ayase.runtime import resolve_torch_device
 
-        try:
-            import pyiqa
-            from ayase.runtime import resolve_torch_device
+        super().setup()
+        self._device = resolve_torch_device(self.config.get("device", "auto"))
+        model = resnet50(weights=None)
+        model.load_state_dict(load_file(str(checked_asset(self, _CNN, _CNN_SHA))))
+        model.fc = torch.nn.Identity()
+        self._encoder = model.eval().to(self._device)
 
-            self._device = resolve_torch_device(self.config.get("device", "auto"))
-            self._metric = pyiqa.create_metric("rapique", device=self._device)
-            self._ml_available = True
-            self._backend = "rapique"
-            logger.info("RAPIQUE loaded via pyiqa on %s", self._device)
-            return
-        except (ImportError, Exception) as e:
-            logger.info("RAPIQUE pyiqa metric unavailable: %s", e)
+    def score_features(self, features, path):
+        from ayase.classical_vqa import frame_embeddings
 
-        self._backend = "unavailable"
-        self._ml_available = False
-        logger.warning("RAPIQUE: real trained model unavailable (pyiqa rapique); rapique_score left unset.")
-
-    def process(self, sample: Sample) -> Sample:
-        if not self._ml_available or self._metric is None:
-            return sample
-
-        try:
-            import torch
-
-            frames = sample_frames(sample.path, max_frames=self.subsample, color="rgb")
-            if not frames:
-                return sample
-
-            scores = []
-            for frame in frames:
-                arr = np.ascontiguousarray(frame, dtype=np.float32) / 255.0
-                tensor = torch.from_numpy(arr).permute(2, 0, 1).unsqueeze(0).to(self._device)
-                with torch.no_grad():
-                    scores.append(float(self._metric(tensor).item()))
-
-            if scores:
-                if sample.quality_metrics is None:
-                    sample.quality_metrics = QualityMetrics()
-                sample.quality_metrics.rapique_score = float(np.mean(scores))
-        except Exception as e:
-            logger.warning("RAPIQUE failed for %s: %s", sample.path, e)
-
-        return sample
+        if features.ndim != 2 or features.shape[1] != 3884 or not len(features):
+            raise ValueError("Missing RAPIQUE feature blocks")
+        x = np.nanmean(features, axis=0)
+        x[1360:3408] = frame_embeddings(path, .5, self._encoder, self._device)
+        return predict_rbf(self._parameters, x)

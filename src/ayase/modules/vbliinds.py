@@ -1,67 +1,34 @@
-"""V-BLIINDS — Video BLIINDS blind NR-VQA (Saad & Bovik, 2014).
+"""V-BLIINDS quality from the released natural scene statistics, motion features and DMOS model."""
 
-The V-BLIINDS algorithm extracts DCT-domain natural-scene-statistics and
-motion-coherency features (~46-d) and maps them to a quality score with a
-*trained* SVR fit on human opinion scores (the DMOS regressor released with
-the reference MATLAB implementation).
+import numpy as np
 
-The feature extractor alone is not a quality score: without the trained SVR,
-any features-to-score mapping is a hand-tuned heuristic, not V-BLIINDS.
-Neither scikit-video nor any pip package ships the trained SVR weights, so
-this module reports itself unavailable rather than emit a heuristic proxy.
+from ayase.classical_vqa import OctaveVideoQualityModule
 
-vbliinds_score — higher = better quality, populated only with a real backend.
-
-Backend requirements
-Metric: V-BLIINDS (TIP 2014).
-Unavailable because: Deterministic DCT-domain NSS features exist in Python, but no pip package ships the
-  trained SVR (DMOS regressor).
-Source: V-BLIINDS, Saad & Bovik, TIP 2014 (LIVE MATLAB reference).
-"""
-
-import logging
-from typing import Optional
-
-from ayase.models import Sample, QualityMetrics  # noqa: F401 (kept for API parity)
-from ayase.pipeline import PipelineModule
-
-logger = logging.getLogger(__name__)
+_FEATURES = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/vbliinds/vbliinds_features.zip"
+_MODEL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/vbliinds/vbliinds_parameters.npz"
 
 
-class VBLIINDSModule(PipelineModule):
+class VBLIINDSModule(OctaveVideoQualityModule):
     name = "vbliinds"
-    implementation_status = "unimplemented"
-    implementation_notes = "setup stays unavailable; process unchanged and _compute returnsNone, no published feature/regression backend."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    provenance = "utility"
-    requires_external_backend = True  # no turnkey real backend in a standard install
-    description = "V-BLIINDS blind NR-VQA via DCT-domain GGD + motion coherency (Saad 2014)"
-    default_config = {
-        "subsample": 8,
-    }
-    metric_groups = {
-        "vbliinds_score": "nr_quality",
-    }
+    description = "V-BLIINDS blind quality from DCT statistics and motion coherence"
+    implementation_status = "approximate"
+    implementation_notes = "Uses the published 46 features and the released kernlab DMOS regressor."
+    implementation_review = "Portable predictor verified with R kernlab on Colab Linux."
+    provenance = {"vbliinds_score": "adapted"}
+    sources = {"vbliinds_score": "https://github.com/utlive/VideoBLIINDS"}
+    deviations = {"vbliinds_score": "Uses Octave image operators and a normalized inverse DMOS scale."}
+    metric_field = "vbliinds_score"
+    metric_groups = {"vbliinds_score": "nr_quality"}
+    metric_info = {"vbliinds_score": "Predicted quality, 1 minus clipped DMOS divided by 100."}
+    models = [{"id": "vbliinds_parameters.npz", "type": "local", "url": _MODEL}]
+    feature_archive = (_FEATURES, "4aae493e1d28cf7b5419f1886beb75d9f50be05fcb31e5b7d88589113e5ddaaf")
+    parameters = (_MODEL, "284e5c1889e2f95ca82d763b780c63e5443da06edcb5687bb4731ce4b432df27")
+    expression = "v=video_features(p,w,h,fps)"
 
-    def __init__(self, config=None):
-        super().__init__(config)
-        self.subsample = self.config.get("subsample", 8)
-        self._backend = None
-        self._ml_available = False
-
-    def setup(self) -> None:
-        if self.test_mode:
-            return
-        self._backend = "unavailable"
-        self._ml_available = False
-        logger.info(
-            "V-BLIINDS unavailable: the trained DMOS SVR regressor is not bundled, "
-            "so no faithful V-BLIINDS score can be produced; vbliinds_score will "
-            "not be populated by this module."
-        )
-
-    def process(self, sample: Sample) -> Sample:
-        return sample
-
-    def _compute(self, sample: Sample) -> Optional[float]:
-        return None
+    def score_features(self, features, path):
+        if features.shape != (1, 46) or not np.isfinite(features).all():
+            raise ValueError("V-BLIINDS requires 46 finite features")
+        model = self._parameters
+        scaled = (features[0] - model["center"]) / model["scale"]
+        dmos = (scaled @ model["w"] - model["b"]) * model["sy"] + model["my"]
+        return np.clip(1 - dmos / 100, 0, 1)

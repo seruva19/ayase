@@ -23,3 +23,14 @@ def test_vbliinds_video(video_sample):
     m.on_mount()
     result = m.process(video_sample)
     assert result is video_sample
+
+
+def test_released_dmos_inverse_scale():
+    import numpy as np
+    from ayase.modules.vbliinds import VBLIINDSModule
+
+    m = VBLIINDSModule()
+    m._parameters = dict(center=np.zeros(46), scale=np.ones(46), w=np.ones(46),
+                         b=2., my=25., sy=2.)
+    assert m.score_features(np.ones((1, 46)), None) == 0
+    assert m.score_features(np.zeros((1, 46)), None) == 0.79

@@ -13,3 +13,9 @@ def test_deepvqa_no_reference(image_sample):
     m = DeepVQAModule()
     result = m.process(image_sample)
     assert result is image_sample
+
+
+def test_unmounted_model_skips_identical_paths(image_sample):
+    from ayase.modules.deepvqa import DeepVQAModule
+
+    assert DeepVQAModule().compute_reference_score(image_sample.path, image_sample.path) is None

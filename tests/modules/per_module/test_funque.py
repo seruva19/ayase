@@ -23,3 +23,16 @@ def test_funque_video(video_sample):
     m.on_mount()
     result = m.process(video_sample)
     assert result is video_sample
+
+
+def test_release_svr_inverts_label_scaling():
+    import numpy as np
+    import pytest
+    from ayase.modules.funque import FUNQUEModule
+
+    m = FUNQUEModule()
+    m._slopes = np.array([0.02] + [1.] * 5)
+    m._intercepts = np.zeros(6)
+    m._sv, m._alpha = np.ones((1, 5)), np.array([1.5])
+    m._gamma, m._rho = 1., 0.5
+    assert m._predict(np.ones(5)) == pytest.approx(0.5)
