@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 02:55 · **481 modules** · **829 metrics**
+> **Version 0.2.2** · Generated 2026-12-02 12:36 · **481 modules** · **829 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -466,7 +466,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — Deterministic crop sampling and minimum 224-pixel short edge. — source: Gamma https://github.com/zht8506/Assess-Any-Image at cc2d68dbbdbf29439ed858ca048c2e55e9d45136
 - **Packages**: Pillow, gamma_arch, open-clip-torch, torch, torchvision, types
-- **Source**: <a href="https://github.com/zht8506/Assess-Any-Image" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/zht8506/Assess-Any-Image" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/gamma_iqa/gamma_weight.pth" target="_blank">HF</a>
 - **Tests**: covered by [`test_gamma_iqa.py`](tests/modules/per_module/test_gamma_iqa.py)
 - **Config**: `device=auto`, `timeout=180`
 
@@ -762,7 +762,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `published` — source: MIQA https://github.com/XiaoqiWang/MIQA
 - **Packages**: Pillow, torch, torchvision
 - **VRAM**: ~200 MB
-- **Source**: <a href="https://github.com/XiaoqiWang/MIQA" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/XiaoqiWang/MIQA" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/miqa/miqa_resnet50_det_composite_metric.pth.tar" target="_blank">HF</a>
 - **Tests**: covered by [`test_miqa.py`](tests/modules/per_module/test_miqa.py)
 - **Config**: `task=detection`, `device=auto`
 
@@ -1810,7 +1810,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — RGB48 decoding and timestamp-aligned input instead of the author's 8-bit decoder. — source: https://github.com/sunwei925/CompressedVQA-HDR
 - **Packages**: torch
-- **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/compressed_vqa_hdr/FR_HDR_VQA.pth" target="_blank">HF</a>
 - **Tests**: covered by [`test_compressed_vqa_hdr.py`](tests/modules/per_module/test_compressed_vqa_hdr.py)
 - **Config**: `subsample=8`, `device=auto`
 
@@ -1825,7 +1825,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: unreviewed
 - **Provenance**: `adapted` — RGB48 decoding and timestamp-aligned input instead of the author's 8-bit decoder. — source: https://github.com/sunwei925/CompressedVQA-HDR
 - **Packages**: torch
-- **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/compressed_vqa_hdr/FR_HDR_VQA.pth" target="_blank">HF</a>
 - **Tests**: covered by [`test_compressed_vqa_hdr.py`](tests/modules/per_module/test_compressed_vqa_hdr.py)
 - **Config**: `subsample=8`, `device=auto`
 
@@ -5313,6 +5313,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Backend**: vjepa2_vitg
 - **Provenance**: `published` — source: WMReward (CVPR 2026) — https://facebookresearch.github.io/WMReward/
 - **Packages**: decord, torch, torchvision
+- **Source**: <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/wmreward/vitg.pt" target="_blank">HF</a>
 - **Tests**: covered by [`test_wmreward.py`](tests/modules/per_module/test_wmreward.py)
 - **Config**: `device=auto`
 
