@@ -1,19 +1,19 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.3** · Generated 2026-12-02 23:56 · **487 modules** · **843 metrics**
+> **Version 0.2.3** · Generated 2026-12-03 01:49 · **500 modules** · **856 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **487/487 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **500/500 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**487** modules · **977** output fields · **843** metrics · **307** tiered · **103** with GPU code detected · **21** categories
+**500** modules · **991** output fields · **856** metrics · **310** tiered · **104** with GPU code detected · **21** categories
 
-Readiness: **436** `implemented` · **51** `approximate` · **39** `unimplemented` (excluded from delivered counts above)
+Readiness: **439** `implemented` · **61** `approximate` · **26** `unimplemented` (excluded from delivered counts above)
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -55,11 +55,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-110-metrics) (110) · [Full-Reference Quality](#full-reference-quality-83-metrics) (83) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-135-metrics) (135) · [Face & Identity](#face--identity-78-metrics) (78) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-135-fields) (135) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-116-metrics) (116) · [Full-Reference Quality](#full-reference-quality-86-metrics) (86) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-137-metrics) (137) · [Face & Identity](#face--identity-80-metrics) (80) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-136-fields) (136) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (110 metrics)
+## No-Reference Quality (116 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -507,6 +507,20 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_fast_vqa.py`](tests/modules/per_module/test_fast_vqa.py)
 - **Config**: `model_type=FasterVQA`, `batch_fragments=False`
 
+### `faver_score` [↑](#categories)
+> FAVER variable frame rate (higher=better) · ↑ higher=better · higher is better
+
+**[`faver`](src/ayase/modules/faver.py)** — Spatial and temporal bandpass video quality calibrated on LIVE-HFR
+
+- **Input**: vid · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Runs the published 272 spatial and 476 Haar temporal NSS features with a LIVE-HFR-trained RBF-SVR.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on 120 held-out clips from four source contents with SRCC 0.718. Scored decoded media on Colab Linux.
+- **Provenance**: `adapted` — Uses 8-bit decoding, Octave operators and a single LIVE-HFR regressor. Omits the deep SlowFast motion branch and ensemble. — source: Zheng et al., FAVER. https://github.com/uniqzheng/HFR-BVQA
+- **Packages**: imageio_ffmpeg, opencv-python, scipy
+- **Source**: <a href="https://github.com/uniqzheng/HFR-BVQA" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_faver.py`](tests/modules/per_module/test_faver.py)
+
 ### `finevq_native_score` [↑](#categories)
 > FineVQ native regression output · ↑ higher=better
 
@@ -534,6 +548,20 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/IntMeGroup/FineVQ" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/FineVQ_score" target="_blank">HF</a>
 - **Tests**: covered by [`test_finevq_raw.py`](tests/modules/per_module/test_finevq_raw.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py), [`test_lazy_imports.py`](tests/test_lazy_imports.py)
 - **Config**: `subsample=8`, `motion_frames=32`, `device=auto`
+
+### `gamival_score` [↑](#categories)
+> GAMIVAL cloud gaming NR-VQA (higher=better) · ↑ higher=better · higher is better
+
+**[`gamival`](src/ayase/modules/gamival.py)** — Gaming video quality with NDNetGaming and spatiotemporal natural-scene statistics
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Combines 1156 gaming NSS features with 1024 DenseNet features from the released NDNetGaming model. The RBF-SVR was fitted on public LIVE-Meta Gaming descriptors.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pretrained components and the upstream feature dimensions checked on Colab Linux.
+- **Provenance**: `adapted` — Uses decoded display-size video, seeded unit-amplitude NSS noise, Octave image operators, and a content-disjoint refit on 480 of 600 gaming clips. Input should be supplied at viewed resolution. — source: https://github.com/utlive/GAMIVAL
+- **Packages**: imageio_ffmpeg, opencv-python, safetensors, scipy, torch, torchvision
+- **Source**: <a href="https://github.com/utlive/GAMIVAL" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_gamival.py`](tests/modules/per_module/test_gamival.py)
 
 ### `gamma_iqa_score` [↑](#categories)
 > ↑ higher=better
@@ -1306,6 +1334,38 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_qwen_image_bench.py`](tests/modules/per_module/test_qwen_image_bench.py)
 - **Config**: `model_name=Qwen/Qwen-Image-Bench`, `backend=auto`, `dimensions=all`, `device=auto`, `dtype=bfloat16`, `device_map=auto`, `max_new_tokens=4096`, `temperature=0.0`, `top_p=1.0`, `top_k=1`, `repetition_penalty=1.05`, `max_image_size=1024`, `resize_to_square=True`, `trust_remote_code=True`
 
+### `rapique_score` [↑](#categories)
+> RAPIQUE bandpass+CNN NR-VQA (higher=better) · ↑ higher=better · higher is better
+
+**[`rapique`](src/ayase/modules/rapique.py)** — RAPIQUE natural-scene statistics and ResNet-50 video quality prediction
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Combines 1360 spatial NSS, 2048 semantic and 476 temporal features with an RBF-SVR trained on KoNViD-1k.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pretrained components and the upstream feature dimensions checked on Colab Linux.
+- **Provenance**: `adapted` — Uses Octave image operators and torchvision ImageNet preprocessing in place of MATLAB ResNet-50. The regressor was refit on 960 public KoNViD-1k feature rows. — source: https://github.com/vztu/RAPIQUE
+- **Packages**: imageio_ffmpeg, opencv-python, safetensors, scipy, torch, torchvision
+- **VRAM**: ~200 MB
+- **Source**: <a href="https://github.com/vztu/RAPIQUE" target="_blank">GitHub</a> · <a href="https://huggingface.co/timm/resnet50.tv_in1k/resolve/78f3ecfdb38e06d9b8397f662e7ab8fee96026fa/model.safetensors" target="_blank">HF</a>
+- **Tests**: covered by [`test_rapique.py`](tests/modules/per_module/test_rapique.py)
+
+### `resnet_svr_score` [↑](#categories)
+> TLVQM two-level video quality · ↑ higher=better
+
+**[`resnet_svr_vq`](src/ayase/modules/resnet_svr_vq.py)** — Sampled ResNet-18 and temporal-feature SVR video quality
+
+- **Input**: img/vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Scores eight ImageNet ResNet-18 frame embeddings and four temporal differences with a KoNViD-trained RBF-SVR.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on a fixed split of 256 training and 64 held-out KoNViD clips. Held-out SRCC 0.6270.
+- **Backend**: cnn_svr → unavailable
+- **Provenance**: `adapted` — Uses ImageNet ResNet-18, four embedding-difference statistics and a newly fitted KoNViD regressor in place of the authors' MATLAB CNN and TLVQM feature set. — source: CNN-TLVQM, Korhonen et al. https://github.com/jarikorhonen/cnn-tlvqm
+- **Packages**: joblib, opencv-python, safetensors, torch, torchvision
+- **VRAM**: ~200 MB
+- **Source**: <a href="https://github.com/jarikorhonen/cnn-tlvqm" target="_blank">GitHub</a> · <a href="https://huggingface.co/timm/resnet18.tv_in1k/resolve/bbd144b3e5565108aad885f145491d11bc6ce807/model.safetensors" target="_blank">HF</a>
+- **Tests**: covered by [`test_resnet_svr_vq.py`](tests/modules/per_module/test_resnet_svr_vq.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py)
+- **Config**: `subsample=8`
+
 ### `rqvqa_score` [↑](#categories)
 > RQ-VQA raw regression score (higher=better) · ↑ higher=better · unbounded;
 
@@ -1403,6 +1463,20 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/QMME/StableVQA" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_stablevqa.py`](tests/modules/per_module/test_stablevqa.py)
 - **Config**: `device=auto`, `clip_len=32`, `frame_size=224`
+
+### `svr60_score` [↑](#categories)
+> VIDEVAL 60-feature fusion NR-VQA · ↑ higher=better · 0–1, higher is better
+
+**[`svr60_vq`](src/ayase/modules/svr60_vq.py)** — VIDEVAL blind video quality with the official 60 features and trained SVR
+
+- **Input**: vid · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Octave runs the published feature selection and pooling. The release scaler, support vectors and four-parameter logistic calibration are preserved in a portable array format.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pretrained components and the upstream feature dimensions checked on Colab Linux.
+- **Provenance**: `adapted` — Octave uses its image operators and encoded Lab conversion. The raw published 1–5 scale is mapped to 0–1. — source: https://github.com/vztu/VIDEVAL
+- **Packages**: imageio_ffmpeg, opencv-python, scipy
+- **Source**: <a href="https://github.com/vztu/VIDEVAL" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_svr60_vq.py`](tests/modules/per_module/test_svr60_vq.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py)
 
 ### `tool_iqa_score` [↑](#categories)
 > ↑ higher=better · 1–5, higher is better
@@ -1543,6 +1617,20 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/google/uvq" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_uvq.py`](tests/modules/per_module/test_uvq.py)
 - **Config**: `device=auto`
+
+### `vbliinds_score` [↑](#categories)
+> V-BLIINDS DCT-domain NSS (higher=better) · ↑ higher=better
+
+**[`vbliinds`](src/ayase/modules/vbliinds.py)** — V-BLIINDS blind quality from DCT statistics and motion coherence
+
+- **Input**: vid · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Uses the published 46 features and the released kernlab DMOS regressor.
+- **Field readiness**: `approximate`
+- **Review evidence**: Portable predictor verified with R kernlab on Colab Linux.
+- **Provenance**: `adapted` — Uses Octave image operators and a normalized inverse DMOS scale. — source: https://github.com/utlive/VideoBLIINDS
+- **Packages**: imageio_ffmpeg, opencv-python, scipy
+- **Source**: <a href="https://github.com/utlive/VideoBLIINDS" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_vbliinds.py`](tests/modules/per_module/test_vbliinds.py)
 
 ### `videoscore2_visual` [↑](#categories)
 > VideoScore2 visual quality · ↑ higher=better · 1-5
@@ -1799,7 +1887,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `iqa_fps=2.0`, `iqa_rsize=512`, `iqa_csize=320`, `vqa_rsize=480`, `vqa_patch_size=6`, `vqa_clip_len=32`, `vqa_num_clips=4`, `vqa_frame_interval=2`, `fusion_iqa_weight=0.5`, `device=auto`
 
 
-## Full-Reference Quality (83 metrics)
+## Full-Reference Quality (86 metrics)
 
 ### `ahiq` [↑](#categories)
 > Attention Hybrid IQA (higher=better) · ↑ higher=better
@@ -2051,6 +2139,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Tests**: covered by [`test_deepdc.py`](tests/modules/per_module/test_deepdc.py)
 - **Config**: `subsample=8`, `device=auto`
 
+### `deepvqa_score` [↑](#categories)
+> DeepVQA spatiotemporal FR (higher=better) · ↑ higher=better
+
+**[`deepvqa`](src/ayase/modules/deepvqa.py)** — Spatiotemporal perceptual similarity using ImageNet VGG16
+
+- **Input**: img/vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Pools spatial VGG differences and changes in the error maps between sampled frames.
+- **Field readiness**: `approximate`
+- **Review evidence**: Uses pretrained VGG16 features, with spatial and temporal error pooling.
+- **Provenance**: `adapted` — Uses ImageNet VGG16, fixed perceptual feature distances and uniform pooling in place of the trained DeepVQA sensitivity maps and temporal regressor. — source: Kim et al., ECCV 2018. https://github.com/haitian2du/DeepVQA_Release
+- **Packages**: opencv-python, safetensors, torch, torchvision
+- **Source**: <a href="https://github.com/haitian2du/DeepVQA_Release" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_deepvqa.py`](tests/modules/per_module/test_deepvqa.py)
+- **Config**: `subsample=16`, `device=auto`
+
 ### `deepwsd_score` [↑](#categories)
 > DeepWSD Wasserstein distance FR · ↓ lower=better
 
@@ -2178,6 +2281,21 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Source**: <a href="https://github.com/photosynthesis-team/piq" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_perceptual_fr.py`](tests/modules/per_module/test_perceptual_fr.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py)
 - **Config**: `subsample=5`, `device=auto`
+
+### `funque_score` [↑](#categories)
+> FUNQUE unified quality (beats VMAF) · ↑ higher=better
+
+**[`funque`](src/ayase/modules/funque.py)** — Full-reference FUNQUE quality normalized to 0–1
+
+- **Input**: img/vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Runs the five released FUNQUE features and the authors' RBF NuSVR on aligned 8-bit luma.
+- **Field readiness**: `implemented`
+- **Review evidence**: Verified the normalized score against the official FUNQUE runner on 36 aligned Colab frames.
+- **Backend**: unavailable → funque
+- **Provenance**: `published` — source: Venkataramanan et al., FUNQUE. https://github.com/abhinaukumar/funque
+- **Packages**: PyWavelets, imageio_ffmpeg, opencv-python
+- **Source**: <a href="https://github.com/abhinaukumar/funque" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_funque.py`](tests/modules/per_module/test_funque.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py)
 
 ### `gabor_flow_score` [↑](#categories)
 > MOVIE motion trajectory FR · ↑ higher=better
@@ -2769,6 +2887,21 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Source**: <a href="https://github.com/Samsung/360tools" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py)
 - **Config**: `subsample=8`
+
+### `rankdvqa_score` [↑](#categories)
+> RankDVQA ranking-based FR (higher=better) · ↑ higher=better
+
+**[`rankdvqa`](src/ayase/modules/rankdvqa.py)** — RankDVQA full-reference sequence quality on complete 120-frame 1080p clips
+
+- **Input**: img/vid +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Runs released PQANet on the published 1080p grid. STANet applies softmax over its single output channel, giving every patch unit weight.
+- **Field readiness**: `implemented`
+- **Review evidence**: Verified PQANet patch parity, equivalence to the released STANet forward pass and 120-frame 1080p inference on a Colab T4.
+- **Provenance**: `published` — source: Feng et al., WACV 2024. https://github.com/ChenFeng-Bristol/RankDVQA_release
+- **Packages**: imageio_ffmpeg, torch
+- **Source**: <a href="https://github.com/ChenFeng-Bristol/RankDVQA_release" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_rankdvqa.py`](tests/modules/per_module/test_rankdvqa.py)
+- **Config**: `device=auto`
 
 ### `rqi_sr_score` [↑](#categories)
 > ↓ lower=better
@@ -8137,7 +8270,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `backend=auto`, `model_name=UnifiedReward-2.0-qwen35-9b`, `device=auto`, `dtype=bfloat16`, `max_new_tokens=1024`, `temperature=0.0`, `top_p=1.0`, `max_image_size=1024`, `resize_to_square=False`, `store_raw_outputs=False`
 
 
-## Audio Quality (135 metrics)
+## Audio Quality (137 metrics)
 
 ### `accent_similarity_mos` [↑](#categories)
 > ↑ higher=better · 1–5
@@ -9352,6 +9485,38 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Tests**: covered by [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py)
 - **Config**: `device=auto`, `msclap_version=2023`
 
+### `peaq_di` [↑](#categories)
+> Distortion Index (higher=better) · ↑ higher=better
+
+**[`audio_peaq`](src/ayase/modules/audio_peaq.py)** — PEAQ reference-based audio codec quality (ITU-R BS.1387)
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Builds pinned peaqb-fast with its bundled FFTW on Linux/macOS, or uses a compatible executable on PATH.
+- **Field readiness**: `approximate`
+- **Review evidence**: Verified compiled BASIC on Colab Linux with 48 kHz PCM. macOS build unvalidated.
+- **Backend**: unavailable
+- **Provenance**: `adapted` — Ayase converts inputs to 48 kHz mono 16-bit PCM; peaqb-fast implements only the BASIC model, performs no Ayase-side time/level alignment, and its BS.1387 conformance is not independently established. — source: PEAQ BASIC via peaqb-fast — https://github.com/akinori-ito/peaqb-fast
+- **Packages**: librosa, soundfile
+- **Source**: <a href="https://github.com/akinori-ito/peaqb-fast" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_audio_peaq.py`](tests/modules/per_module/test_audio_peaq.py)
+- **Config**: `target_sr=48000`, `mode=basic`
+
+### `peaq_odg` [↑](#categories)
+> Objective Difference Grade (-4..0, higher=better) · ↑ higher=better · -4..0
+
+**[`audio_peaq`](src/ayase/modules/audio_peaq.py)** — PEAQ reference-based audio codec quality (ITU-R BS.1387)
+
+- **Input**: audio +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Builds pinned peaqb-fast with its bundled FFTW on Linux/macOS, or uses a compatible executable on PATH.
+- **Field readiness**: `approximate`
+- **Review evidence**: Verified compiled BASIC on Colab Linux with 48 kHz PCM. macOS build unvalidated.
+- **Backend**: unavailable
+- **Provenance**: `adapted` — Ayase converts inputs to 48 kHz mono 16-bit PCM; peaqb-fast implements only the BASIC model, performs no Ayase-side time/level alignment, and its BS.1387 conformance is not independently established. — source: PEAQ BASIC via peaqb-fast — https://github.com/akinori-ito/peaqb-fast
+- **Packages**: librosa, soundfile
+- **Source**: <a href="https://github.com/akinori-ito/peaqb-fast" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_audio_peaq.py`](tests/modules/per_module/test_audio_peaq.py)
+- **Config**: `target_sr=48000`, `mode=basic`
+
 ### `pesq_score` [↑](#categories)
 > PESQ native MOS-LQO (higher=better; WB can exceed 4.5) · ↑ higher=better · ; WB can exceed 4.5
 
@@ -10189,7 +10354,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `device=auto`, `window_seconds=3.0`, `hop_seconds=1.5`, `min_window_seconds=1.0`, `silence_rms_threshold=0.0001`, `max_references=32`
 
 
-## Face & Identity (78 metrics)
+## Face & Identity (80 metrics)
+
+### `acc_emo` [↑](#categories)
+
+**[`acc_emo`](src/ayase/modules/acc_emo.py)** — Talking-head target expression accuracy
+
+- **Input**: img/vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Classifies the largest detected face using YuNet and the seven-class Progressive Teacher model.
+- **Field readiness**: `approximate`
+- **Review evidence**: Pretrained model revisions and class order checked against the OpenCV Zoo release.
+- **Provenance**: `adapted` — Uses Progressive Teacher on seven expressions. For unlabelled pairs, compares detected faces at corresponding uniformly sampled positions. — source: EAT, https://arxiv.org/abs/2309.04946 and OpenCV Zoo Progressive Teacher expression classification.
+- **Packages**: opencv-python, scikit-image
+- **Source**: <a href="https://arxiv.org/abs/2309.04946" target="_blank">arXiv</a> · <a href="https://huggingface.co/opencv/face_detection_yunet/resolve/3cc26e7f1014a5ee5d74a42acee58bafc9d0a310/face_detection_yunet_2023mar.onnx" target="_blank">HF</a>
+- **Tests**: covered by [`test_acc_emo.py`](tests/modules/per_module/test_acc_emo.py), [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py)
+- **Config**: `subsample=16`
 
 ### `adaface_identity_similarity` [↑](#categories)
 > ↑ higher=better · −1..1
@@ -11347,6 +11526,20 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/Gorluxor/NearID" target="_blank">GitHub</a> · <a href="https://huggingface.co/Aleksandar/nearid-siglip2" target="_blank">HF</a>
 - **Tests**: covered by [`test_nearid.py`](tests/modules/test_nearid.py)
 - **Config**: `model=Aleksandar/nearid-siglip2`, `device=auto`
+
+### `poi_forensics_score` [↑](#categories)
+> ↓ lower=better · lower is closer
+
+**[`poi_forensics`](src/ayase/modules/poi_forensics.py)** — Audio-visual person-of-interest identity distance
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast · GPU code detected
+- **Readiness**: `implemented` — Runs the authors' face tracking, audio-visual embeddings and minimum track-distance pooling. Supply reference_path and additional recordings in metadata.poi_reference_paths for reference-set normalization.
+- **Field readiness**: `implemented`
+- **Review evidence**: Verified both the released normalized multiple-reference and unnormalized single-reference modes through the managed backend on Colab.
+- **Provenance**: `published` — source: Cozzolino et al., CVPRW 2023. https://github.com/grip-unina/poi-forensics
+- **Source**: <a href="https://github.com/grip-unina/poi-forensics" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_poi_forensics.py`](tests/modules/per_module/test_poi_forensics.py)
+- **Config**: `device=auto`, `stride=16`
 
 ### `pose_var_3dmm` [↑](#categories)
 > higher=more varied
@@ -13102,7 +13295,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (135 fields)
+## Dataset-Level Metrics (136 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -13579,6 +13772,18 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — velocities are frame differences of MediaPipe BlazePose 33-joint xy instead of the source's skeleton, so absolute values are not comparable — source: FD_k, Audio2Photoreal (arXiv:2401.01885); AI Choreographer (arXiv:2101.08779) — https://github.com/facebookresearch/audio2photoreal
 - **Tests**: covered by [`test_fd_gk.py`](tests/modules/per_module/test_fd_gk.py)
+
+### `fgd` [↑](#categories)
+> type: float
+
+**[`fgd`](src/ayase/modules/fgd.py)** — Dataset Fréchet distance in learned gesture space (lower is closer).
+
+- **Input**: batch +ref · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — Compares distributions of 32-dimensional embeddings from the released 34-frame TED gesture encoder.
+- **Review evidence**: Released encoder trace verified against its PyTorch checkpoint on Colab.
+- **Field readiness**: `approximate`
+- **Provenance**: `adapted` — Maps single-person MediaPipe world landmarks onto nine TED bone directions, including an estimated head tip. Uses consecutive 34-frame windows at 15 Hz. — source: Yoon et al., TOG 2020, https://github.com/ai4r/Gesture-Generation-from-Trimodal-Context
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_fgd.py`](tests/modules/per_module/test_fgd.py)
 
 ### `fid` [↑](#categories)
 > Fréchet Inception Distance · ↓ lower=better · type: float
@@ -14807,20 +15012,15 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (39 modules)
+## External backend required — pending real backend (26 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **55** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **42** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
-- **[`acc_emo`](src/ayase/modules/acc_emo.py)** — Target-emotion accuracy via Emotion-FAN/EmoNet (external backend) · Readiness: `unimplemented` — setup only warns; process returns sample without emotion classifier or writes. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `acc_emo`
-  - `acc_emo`: `published` — backend unavailable — source: Acc_emo, EAMM (https://arxiv.org/abs/2205.15278); EAT (https://arxiv.org/abs/2309.04946); Emotion-FAN/EmoNet backends
 - **[`aed_apd_deep3d`](src/ayase/modules/aed_apd_deep3d.py)** — AED/APD via published Deep3DFaceRecon extractor (external backend) · Readiness: `unimplemented` — No Deep3DFaceRecon executable backend: setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none)
   - `aed`: `published` — backend unavailable — source: AED, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
   - `apd`: `published` — backend unavailable — source: APD, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
 - **[`aes3d_gs`](src/ayase/modules/aes3d_gs.py)** — Aes3DGSNet Gaussian scene aesthetics without rendering · Readiness: `unimplemented` — Published model architecture is available; trained author weights could not be located. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `aes3d_score` · Needs: plyfile, scipy, torch
   - `aes3d_score`: `adapted` — backend unavailable — source: https://github.com/LouckXu/Aes3D — Render-free Aes3DGSNet architecture is wired for .ply/.splat inputs; trained author weights are not publicly released.
-- **[`audio_peaq`](src/ayase/modules/audio_peaq.py)** — PEAQ reference-based audio codec quality (ITU-R BS.1387) · Readiness: `unimplemented` — Only finds peaqb/peaqb-fast on PATH; neither setup nor managed dependency/native catalogs provide that required binary. Adapter can call an expert-installed binary, but pip-install readiness contract is incomplete. No replacement score exists. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `peaq_di`, `peaq_odg` · Needs: librosa, soundfile
-  - `peaq_di`: `adapted` — backend unavailable — source: PEAQ BASIC via peaqb-fast — https://github.com/akinori-ito/peaqb-fast — Ayase converts inputs to 48 kHz mono 16-bit PCM; peaqb-fast implements only the BASIC model, performs no Ayase-side time/level alignment, and its BS.1387 conformance is not independently established.
-  - `peaq_odg`: `adapted` — backend unavailable — source: PEAQ BASIC via peaqb-fast — https://github.com/akinori-ito/peaqb-fast — Ayase converts inputs to 48 kHz mono 16-bit PCM; peaqb-fast implements only the BASIC model, performs no Ayase-side time/level alignment, and its BS.1387 conformance is not independently established.
 - **[`avqt`](src/ayase/modules/avqt.py)** — Apple AVQT perceptual video quality (full-reference) · Readiness: `unimplemented` — Only an externally installed Apple AVQT CLI is detected and invoked; no managed binary/source/checkpoint provisioner or standard-install executable is provided. Without that prerequisite score is unset. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `avqt_score`
   - `avqt_score`: `published` — backend unavailable — source: Apple AVQT (closed-source CLI) — https://streaminglearningcenter.com/metrics/apple-avqt-quality-metric.html — Output parsed by keyword match on stdout (no structured output mode in the AVQT CLI); scale is AVQT's native 1-5 MOS.
 - **[`behavioral_embedding`](src/ayase/modules/behavioral_embedding.py)** — Static+temporal behavioural embedding distance (Agarwal 2020, external backend) · Readiness: `unimplemented` — setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `behavioral_embedding_distance`
@@ -14834,20 +15034,11 @@ These modules ship in the package and stay registered, but currently have **no t
   - `codec_arena_temporal`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
   - `codec_arena_text`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
   - `codec_arena_texture`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
-- **[`deepvqa`](src/ayase/modules/deepvqa.py)** — DeepVQA spatiotemporal masking FR-VQA (ECCV 2018) · Readiness: `unimplemented` — No model load or score calculation: setup warns and compute_reference_score always returns None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `deepvqa_score`
-  - `deepvqa_score`: `utility` — backend unavailable
 - **[`discovqa`](src/ayase/modules/discovqa.py)** — DisCoVQA temporal distortion-content VQA (2023) · Readiness: `unimplemented` — setup only warns, process returns sample; no trained DisCoVQA architecture/weights executed. · Review evidence: Verified VQAssessment/DisCoVQA revision 2ddb91028375546d5007a28c0a4bfe944766a7f2. Its only branch contains the README and figures, with no inference code, weights or release assets. · Metrics: `discovqa_score`
 - **[`face_gesture_correlations`](src/ayase/modules/face_gesture_correlations.py)** — Face/gesture correlation signature (Bohacek & Farid 2022, external backend) · Readiness: `unimplemented` — No signal extraction/correlation backend; setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `face_gesture_correlation`
   - `face_gesture_correlation`: `published` — backend unavailable — source: 496-dim face+gesture correlations, Bohacek & Farid, PNAS 2022 (https://arxiv.org/abs/2206.12043)
-- **[`faver`](src/ayase/modules/faver.py)** — FAVER blind VQA for variable frame rate videos (2024) · Readiness: `unimplemented` — setup explicitly refuses untrained substitution and leaves backend unavailable; process returns sample without numeric output. No trained FAVER path is supplied. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `faver_score`
 - **[`fdd`](src/ayase/modules/fdd.py)** — FDD: upper-face vertex-motion distance (CodeTalker, external backend) · Readiness: `unimplemented` — No FLAME vertex-motion decoder/backend is implemented; setup/process explicitly leave this CodeTalker vertex metric unset. License-gated prerequisite is real, not a numeric approximation. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `fdd`
   - `fdd`: `published` — backend unavailable — source: FDD, CodeTalker (Xing et al., CVPR 2023, arXiv:2301.02379) — https://github.com/Doubiiu/CodeTalker
-- **[`fgd`](src/ayase/modules/fgd.py)** — Frechet Gesture Distance on autoencoder latents (Yoon et al. 2020) · Readiness: `unimplemented` — No trained gesture encoder/checkpoint; feature and distribution methods always return None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none)
-  - `fgd`: `published` — backend unavailable — source: FGD, Yoon et al., TOG 2020 (arXiv:2009.02119); PantoMatrix/EMAGE encoder — https://github.com/PantoMatrix/PantoMatrix
-- **[`funque`](src/ayase/modules/funque.py)** — Fused quality evaluator via the real FUNQUE package (full-reference) · Readiness: `unimplemented` — Only imports externally installed funque and calls its compute interface; no trained official source, package/model provisioning or managed environment is supplied. It skips when absent and has no proxy branch. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `funque_score` · Needs: funque
-  - `funque_score`: `utility` — backend unavailable — source: FUNQUE (Venkataramanan et al.) — per the paper's design — https://github.com/abhinaukumar/funque
-- **[`gamival`](src/ayase/modules/gamival.py)** — GAMIVAL cloud gaming NR-VQA: 1156 NSS + 1024 NDNetGaming CNN -> SVR (2023) · Readiness: `unimplemented` — setup always selects unavailable and _compute_gamival returns None; missing NSS branch and trained SVR are explicit. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `gamival_score` · Needs: gc, opencv-python, tensorflow
-  - `gamival_score`: `utility` — backend unavailable — source: GAMIVAL (Yu et al., IEEE SPL 2023) — stub — https://github.com/utlive/GAMIVAL
 - **[`internvqa`](src/ayase/modules/internvqa.py)** — InternVQA compressed-video quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — setup explicitly marks unavailable because no trained InternVQA checkpoint/inference is wired; process returns sample and helper returns no value. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `internvqa_score`
 - **[`lmmvqa`](src/ayase/modules/lmmvqa.py)** — LMM-VQA spatiotemporal quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable placeholder with no loadable trained LMM-VQA checkpoint and no score computation/fallback; process returns unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lmmvqa_score`
 - **[`lve`](src/ayase/modules/lve.py)** — LVE: lip-vertex error vs GT (MeshTalk, external backend) · Readiness: `unimplemented` — No license-gated 3D lip-vertex/face decoder is implemented; setup/process leave LVE unset. No landmark-distance substitute. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lve`
@@ -14859,24 +15050,14 @@ These modules ship in the package and stay registered, but currently have **no t
   - `mod`: `published` — backend unavailable — source: MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk
 - **[`nr_gvqm`](src/ayase/modules/nr_gvqm.py)** — NR-GVQM no-reference gaming video quality (ISM 2018; real model only, disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `nr_gvqm_score`
 - **[`oavqa`](src/ayase/modules/oavqa.py)** — OAVQA omnidirectional audio-visual QA (2024; real model only, disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `oavqa_score`
-- **[`poi_forensics`](src/ayase/modules/poi_forensics.py)** — POI-Forensics audio-visual identity distance (external backend) · Readiness: `unimplemented` — setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `poi_forensics_score`
-  - `poi_forensics_score`: `published` — backend unavailable — source: POI-Forensics, Cozzolino et al., CVPRW 2023 (arXiv:2204.03083) — https://github.com/grip-unina/poi-forensics
 - **[`ptmvqa`](src/ayase/modules/ptmvqa.py)** — PTM-VQA multi-PTM fusion VQA (CVPR 2024) · Readiness: `unimplemented` — setup never loads any model, _ml_available remains false, _compute_score returns None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `ptmvqa_score`
   - `ptmvqa_score`: `utility` — backend unavailable
 - **[`pvmaf`](src/ayase/modules/pvmaf.py)** — Predictive VMAF via bitstream and pixel-level features (2024, 0-100) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `pvmaf_score`
   - `pvmaf_score`: `utility` — backend unavailable
-- **[`rankdvqa`](src/ayase/modules/rankdvqa.py)** — RankDVQA ranking-based FR VQA (real model only) · Readiness: `unimplemented` — Explicit unavailable placeholder: no trained RankDVQA checkpoint/backend and compute_reference_score returns None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `rankdvqa_score`
-  - `rankdvqa_score`: `utility` — backend unavailable
-- **[`rapique`](src/ayase/modules/rapique.py)** — RAPIQUE rapid NR-VQA (real pyiqa RAPIQUE metric only) · Readiness: `unimplemented` — Only generic unsupported pyiqa.create_metric(rapique) frame adapter; no full spatiotemporal NSS/deep-feature regressor or weights supplied. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `rapique_score` · Needs: pyiqa, torch
-  - `rapique_score`: `utility` — backend unavailable
-- **[`resnet_svr_vq`](src/ayase/modules/resnet_svr_vq.py)** — ResNet18-feature + SVR video quality regressor (own, TLVQM-inspired) · Readiness: `unimplemented` — Requires custom cnn_tlvqm.pth ResNet18 state and tlvqm_svr.pkl joblib regressor, but neither trained artifact is provided/downloaded/resolved by a managed source. setup exits unavailable when absent; executable feature code with unavailable custom trained head is not a complete own metric. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `resnet_svr_score` · Needs: joblib, opencv-python, torch, torchvision
-  - `resnet_svr_score`: `own` — backend unavailable — source: CNN-TLVQM, Korhonen ACM MM 2019 — name only — https://github.com/jarikorhonen/cnn-tlvqm
 - **[`siamvqa`](src/ayase/modules/siamvqa.py)** — SiamVQA Siamese high-resolution VQA (real model only) · Readiness: `unimplemented` — setup never loads trained SiamVQA backend and process always returns sample. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `siamvqa_score`
 - **[`sr4kvqa`](src/ayase/modules/sr4kvqa.py)** — SR4KVQA super-resolution 4K quality (2024) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `sr4kvqa_score`
 - **[`srgr`](src/ayase/modules/srgr.py)** — SRGR: semantic-weighted gesture PCK (BEAT, external backend) · Readiness: `unimplemented` — No BEAT semantic annotations/gesture PCK backend is implemented; setup/process explicitly leave SRGR unset. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `srgr`
   - `srgr`: `published` — backend unavailable — source: SRGR, BEAT (Liu et al., ECCV 2022, arXiv:2203.05297) — https://github.com/PantoMatrix/BEAT
-- **[`svr60_vq`](src/ayase/modules/svr60_vq.py)** — 60-feature ResNet+SVR no-reference VQA (own, VIDEVAL-inspired) · Readiness: `unimplemented` — Requires user-prepared videval SVR/scaler with no download. Feature groups actually total54 yet _compute_quality asserts60, preventing even expert supplied regressor scoring. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `svr60_score` · Needs: joblib, opencv-python
-  - `svr60_score`: `own` — backend unavailable — source: VIDEVAL, Tu et al. TIP 2021 — name only — https://github.com/vztu/VIDEVAL
 - **[`t2v_generic_score`](src/ayase/modules/t2v_generic_score.py)** — Generic text-video alignment/quality via a configurable HF model (own) · Readiness: `unimplemented` — The authors' TVGE release contains human annotations. Their repository has no T2VScore-A inference code or T2VScore-Q fine-tuned technical expert and MetaCLIP adapter. A configured model uses the expert adapter interface. · Review evidence: Verified showlab/T2VScore main revision b37208caa03bb85abdbd8d6e971fc3688abc6714 contains only README.md with no release assets. The authors' jayw/t2v-gen-eval dataset at 457d2da22c29f03f0273012372ed0368f887d9f7 lists labels.csv and videos.tar.gz. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `t2v_generic_alignment`, `t2v_generic_quality`, `t2v_generic_score` · Needs: torch, transformers
   - `t2v_generic_alignment`: `own` — backend unavailable — source: T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore
   - `t2v_generic_quality`: `own` — backend unavailable — source: T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore
@@ -14890,7 +15071,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `utmost_emos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_qmos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_valence`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
-- **[`vbliinds`](src/ayase/modules/vbliinds.py)** — V-BLIINDS blind NR-VQA via DCT-domain GGD + motion coherency (Saad 2014) · Readiness: `unimplemented` — setup stays unavailable; process unchanged and _compute returnsNone, no published feature/regression backend. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `vbliinds_score`
 - **[`video_memorability`](src/ayase/modules/video_memorability.py)** — Video memorability placeholder; trained regression backend unavailable · Readiness: `unimplemented` — Explicit unavailable placeholder: no trained memorability head is wired, setup sets unavailable, process returns unchanged and _compute_memorability returns None. Existing implemented status is incorrect even though no QualityMetrics output is currently discoverable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `video_memorability`
 
 ## Unimplemented outputs in partial modules

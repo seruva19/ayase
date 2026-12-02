@@ -132,7 +132,7 @@ class TestMetricCount:
             - len(QualityMetrics._NON_METRIC_FIELDS)
             - len(external_only_fields)
         )
-        assert delivered == 843
+        assert delivered == 856
         readme = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
         assert (
             f"{delivered} metrics" in readme

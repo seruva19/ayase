@@ -26,7 +26,7 @@
       "acc_emo"
     ],
     "provenance": {
-      "acc_emo": "published"
+      "acc_emo": "adapted"
     }
   },
   "accent_mos": {
@@ -2297,7 +2297,7 @@
       "deepvqa_score"
     ],
     "provenance": {
-      "deepvqa_score": "utility"
+      "deepvqa_score": "adapted"
     }
   },
   "deepwsd": {
@@ -3147,8 +3147,12 @@
     "metric_groups": {
       "faver_score": "nr_quality"
     },
-    "output_fields": [],
-    "provenance": {}
+    "output_fields": [
+      "faver_score"
+    ],
+    "provenance": {
+      "faver_score": "adapted"
+    }
   },
   "fd_3dmm": {
     "aliases": [],
@@ -3220,7 +3224,7 @@
     },
     "output_fields": [],
     "provenance": {
-      "fgd": "published"
+      "fgd": "adapted"
     }
   },
   "fid": {
@@ -3354,7 +3358,7 @@
       "funque_score"
     ],
     "provenance": {
-      "funque_score": "utility"
+      "funque_score": "published"
     }
   },
   "fvd": {
@@ -3412,7 +3416,7 @@
       "gamival_score"
     ],
     "provenance": {
-      "gamival_score": "utility"
+      "gamival_score": "adapted"
     }
   },
   "gamma_iqa": {
@@ -6645,7 +6649,7 @@
       "rankdvqa_score"
     ],
     "provenance": {
-      "rankdvqa_score": "utility"
+      "rankdvqa_score": "published"
     }
   },
   "rapique": {
@@ -6660,7 +6664,7 @@
       "rapique_score"
     ],
     "provenance": {
-      "rapique_score": "utility"
+      "rapique_score": "adapted"
     }
   },
   "rediverse_collapse": {
@@ -6719,7 +6723,7 @@
       "resnet_svr_score"
     ],
     "provenance": {
-      "resnet_svr_score": "own"
+      "resnet_svr_score": "adapted"
     }
   },
   "resolution_bucketing": {
@@ -7518,7 +7522,7 @@
       "svr60_score"
     ],
     "provenance": {
-      "svr60_score": "own"
+      "svr60_score": "adapted"
     }
   },
   "syncreward": {
@@ -8191,8 +8195,12 @@
     "metric_groups": {
       "vbliinds_score": "nr_quality"
     },
-    "output_fields": [],
-    "provenance": {}
+    "output_fields": [
+      "vbliinds_score"
+    ],
+    "provenance": {
+      "vbliinds_score": "adapted"
+    }
   },
   "vebench": {
     "aliases": [],

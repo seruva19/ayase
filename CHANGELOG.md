@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- FUNQUE full-reference quality and managed PEAQ Basic audio comparisons.
+- Video quality estimates using the released VIDEVAL and V-BLIINDS regressors, KoNViD-calibrated RAPIQUE and ResNet models, and a LIVE-Meta Gaming GAMIVAL model.
+- Audio-visual POI-Forensics identity distance with reference-set normalization, talking-head emotion agreement, learned gesture distribution distance, LIVE-HFR-calibrated FAVER spatial and temporal quality, and full-reference VGG and RankDVQA patch comparisons.
+
 - QCN and PromptIQA image quality scores with calibrated KonIQ references and LIVE Challenge prompts.
 - MaxVQA axis scores, VQAThinker ratings, C3DVQA reference comparisons, BVQI dataset-relative scores and five pretrained CRAVE branch predictions.
 - Pretrained DeepWSD, MDTVSFA, CONTRIQUE, CONVIQT, CR-FIQA and ModularBVQA scores with automatic weight resolution.
