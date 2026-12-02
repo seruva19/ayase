@@ -146,7 +146,9 @@ def test_ttsds2_declares_dataset_protocol_and_never_scores_one_file(synthetic_wa
 
     sample = Sample(path=synthetic_wav, is_video=False)
     module = TTSDS2Module({"enabled": True})
-    assert module.requires_external_backend is True
+    from ayase.backend_dependencies import get_backend_dependency
+
+    assert "ttsds==2.1.3" in get_backend_dependency(module.name).requirements
     assert module.provenance == "published"
     module.setup()
     result = module.process(sample)
@@ -155,19 +157,18 @@ def test_ttsds2_declares_dataset_protocol_and_never_scores_one_file(synthetic_wa
     assert module._backend is None
 
 
-def test_ttsds2_opt_in_reports_external_backend_unavailable(synthetic_wav):
+def test_ttsds2_test_mode_accepts_single_audio_without_scoring(synthetic_wav, monkeypatch):
     from ayase.modules.tts_system_dist import TTSDS2Module
     from ayase.pipeline import Pipeline
 
+    monkeypatch.setenv("AYASE_TEST_MODE", "1")
     pipeline = Pipeline([TTSDS2Module({"enabled": True})])
     pipeline.start()
     result = pipeline.process_sample(Sample(path=synthetic_wav, is_video=False))
     status = pipeline.get_run_status()
     assert result.quality_metrics is None
-    assert status["complete"] is False
-    assert status["availability_excluded"] == {
-        "tts_system_dist": "implementation_unavailable"
-    }
+    assert status["complete"] is True
+    assert status["availability_excluded"] == {}
 
 
 def test_scoreq_redirects_native_download_to_models_dir(monkeypatch, tmp_path):

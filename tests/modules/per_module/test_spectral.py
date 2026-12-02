@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_spectral_basics():
     from ayase.modules.spectral import SpectralCompatModule
-    _test_module_basics(SpectralCompatModule, "spectral")
+    _test_module_basics(SpectralCompatModule, "spectral_complexity")
 
 def test_spectral_image(image_sample):
     from ayase.modules.spectral import SpectralCompatModule

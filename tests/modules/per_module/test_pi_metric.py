@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_pi_metric_basics():
     from ayase.modules.pi_metric import PICompatModule
-    _test_module_basics(PICompatModule, "pi_metric")
+    _test_module_basics(PICompatModule, "pi")
 
 def test_pi_metric_image(image_sample):
     from ayase.modules.pi_metric import PICompatModule

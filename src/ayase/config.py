@@ -79,7 +79,9 @@ def resolve_assets_url(url: str, config: Optional[Mapping[str, Any]] = None) -> 
     )
 
 
-def download_model_file(relative_path: str, url: str, models_dir: str = "models") -> Path:
+def download_model_file(
+    relative_path: str, url: str, models_dir: str = "models", *, sha256: Optional[str] = None
+) -> Path:
     """Download a model file to ``models_dir/relative_path`` if not present.
 
     Returns the local ``Path`` to the downloaded (or already cached) file.
@@ -90,22 +92,38 @@ def download_model_file(relative_path: str, url: str, models_dir: str = "models"
         dest.resolve().relative_to(base.resolve())
     except ValueError:
         raise ValueError(f"Path traversal detected: {relative_path!r} escapes {models_dir!r}")
+
+    def verify(path: Path) -> None:
+        if sha256 is None:
+            return
+        import hashlib
+
+        digest = hashlib.sha256()
+        with path.open("rb") as source:
+            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != sha256:
+            raise ValueError(f"SHA-256 mismatch for {relative_path}")
+
     if dest.exists():
+        verify(dest)
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
 
     _log.info("Downloading %s → %s", url, dest)
-    import urllib.request
     import shutil
+    import tempfile
+    import urllib.request
 
-    tmp = dest.with_suffix(dest.suffix + ".part")
+    fd, name = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".part")
+    tmp = Path(name)
     try:
-        with urllib.request.urlopen(url, timeout=300) as resp, open(tmp, "wb") as f:
+        with os.fdopen(fd, "wb") as f, urllib.request.urlopen(url, timeout=300) as resp:
             shutil.copyfileobj(resp, f)
-        tmp.rename(dest)
-    except Exception:
+        verify(tmp)
+        tmp.replace(dest)
+    finally:
         tmp.unlink(missing_ok=True)
-        raise
     _log.info("Downloaded %s (%.1f MB)", dest.name, dest.stat().st_size / 1e6)
     return dest
 

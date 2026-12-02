@@ -21,10 +21,20 @@ logger = logging.getLogger("ayase.pipeline")
 
 
 # Renamed module registry names kept resolvable for consumers that still
-# reference the pre-0.1.80 identifiers. Aliases resolve in ``get_module()``
+# reference earlier identifiers. Aliases resolve in ``get_module()``
 # only — they are not listed by ``list_modules()`` and emit a
 # DeprecationWarning on use.
 MODULE_ALIASES: Dict[str, str] = {
+    "audio_visual_sync": "av_sync",
+    "basic": "basic_quality",
+    "dreamsim_metric": "dreamsim",
+    "flip_metric": "flip",
+    "mad_metric": "mad",
+    "nlpd_metric": "nlpd",
+    "text": "text_detection",
+    "pi_metric": "pi",
+    "spectral": "spectral_complexity",
+    "unique_iqa": "unique",
     "clifvqa": "clip_feel",
     "entitybench": "entity_consistency",
     "geneval": "clip_prompt_check",
@@ -98,7 +108,7 @@ class ModuleRegistry:
                 module_cls = cls._modules.get(new_name) or cls._load_indexed(new_name)
             if module_cls is not None:
                 warnings.warn(
-                    f"Module name '{name}' was renamed to '{new_name}' in 0.1.80; "
+                    f"Module name '{name}' was renamed to '{new_name}'; "
                     "the alias will be removed in a later release.",
                     DeprecationWarning,
                     stacklevel=2,

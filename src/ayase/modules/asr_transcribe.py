@@ -67,6 +67,8 @@ class ASRTranscribeModule(PipelineModule):
         return sample
 
     def _setup_backend(self) -> None:
+        if self.test_mode:
+            return
         if self._backend is not None:
             return
         try:

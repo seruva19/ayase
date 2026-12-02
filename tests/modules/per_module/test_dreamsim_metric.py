@@ -8,7 +8,7 @@ from ayase.models import QualityMetrics
 
 def test_dreamsim_metric_basics():
     from ayase.modules.dreamsim_metric import DreamSimCompatModule
-    _test_module_basics(DreamSimCompatModule, "dreamsim_metric")
+    _test_module_basics(DreamSimCompatModule, "dreamsim")
 
 def test_dreamsim_metric_image(image_sample):
     from ayase.modules.dreamsim_metric import DreamSimCompatModule

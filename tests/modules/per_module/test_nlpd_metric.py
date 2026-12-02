@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_nlpd_metric_basics():
     from ayase.modules.nlpd_metric import NLPDCompatModule
-    _test_module_basics(NLPDCompatModule, "nlpd_metric")
+    _test_module_basics(NLPDCompatModule, "nlpd")
 
 def test_nlpd_metric_image(image_sample):
     from ayase.modules.nlpd_metric import NLPDCompatModule

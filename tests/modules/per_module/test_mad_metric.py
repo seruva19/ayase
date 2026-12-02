@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_mad_metric_basics():
     from ayase.modules.mad_metric import MADCompatModule
-    _test_module_basics(MADCompatModule, "mad_metric")
+    _test_module_basics(MADCompatModule, "mad")
 
 def test_mad_metric_image(image_sample):
     from ayase.modules.mad_metric import MADCompatModule

@@ -89,6 +89,7 @@ def _source_classes(source):
     # The author's Transformers version copies only direct dependencies when
     # dynamic loading is pointed at a local path. Use normal package imports
     # from the complete verified source tree so nested imports resolve.
+    _ensure_pytorchvideo_torchvision_compat()
     key = hashlib.sha256(str(source).encode()).hexdigest()[:16]
     package_name = f"_ayase_internvl_{key}"
     package = ModuleType(package_name)
@@ -97,6 +98,17 @@ def _source_classes(source):
     model = importlib.import_module(f"{package_name}.modeling_internvl_chat")
     tokenizer = importlib.import_module(f"{package_name}.tokenization_internlm2")
     return model.InternVLChatModel, tokenizer.InternLM2Tokenizer
+
+
+def _ensure_pytorchvideo_torchvision_compat():
+    """Expose the public equivalent of the torchvision module removed in 0.17."""
+    name = "torchvision.transforms.functional_tensor"
+    try:
+        importlib.import_module(name)
+    except ModuleNotFoundError as exc:
+        if exc.name != name:
+            raise
+        sys.modules[name] = importlib.import_module("torchvision.transforms.functional")
 
 
 def load_regressor(project, checkpoint, config):

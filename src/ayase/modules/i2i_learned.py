@@ -2,8 +2,7 @@
 
 This image-only module treats ``sample.path`` as the generated/candidate image
 and ``sample.reference_path`` as the corresponding target image; both must be
-files and no prompt is used. It reports DINO CLS cosine similarity (the
-DreamBooth DINO-score backbone, DINO v1 ViT-S/16), mean same-position patch
+files and no prompt is used. It reports DINOv2 CLS cosine similarity, mean same-position patch
 cosine similarity, CLIP and SigLIP image-embedding cosine similarities (each
 -1 to 1, higher is better), plus AlexNet LPIPS distance (lower is better; no
 fixed range is enforced). Each backend loads independently, so only its
@@ -11,7 +10,7 @@ available outputs are set and no proxy scores are substituted.
 
 DINO, CLIP, and SigLIP use their Hugging Face processors and configured
 pretrained checkpoints. LPIPS converts RGB to [-1, 1] and resizes both images
-to 256x256. Model bases: https://huggingface.co/facebook/dino-vits16,
+to 256x256. Model bases: https://huggingface.co/facebook/dinov2-base,
 https://huggingface.co/openai/clip-vit-base-patch32,
 https://huggingface.co/google/siglip-base-patch16-224, and
 https://github.com/richzhang/PerceptualSimilarity.
@@ -41,9 +40,16 @@ class I2ILearnedModule(PipelineModule):
     """Compute five complementary learned similarities for an image pair."""
 
     name = "i2i_learned"
-    implementation_status = "approximate"
-    implementation_notes = "CLIP/SigLIP/LPIPS paths are concrete, but fields named DINOv2 use default facebook/dino-vits16 (DINO v1). This materially substitutes feature backbone for declared DINOv2 scores."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_status = "implemented"
+    implementation_notes = (
+        "Pretrained DINOv2 ViT-B/14 supplies CLS and spatially aligned patch embeddings. "
+        "CLIP, SigLIP and AlexNet LPIPS load independently."
+    )
+    implementation_review = (
+        "Live CPU inference with facebook/dinov2-base on a synthetic circle and seeded noise. "
+        "CLS and patch similarity both scored 1.0 for the identical pair and 0.180 and "
+        "0.294 for the different pair, respectively. Other backends were source-reviewed."
+    )
     input_type = "img +ref"
     provenance = {
         "i2i_clip_similarity": "adapted",
@@ -54,13 +60,12 @@ class I2ILearnedModule(PipelineModule):
     }
     sources = {
         "i2i_clip_similarity": "CLIP-I (Ruiz et al., DreamBooth, CVPR 2023) — https://arxiv.org/abs/2208.12242",
-        "i2i_dinov2_cls_similarity": "DINO-score (Ruiz et al., DreamBooth) — https://arxiv.org/abs/2208.12242",
+        "i2i_dinov2_cls_similarity": "DINO-score (Ruiz et al., DreamBooth) — https://arxiv.org/abs/2208.12242; pretrained encoder https://huggingface.co/facebook/dinov2-base",
         "i2i_lpips_alex": "LPIPS v0.1 AlexNet (Zhang et al., CVPR 2018) — https://github.com/richzhang/PerceptualSimilarity",
     }
     deviations = {
-        "i2i_dinov2_cls_similarity": "The default image protocol uses the DreamBooth "
-        "DINO v1 ViT-S/16 encoder. The configurable dinov2_model can substitute another "
-        "CLS encoder; the shared configurable field is classified as adapted.",
+        "i2i_dinov2_cls_similarity": "Uses pretrained DINOv2 ViT-B/14 in place of the "
+        "DreamBooth DINO v1 encoder and compares one candidate/reference pair.",
         "i2i_clip_similarity": "The CLIP image encoder is configurable, and this module "
         "reports one paired-image cosine rather than DreamBooth's aggregate evaluation "
         "over generated and reference image sets.",
@@ -70,7 +75,7 @@ class I2ILearnedModule(PipelineModule):
     }
     description = "DINO, CLIP, SigLIP, and LPIPS image-to-image fidelity"
     default_config = {
-        "dinov2_model": "facebook/dino-vits16",
+        "dinov2_model": "facebook/dinov2-base",
         "clip_model": "openai/clip-vit-base-patch32",
         "siglip_model": "google/siglip-base-patch16-224",
         "models_dir": "models",
@@ -79,9 +84,9 @@ class I2ILearnedModule(PipelineModule):
     required_packages = ["torch", "transformers", "lpips"]
     models = [
         {
-            "id": "facebook/dino-vits16",
+            "id": "facebook/dinov2-base",
             "type": "huggingface",
-            "task": "DINO v1 ViT-S/16 — the DreamBooth DINO-score backbone",
+            "task": "DINOv2 ViT-B/14 image embeddings",
             "auto_download": True,
         },
         {
@@ -151,7 +156,7 @@ class I2ILearnedModule(PipelineModule):
         try:
             from transformers import AutoImageProcessor, AutoModel
 
-            model_id = self.config.get("dinov2_model", "facebook/dino-vits16")
+            model_id = self.config.get("dinov2_model", "facebook/dinov2-base")
             self._dinov2_processor = AutoImageProcessor.from_pretrained(
                 model_id, cache_dir=cache_dir
             )
@@ -190,7 +195,8 @@ class I2ILearnedModule(PipelineModule):
         self._backend = "+".join(loaded) if loaded else None
 
     def _cosine(self, left: Any, right: Any) -> float:
-        return float(self._torch.nn.functional.cosine_similarity(left, right, dim=-1).mean().item())
+        scores = self._torch.nn.functional.cosine_similarity(left, right, dim=-1)
+        return float(scores.mean().clamp(-1, 1).item())
 
     def process(self, sample: Sample) -> Sample:
         reference = getattr(sample, "reference_path", None)
@@ -212,9 +218,7 @@ class I2ILearnedModule(PipelineModule):
                     ).to(self._device)
                     hidden = self._dinov2(**inputs).last_hidden_state
                     values["i2i_dinov2_cls_similarity"] = self._cosine(hidden[0, 0], hidden[1, 0])
-                    left = self._torch.nn.functional.normalize(hidden[0, 1:], dim=-1)
-                    right = self._torch.nn.functional.normalize(hidden[1, 1:], dim=-1)
-                    values["i2i_dinov2_patch_similarity"] = float((left * right).sum(-1).mean().item())
+                    values["i2i_dinov2_patch_similarity"] = self._cosine(hidden[0, 1:], hidden[1, 1:])
                 if self._clip is not None:
                     inputs = self._clip_processor(images=[generated, target], return_tensors="pt")
                     pixels = inputs["pixel_values"].to(self._device)

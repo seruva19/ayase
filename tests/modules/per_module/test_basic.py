@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_basic_basics():
     from ayase.modules.basic import BasicCompatModule
-    _test_module_basics(BasicCompatModule, "basic")
+    _test_module_basics(BasicCompatModule, "basic_quality")
 
 def test_basic_image(image_sample):
     from ayase.modules.basic import BasicCompatModule

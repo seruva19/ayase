@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_unique_iqa_basics():
     from ayase.modules.unique_iqa import UNIQUECompatModule
-    _test_module_basics(UNIQUECompatModule, "unique_iqa")
+    _test_module_basics(UNIQUECompatModule, "unique")
 
 def test_unique_iqa_image(image_sample):
     from ayase.modules.unique_iqa import UNIQUECompatModule

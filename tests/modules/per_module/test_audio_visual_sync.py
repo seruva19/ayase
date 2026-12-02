@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_audio_visual_sync_basics():
     from ayase.modules.audio_visual_sync import AudioVisualSyncCompatModule
-    _test_module_basics(AudioVisualSyncCompatModule, "audio_visual_sync")
+    _test_module_basics(AudioVisualSyncCompatModule, "av_sync")
 
 def test_audio_visual_sync_image(image_sample):
     from ayase.modules.audio_visual_sync import AudioVisualSyncCompatModule

@@ -110,10 +110,4 @@ class UNIQUEModule(PipelineModule):
         return frames
 
 
-class UNIQUECompatModule(UNIQUEModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "unique_iqa"
-    implementation_status = "implemented"
-    implementation_notes = "Real matching PyIQA metric/model is created and invoked on native image or paired tensors; errors skip. Documented video frame selection/mean pooling changes the protocol but not the underlying published image method, so adapted provenance is compatible with implemented readiness."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+UNIQUECompatModule = UNIQUEModule

@@ -1,5 +1,6 @@
 import importlib
 import pkgutil
+import wave
 from pathlib import Path
 
 import cv2
@@ -7,7 +8,12 @@ import numpy as np
 import pytest
 
 from ayase.models import QualityMetrics, Sample
-from ayase.pipeline import ModuleRegistry
+from ayase.pipeline import ModuleRegistry, PipelineModule
+
+
+@pytest.fixture(autouse=True)
+def isolate_working_directory(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
 
 
 @pytest.fixture
@@ -32,6 +38,17 @@ def synthetic_video(tmp_path: Path) -> Path:
     return path
 
 
+@pytest.fixture
+def synthetic_audio(tmp_path: Path) -> Path:
+    path = tmp_path / "sample.wav"
+    with wave.open(str(path), "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(16000)
+        output.writeframes(bytes(32000))
+    return path
+
+
 def _discover_module_names() -> list[str]:
     modules_pkg = importlib.import_module("ayase.modules")
     # Skip underscore-prefixed helper files (e.g. _reward_utils) — these are
@@ -43,14 +60,15 @@ def _discover_module_names() -> list[str]:
     ]
 
 
-MODULE_NAMES = sorted(_discover_module_names())
+ModuleRegistry.discover_modules()
+MODULE_NAMES = sorted(ModuleRegistry.list_modules(packaged_only=True))
 
 
 def test_readiness_covers_all_modules() -> None:
-    ModuleRegistry.discover_modules()
     readiness = ModuleRegistry.readiness_report()
-    missing = [name for name in MODULE_NAMES if name not in readiness]
-    assert not missing
+    for filename in _discover_module_names():
+        assert filename in readiness
+        assert readiness[filename]["status"] == "ready", readiness[filename]["error"]
 
 
 @pytest.mark.parametrize("module_name", MODULE_NAMES)
@@ -58,17 +76,10 @@ def test_module_smoke(
     module_name: str,
     synthetic_image: Path,
     synthetic_video: Path,
-    tmp_path: Path) -> None:
-    ModuleRegistry.discover_modules()
-    readiness = ModuleRegistry.readiness_report()
-    info = readiness.get(module_name)
-    assert info is not None
-
+    synthetic_audio: Path,
+    tmp_path: Path,
+) -> None:
     module_cls = ModuleRegistry.get_module(module_name)
-    if info.get("status") == "missing":
-        assert module_cls is None
-        return
-
     assert module_cls is not None
     assert module_cls.name == module_name
     assert isinstance(module_cls.description, str)
@@ -85,5 +96,16 @@ def test_module_smoke(
         path=synthetic_video,
         is_video=True,
         quality_metrics=QualityMetrics())
-    module.process(image_sample)
-    module.process(video_sample)
+    reference_sample = Sample(
+        path=synthetic_image,
+        is_video=False,
+        reference_path=synthetic_image,
+        quality_metrics=QualityMetrics())
+    audio_sample = Sample(
+        path=synthetic_audio,
+        is_video=False,
+        quality_metrics=QualityMetrics())
+    for sample in (image_sample, video_sample, reference_sample, audio_sample):
+        assert module.process(sample) is sample
+    if type(module).post_process is not PipelineModule.post_process:
+        module.post_process([image_sample, video_sample, reference_sample, audio_sample])

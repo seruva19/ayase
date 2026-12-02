@@ -118,8 +118,9 @@ def test_source_requirements_use_immutable_revisions():
         if dependency.unsupported_reason:
             continue
         archive = f"{dependency.source_url}/archive/{dependency.source_revision}.zip"
-        assert any(requirement.endswith(archive) for requirement in dependency.requirements)
-        assert all(not requirement.startswith("git+") for requirement in dependency.requirements)
+        installed = (*dependency.requirements, *dependency.no_deps_requirements)
+        assert any(requirement.endswith(archive) for requirement in installed)
+        assert all(not requirement.startswith("git+") for requirement in installed)
 
 
 def test_every_backend_uses_managed_python_311():
@@ -343,7 +344,7 @@ def test_mauve_audio_uses_the_imported_package_and_windows_faiss_wheel():
 def test_remaining_installable_backends_are_managed():
     expected = {
         "aesthetic": "aesthetic-predictor-v2-5==2024.12.18.1",
-        "background_diversity": "rembg==2.0.86",
+        "background_diversity": "rembg==2.0.65",
         "dedup": "ImageHash==4.3.2",
         "dreamsim": "dreamsim==0.2.1",
         "image_reward": "image-reward==1.5",

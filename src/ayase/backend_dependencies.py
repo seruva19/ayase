@@ -51,12 +51,14 @@ def _pypi(
     return BackendDependency(module, requirements, python_version=python_version, cpu_only=cpu_only)
 
 
-def _archive(module: str, package: str, repository: str, revision: str) -> BackendDependency:
+def _archive(
+    module: str, package: str, repository: str, revision: str, *requirements: str
+) -> BackendDependency:
     archive = f"{repository}/archive/{revision}.zip"
     requirement = f"{package} @ {archive}"
     return BackendDependency(
         module,
-        (requirement,),
+        (requirement, *requirements),
         source_url=repository,
         source_revision=revision,
     )
@@ -77,6 +79,12 @@ _INTERNVL_REGRESSION_REQUIREMENTS = (
 
 
 _ENTRIES = (
+    _pypi(
+        "crave",
+        "transformers==4.28.1", "huggingface-hub==0.25.2", "timm==0.9.16",
+        "einops==0.8.1", "fairscale==0.4.13", "decord==0.6.0", "pyyaml==6.0.2",
+        "spacy==3.7.5", "pytextrank==3.3.0",
+    ),
     _pypi("aigv_assessor", *_INTERNVL_REGRESSION_REQUIREMENTS),
     _pypi("aigvqa", *_INTERNVL_REGRESSION_REQUIREMENTS),
     _pypi("kvq", "timm==0.9.16", "einops==0.8.1"),
@@ -97,7 +105,6 @@ _ENTRIES = (
             "av==16.0.0",
             "pillow==11.3.0",
             "tokenizers==0.22.2",
-            "opencv-python==4.13.0.92",
             "opencv-python-headless==4.13.0.92",
         ),
         pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu128"),
@@ -256,7 +263,7 @@ _ENTRIES = (
         "deepface==0.0.103",
         "tensorflow==2.19.1",
         "tf-keras==2.19.0",
-        "retina-face==0.0.17",
+        "retina-face==0.0.19",
         cpu_only=True,
     ),
     _pypi(
@@ -299,7 +306,9 @@ _ENTRIES = (
         "https://github.com/sarulab-speech/UTMOSv2",
         "cc2700db57bb83ee13dc31ebe1b868c254e15d09",
     ),
-    _pypi("background_diversity", "rembg==2.0.86", "onnxruntime==1.31.0", cpu_only=True),
+    _pypi(
+        "background_diversity", "rembg==2.0.65", "onnxruntime==1.31.0", cpu_only=True,
+    ),
     _pypi("captioning", "pycocoevalcap==1.2"),
     BackendDependency(
         "camera_trajectory",
@@ -368,11 +377,17 @@ _ENTRIES = (
     ),
     _pypi("entity_consistency", "insightface==2.1", "onnxruntime==1.31.0"),
     _pypi("erqa", "erqa==1.1.2"),
-    _pypi(
+    BackendDependency(
         "fad",
-        "fadtk==1.1.0",
-        "panns-inference==0.1.1",
-        "hear21passt==0.0.26",
+        (
+            "fadtk==1.1.0",
+            "panns-inference==0.1.1",
+            "hear21passt==0.0.26",
+            "torch==2.7.1+cu128",
+            "torchvision==0.22.1+cu128",
+            "torchaudio==2.7.1+cu128",
+        ),
+        pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu128"),
     ),
     _pypi("flip", "flip-evaluator==1.7"),
     _pypi("flolpips", "ptlflow==0.4.2"),
@@ -473,24 +488,47 @@ _ENTRIES = (
         "itu-p1203",
         "https://github.com/itu-p1203/itu-p1203",
         "124b07dc4ffdcb11ea45f995476ddcf92e4dc28a",
+        "numpy==2.2.6",
+        "scipy==1.15.3",
     ),
     _pypi("perceptual_fr", "piq==0.8.0"),
     BackendDependency(
         "opens2v",
         (
+            "torch==2.0.1+cu118",
+            "torchvision==0.15.2+cu118",
+            "torchaudio==2.0.2+cu118",
+            "transformers==4.46.3",
+            "mmcv==2.0.1",
+            "mmdet==3.0.0",
+            "mmengine==0.10.3",
             "mmyolo==0.6.0",
+            "timm==0.6.13",
+            "openai==2.7.2",
+        ),
+        pip_options=(
+            "--find-links", "https://download.openmmlab.com/mmcv/dist/cu118/torch2.0/index.html",
+            "--extra-index-url", "https://download.pytorch.org/whl/cu118",
+        ),
+        # The archive requests both MMCV distributions and an unpinned MMYOLO fork.
+        # Install its code against the compatible MMDetection and MMYOLO stack above.
+        no_deps_requirements=(
             "yolo-world @ https://github.com/AILab-CVC/YOLO-World/archive/"
-            "4f70adbaacf5685bd9ec5bea85f1f91057f6fc0b.zip",
+            "b1b09f2f0340ca7dede69e10b7e909c469677fd9.zip",
         ),
         source_url="https://github.com/AILab-CVC/YOLO-World",
-        source_revision="4f70adbaacf5685bd9ec5bea85f1f91057f6fc0b",
+        source_revision="b1b09f2f0340ca7dede69e10b7e909c469677fd9",
     ),
     _pypi("ptlflow_motion", "ptlflow==0.4.2"),
     _archive(
         "ram_tagging",
-        "recognize-anything",
+        "ram",
         "https://github.com/xinyu1205/recognize-anything",
         "7cb804a8609e9f4b1a50b7f31436d2df40bb9481",
+        "transformers==4.26.1",
+        "huggingface-hub==0.25.2",
+        "timm==0.6.13",
+        "fairscale==0.4.13",
     ),
     _archive(
         "scene_coverage_vggt",
@@ -521,7 +559,22 @@ _ENTRIES = (
     _pypi("ssimulacra2", "ssimulacra2==0.3.0"),
     _pypi("stlpips_selfdist", "stlpips-pytorch==0.0.2"),
     _pypi("tifa", "word2number==1.1", "modelscope==1.40.2"),
-    _pypi("tts_system_dist", "ttsds==2.1.3"),
+    # PyWorld imports pkg_resources. WeSpeaker imports ONNX Runtime during startup.
+    _pypi(
+        "tts_system_dist",
+        "ttsds==2.1.3",
+        # Select PyPI CPU wheels on Windows and the shared CUDA stack on Linux.
+        "torch===2.6.0; sys_platform == 'win32'",
+        "torchvision===0.21.0; sys_platform == 'win32'",
+        "torchaudio===2.6.0; sys_platform == 'win32'",
+        "torch==2.6.0+cu124; sys_platform != 'win32'",
+        "torchvision==0.21.0+cu124; sys_platform != 'win32'",
+        "torchaudio==2.6.0+cu124; sys_platform != 'win32'",
+        "pyannote.audio==3.4.0",
+        "allosaurus==1.0.2",
+        "setuptools==80.9.0",
+        "onnxruntime==1.22.1",
+    ),
     _pypi("vendi", "vendi-score==0.0.3"),
     BackendDependency(
         "voice_identity",
@@ -556,6 +609,8 @@ _ENTRIES = (
             "torchvision==0.15.2+cu118",
             "torchaudio==2.0.2+cu118",
             "transformers==4.28.1",
+            "huggingface-hub==0.25.2",
+            "tokenizers==0.13.3",
             "einops==0.6.1",
             "decord==0.6.0",
             "sentencepiece==0.1.99",
@@ -638,6 +693,8 @@ def managed_requirements(dependency: BackendDependency) -> Tuple[str, ...]:
     """Return a self-contained inference stack, honoring backend-specific pins."""
 
     overrides = {_requirement_name(item) for item in dependency.requirements}
+    if "opencv-python-headless" in overrides:
+        overrides.add("opencv-python")
     excluded = {"torch", "torchvision", "torchaudio", "transformers", "huggingface-hub"}
     common = tuple(
         item

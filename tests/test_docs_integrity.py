@@ -308,23 +308,13 @@ class TestFieldCollisions:
     """Detect when multiple modules write the same QualityMetrics field
     without checking ``if field is None`` first.
 
-    Known variant pairs (e.g. basic/basic_quality, flip/flip_metric) are
+    Known variant pairs (e.g. hdr_sdr_vqa/4k_vqa) are
     expected collisions — users pick one or the other. Only flag collisions
     between modules that are NOT known variants of each other.
     """
 
     # Module pairs that intentionally provide the same metrics
     _KNOWN_VARIANT_PAIRS: Set[frozenset] = {
-        frozenset({"basic", "basic_quality"}),
-        frozenset({"dreamsim", "dreamsim_metric"}),
-        frozenset({"flip", "flip_metric"}),
-        frozenset({"mad", "mad_metric"}),
-        frozenset({"nlpd", "nlpd_metric"}),
-        frozenset({"pi", "pi_metric"}),
-        frozenset({"unique_iqa", "unique"}),
-        frozenset({"spectral", "spectral_complexity"}),
-        frozenset({"av_sync", "audio_visual_sync"}),
-        frozenset({"text", "text_detection"}),
         frozenset({"hdr_sdr_vqa", "4k_vqa"}),
         frozenset({"dedup", "deduplication"}),
     }

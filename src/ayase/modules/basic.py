@@ -200,12 +200,4 @@ class BasicQualityModule(PipelineModule):
         return technical_score
 
 
-class BasicCompatModule(BasicQualityModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "basic"
-    stage_safe = True
-    stage_group = "cpu"
-    implementation_status = "implemented"
-    implementation_notes = "Inherited BasicQualityModule computes actual Laplacian variance, mean gray brightness, gray std contrast and HSV saturation; the warning composite is an own utility. The vqa_t_score metadata entry is not an output write."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+BasicCompatModule = BasicQualityModule

@@ -211,11 +211,4 @@ class SpectralComplexityModule(PipelineModule):
         return frames
 
 
-class SpectralCompatModule(SpectralComplexityModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "spectral"
-    implementation_status = "implemented"
-    implementation_notes = "Complete own algorithm loads real DINOv2 features, centers temporal feature matrix and computes singular-value entropy/effective rank ratio."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    deprecated = True
+SpectralCompatModule = SpectralComplexityModule

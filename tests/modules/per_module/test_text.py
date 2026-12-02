@@ -6,7 +6,7 @@ from ayase.models import QualityMetrics
 
 def test_text_basics():
     from ayase.modules.text import TextCompatModule
-    _test_module_basics(TextCompatModule, "text")
+    _test_module_basics(TextCompatModule, "text_detection")
 
 def test_text_image(image_sample):
     from ayase.modules.text import TextCompatModule

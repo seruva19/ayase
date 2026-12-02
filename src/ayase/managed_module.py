@@ -90,6 +90,8 @@ def _requirement_name(requirement: str) -> str:
 
 def _requirements_with_core(requirements: Sequence[str]) -> Sequence[str]:
     declared = {_requirement_name(item) for item in requirements}
+    if "opencv-python-headless" in declared:
+        declared.add("opencv-python")
     core = [item for item in _CORE_REQUIREMENTS if _requirement_name(item) not in declared]
     return (*core, *requirements)
 

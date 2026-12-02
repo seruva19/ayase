@@ -157,10 +157,4 @@ class AudioVisualSyncModule(PipelineModule):
         return sample
 
 
-class AudioVisualSyncCompatModule(AudioVisualSyncModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "audio_visual_sync"
-    implementation_status = "implemented"
-    implementation_notes = "Compatibility class inherits actual downloaded Synchformer checkpoint backend; vendored inferencer loads trained state and returns argmax offset-grid seconds, converted to milliseconds. CUDA is hardcoded in vendor."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+AudioVisualSyncCompatModule = AudioVisualSyncModule

@@ -203,10 +203,4 @@ class FLIPModule(ReferenceBasedModule):
         return float(np.mean(scores)) if scores else None
 
 
-class FLIPCompatModule(FLIPModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "flip_metric"
-    implementation_status = "implemented"
-    implementation_notes = "Inherited real flip_evaluator or flip_loss implementation, native color conversion and reference comparison; video frame mean preserves the real image error method."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+FLIPCompatModule = FLIPModule

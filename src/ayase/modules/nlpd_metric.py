@@ -112,10 +112,4 @@ class NLPDModule(PipelineModule):
         return [frame] if frame is not None else []
 
 
-class NLPDCompatModule(NLPDModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "nlpd_metric"
-    implementation_status = "implemented"
-    implementation_notes = "Compatibility subclass inherits actual pyiqa NLPD paired-image tensors and sampled video means; resize/pooling adaptation disclosed."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+NLPDCompatModule = NLPDModule

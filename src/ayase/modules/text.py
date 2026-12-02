@@ -198,11 +198,5 @@ class TextDetectionModule(PipelineModule):
         return list(zip(polys, texts, scores))
 
 
-class TextCompatModule(TextDetectionModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "text"
-    implementation_status = "implemented"
-    implementation_notes = "Compatibility class inherits concrete PaddleOCR/Tesseract utility, real recognized bounding boxes and maximum frame text-area ratio."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+TextCompatModule = TextDetectionModule
 

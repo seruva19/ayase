@@ -194,10 +194,4 @@ class DreamSimModule(PipelineModule):
         )
 
 
-class DreamSimCompatModule(DreamSimModule):
-    """Compatibility alias matching filename-based discovery."""
-
-    name = "dreamsim_metric"
-    implementation_status = "implemented"
-    implementation_notes = "Inherited real pretrained DreamSim ensemble plus official preprocess and reference distance; paired frame mean is a documented video protocol extension, not a substitute perceptual metric."
-    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+DreamSimCompatModule = DreamSimModule
