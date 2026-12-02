@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-02
+
 ### Changed
 
 - Mirrored 46 upstream model checkpoints to `AkaneTendo25/ayase-assets` (including WorldScore DROID-SLAM/RAFT, Gamma IQA, MIQA, PANNs, S3FD, CompressedVQA-HDR, PALATE DINOv2, SAM ViT-H, JEDi V-JEPA, and WMReward V-JEPA 2) and switched all evaluation modules to resolve model downloads from Hugging Face via `resolve_assets_url()`.

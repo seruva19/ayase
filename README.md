@@ -7,7 +7,7 @@ covering visual quality, text alignment, motion, audio, safety, and more.
 
 ## Install
 
-Requires Python 3.9 or newer:
+Requires Python 3.10 or newer:
 
 ```bash
 pip install ayase

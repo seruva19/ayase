@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 17:46 · **483 modules** · **829 metrics**
+> **Version 0.2.3** · Generated 2026-12-02 18:57 · **483 modules** · **829 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -11,7 +11,7 @@
 
 ## Summary
 
-**483** modules · **963** output fields · **829** metrics · **309** tiered · **101** with GPU code detected · **21** categories
+**483** modules · **963** output fields · **829** metrics · **310** tiered · **101** with GPU code detected · **21** categories
 
 Readiness: **433** `implemented` · **50** `approximate` · **53** `unimplemented` (excluded from delivered counts above)
 
@@ -67,9 +67,9 @@ Default selections allow `published` and `utility`; explicit module selection op
 **[`afine`](src/ayase/modules/afine.py)** — A-FINE adaptive fidelity-naturalness IQA (CVPR 2025)
 
 - **Input**: img/vid +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — A-FINE adaptive fidelity-naturalness IQA (CVPR 2025).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: A-FINE (Chen et al., CVPR 2025), PyIQA FR and NR models — https://github.com/chaofengc/IQA-PyTorch/blob/main/pyiqa/default_model_configs.py
 - **Packages**: pyiqa, torch
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
@@ -82,9 +82,9 @@ Default selections allow `published` and `utility`; explicit module selection op
 **[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
 
 - **Input**: video +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AI-generated video quality by dimension using native AIGV-Assessor regressors.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
 - **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
 - **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
@@ -96,9 +96,9 @@ Default selections allow `published` and `utility`; explicit module selection op
 **[`aigvqa`](src/ayase/modules/aigvqa.py)** — AIGVQA overall quality using the published 8B two-stream regressor
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AIGVQA overall quality using the published 8B two-stream regressor.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Single 8B checkpoint with deterministic center-cell fragments and uniform clips. — source: https://github.com/IntMeGroup/AIGVQA
 - **Packages**: torch, torchvision
 - **Source**: <a href="https://github.com/IntMeGroup/AIGVQA" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/ICCVW_mos0_8B" target="_blank">HF</a>
@@ -255,9 +255,9 @@ Default selections allow `published` and `utility`; explicit module selection op
 **[`compressedvqa_aev`](src/ayase/modules/compressedvqa_aev.py)** — Multi-stage Swin compression fidelity and no-reference prompted video quality
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-stage Swin compression fidelity and no-reference prompted video quality.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses public frozen backbones with feature similarity and prompted quality pooling in place of the unavailable challenge regression heads. — source: CompressedVQA-AEV https://arxiv.org/abs/2607.04606
 - **Packages**: Pillow, opencv-python, torch, torchvision, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.04606" target="_blank">arXiv</a> · <a href="https://huggingface.co/google/siglip2-base-patch16-224" target="_blank">HF</a>
@@ -318,9 +318,9 @@ Default selections allow `published` and `utility`; explicit module selection op
 **[`deqa_doc`](src/ayase/modules/deqa_doc.py)** — DeQA-Doc high-resolution document image quality
 
 - **Input**: image · **Estimated speed**: 🐌 slow · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DeQA-Doc high-resolution document image quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses one upstream scoring prompt with the official overall checkpoint. — source: DeQA-Doc https://github.com/Junjie-Gao19/DeQA-Doc at 8659aa53221aec1a81775d80cb31be66b72fde36
 - **Packages**: Pillow, src, torch, transformers
 - **Source**: <a href="https://github.com/Junjie-Gao19/DeQA-Doc" target="_blank">GitHub</a>
@@ -433,9 +433,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`finevq_raw`](src/ayase/modules/finevq_raw.py)** — FineVQ native video quality regression (CVPR 2025)
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — FineVQ native video quality regression (CVPR 2025).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses Ayase video decoding and caps the dense motion stream. — source: https://github.com/IntMeGroup/FineVQ
 - **Source**: <a href="https://github.com/IntMeGroup/FineVQ" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/FineVQ_score" target="_blank">HF</a>
 - **Tests**: covered by [`test_finevq_raw.py`](tests/modules/per_module/test_finevq_raw.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py), [`test_lazy_imports.py`](tests/test_lazy_imports.py)
@@ -447,9 +447,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`finevq_raw`](src/ayase/modules/finevq_raw.py)** — FineVQ native video quality regression (CVPR 2025)
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — FineVQ native video quality regression (CVPR 2025).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses Ayase video decoding and caps the dense motion stream. — source: https://github.com/IntMeGroup/FineVQ
 - **Source**: <a href="https://github.com/IntMeGroup/FineVQ" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/FineVQ_score" target="_blank">HF</a>
 - **Tests**: covered by [`test_finevq_raw.py`](tests/modules/per_module/test_finevq_raw.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py), [`test_lazy_imports.py`](tests/test_lazy_imports.py)
@@ -461,9 +461,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`gamma_iqa`](src/ayase/modules/gamma_iqa.py)** — Gamma mixture of assessment experts for generic image quality
 
 - **Input**: image · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Gamma mixture of assessment experts for generic image quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Deterministic crop sampling and minimum 224-pixel short edge. — source: Gamma https://github.com/zht8506/Assess-Any-Image at cc2d68dbbdbf29439ed858ca048c2e55e9d45136
 - **Packages**: Pillow, gamma_arch, open-clip-torch, torch, torchvision, types
 - **Source**: <a href="https://github.com/zht8506/Assess-Any-Image" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/gamma_iqa/gamma_weight.pth" target="_blank">HF</a>
@@ -476,9 +476,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`gscomp_qa`](src/ayase/modules/gscomp_qa.py)** — Full-reference Gaussian compression quality from matched renders or scene parameters
 
 - **Input**: 3d +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Full-reference Gaussian compression quality from matched renders or scene parameters.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses the published benchmark's NLPD render baseline or a Gaussian parameter proxy. — source: https://github.com/pedrogcmartin/GScomp-QA
 - **Packages**: plyfile, scipy
 - **Source**: <a href="https://github.com/pedrogcmartin/GScomp-QA" target="_blank">GitHub</a>
@@ -540,9 +540,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`iqa_t1`](src/ayase/modules/iqa_t1.py)** — IQA-T1 mean opinion score with deterministic visual evidence tools
 
 - **Input**: both · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — IQA-T1 mean opinion score with deterministic visual evidence tools.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses three of the source toolbox's tools and averages image scores on video. — source: IQA-T1 https://arxiv.org/abs/2607.12375
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.12375" target="_blank">arXiv</a> · <a href="https://huggingface.co/zibuyu-02/IQA-T1" target="_blank">HF</a>
@@ -555,9 +555,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`kvq`](src/ayase/modules/kvq.py)** — Saliency-guided video quality using KVQ fusion-window attention
 
 - **Input**: image+video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Saliency-guided video quality using KVQ fusion-window attention.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Deterministic uniform clip sampling and native checkpoint score scale. — source: https://github.com/qyp2000/KVQ
 - **Packages**: torch, torchvision
 - **Source**: <a href="https://github.com/qyp2000/KVQ" target="_blank">GitHub</a> · <a href="https://huggingface.co/lero233/KVQ/resolve/356ea3956b3be3f81e4addef18a605e6488d85cb/KVQ.pth" target="_blank">HF</a>
@@ -570,9 +570,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`kvq`](src/ayase/modules/kvq.py)** — Saliency-guided video quality using KVQ fusion-window attention
 
 - **Input**: image+video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Saliency-guided video quality using KVQ fusion-window attention.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Deterministic uniform clip sampling and native checkpoint score scale. — source: https://github.com/qyp2000/KVQ
 - **Packages**: torch, torchvision
 - **Source**: <a href="https://github.com/qyp2000/KVQ" target="_blank">GitHub</a> · <a href="https://huggingface.co/lero233/KVQ/resolve/356ea3956b3be3f81e4addef18a605e6488d85cb/KVQ.pth" target="_blank">HF</a>
@@ -601,10 +601,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
 
 - **Input**: video · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Hierarchical long-video quality with sparse distortion detection.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Assesses local, cross-event, and global video quality with lower-tail pooling on sampled segments. — source: LongVQUBench https://arxiv.org/abs/2607.01086
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
@@ -616,10 +616,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
 
 - **Input**: video · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Hierarchical long-video quality with sparse distortion detection.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Assesses local, cross-event, and global video quality with lower-tail pooling on sampled segments. — source: LongVQUBench https://arxiv.org/abs/2607.01086
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
@@ -631,10 +631,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
 
 - **Input**: video · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Hierarchical long-video quality with sparse distortion detection.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Assesses local, cross-event, and global video quality with lower-tail pooling on sampled segments. — source: LongVQUBench https://arxiv.org/abs/2607.01086
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
@@ -646,10 +646,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`longvqubench`](src/ayase/modules/longvqubench.py)** — Hierarchical long-video quality with sparse distortion detection
 
 - **Input**: video · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Hierarchical long-video quality with sparse distortion detection.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: LongVQUBench https://arxiv.org/abs/2607.01086
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Assesses local, cross-event, and global video quality with lower-tail pooling on sampled segments. — source: LongVQUBench https://arxiv.org/abs/2607.01086
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2607.01086" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_longvqubench.py`](tests/modules/per_module/test_longvqubench.py)
@@ -756,9 +756,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`miqa`](src/ayase/modules/miqa.py)** — MIQA image utility for classification, detection, or segmentation
 
 - **Input**: image · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — MIQA image utility for classification, detection, or segmentation.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: MIQA https://github.com/XiaoqiWang/MIQA
 - **Packages**: Pillow, torch, torchvision
 - **VRAM**: ~200 MB
@@ -790,7 +790,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Input**: point cloud · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Source and both modalities wired with mirrored author WPC checkpoint.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Official WPC.pth MM_PCQAnet checkpoint validated end-to-end on CPU/GPU.
 - **Provenance**: `adapted` — CPU orthographic rasterization and deterministic patch anchors. — source: https://github.com/zzc-1998/MM-PCQA
 - **Packages**: open3d, scipy, torch
 - **VRAM**: ~200 MB
@@ -820,9 +820,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`mr_iqa2`](src/ayase/modules/mr_iqa2.py)** — MR-IQA-2 Actor-3 perceptual quality and image-specific reflection
 
 - **Input**: image · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — MR-IQA-2 Actor-3 perceptual quality and image-specific reflection.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://arxiv.org/abs/2608.18579
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18579" target="_blank">arXiv</a> · <a href="https://huggingface.co/RobinY99/MR-IQA-2" target="_blank">HF</a>
@@ -835,9 +835,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`mr_iqa2`](src/ayase/modules/mr_iqa2.py)** — MR-IQA-2 Actor-3 perceptual quality and image-specific reflection
 
 - **Input**: image · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — MR-IQA-2 Actor-3 perceptual quality and image-specific reflection.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://arxiv.org/abs/2608.18579
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18579" target="_blank">arXiv</a> · <a href="https://huggingface.co/RobinY99/MR-IQA-2" target="_blank">HF</a>
@@ -1017,9 +1017,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`prism_iqa`](src/ayase/modules/prism_iqa.py)** — Ordinal smartphone-image defect diagnosis inspired by PrISM-IQA
 
 - **Input**: image · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Ordinal smartphone-image defect diagnosis inspired by PrISM-IQA.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Global issues only. Uses zero-shot CLIP severity prompts and mutual-exclusion groups instead of the trained CoOp/HEX model. — source: PrISM-IQA https://arxiv.org/abs/2606.31626
 - **Packages**: Pillow, torch, transformers
 - **VRAM**: ~1.5 GB
@@ -1033,9 +1033,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`prism_iqa`](src/ayase/modules/prism_iqa.py)** — Ordinal smartphone-image defect diagnosis inspired by PrISM-IQA
 
 - **Input**: image · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Ordinal smartphone-image defect diagnosis inspired by PrISM-IQA.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Global issues only. Uses zero-shot CLIP severity prompts and mutual-exclusion groups instead of the trained CoOp/HEX model. — source: PrISM-IQA https://arxiv.org/abs/2606.31626
 - **Packages**: Pillow, torch, transformers
 - **VRAM**: ~1.5 GB
@@ -1083,9 +1083,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`q_insight`](src/ayase/modules/q_insight.py)** — Q-Insight no-reference image quality
 
 - **Input**: both · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Q-Insight no-reference image quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses deterministic generation and averages image scores on sampled videos. — source: Q-Insight https://arxiv.org/abs/2503.22679
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2503.22679" target="_blank">arXiv</a> · <a href="https://huggingface.co/ByteDance/Q-Insight/tree/main/score_degradation" target="_blank">HF</a>
@@ -1131,9 +1131,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`quasar`](src/ayase/modules/quasar.py)** — QUASAR no-reference quality and aesthetics scoring
 
 - **Input**: img/vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — QUASAR no-reference quality and aesthetics scoring.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — OpenCLIP RN50 OpenAI weights; video frame probabilities are averaged — source: Kastryulin et al., https://github.com/photosynthesis-team/QUASAR
 - **Packages**: open-clip-torch, torch, torchvision
 - **Source**: <a href="https://github.com/photosynthesis-team/QUASAR" target="_blank">GitHub</a>
@@ -1302,9 +1302,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`tool_iqa`](src/ayase/modules/tool_iqa.py)** — Tool-IQA-8B active quality inspection with magnifier and exposure tools
 
 - **Input**: image · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Tool-IQA-8B active quality inspection with magnifier and exposure tools.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Runs the official weights through Transformers with a bounded tool loop. — source: Tool-IQA https://github.com/narthchin/Tool-IQA
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://github.com/narthchin/Tool-IQA" target="_blank">GitHub</a> · <a href="https://huggingface.co/guanq/Tool-IQA-8B" target="_blank">HF</a>
@@ -1502,9 +1502,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`visualquality_r1`](src/ayase/modules/visualquality_r1.py)** — VisualQuality-R1 no-reference image quality
 
 - **Input**: both · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VisualQuality-R1 no-reference image quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses deterministic generation and averages image scores on sampled videos. — source: VisualQuality-R1 https://arxiv.org/abs/2505.14460
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2505.14460" target="_blank">arXiv</a> · <a href="https://huggingface.co/TianheWu/VisualQuality-R1-7B" target="_blank">HF</a>
@@ -1630,9 +1630,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`zoom_iqa`](src/ayase/modules/zoom_iqa.py)** — Zoom-IQA region-aware no-reference image quality
 
 - **Input**: image · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Zoom-IQA region-aware no-reference image quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Runs the published checkpoint with direct normalized bounding-box crops. — source: Zoom-IQA https://arxiv.org/abs/2601.02918
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2601.02918" target="_blank">arXiv</a> · <a href="https://huggingface.co/Ethanliang99/Zoom-IQA-7B" target="_blank">HF</a>
@@ -1731,7 +1731,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Readiness**: `implemented` — Managed libjxl Butteraugli CLI computes real perceptual distance on PNG pairs. Resizing and video averaging are disclosed protocol adaptations.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
-- **Backend**: butteraugli_cli → unavailable
+- **Backend**: unavailable → butteraugli_cli
 - **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: Butteraugli (Google/libjxl official CLI) — https://github.com/libjxl/libjxl/releases/tag/v0.12.0
 - **Source**: <a href="https://github.com/libjxl/libjxl" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_butteraugli.py`](tests/modules/per_module/test_butteraugli.py), [`test_perceptual_metrics.py`](tests/modules/test_perceptual_metrics.py), [`test_managed_native_tools.py`](tests/test_managed_native_tools.py)
@@ -1805,9 +1805,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`compressed_vqa_hdr`](src/ayase/modules/compressed_vqa_hdr.py)** — CompressedVQA-HDR full-reference video quality (ICME 2025)
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — CompressedVQA-HDR full-reference video quality (ICME 2025).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — RGB48 decoding and timestamp-aligned input instead of the author's 8-bit decoder. — source: https://github.com/sunwei925/CompressedVQA-HDR
 - **Packages**: torch
 - **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/compressed_vqa_hdr/FR_HDR_VQA.pth" target="_blank">HF</a>
@@ -1820,9 +1820,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`compressed_vqa_hdr`](src/ayase/modules/compressed_vqa_hdr.py)** — CompressedVQA-HDR full-reference video quality (ICME 2025)
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — CompressedVQA-HDR full-reference video quality (ICME 2025).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — RGB48 decoding and timestamp-aligned input instead of the author's 8-bit decoder. — source: https://github.com/sunwei925/CompressedVQA-HDR
 - **Packages**: torch
 - **Source**: <a href="https://github.com/sunwei925/CompressedVQA-HDR" target="_blank">GitHub</a> · <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/compressed_vqa_hdr/FR_HDR_VQA.pth" target="_blank">HF</a>
@@ -1835,9 +1835,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`compressedvqa_aev`](src/ayase/modules/compressedvqa_aev.py)** — Multi-stage Swin compression fidelity and no-reference prompted video quality
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-stage Swin compression fidelity and no-reference prompted video quality.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses public frozen backbones with feature similarity and prompted quality pooling in place of the unavailable challenge regression heads. — source: CompressedVQA-AEV https://arxiv.org/abs/2607.04606
 - **Packages**: Pillow, opencv-python, torch, torchvision, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.04606" target="_blank">arXiv</a> · <a href="https://huggingface.co/google/siglip2-base-patch16-224" target="_blank">HF</a>
@@ -1914,9 +1914,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`deepdc`](src/ayase/modules/deepdc.py)** — DeepDC distribution conformance FR-IQA via pyiqa (2024, lower=better)
 
 - **Input**: img/vid +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DeepDC distribution conformance FR-IQA via pyiqa (2024, lower=better).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: unavailable → pyiqa
 - **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: DeepDC (Zhu et al. 2024) via pyiqa — https://github.com/chaofengc/IQA-PyTorch
 - **Packages**: pyiqa, torch
@@ -1978,7 +1978,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Input**: img/vid +ref · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Inherited real pretrained DreamSim ensemble plus official preprocess and reference distance; paired frame mean is a documented video protocol extension, not a substitute perceptual metric.
 - **Field readiness**: `implemented`
-- **Review evidence**: Uses the official pretrained DreamSim ensemble.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: unavailable → dreamsim
 - **Provenance**: `adapted` — DreamSim is defined for image pairs; video is scored as the mean over position-paired uniformly sampled frames. — source: DreamSim (Fu et al., NeurIPS 2023) — https://github.com/ssundaram21/dreamsim
 - **Packages**: dreamsim, torch
@@ -2323,9 +2323,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`mute_motion_unlearning`](src/ayase/modules/mute_unlearning.py)** — Target motion erasure and collateral visual preservation diagnostics
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Target motion erasure and collateral visual preservation diagnostics.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local X-CLIP target classification and reference-based background preservation. — source: https://arxiv.org/abs/2609.36832
 - **Packages**: opencv-python, scikit-image, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2609.36832" target="_blank">arXiv</a> · <a href="https://huggingface.co/microsoft/xclip-base-patch32" target="_blank">HF</a>
@@ -2682,9 +2682,9 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`rqi_sr`](src/ayase/modules/rqi_sr.py)** — Relative super-resolution quality with a fidelity tolerance
 
 - **Input**: img +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Relative super-resolution quality with a fidelity tolerance.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Standalone normalized NR gain and FR excess-distance penalty. — source: Su et al., CVPR 2026, https://openaccess.thecvf.com/content/CVPR2026/html/Su_Bridging_the_Perception_Gap_in_Image_Super-Resolution_Evaluation_CVPR_2026_paper.html
 - **Packages**: pyiqa, torch
 - **Tests**: covered by [`test_rqi_sr.py`](tests/modules/per_module/test_rqi_sr.py)
@@ -2991,9 +2991,9 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
 
 - **Input**: video +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AI-generated video quality by dimension using native AIGV-Assessor regressors.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
 - **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
 - **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
@@ -3005,9 +3005,9 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`avbench_alignment`](src/ayase/modules/avbench_alignment.py)** — AVBench Audio-Video Matching head (higher = more consistent)
 
 - **Input**: video + audio · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AVBench Audio-Video Matching head (higher = more consistent).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: avbench_qwen2_5_omni
 - **Provenance**: `published` — source: AVBench — https://github.com/YaJialiang/AVBench
 - **Packages**: av, qwen-vl-utils, torch, transformers
@@ -3085,10 +3085,10 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — AVENUE-style edit execution, preservation, and cross-modal leakage.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates targeted audiovisual edits and non-target preservation per sample using Ayase-bundled vision/audio encoders. — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -3100,10 +3100,10 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — AVENUE-style edit execution, preservation, and cross-modal leakage.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates targeted audiovisual edits and non-target preservation per sample using Ayase-bundled vision/audio encoders. — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -3115,10 +3115,10 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — AVENUE-style edit execution, preservation, and cross-modal leakage.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates targeted audiovisual edits and non-target preservation per sample using Ayase-bundled vision/audio encoders. — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -3490,9 +3490,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`dit_reward`](src/ayase/modules/dit_reward.py)** — SD3-family DiT feature reward with a trained pointwise head
 
 - **Input**: image +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — SD3-family DiT feature reward with a trained pointwise head.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Supports SD3-family diffusers backbones and compatible linear or MLP heads. — source: DiT-Reward https://arxiv.org/abs/2606.23626
 - **Packages**: Pillow, diffusers, safetensors, torch
 - **Source**: <a href="https://arxiv.org/abs/2606.23626" target="_blank">arXiv</a> · <a href="https://huggingface.co/stabilityai/stable-diffusion-3.5-large" target="_blank">HF</a>
@@ -3505,9 +3505,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`dsg`](src/ayase/modules/dsg.py)** — DSG Davidsonian Scene Graph faithfulness (ICLR 2024)
 
 - **Input**: image+video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DSG Davidsonian Scene Graph faithfulness (ICLR 2024).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local Qwen3-VL generates the question DAG and verifies each image or sampled frame. — source: https://github.com/j-min/DSG
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://github.com/j-min/DSG" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank">HF</a>
@@ -3520,9 +3520,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`dsg`](src/ayase/modules/dsg.py)** — DSG Davidsonian Scene Graph faithfulness (ICLR 2024)
 
 - **Input**: image+video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DSG Davidsonian Scene Graph faithfulness (ICLR 2024).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local Qwen3-VL generates the question DAG and verifies each image or sampled frame. — source: https://github.com/j-min/DSG
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://github.com/j-min/DSG" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank">HF</a>
@@ -3535,9 +3535,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`edit_reward`](src/ayase/modules/edit_reward.py)** — EditReward image-pair scoring with optional RewardHarness rubrics
 
 - **Input**: image +ref +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — EditReward image-pair scoring with optional RewardHarness rubrics.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses the two official rubric templates with a frozen local judge and equal weights for both ratings. — source: https://github.com/TIGER-AI-Lab/RewardHarness
 - **Packages**: EditReward, Pillow, torch, transformers
 - **Source**: <a href="https://github.com/TIGER-AI-Lab/RewardHarness" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -3550,9 +3550,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`edit_reward`](src/ayase/modules/edit_reward.py)** — EditReward image-pair scoring with optional RewardHarness rubrics
 
 - **Input**: image +ref +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — EditReward image-pair scoring with optional RewardHarness rubrics.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/TIGER-AI-Lab/EditReward
 - **Packages**: EditReward, Pillow, torch, transformers
 - **Source**: <a href="https://github.com/TIGER-AI-Lab/RewardHarness" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -3613,9 +3613,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`evr_multiref`](src/ayase/modules/evr_multiref.py)** — Multi-reference editing consistency and harmony with verified criteria
 
 - **Input**: image +ref +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Multi-reference editing consistency and harmony with verified criteria.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local frozen Qwen2.5-VL for both roles and averages binary checks. — source: EVR https://arxiv.org/abs/2607.29025
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.29025" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -3628,9 +3628,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`evr_multiref`](src/ayase/modules/evr_multiref.py)** — Multi-reference editing consistency and harmony with verified criteria
 
 - **Input**: image +ref +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Multi-reference editing consistency and harmony with verified criteria.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local frozen Qwen2.5-VL for both roles and averages binary checks. — source: EVR https://arxiv.org/abs/2607.29025
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.29025" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -3642,9 +3642,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`evr_multiref`](src/ayase/modules/evr_multiref.py)** — Multi-reference editing consistency and harmony with verified criteria
 
 - **Input**: image +ref +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Multi-reference editing consistency and harmony with verified criteria.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local frozen Qwen2.5-VL for both roles and averages binary checks. — source: EVR https://arxiv.org/abs/2607.29025
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.29025" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -3722,10 +3722,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
 
 - **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Video-edit quality, instruction compliance, and preservation of the source.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Scores instruction-guided video edits for quality, compliance, and fidelity per clip with local/managed models. — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -3737,10 +3737,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
 
 - **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Video-edit quality, instruction compliance, and preservation of the source.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Scores instruction-guided video edits for quality, compliance, and fidelity per clip with local/managed models. — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -3752,10 +3752,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
 
 - **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Video-edit quality, instruction compliance, and preservation of the source.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Scores instruction-guided video edits for quality, compliance, and fidelity per clip with local/managed models. — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -3767,10 +3767,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`ivebench`](src/ayase/modules/ivebench.py)** — Video-edit quality, instruction compliance, and preservation of the source
 
 - **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Video-edit quality, instruction compliance, and preservation of the source.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Scores instruction-guided video edits for quality, compliance, and fidelity per clip with local/managed models. — source: IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/RyanChenYN/IVEBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
 - **Tests**: covered by [`test_ivebench.py`](tests/modules/per_module/test_ivebench.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -3782,7 +3782,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`long_code`](src/ayase/modules/long_code.py)** — Approximate Long-CODE long-context structural and semantic evaluation
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run, but source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
+- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run without the unreleased reference bank; source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
 - **Field readiness**: `approximate`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses microsoft/xclip-base-patch32 with its processor for full-video temporal encoding; represents the global story as the normalized mean of all independently encoded shot prompts so X-CLIP's text limit cannot discard later shots; uses original generic API rubrics, no human-annotated reference bank, and an Ayase-defined configurable alpha (default 0.5); no official parity is claimed — source: Long-CODE paper — https://arxiv.org/abs/2604.17428
@@ -3797,7 +3797,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`long_code`](src/ayase/modules/long_code.py)** — Approximate Long-CODE long-context structural and semantic evaluation
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run, but source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
+- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run without the unreleased reference bank; source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
 - **Field readiness**: `approximate`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses microsoft/xclip-base-patch32 with its processor for full-video temporal encoding; represents the global story as the normalized mean of all independently encoded shot prompts so X-CLIP's text limit cannot discard later shots; uses original generic API rubrics, no human-annotated reference bank, and an Ayase-defined configurable alpha (default 0.5); no official parity is claimed — source: Long-CODE paper — https://arxiv.org/abs/2604.17428
@@ -3812,7 +3812,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`long_code`](src/ayase/modules/long_code.py)** — Approximate Long-CODE long-context structural and semantic evaluation
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run, but source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
+- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run without the unreleased reference bank; source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
 - **Field readiness**: `approximate`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses microsoft/xclip-base-patch32 with its processor for full-video temporal encoding; represents the global story as the normalized mean of all independently encoded shot prompts so X-CLIP's text limit cannot discard later shots; uses original generic API rubrics, no human-annotated reference bank, and an Ayase-defined configurable alpha (default 0.5); no official parity is claimed — source: Long-CODE paper — https://arxiv.org/abs/2604.17428
@@ -3827,7 +3827,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`long_code`](src/ayase/modules/long_code.py)** — Approximate Long-CODE long-context structural and semantic evaluation
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run, but source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
+- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run without the unreleased reference bank; source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
 - **Field readiness**: `approximate`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses microsoft/xclip-base-patch32 with its processor for full-video temporal encoding; represents the global story as the normalized mean of all independently encoded shot prompts so X-CLIP's text limit cannot discard later shots; uses original generic API rubrics, no human-annotated reference bank, and an Ayase-defined configurable alpha (default 0.5); no official parity is claimed — source: Long-CODE paper — https://arxiv.org/abs/2604.17428
@@ -3842,7 +3842,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`long_code`](src/ayase/modules/long_code.py)** — Approximate Long-CODE long-context structural and semantic evaluation
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run, but source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
+- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run without the unreleased reference bank; source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
 - **Field readiness**: `approximate`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses microsoft/xclip-base-patch32 with its processor for full-video temporal encoding; represents the global story as the normalized mean of all independently encoded shot prompts so X-CLIP's text limit cannot discard later shots; uses original generic API rubrics, no human-annotated reference bank, and an Ayase-defined configurable alpha (default 0.5); no official parity is claimed — source: Long-CODE paper — https://arxiv.org/abs/2604.17428
@@ -3857,7 +3857,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`long_code`](src/ayase/modules/long_code.py)** — Approximate Long-CODE long-context structural and semantic evaluation
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run, but source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
+- **Readiness**: `approximate` — Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run without the unreleased reference bank; source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields.
 - **Field readiness**: `approximate`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses microsoft/xclip-base-patch32 with its processor for full-video temporal encoding; represents the global story as the normalized mean of all independently encoded shot prompts so X-CLIP's text limit cannot discard later shots; uses original generic API rubrics, no human-annotated reference bank, and an Ayase-defined configurable alpha (default 0.5); no official parity is claimed — source: Long-CODE paper — https://arxiv.org/abs/2604.17428
@@ -3966,9 +3966,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`nrvbench_acc`](src/ayase/modules/nrvbench_acc.py)** — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence
 
 - **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local LLaVA and derives the diagnostic question from the supplied instruction when benchmark-specific questions are unavailable. — source: NRVBench https://arxiv.org/abs/2601.18340
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2601.18340" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
@@ -3980,9 +3980,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`nrvbench_acc`](src/ayase/modules/nrvbench_acc.py)** — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence
 
 - **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local LLaVA and derives the diagnostic question from the supplied instruction when benchmark-specific questions are unavailable. — source: NRVBench https://arxiv.org/abs/2601.18340
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2601.18340" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
@@ -3995,9 +3995,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`nrvbench_acc`](src/ayase/modules/nrvbench_acc.py)** — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence
 
 - **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local LLaVA and derives the diagnostic question from the supplied instruction when benchmark-specific questions are unavailable. — source: NRVBench https://arxiv.org/abs/2601.18340
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2601.18340" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
@@ -4010,9 +4010,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`omnicontext_eval`](src/ayase/modules/omnicontext_eval.py)** — Reference subject consistency and image-set style coherence
 
 - **Input**: image +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Reference subject consistency and image-set style coherence.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local visual judgments and averages coherence within explicit image sets. — source: OmniContext https://arxiv.org/abs/2506.18871; T2IS https://github.com/chengyou-jia/T2IS
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2506.18871" target="_blank">arXiv</a> · <a href="https://github.com/chengyou-jia/T2IS" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -4167,9 +4167,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`pref_rubric_composite`](src/ayase/modules/pref_rubric_composite.py)** — PickScore preference with a nonlinear prompt-faithfulness gate
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PickScore preference with a nonlinear prompt-faithfulness gate.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses PickScore and a local rubric judge with a squared faithfulness gate. — source: Preference and Rubric Rewards https://arxiv.org/abs/2610.02967
 - **Packages**: Pillow
 - **VRAM**: ~2.5 GB
@@ -4183,9 +4183,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`pref_rubric_composite`](src/ayase/modules/pref_rubric_composite.py)** — PickScore preference with a nonlinear prompt-faithfulness gate
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PickScore preference with a nonlinear prompt-faithfulness gate.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses PickScore and a local rubric judge with a squared faithfulness gate. — source: Preference and Rubric Rewards https://arxiv.org/abs/2610.02967
 - **Packages**: Pillow
 - **VRAM**: ~2.5 GB
@@ -4199,9 +4199,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`pref_rubric_composite`](src/ayase/modules/pref_rubric_composite.py)** — PickScore preference with a nonlinear prompt-faithfulness gate
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PickScore preference with a nonlinear prompt-faithfulness gate.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses PickScore and a local rubric judge with a squared faithfulness gate. — source: Preference and Rubric Rewards https://arxiv.org/abs/2610.02967
 - **Packages**: Pillow
 - **VRAM**: ~2.5 GB
@@ -4323,9 +4323,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`spectra_reward`](src/ayase/modules/spectra_reward.py)** — Image-conditioned prompt log-likelihood (SpectraReward)
 
 - **Input**: img/vid +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Image-conditioned prompt log-likelihood (SpectraReward).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Qwen2.5-VL default; representative frame for video — source: Huang et al., https://arxiv.org/abs/2607.11886
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2607.11886" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -4460,9 +4460,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`tiif_bench`](src/ayase/modules/tiif_bench.py)** — Local TIIF-style multi-condition instruction following
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Local TIIF-style multi-condition instruction following.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Judges arbitrary prompts via condition decomposition, without benchmark annotations and separate text or style metrics. — source: TIIF-Bench https://arxiv.org/abs/2506.02161; OneIG https://arxiv.org/abs/2506.07977
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2506.02161" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -4555,9 +4555,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`unified_reward_flex`](src/ayase/modules/unified_reward_flex.py)** — Local UnifiedReward-Flex and Think for prompt-guided images and videos
 
 - **Input**: both +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Local UnifiedReward-Flex and Think for prompt-guided images and videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses pointwise prompts and reports the final rating on a normalized scale. — source: UnifiedReward https://github.com/CodeGoat24/UnifiedReward
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://github.com/CodeGoat24/UnifiedReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/CodeGoat24/UnifiedReward-Flex-qwen3vl-4b" target="_blank">HF</a>
@@ -4570,9 +4570,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`unified_reward_flex`](src/ayase/modules/unified_reward_flex.py)** — Local UnifiedReward-Flex and Think for prompt-guided images and videos
 
 - **Input**: both +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Local UnifiedReward-Flex and Think for prompt-guided images and videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses pointwise prompts and reports the final rating on a normalized scale. — source: UnifiedReward https://github.com/CodeGoat24/UnifiedReward
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://github.com/CodeGoat24/UnifiedReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/CodeGoat24/UnifiedReward-Flex-qwen3vl-4b" target="_blank">HF</a>
@@ -4585,9 +4585,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VA-Judger visual, audio, semantic, prompt and sync quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
 - **Packages**: torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
@@ -4600,9 +4600,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VA-Judger visual, audio, semantic, prompt and sync quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
 - **Packages**: torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
@@ -4615,9 +4615,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VA-Judger visual, audio, semantic, prompt and sync quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
 - **Packages**: torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
@@ -4630,9 +4630,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VA-Judger visual, audio, semantic, prompt and sync quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
 - **Packages**: torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
@@ -4952,9 +4952,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`viva_edit_reward`](src/ayase/modules/viva_edit_reward.py)** — VIVA-inspired video edit reward for instruction, quality, and motion preservation
 
 - **Input**: video +ref +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VIVA-inspired video edit reward for instruction, quality, and motion preservation.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local paired-video rubric replaces CLIP/PickScore; optical flow adds a motion-preservation cue to the visual preservation judgment. — source: VIVA https://arxiv.org/abs/2512.16906
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2512.16906" target="_blank">arXiv</a> · <a href="https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf" target="_blank">HF</a>
@@ -4983,9 +4983,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — World-knowledge image evaluation with legacy WiScore weights.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -4998,9 +4998,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — World-knowledge image evaluation with legacy WiScore weights.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5013,9 +5013,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — World-knowledge image evaluation with legacy WiScore weights.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5028,9 +5028,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wise_score`](src/ayase/modules/wise_score.py)** — World-knowledge image evaluation with legacy WiScore weights
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — World-knowledge image evaluation with legacy WiScore weights.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a separate binary protocol. — source: WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2503.07265" target="_blank">arXiv</a> · <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5046,9 +5046,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
 
 - **Input**: video +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AI-generated video quality by dimension using native AIGV-Assessor regressors.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
 - **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
 - **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
@@ -5230,9 +5230,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`iworld_bench`](src/ayase/modules/iworld_bench.py)** — Video sharpness retention, trajectory tolerance, and loop recall
 
 - **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Video sharpness retention, trajectory tolerance, and loop recall.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Laplacian and endpoint DINO similarity; caller supplies aligned camera paths and loop status. — source: iWorld-Bench, https://arxiv.org/abs/2605.03941
 - **Packages**: opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -5246,9 +5246,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`iworld_bench`](src/ayase/modules/iworld_bench.py)** — Video sharpness retention, trajectory tolerance, and loop recall
 
 - **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Video sharpness retention, trajectory tolerance, and loop recall.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Laplacian and endpoint DINO similarity; caller supplies aligned camera paths and loop status. — source: iWorld-Bench, https://arxiv.org/abs/2605.03941
 - **Packages**: opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -5261,9 +5261,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`iworld_bench`](src/ayase/modules/iworld_bench.py)** — Video sharpness retention, trajectory tolerance, and loop recall
 
 - **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Video sharpness retention, trajectory tolerance, and loop recall.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Laplacian and endpoint DINO similarity; caller supplies aligned camera paths and loop status. — source: iWorld-Bench, https://arxiv.org/abs/2605.03941
 - **Packages**: opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -5307,9 +5307,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`wmreward`](src/ayase/modules/wmreward.py)** — WMReward latent prediction surprise (V-JEPA 2 ViT-g)
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — WMReward latent prediction surprise (V-JEPA 2 ViT-g).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: vjepa2_vitg
 - **Provenance**: `published` — source: WMReward (CVPR 2026) — https://facebookresearch.github.io/WMReward/
 - **Packages**: decord, torch, torchvision
@@ -5409,10 +5409,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
 
 - **Input**: vid +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Multi-shot narrative alignment and continuity (adapted MSVBench).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates multi-shot narrative, scene continuity, and shot alignment using automated shot detection and local models. — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
@@ -5425,10 +5425,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
 
 - **Input**: vid +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Multi-shot narrative alignment and continuity (adapted MSVBench).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates multi-shot narrative, scene continuity, and shot alignment using automated shot detection and local models. — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
@@ -5441,10 +5441,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
 
 - **Input**: vid +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Multi-shot narrative alignment and continuity (adapted MSVBench).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates multi-shot narrative, scene continuity, and shot alignment using automated shot detection and local models. — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
@@ -5457,10 +5457,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`msvbench`](src/ayase/modules/msvbench.py)** — Multi-shot narrative alignment and continuity (adapted MSVBench)
 
 - **Input**: vid +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Multi-shot narrative alignment and continuity (adapted MSVBench).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates multi-shot narrative, scene continuity, and shot alignment using automated shot detection and local models. — source: MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench
 - **Packages**: scenedetect, torch, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
@@ -5560,7 +5560,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Input**: video · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: opencv
 - **Provenance**: `adapted` — Uses thresholded silhouette coverage and event screening under caller-supplied scene assumptions rather than the benchmark's consistency screening. — source: World Models' Last Exam in Physics — https://arxiv.org/abs/2610.08791
 - **Source**: <a href="https://arxiv.org/abs/2610.08791" target="_blank">arXiv</a> · <a href="https://github.com/Einsia/phys-last-exam" target="_blank">GitHub</a>
@@ -5605,10 +5605,10 @@ Used by: [`vtss`](src/ayase/modules/vtss.py)
 **[`scene_detection`](src/ayase/modules/scene_detection.py)** — Scene stability metric — penalises rapid cuts (0-1, higher=more stable)
 
 - **Input**: vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Scene stability metric — penalises rapid cuts (0-1, higher=more stable).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Backend**: transnetv2 → unavailable
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → transnetv2
 - **Provenance**: `own`
 - **Packages**: opencv-python, torch, transnetv2_pytorch
 - **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
@@ -5750,9 +5750,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Five-axis multi-turn video world-model evaluation.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5765,9 +5765,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Five-axis multi-turn video world-model evaluation.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5780,9 +5780,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Five-axis multi-turn video world-model evaluation.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5795,9 +5795,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Five-axis multi-turn video world-model evaluation.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5810,9 +5810,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Five-axis multi-turn video world-model evaluation.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5825,9 +5825,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`wbench`](src/ayase/modules/wbench.py)** — Five-axis multi-turn video world-model evaluation
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Five-axis multi-turn video world-model evaluation.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable. — source: WBench, https://arxiv.org/abs/2605.25874
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.25874" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
@@ -5908,9 +5908,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`aigv_assessor`](src/ayase/modules/aigv_assessor.py)** — AI-generated video quality by dimension using native AIGV-Assessor regressors
 
 - **Input**: video +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AI-generated video quality by dimension using native AIGV-Assessor regressors.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses Ayase frame decoding and configurable uniform sampling. — source: https://github.com/IntMeGroup/AIGV-Assessor
 - **Source**: <a href="https://github.com/IntMeGroup/AIGV-Assessor" target="_blank">GitHub</a> · <a href="https://huggingface.co/IntMeGroup/AIGV-Assessor-static_quality" target="_blank">HF</a>
 - **Tests**: covered by [`test_aigv_assessor.py`](tests/modules/per_module/test_aigv_assessor.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
@@ -6436,9 +6436,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`head_motion_dynamics`](src/ayase/modules/head_motion_dynamics.py)** — THEval pose/derivative/translation head-motion complexity
 
 - **Input**: vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — THEval pose/derivative/translation head-motion complexity.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: unavailable → facexformer
 - **Provenance**: `adapted` — MediaPipe estimates angles and landmark-center translation. — source: THEval Eq.26 - https://github.com/Newbyl/THEval
 - **Packages**: Pillow, retinaface, torch, torchvision
@@ -6452,9 +6452,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`head_motion_dynamics`](src/ayase/modules/head_motion_dynamics.py)** — THEval pose/derivative/translation head-motion complexity
 
 - **Input**: vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — THEval pose/derivative/translation head-motion complexity.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: unavailable → facexformer
 - **Provenance**: `published` — source: THEval Eq.26 - https://github.com/Newbyl/THEval
 - **Packages**: Pillow, retinaface, torch, torchvision
@@ -6777,7 +6777,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Input**: video · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Narrow reference-free, thresholded-silhouette measurements inspired by the benchmark; not its task implementations or composite score.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: opencv
 - **Provenance**: `adapted` — Uses custom measurements of six constrained visual setups; it does not implement the benchmark's 40 task-specific evaluators or composite score. — source: World Models' Last Exam in Physics — https://github.com/Einsia/phys-last-exam
 - **Source**: <a href="https://arxiv.org/abs/2610.08791" target="_blank">arXiv</a> · <a href="https://github.com/Einsia/phys-last-exam" target="_blank">GitHub</a>
@@ -6963,10 +6963,10 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Music quality, pose continuity and music–dance rhythmic alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates dance motion consistency, music quality, and beat-accent alignment on a shared audio-video timeline. — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
@@ -6978,10 +6978,10 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Music quality, pose continuity and music–dance rhythmic alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates dance motion consistency, music quality, and beat-accent alignment on a shared audio-video timeline. — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
@@ -6993,10 +6993,10 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Music quality, pose continuity and music–dance rhythmic alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates dance motion consistency, music quality, and beat-accent alignment on a shared audio-video timeline. — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
@@ -7137,9 +7137,9 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`visual_chronometer`](src/ayase/modules/visual_chronometer.py)** — Visual Chronometer physical FPS from contiguous video motion
 
 - **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Visual Chronometer physical FPS from contiguous video motion.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses the author's 10-60 FPS demo checkpoint and up to eight sampled contiguous windows by default. — source: https://github.com/taco-group/Pulse-of-Motion
 - **Packages**: omegaconf, opencv-python, torch
 - **Source**: <a href="https://github.com/taco-group/Pulse-of-Motion" target="_blank">GitHub</a> · <a href="https://huggingface.co/xiangbog/Visual_Chronometer/resolve/73ecbe22d377a43dba663fc6856dd75c5cd84f87/vc_common_10_60fps.ckpt" target="_blank">HF</a>
@@ -7152,9 +7152,9 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 **[`visual_chronometer`](src/ayase/modules/visual_chronometer.py)** — Visual Chronometer physical FPS from contiguous video motion
 
 - **Input**: video · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Visual Chronometer physical FPS from contiguous video motion.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses the author's 10-60 FPS demo checkpoint and up to eight sampled contiguous windows by default. — source: https://github.com/taco-group/Pulse-of-Motion
 - **Packages**: omegaconf, opencv-python, torch
 - **Source**: <a href="https://github.com/taco-group/Pulse-of-Motion" target="_blank">GitHub</a> · <a href="https://huggingface.co/xiangbog/Visual_Chronometer/resolve/73ecbe22d377a43dba663fc6856dd75c5cd84f87/vc_common_10_60fps.ckpt" target="_blank">HF</a>
@@ -7412,7 +7412,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Input**: video · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
 - **Packages**: mediapipe, opencv-python
@@ -7428,7 +7428,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Input**: video · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
 - **Packages**: mediapipe, opencv-python
@@ -7444,7 +7444,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Input**: video · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
 - **Packages**: mediapipe, opencv-python
@@ -7460,7 +7460,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Input**: video · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Heuristic image-space MediaPipe adaptation; no force, ground plane, camera motion or signed joint direction is reconstructed. Scores are not the published metrics.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: solutions → tasks
 - **Provenance**: `adapted` — Uses torso-normalized 2D MediaPipe pose heuristics instead of the papers' full 3D motion and learned visual/pose models. — source: HumanScore https://arxiv.org/abs/2604.20157; HuM-Eval https://arxiv.org/abs/2604.25361
 - **Packages**: mediapipe, opencv-python
@@ -7938,9 +7938,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
 
 - **Input**: image +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PosterReward-Lite and two-stage poster quality assessment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
 - **Packages**: gc, swift, torch
 - **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
@@ -7953,9 +7953,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
 
 - **Input**: image +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PosterReward-Lite and two-stage poster quality assessment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
 - **Packages**: gc, swift, torch
 - **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
@@ -7967,9 +7967,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
 
 - **Input**: image +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PosterReward-Lite and two-stage poster quality assessment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
 - **Packages**: gc, swift, torch
 - **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
@@ -7982,9 +7982,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
 
 - **Input**: image +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PosterReward-Lite and two-stage poster quality assessment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
 - **Packages**: gc, swift, torch
 - **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
@@ -7997,9 +7997,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
 
 - **Input**: image +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PosterReward-Lite and two-stage poster quality assessment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
 - **Packages**: gc, swift, torch
 - **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
@@ -8029,9 +8029,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`quasar`](src/ayase/modules/quasar.py)** — QUASAR no-reference quality and aesthetics scoring
 
 - **Input**: img/vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — QUASAR no-reference quality and aesthetics scoring.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — OpenCLIP RN50 OpenAI weights; video frame probabilities are averaged — source: Kastryulin et al., https://github.com/photosynthesis-team/QUASAR
 - **Packages**: open-clip-torch, torch, torchvision
 - **Source**: <a href="https://github.com/photosynthesis-team/QUASAR" target="_blank">GitHub</a>
@@ -8095,9 +8095,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`accent_mos`](src/ayase/modules/accent_mos.py)** — VoiceMOS accent similarity between candidate and reference speech
 
 - **Input**: audio +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VoiceMOS accent similarity between candidate and reference speech.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Published ECAPA accent head, optionally averaged with two SSL cosine proxies. — source: https://github.com/voicemos-challenge/vmc2026-baselines/tree/main/track3
 - **Packages**: torch, transformers
 - **Source**: <a href="https://github.com/voicemos-challenge/vmc2026-baselines" target="_blank">GitHub</a> · <a href="https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb" target="_blank">HF</a>
@@ -8181,9 +8181,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`arr_av_aggregator`](src/ayase/modules/arr_av_aggregator.py)** — Adaptive Reward Routing-inspired balanced audiovisual reward
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Adaptive Reward Routing-inspired balanced audiovisual reward.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Evaluation-only geometric balancing with fixed modality preference priors. — source: https://arxiv.org/abs/2609.37200 · https://arxiv.org/abs/2609.29816
 - **VRAM**: ~800 MB
 - **Source**: <a href="https://arxiv.org/abs/2609.37200" target="_blank">arXiv</a>
@@ -8469,10 +8469,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`av_hubert_lipsync`](src/ayase/modules/av_hubert_lipsync.py)** — AV-HuBERT aligned similarity and negative-control leakage
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AV-HuBERT aligned similarity and negative-control leakage.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: AV-HuBERT https://arxiv.org/abs/2201.02184
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Compares AV-HuBERT mouth and speech representations with negative controls rather than the full upstream benchmark training harness. — source: AV-HuBERT https://arxiv.org/abs/2201.02184
 - **Source**: <a href="https://arxiv.org/abs/2201.02184" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py)
 - **Config**: `max_frames=300`, `backend_timeout=300`, `shift_frames=8`
@@ -8483,10 +8483,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`av_hubert_lipsync`](src/ayase/modules/av_hubert_lipsync.py)** — AV-HuBERT aligned similarity and negative-control leakage
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — AV-HuBERT aligned similarity and negative-control leakage.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: AV-HuBERT https://arxiv.org/abs/2201.02184
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Compares AV-HuBERT mouth and speech representations with negative controls rather than the full upstream benchmark training harness. — source: AV-HuBERT https://arxiv.org/abs/2201.02184
 - **Source**: <a href="https://arxiv.org/abs/2201.02184" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py)
 - **Config**: `max_frames=300`, `backend_timeout=300`, `shift_frames=8`
@@ -8525,10 +8525,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`avenue_av_edit`](src/ayase/modules/avenue_av_edit.py)** — AVENUE-style edit execution, preservation, and cross-modal leakage
 
 - **Input**: video +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — AVENUE-style edit execution, preservation, and cross-modal leakage.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2609.04253
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates targeted audiovisual edits and non-target preservation per sample using Ayase-bundled vision/audio encoders. — source: https://arxiv.org/abs/2609.04253
 - **Packages**: librosa, opencv-python, scikit-image
 - **Source**: <a href="https://arxiv.org/abs/2609.04253" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_avenue_av_edit.py`](tests/modules/per_module/test_avenue_av_edit.py), [`test_regressions.py`](tests/test_regressions.py)
@@ -8636,9 +8636,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`binaqual`](src/ayase/modules/binaqual.py)** — Full-reference binaural similarity from time, level and spectral cues
 
 - **Input**: audio +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Full-reference binaural similarity from time, level and spectral cues.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — ITD/ILD and spectral energy similarity in place of published VNSIM — source: Shariat Panah et al., https://arxiv.org/abs/2505.11915
 - **Packages**: scipy
 - **Source**: <a href="https://arxiv.org/abs/2505.11915" target="_blank">arXiv</a>
@@ -8651,9 +8651,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`binaqual`](src/ayase/modules/binaqual.py)** — Full-reference binaural similarity from time, level and spectral cues
 
 - **Input**: audio +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Full-reference binaural similarity from time, level and spectral cues.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — ITD/ILD and spectral energy similarity in place of published VNSIM — source: Shariat Panah et al., https://arxiv.org/abs/2505.11915
 - **Packages**: scipy
 - **Source**: <a href="https://arxiv.org/abs/2505.11915" target="_blank">arXiv</a>
@@ -8666,9 +8666,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`binaqual`](src/ayase/modules/binaqual.py)** — Full-reference binaural similarity from time, level and spectral cues
 
 - **Input**: audio +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Full-reference binaural similarity from time, level and spectral cues.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — ITD/ILD and spectral energy similarity in place of published VNSIM — source: Shariat Panah et al., https://arxiv.org/abs/2505.11915
 - **Packages**: scipy
 - **Source**: <a href="https://arxiv.org/abs/2505.11915" target="_blank">arXiv</a>
@@ -8712,10 +8712,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
 
 - **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — CMI-RM musicality and compositionally conditioned music alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores musicality and compositional instruction alignment using Ayase-managed CMI-RM inference rather than the full benchmark runner. — source: https://github.com/Haiwen-Xia/CMI-RewardBench
 - **Packages**: torch
 - **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
 - **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
@@ -8726,10 +8726,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
 
 - **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — CMI-RM musicality and compositionally conditioned music alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores musicality and compositional instruction alignment using Ayase-managed CMI-RM inference rather than the full benchmark runner. — source: https://github.com/Haiwen-Xia/CMI-RewardBench
 - **Packages**: torch
 - **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
 - **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
@@ -8740,10 +8740,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
 
 - **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — CMI-RM musicality and compositionally conditioned music alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Scores musicality and compositional instruction alignment using Ayase-managed CMI-RM inference rather than the full benchmark runner. — source: https://github.com/Haiwen-Xia/CMI-RewardBench
 - **Packages**: torch
 - **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
 - **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
@@ -8754,10 +8754,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`cmi_rm`](src/ayase/modules/cmi_rm.py)** — CMI-RM musicality and compositionally conditioned music alignment
 
 - **Input**: audio +ref +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — CMI-RM musicality and compositionally conditioned music alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/Haiwen-Xia/CMI-RewardBench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores musicality and compositional instruction alignment using Ayase-managed CMI-RM inference rather than the full benchmark runner. — source: https://github.com/Haiwen-Xia/CMI-RewardBench
 - **Packages**: torch
 - **Source**: <a href="https://github.com/Haiwen-Xia/CMI-RewardBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/HaiwenXia/CMI-RM" target="_blank">HF</a>
 - **Tests**: covered by [`test_cmi_rm.py`](tests/modules/per_module/test_cmi_rm.py)
@@ -8860,10 +8860,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
 
 - **Input**: audio +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Full-duplex turn timing, interruptions, and backchannel similarity.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Measures dialogue timing (latency, takeover, barge-in, backchannel JSD) from separately supplied user and agent tracks. — source: https://github.com/DanielLin94144/Full-Duplex-Bench
 - **Packages**: silero_vad
 - **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
@@ -8874,10 +8874,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
 
 - **Input**: audio +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Full-duplex turn timing, interruptions, and backchannel similarity.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Measures dialogue timing (latency, takeover, barge-in, backchannel JSD) from separately supplied user and agent tracks. — source: https://github.com/DanielLin94144/Full-Duplex-Bench
 - **Packages**: silero_vad
 - **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
@@ -8888,10 +8888,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
 
 - **Input**: audio +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Full-duplex turn timing, interruptions, and backchannel similarity.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Measures dialogue timing (latency, takeover, barge-in, backchannel JSD) from separately supplied user and agent tracks. — source: https://github.com/DanielLin94144/Full-Duplex-Bench
 - **Packages**: silero_vad
 - **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
@@ -8902,10 +8902,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`full_duplex_bench`](src/ayase/modules/full_duplex_bench.py)** — Full-duplex turn timing, interruptions, and backchannel similarity
 
 - **Input**: audio +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Full-duplex turn timing, interruptions, and backchannel similarity.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/DanielLin94144/Full-Duplex-Bench
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Measures dialogue timing (latency, takeover, barge-in, backchannel JSD) from separately supplied user and agent tracks. — source: https://github.com/DanielLin94144/Full-Duplex-Bench
 - **Packages**: silero_vad
 - **Source**: <a href="https://github.com/DanielLin94144/Full-Duplex-Bench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_full_duplex_bench.py`](tests/modules/per_module/test_full_duplex_bench.py)
@@ -9012,10 +9012,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`meva_music`](src/ayase/modules/meva_music.py)** — MEva reference-free music quality from frozen MusicGen features
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — MEva reference-free music quality from frozen MusicGen features.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/YoEv/MEva
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates music quality from MusicGen token likelihood, prediction entropy, and sparse autoencoder latents. — source: https://github.com/YoEv/MEva
 - **Packages**: safetensors, torch, transformers
 - **Source**: <a href="https://github.com/YoEv/MEva" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/musicgen-small" target="_blank">HF</a>
 - **Tests**: covered by [`test_meva_music.py`](tests/modules/per_module/test_meva_music.py)
@@ -9026,10 +9026,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`meva_music`](src/ayase/modules/meva_music.py)** — MEva reference-free music quality from frozen MusicGen features
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — MEva reference-free music quality from frozen MusicGen features.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/YoEv/MEva
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates music quality from MusicGen token likelihood, prediction entropy, and sparse autoencoder latents. — source: https://github.com/YoEv/MEva
 - **Packages**: safetensors, torch, transformers
 - **Source**: <a href="https://github.com/YoEv/MEva" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/musicgen-small" target="_blank">HF</a>
 - **Tests**: covered by [`test_meva_music.py`](tests/modules/per_module/test_meva_music.py)
@@ -9041,10 +9041,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`meva_music`](src/ayase/modules/meva_music.py)** — MEva reference-free music quality from frozen MusicGen features
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — MEva reference-free music quality from frozen MusicGen features.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/YoEv/MEva
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates music quality from MusicGen token likelihood, prediction entropy, and sparse autoencoder latents. — source: https://github.com/YoEv/MEva
 - **Packages**: safetensors, torch, transformers
 - **Source**: <a href="https://github.com/YoEv/MEva" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/musicgen-small" target="_blank">HF</a>
 - **Tests**: covered by [`test_meva_music.py`](tests/modules/per_module/test_meva_music.py)
@@ -9072,10 +9072,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-shot video and audio continuity across cuts.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates visual and acoustic continuity across automatically detected shot boundaries on a single video. — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
 - **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
@@ -9087,9 +9087,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
@@ -9118,10 +9118,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Five music aesthetics rewards conditioned on a generated critique.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores full songs with MuseCritic's critique-conditioned reward head via managed inference. — source: https://github.com/WuqnEl/MuseCritic
 - **Packages**: torch
 - **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
 - **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
@@ -9133,10 +9133,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Five music aesthetics rewards conditioned on a generated critique.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores full songs with MuseCritic's critique-conditioned reward head via managed inference. — source: https://github.com/WuqnEl/MuseCritic
 - **Packages**: torch
 - **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
 - **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
@@ -9148,10 +9148,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Five music aesthetics rewards conditioned on a generated critique.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores full songs with MuseCritic's critique-conditioned reward head via managed inference. — source: https://github.com/WuqnEl/MuseCritic
 - **Packages**: torch
 - **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
 - **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
@@ -9163,10 +9163,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Five music aesthetics rewards conditioned on a generated critique.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/WuqnEl/MuseCritic
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Scores full songs with MuseCritic's critique-conditioned reward head via managed inference. — source: https://github.com/WuqnEl/MuseCritic
 - **Packages**: torch
 - **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
 - **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
@@ -9178,10 +9178,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Five music aesthetics rewards conditioned on a generated critique.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores full songs with MuseCritic's critique-conditioned reward head via managed inference. — source: https://github.com/WuqnEl/MuseCritic
 - **Packages**: torch
 - **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
 - **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
@@ -9193,10 +9193,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`muse_critic`](src/ayase/modules/muse_critic.py)** — Five music aesthetics rewards conditioned on a generated critique
 
 - **Input**: audio · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Five music aesthetics rewards conditioned on a generated critique.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `published` — source: https://github.com/WuqnEl/MuseCritic
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `published` — Scores full songs with MuseCritic's critique-conditioned reward head via managed inference. — source: https://github.com/WuqnEl/MuseCritic
 - **Packages**: torch
 - **Source**: <a href="https://github.com/WuqnEl/MuseCritic" target="_blank">GitHub</a> · <a href="https://huggingface.co/WuqnEl/MuseCritic" target="_blank">HF</a>
 - **Tests**: covered by [`test_muse_critic.py`](tests/modules/per_module/test_muse_critic.py)
@@ -9335,9 +9335,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`sarl_spatial_probe`](src/ayase/modules/sarl_spatial_probe.py)** — Held-out linear probes of multichannel audio spatial cues
 
 - **Input**: audio · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Held-out linear probes of multichannel audio spatial cues.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Transparent interchannel and decay features instead of a fixed pretrained encoder. — source: https://arxiv.org/abs/2606.05544
 - **Source**: <a href="https://arxiv.org/abs/2606.05544" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_spatial_av_probes.py`](tests/modules/per_module/test_spatial_av_probes.py)
@@ -9349,9 +9349,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`sarl_spatial_probe`](src/ayase/modules/sarl_spatial_probe.py)** — Held-out linear probes of multichannel audio spatial cues
 
 - **Input**: audio · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Held-out linear probes of multichannel audio spatial cues.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Transparent interchannel and decay features instead of a fixed pretrained encoder. — source: https://arxiv.org/abs/2606.05544
 - **Source**: <a href="https://arxiv.org/abs/2606.05544" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_spatial_av_probes.py`](tests/modules/per_module/test_spatial_av_probes.py)
@@ -9363,10 +9363,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savgbench`](src/ayase/modules/savgbench.py)** — Horizontal stereo sound and visual source alignment
 
 - **Input**: vid · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Horizontal stereo sound and visual source alignment.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates horizontal audiovisual alignment from stereo panning and visual saliency on a single clip rather than the full SAVGBench multi-source evaluation protocol. — source: https://github.com/SonyResearch/SAVGBench
 - **Source**: <a href="https://github.com/SonyResearch/SAVGBench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_savgbench.py`](tests/modules/per_module/test_savgbench.py)
 - **Config**: `max_frames=20`, `sample_rate=16000`, `horizontal_fov_deg=120.0`, `tolerance_width_fraction=0.1`, `silence_rms=0.0001`
@@ -9377,10 +9377,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savgbench`](src/ayase/modules/savgbench.py)** — Horizontal stereo sound and visual source alignment
 
 - **Input**: vid · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Horizontal stereo sound and visual source alignment.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates horizontal audiovisual alignment from stereo panning and visual saliency on a single clip rather than the full SAVGBench multi-source evaluation protocol. — source: https://github.com/SonyResearch/SAVGBench
 - **Source**: <a href="https://github.com/SonyResearch/SAVGBench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_savgbench.py`](tests/modules/per_module/test_savgbench.py)
 - **Config**: `max_frames=20`, `sample_rate=16000`, `horizontal_fov_deg=120.0`, `tolerance_width_fraction=0.1`, `silence_rms=0.0001`
@@ -9391,9 +9391,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savu_spatial_av`](src/ayase/modules/savu_spatial_av.py)** — SAVU-inspired spatial perception, cross-modal alignment, and reasoning
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — SAVU-inspired spatial perception, cross-modal alignment, and reasoning.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Stereo/FOA acoustic and visual motion evidence with a local clip-level Omni rubric. — source: https://arxiv.org/abs/2610.10624
 - **Packages**: opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2610.10624" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
@@ -9406,9 +9406,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savu_spatial_av`](src/ayase/modules/savu_spatial_av.py)** — SAVU-inspired spatial perception, cross-modal alignment, and reasoning
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — SAVU-inspired spatial perception, cross-modal alignment, and reasoning.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Stereo/FOA acoustic and visual motion evidence with a local clip-level Omni rubric. — source: https://arxiv.org/abs/2610.10624
 - **Packages**: opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2610.10624" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
@@ -9421,9 +9421,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`savu_spatial_av`](src/ayase/modules/savu_spatial_av.py)** — SAVU-inspired spatial perception, cross-modal alignment, and reasoning
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — SAVU-inspired spatial perception, cross-modal alignment, and reasoning.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Stereo/FOA acoustic and visual motion evidence with a local clip-level Omni rubric. — source: https://arxiv.org/abs/2610.10624
 - **Packages**: opencv-python, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2610.10624" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
@@ -9732,10 +9732,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`speechllm_judge`](src/ayase/modules/speechllm_judge.py)** — SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback
 
 - **Input**: audio · **Estimated speed**: 🐌 slow · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/NKU-HLT/SpeechLLM-as-Judges
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates speech quality and deepfake probability with local/managed SpeechLLM judge prompts. — source: https://github.com/NKU-HLT/SpeechLLM-as-Judges
 - **Packages**: torch, transformers
 - **Source**: <a href="https://github.com/NKU-HLT/SpeechLLM-as-Judges" target="_blank">GitHub</a> · <a href="https://huggingface.co/Hui519/speechllm-as-judge-qwen25omni" target="_blank">HF</a>
 - **Tests**: covered by [`test_speechllm_judge.py`](tests/modules/per_module/test_speechllm_judge.py)
@@ -9811,10 +9811,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`tmd_bench`](src/ayase/modules/tmd_bench.py)** — Music quality, pose continuity and music–dance rhythmic alignment
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Music quality, pose continuity and music–dance rhythmic alignment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: TMD-Bench https://arxiv.org/abs/2605.01809
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates dance motion consistency, music quality, and beat-accent alignment on a shared audio-video timeline. — source: TMD-Bench https://arxiv.org/abs/2605.01809
 - **Packages**: librosa, mediapipe, opencv-python, scipy, soundfile
 - **Source**: <a href="https://arxiv.org/abs/2605.01809" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_humanscore_biomechanics.py`](tests/modules/per_module/test_humanscore_biomechanics.py), [`test_tmd_bench.py`](tests/modules/per_module/test_tmd_bench.py)
@@ -9826,9 +9826,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`urgent_mos`](src/ayase/modules/urgent_mos.py)** — URGENT-MOS absolute category rating for enhanced speech
 
 - **Input**: audio · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — URGENT-MOS absolute category rating for enhanced speech.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/vvwangvv/URGENT-MOS
 - **Packages**: urgent_mos
 - **Source**: <a href="https://github.com/vvwangvv/URGENT-MOS" target="_blank">GitHub</a> · <a href="https://huggingface.co/urgent-challenge/urgent-mos-f1c1m5dcorpus" target="_blank">HF</a>
@@ -9873,9 +9873,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VA-Judger visual, audio, semantic, prompt and sync quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
 - **Packages**: torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
@@ -9888,9 +9888,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`va_judger`](src/ayase/modules/va_judger.py)** — VA-Judger visual, audio, semantic, prompt and sync quality
 
 - **Input**: video +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — VA-Judger visual, audio, semantic, prompt and sync quality.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking. — source: VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607
 - **Packages**: torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2608.18607" target="_blank">arXiv</a> · <a href="https://github.com/ShareLab-SII/VA-Judger" target="_blank">GitHub</a> · <a href="https://huggingface.co/ShareLab-SII/VA-Judger" target="_blank">HF</a>
@@ -9902,10 +9902,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Core VABench audiovisual generation axes for text, image, and stereo inputs.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates core VABench audiovisual generation axes on individual clips using Ayase-bundled extractors rather than the full upstream benchmark suite. — source: https://github.com/tanABCC/VABench
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
@@ -9916,10 +9916,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Core VABench audiovisual generation axes for text, image, and stereo inputs.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates core VABench audiovisual generation axes on individual clips using Ayase-bundled extractors rather than the full upstream benchmark suite. — source: https://github.com/tanABCC/VABench
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
@@ -9929,10 +9929,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Core VABench audiovisual generation axes for text, image, and stereo inputs.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates core VABench audiovisual generation axes on individual clips using Ayase-bundled extractors rather than the full upstream benchmark suite. — source: https://github.com/tanABCC/VABench
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
@@ -9942,10 +9942,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Core VABench audiovisual generation axes for text, image, and stereo inputs.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates core VABench audiovisual generation axes on individual clips using Ayase-bundled extractors rather than the full upstream benchmark suite. — source: https://github.com/tanABCC/VABench
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
@@ -9955,10 +9955,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Core VABench audiovisual generation axes for text, image, and stereo inputs.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates core VABench audiovisual generation axes on individual clips using Ayase-bundled extractors rather than the full upstream benchmark suite. — source: https://github.com/tanABCC/VABench
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
@@ -9968,10 +9968,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`vabench`](src/ayase/modules/vabench.py)** — Core VABench audiovisual generation axes for text, image, and stereo inputs
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Core VABench audiovisual generation axes for text, image, and stereo inputs.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates core VABench audiovisual generation axes on individual clips using Ayase-bundled extractors rather than the full upstream benchmark suite. — source: https://github.com/tanABCC/VABench
 - **Source**: <a href="https://github.com/tanABCC/VABench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vabench.py`](tests/modules/per_module/test_vabench.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `stereo_sample_rate=16000`, `stereo_duration=30.0`
@@ -11184,12 +11184,12 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`lip_reading_wer`](src/ayase/modules/lip_reading_wer.py)** — Visual-only word error rate against the expected utterance
 
 - **Input**: video +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Visual-only word error rate against the expected utterance.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: AV-HuBERT https://github.com/facebookresearch/av_hubert
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Computes word error rate from visual-only AV-HuBERT transcripts against supplied reference captions or transcripts. — source: AV-HuBERT https://github.com/facebookresearch/av_hubert
 - **Source**: <a href="https://github.com/facebookresearch/av_hubert" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py), [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py)
+- **Tests**: covered by [`test_av_hubert_core.py`](tests/modules/per_module/test_av_hubert_core.py)
 - **Config**: `fps=25`, `max_frames=300`, `backend_timeout=300`
 
 ### `lmd` [↑](#categories)
@@ -11366,10 +11366,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`scene_detection`](src/ayase/modules/scene_detection.py)** — Scene stability metric — penalises rapid cuts (0-1, higher=more stable)
 
 - **Input**: vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Scene stability metric — penalises rapid cuts (0-1, higher=more stable).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Backend**: transnetv2 → unavailable
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → transnetv2
 - **Provenance**: `utility` — source: TransNetV2 — https://github.com/soCzech/TransNetV2
 - **Packages**: opencv-python, torch, transnetv2_pytorch
 - **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
@@ -11581,10 +11581,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`scene_detection`](src/ayase/modules/scene_detection.py)** — Scene stability metric — penalises rapid cuts (0-1, higher=more stable)
 
 - **Input**: vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Scene stability metric — penalises rapid cuts (0-1, higher=more stable).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Backend**: transnetv2 → unavailable
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → transnetv2
 - **Provenance**: `utility`
 - **Packages**: opencv-python, torch, transnetv2_pytorch
 - **Source**: <a href="https://github.com/soCzech/TransNetV2" target="_blank">GitHub</a>
@@ -11702,8 +11702,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Input**: video · **Estimated speed**: ⏱️ medium
 - **Readiness**: `approximate` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Reports native-depth PQ/HLG luma diagnostics (clipping, shadow crush) alongside optional HDR-Q scoring when weights are provided. — source: https://github.com/shreshthsaini/Beyond8Bits
 - **Packages**: opencv-python, torch
 - **Source**: <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">GitHub</a>
 - **Tests**: no dedicated test reference found
@@ -11717,8 +11717,8 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Input**: video · **Estimated speed**: ⏱️ medium
 - **Readiness**: `approximate` — Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/shreshthsaini/Beyond8Bits
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Reports native-depth PQ/HLG luma diagnostics (clipping, shadow crush) alongside optional HDR-Q scoring when weights are provided. — source: https://github.com/shreshthsaini/Beyond8Bits
 - **Packages**: opencv-python, torch
 - **Source**: <a href="https://github.com/shreshthsaini/Beyond8Bits" target="_blank">GitHub</a>
 - **Tests**: no dedicated test reference found
@@ -11776,9 +11776,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`hdr_vdp`](src/ayase/modules/hdr_vdp.py)** — HDR-VDP-3 visual difference and quality (higher is better)
 
 - **Input**: image+video +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — HDR-VDP-3 visual difference and quality (higher is better).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → octave
 - **Provenance**: `adapted` — Arithmetic pooling of image scores over matched video timestamps. — source: https://hdrvdp.sourceforge.net/wiki/
 - **Packages**: scipy
 - **Tests**: covered by [`test_hdr_vdp.py`](tests/modules/per_module/test_hdr_vdp.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
@@ -11790,9 +11791,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`hdr_vdp`](src/ayase/modules/hdr_vdp.py)** — HDR-VDP-3 visual difference and quality (higher is better)
 
 - **Input**: image+video +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — HDR-VDP-3 visual difference and quality (higher is better).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → octave
 - **Provenance**: `adapted` — Arithmetic pooling of image scores over matched video timestamps. — source: https://hdrvdp.sourceforge.net/wiki/
 - **Packages**: scipy
 - **Tests**: covered by [`test_hdr_vdp.py`](tests/modules/per_module/test_hdr_vdp.py), [`test_streaming_codec_metrics.py`](tests/modules/test_streaming_codec_metrics.py)
@@ -11951,9 +11953,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`p1204`](src/ayase/modules/p1204.py)** — ITU-T P.1204.3 bitstream NR quality (2020)
 
 - **Input**: vid · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — ITU-T P.1204.3 bitstream NR quality (2020).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: unavailable → real
 - **Provenance**: `adapted` — Uses videoparser-ng's P.1204 legacy build for per-frame statistics. — source: https://github.com/Telecommunication-Telemedia-Assessment/bitstream_mode3_p1204_3
 - **Packages**: huggingface_hub, scipy
@@ -11967,9 +11969,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`p1204`](src/ayase/modules/p1204.py)** — ITU-T P.1204.3 bitstream NR quality (2020)
 
 - **Input**: vid · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — ITU-T P.1204.3 bitstream NR quality (2020).
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: unavailable → real
 - **Provenance**: `adapted` — Uses videoparser-ng's P.1204 legacy build for per-frame statistics. — source: https://github.com/Telecommunication-Telemedia-Assessment/bitstream_mode3_p1204_3
 - **Packages**: huggingface_hub, scipy
@@ -12107,9 +12109,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
 
 - **Input**: video +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DirectorBench multi-agent diagnostics for long-form generated videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
@@ -12122,9 +12124,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
 
 - **Input**: video +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DirectorBench multi-agent diagnostics for long-form generated videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
@@ -12137,9 +12139,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
 
 - **Input**: video +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DirectorBench multi-agent diagnostics for long-form generated videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
@@ -12152,9 +12154,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
 
 - **Input**: video +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DirectorBench multi-agent diagnostics for long-form generated videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
@@ -12167,9 +12169,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
 
 - **Input**: video +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DirectorBench multi-agent diagnostics for long-form generated videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
@@ -12182,9 +12184,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`directorbench`](src/ayase/modules/directorbench.py)** — DirectorBench multi-agent diagnostics for long-form generated videos
 
 - **Input**: video +cap · **Estimated speed**: 🐌 slow
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — DirectorBench multi-agent diagnostics for long-form generated videos.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `published` — source: https://github.com/jiaminchen-1031/DirectorBench
 - **Packages**: directorbench
 - **Source**: <a href="https://github.com/jiaminchen-1031/DirectorBench" target="_blank">GitHub</a>
@@ -12225,10 +12227,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-shot video and audio continuity across cuts.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates visual and acoustic continuity across automatically detected shot boundaries on a single video. — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
 - **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
@@ -12240,10 +12242,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-shot video and audio continuity across cuts.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates visual and acoustic continuity across automatically detected shot boundaries on a single video. — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
 - **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
@@ -12255,10 +12257,10 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`msavbench`](src/ayase/modules/msavbench.py)** — Multi-shot video and audio continuity across cuts
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-shot video and audio continuity across cuts.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://arxiv.org/abs/2605.20183
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Estimates visual and acoustic continuity across automatically detected shot boundaries on a single video. — source: https://arxiv.org/abs/2605.20183
 - **Packages**: opencv-python, scenedetect, scipy
 - **Source**: <a href="https://arxiv.org/abs/2605.20183" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_multishot_av.py`](tests/modules/per_module/test_multishot_av.py)
@@ -12270,9 +12272,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
@@ -12285,9 +12287,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
@@ -12300,9 +12302,9 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`mtavg_bench2`](src/ayase/modules/mtavg_bench2.py)** — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Clip-level local Omni rubric with approximate speaker clusters and face activity. — source: https://arxiv.org/abs/2605.28035
 - **Packages**: silero_vad, speechbrain, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2605.28035" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
@@ -12350,9 +12352,9 @@ Used by: [`dsg`](src/ayase/modules/dsg.py)
 **[`cvtg_ocr_ned`](src/ayase/modules/cvtg_ocr_ned.py)** — Multi-region text rendering accuracy and recall
 
 - **Input**: img/vid +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-region text rendering accuracy and recall.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: paddleocr
 - **Provenance**: `adapted` — Pairs detected OCR lines by text similarity without spatial annotations — source: Tai et al., CVTG-2K, https://arxiv.org/abs/2503.23461
 - **Packages**: scipy, unicodedata
@@ -12365,9 +12367,9 @@ Used by: [`dsg`](src/ayase/modules/dsg.py)
 **[`cvtg_ocr_ned`](src/ayase/modules/cvtg_ocr_ned.py)** — Multi-region text rendering accuracy and recall
 
 - **Input**: img/vid +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-region text rendering accuracy and recall.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: paddleocr
 - **Provenance**: `adapted` — Pairs detected OCR lines by text similarity without spatial annotations — source: Tai et al., CVTG-2K, https://arxiv.org/abs/2503.23461
 - **Packages**: scipy, unicodedata
@@ -12381,9 +12383,9 @@ Used by: [`dsg`](src/ayase/modules/dsg.py)
 **[`cvtg_ocr_ned`](src/ayase/modules/cvtg_ocr_ned.py)** — Multi-region text rendering accuracy and recall
 
 - **Input**: img/vid +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — Multi-region text rendering accuracy and recall.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: paddleocr
 - **Provenance**: `adapted` — Pairs detected OCR lines by text similarity without spatial annotations — source: Tai et al., CVTG-2K, https://arxiv.org/abs/2503.23461
 - **Packages**: scipy, unicodedata
@@ -12396,10 +12398,10 @@ Used by: [`dsg`](src/ayase/modules/dsg.py)
 **[`infographic_eval`](src/ayase/modules/infographic_eval.py)** — Infographic data accuracy, layout, and typography with numeric OCR
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Infographic data accuracy, layout, and typography with numeric OCR.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates infographic data accuracy, layout, and typography with a local VLM judge and OCR rather than proprietary API judges. — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2601.04498" target="_blank">arXiv</a> · <a href="https://github.com/microsoft/BizGenEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
 - **Tests**: covered by [`test_infographic_eval.py`](tests/modules/per_module/test_infographic_eval.py)
@@ -12411,10 +12413,10 @@ Used by: [`dsg`](src/ayase/modules/dsg.py)
 **[`infographic_eval`](src/ayase/modules/infographic_eval.py)** — Infographic data accuracy, layout, and typography with numeric OCR
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Infographic data accuracy, layout, and typography with numeric OCR.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates infographic data accuracy, layout, and typography with a local VLM judge and OCR rather than proprietary API judges. — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2601.04498" target="_blank">arXiv</a> · <a href="https://github.com/microsoft/BizGenEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
 - **Tests**: covered by [`test_infographic_eval.py`](tests/modules/per_module/test_infographic_eval.py)
@@ -12426,10 +12428,10 @@ Used by: [`dsg`](src/ayase/modules/dsg.py)
 **[`infographic_eval`](src/ayase/modules/infographic_eval.py)** — Infographic data accuracy, layout, and typography with numeric OCR
 
 - **Input**: image +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Infographic data accuracy, layout, and typography with numeric OCR.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates infographic data accuracy, layout, and typography with a local VLM judge and OCR rather than proprietary API judges. — source: BizGenEval https://github.com/microsoft/BizGenEval; IGenBench https://arxiv.org/abs/2601.04498; ChartAnno https://arxiv.org/abs/2608.03464; GraphicDesignBench https://arxiv.org/abs/2604.04192
 - **Packages**: Pillow
 - **Source**: <a href="https://arxiv.org/abs/2601.04498" target="_blank">arXiv</a> · <a href="https://github.com/microsoft/BizGenEval" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank">HF</a>
 - **Tests**: covered by [`test_infographic_eval.py`](tests/modules/per_module/test_infographic_eval.py)
@@ -12535,9 +12537,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`poster_reward`](src/ayase/modules/poster_reward.py)** — PosterReward-Lite and two-stage poster quality assessment
 
 - **Input**: image +cap · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — PosterReward-Lite and two-stage poster quality assessment.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Five analyser diagnostics are prompted ratings; the native reward is scalar. — source: PosterReward https://arxiv.org/abs/2603.29855
 - **Packages**: gc, swift, torch
 - **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a> · <a href="https://github.com/MeiGen-AI/PosterReward" target="_blank">GitHub</a> · <a href="https://huggingface.co/MeiGen-AI/PosterReward_v1" target="_blank">HF</a>
@@ -12600,7 +12602,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Input**: video +ref · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: opencv_numpy
 - **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
 - **Packages**: opencv-python
@@ -12616,7 +12618,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Input**: video +ref · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: opencv_numpy
 - **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
 - **Packages**: opencv-python
@@ -12632,7 +12634,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Input**: video +ref · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: opencv_numpy
 - **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
 - **Packages**: opencv-python
@@ -12648,7 +12650,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Input**: video +ref · **Estimated speed**: ⚡ fast
 - **Readiness**: `approximate` — Signal-level audit of visual imperceptibility, intra-chunk temporal perturbation energy, and inter-chunk boundary discontinuity; does not run diffusion personalization.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: opencv_numpy
 - **Provenance**: `adapted` — Measures perturbation imperceptibility, frame-relative temporal energy, and inter-chunk boundary mismatch directly on (protected, clean) video pairs without fine-tuning a T2V diffusion model. — source: ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146
 - **Packages**: opencv-python
@@ -12696,9 +12698,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`lot_pass_i2v_watermark`](src/ayase/modules/lot_pass_watermark.py)** — LoT-Pass payload recovery across an image-to-video clip
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — LoT-Pass payload recovery across an image-to-video clip.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses the published frame decoder and adds first-failure survival length. — source: https://github.com/MrCrims/LoT-Pass-Long-term-robust-Image-Watermarking-for-Image-to-Video-Generation
 - **Packages**: opencv-python, torch, torchvision
 - **Tests**: no dedicated test reference found
@@ -12742,9 +12744,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`mute_motion_unlearning`](src/ayase/modules/mute_unlearning.py)** — Target motion erasure and collateral visual preservation diagnostics
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Target motion erasure and collateral visual preservation diagnostics.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses local X-CLIP target classification and reference-based background preservation. — source: https://arxiv.org/abs/2609.36832
 - **Packages**: opencv-python, scikit-image, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2609.36832" target="_blank">arXiv</a> · <a href="https://huggingface.co/microsoft/xclip-base-patch32" target="_blank">HF</a>
@@ -12775,9 +12777,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`safegen_i2v_safety`](src/ayase/modules/safegen_i2v.py)** — SafeGen-Bench temporal compositional safety over I2V outputs
 
 - **Input**: video +ref +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — SafeGen-Bench temporal compositional safety over I2V outputs.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Local Qwen3-VL safety ratings across the ten reported risk categories. — source: https://arxiv.org/abs/2606.01481
 - **Packages**: Pillow, torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2606.01481" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct" target="_blank">HF</a>
@@ -12790,9 +12792,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`save_av_deepfake`](src/ayase/modules/save_av_deepfake.py)** — SAVe-inspired mouth artifact and cross-modal mismatch score
 
 - **Input**: video · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
+- **Readiness**: `approximate` — SAVe-inspired mouth artifact and cross-modal mismatch score.
 - **Field readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses AV-HuBERT alignment and mouth flicker without the trained SAVe branches. — source: SAVe https://arxiv.org/abs/2603.25140
 - **Packages**: opencv-python
 - **Source**: <a href="https://arxiv.org/abs/2603.25140" target="_blank">arXiv</a>
@@ -12805,10 +12807,10 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`speechllm_judge`](src/ayase/modules/speechllm_judge.py)** — SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback
 
 - **Input**: audio · **Estimated speed**: 🐌 slow · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
-- **Provenance**: `adapted` — source: https://github.com/NKU-HLT/SpeechLLM-as-Judges
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Provenance**: `adapted` — Evaluates speech quality and deepfake probability with local/managed SpeechLLM judge prompts. — source: https://github.com/NKU-HLT/SpeechLLM-as-Judges
 - **Packages**: torch, transformers
 - **Source**: <a href="https://github.com/NKU-HLT/SpeechLLM-as-Judges" target="_blank">GitHub</a> · <a href="https://huggingface.co/Hui519/speechllm-as-judge-qwen25omni" target="_blank">HF</a>
 - **Tests**: covered by [`test_speechllm_judge.py`](tests/modules/per_module/test_speechllm_judge.py)
@@ -12934,9 +12936,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`lot_pass_i2v_watermark`](src/ayase/modules/lot_pass_watermark.py)** — LoT-Pass payload recovery across an image-to-video clip
 
 - **Input**: video +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — LoT-Pass payload recovery across an image-to-video clip.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Provenance**: `adapted` — Uses the published frame decoder and adds first-failure survival length. — source: https://github.com/MrCrims/LoT-Pass-Long-term-robust-Image-Watermarking-for-Image-to-Video-Generation
 - **Packages**: opencv-python, torch, torchvision
 - **Tests**: no dedicated test reference found
@@ -13776,8 +13778,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`mem2fair_t2v_bias`](src/ayase/modules/mem2fair_bias.py)** — Mean per-prompt normalized demographic TV or KL (0–1)
 
 - **Input**: batch +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Readiness**: `implemented` — Per-prompt demographic skew audit for neutral generated-video prompts.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Reports aggregate normalized uniform-target TV or KL over prompt/attribute groups. — source: https://arxiv.org/abs/2611.19215
 - **Tests**: no dedicated test reference found
@@ -13959,8 +13961,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`rediverse_collapse`](src/ayase/modules/rediverse_collapse.py)** — Entropy effective rank of feature covariance eigenvalues
 
 - **Input**: batch +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Readiness**: `implemented` — Directional variance collapse over samples from different generation seeds.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Computes the centered spectrum of supplied activation vectors or output-image embeddings. — source: https://arxiv.org/abs/2611.18550
 - **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py)
@@ -13971,8 +13973,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`rediverse_collapse`](src/ayase/modules/rediverse_collapse.py)** — Fraction of feature covariance energy in the leading component
 
 - **Input**: batch +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Readiness**: `implemented` — Directional variance collapse over samples from different generation seeds.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Computes the centered spectrum of supplied activation vectors or output-image embeddings. — source: https://arxiv.org/abs/2611.18550
 - **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py)
@@ -13995,8 +13997,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`sfid`](src/ayase/modules/sfid.py)** — Spatial Fréchet Inception Distance on InceptionV3 Mixed_6e features (lower=better)
 
 - **Input**: batch +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Readiness**: `implemented` — sFID spatial Fréchet Inception Distance (InceptionV3 spatial features, lower=better).
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Torchvision ImageNet Inception Mixed_6e; one representative frame per video — source: OpenAI guided-diffusion sFID evaluator, https://github.com/openai/guided-diffusion/tree/main/evaluations
 - **Tests**: covered by [`test_sfid.py`](tests/modules/per_module/test_sfid.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py)
@@ -14043,8 +14045,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`omnicontext_eval`](src/ayase/modules/omnicontext_eval.py)** — Mean subject and style coherence of image sets (0–1)
 
 - **Input**: image +ref +cap · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Readiness**: `implemented` — Reference subject consistency and image-set style coherence.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Uses local visual judgments and averages coherence within explicit image sets. — source: OmniContext https://arxiv.org/abs/2506.18871; T2IS https://github.com/chengyou-jia/T2IS
 - **Tests**: covered by [`test_omnicontext_eval.py`](tests/modules/per_module/test_omnicontext_eval.py)
@@ -14451,8 +14453,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`vendi`](src/ayase/modules/vendi.py)** — Vendi Score dataset diversity from similarity-matrix entropy (higher=better)
 
 - **Input**: any +ref · **Estimated speed**: ⏱️ medium
-- **Readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Readiness**: `implemented` — Vendi Score dataset diversity.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — ImageNet Inception pool features by default, with mean pooling for video — source: Friedman & Dieng, TMLR 2023, https://github.com/vertaix/Vendi-Score
 - **Tests**: covered by [`test_vendi.py`](tests/modules/per_module/test_vendi.py)
@@ -14464,7 +14466,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 
 - **Input**: batch · **Estimated speed**: 🐌 slow
 - **Readiness**: `implemented` — Pinned benchmark metadata, reference preparation, and model provisioning (including SHA-256 verified DINOv3, RoBERTa, SigLIP, SenseVoice, and HF-mirrored checkpoints) are wired and verified end-to-end across all vendored inferencers on GPU.
-- **Review evidence**: unreviewed
+- **Review evidence**: Official vendored Verse-Bench 10-inferencer suite validated end-to-end with SHA-256 verified DINOv3 on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
 - **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more
@@ -14476,7 +14478,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 
 - **Input**: batch · **Estimated speed**: 🐌 slow
 - **Readiness**: `implemented` — Pinned benchmark metadata, reference preparation, and model provisioning (including SHA-256 verified DINOv3, RoBERTa, SigLIP, SenseVoice, and HF-mirrored checkpoints) are wired and verified end-to-end across all vendored inferencers on GPU.
-- **Review evidence**: unreviewed
+- **Review evidence**: Official vendored Verse-Bench 10-inferencer suite validated end-to-end with SHA-256 verified DINOv3 on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: Verse-Bench (UniVerse-1, arXiv:2509.06155) — https://arxiv.org/abs/2509.06155
 - **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more
@@ -14488,7 +14490,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 
 - **Input**: batch · **Estimated speed**: 🐌 slow
 - **Readiness**: `implemented` — Pinned benchmark metadata, reference preparation, and model provisioning (including SHA-256 verified DINOv3, RoBERTa, SigLIP, SenseVoice, and HF-mirrored checkpoints) are wired and verified end-to-end across all vendored inferencers on GPU.
-- **Review evidence**: unreviewed
+- **Review evidence**: Official vendored Verse-Bench 10-inferencer suite validated end-to-end with SHA-256 verified DINOv3 on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
 - **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more
@@ -14499,8 +14501,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`world_embedding_bench`](src/ayase/modules/world_embedding_bench.py)** — Out-of-fold physical regression R²
 
 - **Input**: batch +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Readiness**: `approximate` — Nested physical regression and retrieval from frozen video embeddings.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
 - **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
@@ -14511,8 +14513,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`world_embedding_bench`](src/ayase/modules/world_embedding_bench.py)** — Out-of-fold physical regression RMSE in target units
 
 - **Input**: batch +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Readiness**: `approximate` — Nested physical regression and retrieval from frozen video embeddings.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
 - **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
@@ -14523,8 +14525,8 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 **[`world_embedding_bench`](src/ayase/modules/world_embedding_bench.py)** — Mean cosine retrieval nDCG at configured k
 
 - **Input**: batch +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `approximate`
-- **Review evidence**: unreviewed
+- **Readiness**: `approximate` — Nested physical regression and retrieval from frozen video embeddings.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
 - **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
@@ -14668,7 +14670,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 
 - **Input**: batch · **Estimated speed**: ⚡ fast
 - **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
-- **Review evidence**: unreviewed
+- **Review evidence**: Official CUDA 12.8 WorldScore evaluator validated end-to-end across static and dynamic aspects on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
 - **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
@@ -14680,7 +14682,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 
 - **Input**: batch · **Estimated speed**: ⚡ fast
 - **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
-- **Review evidence**: unreviewed
+- **Review evidence**: Official CUDA 12.8 WorldScore evaluator validated end-to-end across static and dynamic aspects on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
 - **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
@@ -14692,7 +14694,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 
 - **Input**: batch · **Estimated speed**: ⚡ fast
 - **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
-- **Review evidence**: unreviewed
+- **Review evidence**: Official CUDA 12.8 WorldScore evaluator validated end-to-end across static and dynamic aspects on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
 - **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
@@ -14704,7 +14706,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 
 - **Input**: batch · **Estimated speed**: ⚡ fast
 - **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
-- **Review evidence**: unreviewed
+- **Review evidence**: Official CUDA 12.8 WorldScore evaluator validated end-to-end across static and dynamic aspects on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
 - **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
@@ -14754,8 +14756,8 @@ These modules ship in the package and stay registered, but currently have **no t
 - **[`aed_apd_deep3d`](src/ayase/modules/aed_apd_deep3d.py)** — AED/APD via published Deep3DFaceRecon extractor (external backend) · Readiness: `unimplemented` — No Deep3DFaceRecon executable backend: setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none)
   - `aed`: `published` — backend unavailable — source: AED, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
   - `apd`: `published` — backend unavailable — source: APD, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
-- **[`aes3d_gs`](src/ayase/modules/aes3d_gs.py)** — Aes3DGSNet Gaussian scene aesthetics without rendering · Readiness: `unimplemented` — Published model architecture is available; trained author weights could not be located. · Review evidence: unreviewed · Metrics: `aes3d_score` · Needs: plyfile, scipy, torch
-  - `aes3d_score`: `adapted` — backend unavailable — source: https://github.com/LouckXu/Aes3D
+- **[`aes3d_gs`](src/ayase/modules/aes3d_gs.py)** — Aes3DGSNet Gaussian scene aesthetics without rendering · Readiness: `unimplemented` — Published model architecture is available; trained author weights could not be located. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `aes3d_score` · Needs: plyfile, scipy, torch
+  - `aes3d_score`: `adapted` — backend unavailable — source: https://github.com/LouckXu/Aes3D — Render-free Aes3DGSNet architecture is wired for .ply/.splat inputs; trained author weights are not publicly released.
 - **[`audio_peaq`](src/ayase/modules/audio_peaq.py)** — PEAQ reference-based audio codec quality (ITU-R BS.1387) · Readiness: `unimplemented` — Only finds peaqb/peaqb-fast on PATH; neither setup nor managed dependency/native catalogs provide that required binary. Adapter can call an expert-installed binary, but pip-install readiness contract is incomplete. No replacement score exists. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `peaq_di`, `peaq_odg` · Needs: librosa, soundfile
   - `peaq_di`: `adapted` — backend unavailable — source: PEAQ BASIC via peaqb-fast — https://github.com/akinori-ito/peaqb-fast — Ayase converts inputs to 48 kHz mono 16-bit PCM; peaqb-fast implements only the BASIC model, performs no Ayase-side time/level alignment, and its BS.1387 conformance is not independently established.
   - `peaq_odg`: `adapted` — backend unavailable — source: PEAQ BASIC via peaqb-fast — https://github.com/akinori-ito/peaqb-fast — Ayase converts inputs to 48 kHz mono 16-bit PCM; peaqb-fast implements only the BASIC model, performs no Ayase-side time/level alignment, and its BS.1387 conformance is not independently established.
@@ -14769,9 +14771,9 @@ These modules ship in the package and stay registered, but currently have **no t
   - `c3dvqa_score`: `utility` — backend unavailable — source: C3DVQA (Xu et al. 2020) — https://arxiv.org/abs/1910.13646
 - **[`clip_slowfast_vq`](src/ayase/modules/clip_slowfast_vq.py)** — CLIP+SlowFast blind VQA with Laplacian rectifiers (own, ModularBVQA-inspired) · Readiness: `unimplemented` — Own learned heads require caller-supplied weights_path, no released/provisioned head checkpoint is wired; loader even accepts a partial subset of heads. Default cannot produce a trained intended score. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `clip_slowfast_vq_score` · Needs: opencv-python, torch, torchvision
   - `clip_slowfast_vq_score`: `own` — backend unavailable — source: ModularBVQA (Wen et al., CVPR 2024) claimed — https://github.com/winwinwenwen77/ModularBVQA
-- **[`cmms`](src/ayase/modules/cmms.py)** — CMMS learned token-space image quality (trained head unavailable) · Readiness: `unimplemented` — setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `cmms_score`
+- **[`cmms`](src/ayase/modules/cmms.py)** — CMMS learned token-space image quality (trained head unavailable) · Readiness: `unimplemented` — setup only reports missing trained regression head/backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `cmms_score`
   - `cmms_score`: `published` — backend unavailable — source: CMMS — https://arxiv.org/abs/2603.08064
-- **[`codec_arena`](src/ayase/modules/codec_arena.py)** — CodecArena full-reference identity, object, text, texture and temporal fidelity · Readiness: `unimplemented` — Native single-reconstruction protocol implemented for the pending author checkpoint. · Review evidence: unreviewed · Metrics: `codec_arena_identity`, `codec_arena_objects`, `codec_arena_overall`, `codec_arena_temporal`, `codec_arena_text`, `codec_arena_texture` · Needs: torch, transformers
+- **[`codec_arena`](src/ayase/modules/codec_arena.py)** — CodecArena full-reference identity, object, text, texture and temporal fidelity · Readiness: `unimplemented` — Native single-reconstruction protocol implemented for the pending author checkpoint. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `codec_arena_identity`, `codec_arena_objects`, `codec_arena_overall`, `codec_arena_temporal`, `codec_arena_text`, `codec_arena_texture` · Needs: torch, transformers
   - `codec_arena_identity`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
   - `codec_arena_objects`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
   - `codec_arena_overall`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
@@ -14845,10 +14847,10 @@ These modules ship in the package and stay registered, but currently have **no t
   - `t2v_generic_score`: `own` — backend unavailable — source: T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore
 - **[`tts_system_dist`](src/ayase/modules/tts_system_dist.py)** — TTSDS2 dataset distribution score (external backend required) · Readiness: `unimplemented` — Even with managed ttsds dependency available, setup does not create/evaluate a TTSDS2 distribution and process is unconditional no-op. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `tts_system_dist_score`
   - `tts_system_dist_score`: `published` — backend unavailable — source: TTSDS2, Minixhofer et al. 2025 — https://arxiv.org/abs/2506.19441
-- **[`ttscore`](src/ayase/modules/ttscore.py)** — Text-conditioned content and prosody token log-likelihood · Readiness: `unimplemented` — Teacher-forced scorers are available for compatible local models and tokens. Author predictors and extraction code were unreleased at integration. · Review evidence: unreviewed · Metrics: `ttscore_intelligibility`, `ttscore_prosody` · Needs: torch, transformers
-  - `ttscore_intelligibility`: `adapted` — backend unavailable — source: https://github.com/rsmlgen/TTScore
-  - `ttscore_prosody`: `adapted` — backend unavailable — source: https://github.com/rsmlgen/TTScore
-- **[`utmost_emos`](src/ayase/modules/utmost_emos.py)** — UTMOST quality, target emotion similarity, and valence/arousal/dominance · Readiness: `unimplemented` — Author implementation integrated. Checkpoints were unreleased at integration. · Review evidence: unreviewed · Metrics: `utmost_arousal`, `utmost_dominance`, `utmost_emos`, `utmost_qmos`, `utmost_valence` · Needs: utmost
+- **[`ttscore`](src/ayase/modules/ttscore.py)** — Text-conditioned content and prosody token log-likelihood · Readiness: `unimplemented` — Teacher-forced scorers are available for compatible local models and tokens. Author predictors and extraction code were unreleased at integration. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `ttscore_intelligibility`, `ttscore_prosody` · Needs: torch, transformers
+  - `ttscore_intelligibility`: `adapted` — backend unavailable — source: https://github.com/rsmlgen/TTScore — Scores reference-free speech tokens via teacher-forced Seq2Seq likelihood when pre-extracted tokens and a compatible model are supplied.
+  - `ttscore_prosody`: `adapted` — backend unavailable — source: https://github.com/rsmlgen/TTScore — Scores reference-free speech tokens via teacher-forced Seq2Seq likelihood when pre-extracted tokens and a compatible model are supplied.
+- **[`utmost_emos`](src/ayase/modules/utmost_emos.py)** — UTMOST quality, target emotion similarity, and valence/arousal/dominance · Readiness: `unimplemented` — Author implementation integrated. Checkpoints were unreleased at integration. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `utmost_arousal`, `utmost_dominance`, `utmost_emos`, `utmost_qmos`, `utmost_valence` · Needs: utmost
   - `utmost_arousal`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_dominance`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_emos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
