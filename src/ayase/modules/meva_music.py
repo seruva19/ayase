@@ -86,6 +86,9 @@ class MEvaMusicModule(PipelineModule):
     default_config = {"device": "auto", "chunk_seconds": 30.0}
     provenance = "adapted"
     sources = {"*": "https://github.com/YoEv/MEva"}
+    implementation_notes = 'MEva reference-free music quality from frozen MusicGen features.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Estimates music quality from MusicGen token likelihood, prediction entropy, and sparse autoencoder latents.'}
     models = [
         {"id": _MUSICGEN, "type": "huggingface", "revision": _MUSICGEN_REVISION,
          "task": "MusicGen-small audio tokenizer and teacher-forced decoder"},

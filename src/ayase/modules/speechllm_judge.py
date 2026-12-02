@@ -68,6 +68,9 @@ class SpeechLLMJudgeModule(PipelineModule):
                       "suggest_improvements": True}
     provenance = "adapted"
     sources = {"*": "https://github.com/NKU-HLT/SpeechLLM-as-Judges"}
+    implementation_notes = 'SpeechLLM-as-Judges quality, deepfake probability, and improvement feedback.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Evaluates speech quality and deepfake probability with local/managed SpeechLLM judge prompts.'}
     models = [{"id": _MODEL, "type": "huggingface", "revision": _REVISION,
                "task": "Multilingual Qwen2.5-Omni speech quality and authenticity judging"}]
     metric_info = {

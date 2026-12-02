@@ -28,6 +28,8 @@ class OmniContextEvalModule(_LocalImageJudgeModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "OmniContext https://arxiv.org/abs/2506.18871; T2IS https://github.com/chengyou-jia/T2IS"}
+    implementation_notes = 'Reference subject consistency and image-set style coherence.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses local visual judgments and averages coherence within explicit image sets."}
     default_config = {**_LocalImageJudgeModule.default_config, "reference_paths": None,
                       "set_key": "image_set_id", "max_images": 8}

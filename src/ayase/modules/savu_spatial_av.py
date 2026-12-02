@@ -116,6 +116,8 @@ class SAVUSpatialAVModule(PipelineModule):
                       "num_frames": 16, "max_seconds": None, "max_new_tokens": 384}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2610.10624"}
+    implementation_notes = 'SAVU-inspired spatial perception, cross-modal alignment, and reasoning.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Stereo/FOA acoustic and visual motion evidence with a local clip-level Omni rubric."}
     models = [{"id": _MODEL, "type": "huggingface", "revision": _REVISION,
                "task": "Multimodal spatial reasoning"}]

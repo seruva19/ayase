@@ -25,6 +25,8 @@ class TIIFBenchModule(_LocalImageJudgeModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "TIIF-Bench https://arxiv.org/abs/2506.02161; OneIG https://arxiv.org/abs/2506.07977"}
+    implementation_notes = 'Local TIIF-style multi-condition instruction following.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Judges arbitrary prompts via condition decomposition, "
                        "without benchmark annotations and separate text or style metrics."}
     metric_info = {"tiif_instruction_score": "Fraction of visual requirements verified (0–1)"}

@@ -37,6 +37,9 @@ class MSVBenchModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "MSVBench, arXiv:2602.23969, https://github.com/HITsz-TMG/MSVBench"}
+    implementation_notes = 'Multi-shot narrative alignment and continuity (adapted MSVBench).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Evaluates multi-shot narrative, scene continuity, and shot alignment using automated shot detection and local models.'}
     default_config = {"cut_threshold": 27.0, "min_shot_frames": 15, "judge_frames": 12,
                       "encoder_id": "facebook/dinov2-base", "device": "auto"}
     models = [

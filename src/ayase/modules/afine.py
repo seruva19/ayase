@@ -25,6 +25,8 @@ class AFINEModule(PipelineModule):
         "afine_score": "A-FINE (Chen et al., CVPR 2025), PyIQA FR and NR models — https://github.com/chaofengc/IQA-PyTorch/blob/main/pyiqa/default_model_configs.py",
     }
     description = "A-FINE adaptive fidelity-naturalness IQA (CVPR 2025)"
+    implementation_notes = 'A-FINE adaptive fidelity-naturalness IQA (CVPR 2025).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {"subsample": 4, "mode": "auto", "device": "auto"}
     models = [
         {"id": "afine_fr", "type": "pyiqa", "task": "Full-reference A-FINE"},

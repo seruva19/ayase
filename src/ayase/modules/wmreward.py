@@ -56,6 +56,8 @@ class WMRewardModule(PipelineModule):
     sources = {
         "latent_prediction_reward": "WMReward (CVPR 2026) — https://facebookresearch.github.io/WMReward/"
     }
+    implementation_notes = 'WMReward latent prediction surprise (V-JEPA 2 ViT-g).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     models = [
         {
             "id": "wmreward/vitg.pt",

@@ -35,6 +35,8 @@ class IWorldBenchModule(PipelineModule):
     implementation_status = "approximate"
     provenance = "adapted"
     sources = {"*": "iWorld-Bench, https://arxiv.org/abs/2605.03941"}
+    implementation_notes = 'Video sharpness retention, trajectory tolerance, and loop recall.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {
         "*": "Laplacian and endpoint DINO similarity; caller supplies aligned camera paths and loop status."
     }

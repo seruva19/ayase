@@ -96,7 +96,11 @@ class LongCodeModule(PipelineModule):
 
     name = "long_code"
     implementation_status = "approximate"
-    implementation_notes = "Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API semantic judge run, but source substitutions/protocol differences are acknowledged and outputs are isolated in approx fields."
+    implementation_notes = (
+        "Explicit approximate Long-CODE: real X-CLIP video encoder DSA and three-stage API "
+        "semantic judge run without the unreleased reference bank; source substitutions/protocol "
+        "differences are acknowledged and outputs are isolated in approx fields."
+    )
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
     description = "Approximate Long-CODE long-context structural and semantic evaluation"
     input_type = "video"

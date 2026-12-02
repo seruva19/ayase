@@ -16,6 +16,9 @@ class LipReadingWERModule(PipelineModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"lip_reading_wer": "AV-HuBERT https://github.com/facebookresearch/av_hubert"}
+    implementation_notes = 'Visual-only word error rate against the expected utterance.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Computes word error rate from visual-only AV-HuBERT transcripts against supplied reference captions or transcripts.'}
     models = [{"id": "AV-HuBERT VSR base", "type": "other", "url": _VISUAL,
                "notes": f"Non-commercial research only. {_LICENSE}"}]
     default_config = {"fps": 25, "max_frames": 300, "backend_timeout": 300}

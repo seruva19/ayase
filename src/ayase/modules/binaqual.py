@@ -24,6 +24,8 @@ class BinaqualModule(ReferenceBasedModule):
     implementation_status = "approximate"
     provenance = "adapted"
     sources = {"*": "Shariat Panah et al., https://arxiv.org/abs/2505.11915"}
+    implementation_notes = 'Full-reference binaural similarity from time, level and spectral cues.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "ITD/ILD and spectral energy similarity in place of published VNSIM"}
     models = []
     default_config = {"sample_rate": 16000, "bands": 16, "max_seconds": 30.0}

@@ -28,6 +28,8 @@ class SAVeAVDeepfakeModule(AVHubertLipSyncModule):
     implementation_status = "approximate"
     provenance = {"*": "adapted"}
     sources = {"*": "SAVe https://arxiv.org/abs/2603.25140"}
+    implementation_notes = 'SAVe-inspired mouth artifact and cross-modal mismatch score.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses AV-HuBERT alignment and mouth flicker without the trained SAVe branches."}
     metric_info = {"save_av_forgery_score": "Mouth flicker and audiovisual mismatch proxy (0–1, lower is better)"}
     metric_groups = {"save_av_forgery_score": "safety"}

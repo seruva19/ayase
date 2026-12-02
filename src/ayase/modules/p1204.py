@@ -230,6 +230,8 @@ class P1204Module(PipelineModule):
     sources = {"*": "https://github.com/Telecommunication-Telemedia-Assessment/bitstream_mode3_p1204_3"}
     deviations = {"*": "Uses videoparser-ng's P.1204 legacy build for per-frame statistics."}
     description = "ITU-T P.1204.3 bitstream NR quality (2020)"
+    implementation_notes = 'ITU-T P.1204.3 bitstream NR quality (2020).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     models = [
         {"id": _HF_REPO, "type": "huggingface", "task": "P.1204.3 coefficients and random forest"},
         {"id": "videoparser-ng 0.18.1 legacy", "type": "other",

@@ -37,6 +37,8 @@ class MIQAModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "published"}
     sources = {"*": "MIQA https://github.com/XiaoqiWang/MIQA"}
+    implementation_notes = 'MIQA image utility for classification, detection, or segmentation.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {"task": "detection", "device": "auto"}
     models = [
         {"id": f"miqa_{arch}_{key}_composite_metric.pth.tar", "type": "huggingface",

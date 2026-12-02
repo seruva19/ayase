@@ -45,6 +45,8 @@ class MTAVGBench2Module(PipelineModule):
                       "speaker_cosine_threshold": 0.62, "max_new_tokens": 384}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2605.28035"}
+    implementation_notes = 'Multi-talker cinematic acting, atmosphere, cinematography, and dialogue timing.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Clip-level local Omni rubric with approximate speaker clusters and face activity."}
     models = [
         {"id": _MODEL, "type": "huggingface", "revision": _MODEL_REV, "task": "Omni cinematic rubric"},

@@ -122,6 +122,8 @@ class DeQADocModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": f"DeQA-Doc {_SOURCE} at {_REVISION}"}
+    implementation_notes = 'DeQA-Doc high-resolution document image quality.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses one upstream scoring prompt with the official overall checkpoint."}
     default_config = {"device": "auto", "backend_timeout": 600}
     models = [{"id": _MODEL, "type": "other", "url": f"https://modelscope.cn/models/{_MODEL}",

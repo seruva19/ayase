@@ -35,6 +35,8 @@ class VIVAEditRewardModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "VIVA https://arxiv.org/abs/2512.16906"}
+    implementation_notes = 'VIVA-inspired video edit reward for instruction, quality, and motion preservation.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Local paired-video rubric replaces CLIP/PickScore; optical flow adds "
                        "a motion-preservation cue to the visual preservation judgment."}
     default_config = {"num_frames": 8, "motion_frames": 32, "frame_size": 224,

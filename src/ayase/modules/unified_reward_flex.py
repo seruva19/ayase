@@ -32,6 +32,8 @@ class UnifiedRewardFlexModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "UnifiedReward https://github.com/CodeGoat24/UnifiedReward"}
+    implementation_notes = 'Local UnifiedReward-Flex and Think for prompt-guided images and videos.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses pointwise prompts and reports the final rating on a normalized scale."}
     default_config = {"mode": "flex", "instruction": None, "device": "auto",
                       "subsample": 12, "max_new_tokens": 1024}

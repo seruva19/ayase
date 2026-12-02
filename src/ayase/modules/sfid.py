@@ -28,6 +28,8 @@ class SFIDModule(BatchMetricModule):
         "sfid": "Torchvision ImageNet Inception Mixed_6e; one representative frame per video",
     }
     description = "sFID spatial Fréchet Inception Distance (InceptionV3 spatial features, lower=better)"
+    implementation_notes = 'sFID spatial Fréchet Inception Distance (InceptionV3 spatial features, lower=better).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {
         "device": "auto",
         "resize": 299,

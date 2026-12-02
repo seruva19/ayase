@@ -24,6 +24,8 @@ class WBenchModule(PipelineModule):
     implementation_status = "approximate"
     provenance = "adapted"
     sources = {"*": "WBench, https://arxiv.org/abs/2605.25874"}
+    implementation_notes = 'Five-axis multi-turn video world-model evaluation.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {
         "*": "Local VLM and sharpness/appearance proxies replace upstream judges and specialist CV. "
              "Turn boundaries are evenly spaced unless supplied by the caller; the total is configurable."

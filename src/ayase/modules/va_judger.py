@@ -32,6 +32,8 @@ class VAJudgerModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "VA-Judger https://github.com/ShareLab-SII/VA-Judger; https://arxiv.org/abs/2608.18607"}
+    implementation_notes = 'VA-Judger visual, audio, semantic, prompt and sync quality.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses published checkpoint and dimensions with a single-clip rubric instead of pairwise ranking."}
     models = [{"id": _MODEL, "type": "huggingface", "revision": _REVISION, "task": "Omni-modal reward model"}]
     default_config = {"instruction": None, "device": "auto", "num_frames": 16, "max_new_tokens": 1024}

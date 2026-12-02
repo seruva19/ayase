@@ -96,6 +96,8 @@ class ToolIQAModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "Tool-IQA https://github.com/narthchin/Tool-IQA"}
+    implementation_notes = 'Tool-IQA-8B active quality inspection with magnifier and exposure tools.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Runs the official weights through Transformers with a bounded tool loop."}
     default_config = {"model_id": _MODEL_ID, "device": "auto", "max_tool_calls": 4,
                       "max_new_tokens": 512}

@@ -21,6 +21,9 @@ class LongVQUBenchModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "LongVQUBench https://arxiv.org/abs/2607.01086"}
+    implementation_notes = 'Hierarchical long-video quality with sparse distortion detection.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Assesses local, cross-event, and global video quality with lower-tail pooling on sampled segments.'}
     default_config = {
         "segment_seconds": 4.0,
         "max_segments": 64,

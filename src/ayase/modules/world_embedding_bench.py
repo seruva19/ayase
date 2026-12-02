@@ -105,6 +105,8 @@ class WorldEmbeddingBenchModule(BatchMetricModule):
     implementation_status = "approximate"
     provenance = "adapted"
     sources = {"*": "World Embedding Benchmark, https://arxiv.org/abs/2610.03632"}
+    implementation_notes = 'Nested physical regression and retrieval from frozen video embeddings.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Caller-supplied single target and embedding space; no canonical dataset splits."}
     models = []
     default_config = {

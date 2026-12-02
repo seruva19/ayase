@@ -74,6 +74,8 @@ class GammaIQAModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": f"Gamma {_REPOSITORY} at {_REVISION}"}
+    implementation_notes = 'Gamma mixture of assessment experts for generic image quality.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Deterministic crop sampling and minimum 224-pixel short edge."}
     default_config = {"device": "auto", "timeout": 180}
     models = [{"id": "gamma_weight.pth", "type": "huggingface", "url": _WEIGHT,

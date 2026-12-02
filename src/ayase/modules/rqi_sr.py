@@ -31,6 +31,8 @@ class RQISRModule(ReferenceBasedModule):
             "Su_Bridging_the_Perception_Gap_in_Image_Super-Resolution_Evaluation_CVPR_2026_paper.html"
         ),
     }
+    implementation_notes = 'Relative super-resolution quality with a fidelity tolerance.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {
         "rqi_sr_score": "Standalone normalized NR gain and FR excess-distance penalty.",
     }

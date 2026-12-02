@@ -67,6 +67,8 @@ class IQAT1Module(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "IQA-T1 https://arxiv.org/abs/2607.12375"}
+    implementation_notes = 'IQA-T1 mean opinion score with deterministic visual evidence tools.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses three of the source toolbox's tools and averages image scores on video."}
     default_config = {"model_id": _MODEL_ID, "device": "auto", "subsample": 4,
                       "max_new_tokens": 512, "max_tool_calls": 3}

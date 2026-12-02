@@ -82,6 +82,8 @@ class CompressedVQAHDRModule(ReferenceBasedModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"*": "https://github.com/sunwei925/CompressedVQA-HDR"}
+    implementation_notes = 'CompressedVQA-HDR full-reference video quality (ICME 2025).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "RGB48 decoding and timestamp-aligned input instead of the author's 8-bit decoder."}
     metric_field = "compressed_vqa_hdr"
     default_config = {"subsample": 8, "device": "auto"}

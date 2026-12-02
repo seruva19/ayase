@@ -16,6 +16,8 @@ class FineVQModule(PipelineModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"*": "https://github.com/IntMeGroup/FineVQ"}
+    implementation_notes = 'FineVQ native video quality regression (CVPR 2025).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses Ayase video decoding and caps the dense motion stream."}
     default_config = {"subsample": 8, "motion_frames": 32, "device": "auto"}
     models = [{"id": _FINEVQ[0], "revision": _FINEVQ[1], "type": "huggingface",

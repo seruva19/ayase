@@ -20,6 +20,9 @@ class MSAVBenchModule(PipelineModule):
     default_config = {"scene_threshold": 27.0, "window_seconds": 0.25}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2605.20183"}
+    implementation_notes = 'Multi-shot video and audio continuity across cuts.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Estimates visual and acoustic continuity across automatically detected shot boundaries on a single video.'}
     metric_info = {
         "msav_video_score": "Mean visual color continuity across cuts (0–1)",
         "msav_audio_score": "Mean log-spectral continuity across cuts (0–1)",

@@ -22,6 +22,8 @@ class VendiModule(BatchMetricModule):
     sources = {"vendi": "Friedman & Dieng, TMLR 2023, https://github.com/vertaix/Vendi-Score"}
     deviations = {"vendi": "ImageNet Inception pool features by default, with mean pooling for video"}
     description = "Vendi Score dataset diversity"
+    implementation_notes = 'Vendi Score dataset diversity.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {
         "max_samples": 1000,
         "num_frames": 8,

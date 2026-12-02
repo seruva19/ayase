@@ -79,6 +79,7 @@ class CodecArenaModule(ReferenceBasedModule):
     implementation_notes = "Native single-reconstruction protocol implemented for the pending author checkpoint."
     provenance = "published"
     sources = {"*": "https://github.com/jyfu-vcl/CodecArena_public"}
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     models = [{"id": "CodecArena", "type": "local", "task": "Facet-GRPO reconstruction judge",
                "url": "https://github.com/jyfu-vcl/CodecArena_public", "auto_download": False}]
     metric_info = {

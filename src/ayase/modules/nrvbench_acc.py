@@ -48,6 +48,8 @@ class NRVBenchAccModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "NRVBench https://arxiv.org/abs/2601.18340"}
+    implementation_notes = 'NRVE-Acc diagnosis of instruction, physical deformation, and temporal coherence.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses local LLaVA and derives the diagnostic question from the supplied "
                        "instruction when benchmark-specific questions are unavailable."}
     default_config = {"num_frames": 8, "frame_size": 224}

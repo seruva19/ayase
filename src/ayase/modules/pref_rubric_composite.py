@@ -48,6 +48,8 @@ class PrefRubricCompositeModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "Preference and Rubric Rewards https://arxiv.org/abs/2610.02967"}
+    implementation_notes = 'PickScore preference with a nonlinear prompt-faithfulness gate.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses PickScore and a local rubric judge with a squared faithfulness gate."}
     default_config = {"instruction": None, "device": "auto", "pickscore_anchor": 20.0}
     models = [

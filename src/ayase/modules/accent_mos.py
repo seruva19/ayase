@@ -29,6 +29,8 @@ class AccentMOSModule(PipelineModule):
     default_config = {"device": "auto", "use_ssl_ensemble": True}
     provenance = "adapted"
     sources = {"*": "https://github.com/voicemos-challenge/vmc2026-baselines/tree/main/track3"}
+    implementation_notes = 'VoiceMOS accent similarity between candidate and reference speech.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Published ECAPA accent head, optionally averaged with two SSL cosine proxies."}
     models = [
         {"id": "voicemos-2026-acc-sim", "type": "other", "url": _WEIGHTS,

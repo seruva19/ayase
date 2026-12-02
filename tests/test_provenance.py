@@ -178,9 +178,7 @@ def test_adapted_fields_have_deviations(registry):
         if cls is None or not _is_packaged(cls):
             continue
         prov = cls.field_provenance()
-        dev = cls._resolve_field_map(
-            "deviations", list(cls.get_metadata().get("output_fields", {}))
-        )
+        dev = cls._resolve_field_map("deviations", list(prov))
         for field, value in prov.items():
             if value == "adapted" and not dev.get(field):
                 missing.append(f"{name}.{field}")
@@ -194,7 +192,7 @@ def test_published_and_adapted_fields_have_sources(registry):
         if cls is None or not _is_packaged(cls):
             continue
         prov = cls.field_provenance()
-        src = cls._resolve_field_map("sources", list(cls.get_metadata().get("output_fields", {})))
+        src = cls._resolve_field_map("sources", list(prov))
         for field, value in prov.items():
             if value in ("published", "adapted") and not src.get(field):
                 missing.append(f"{name}.{field}")
@@ -204,7 +202,7 @@ def test_published_and_adapted_fields_have_sources(registry):
 def test_published_and_adapted_sources_are_traceable(registry):
     untraceable = []
     for name, (cls, prov) in _classes(registry).items():
-        src = cls._resolve_field_map("sources", list(cls.get_metadata().get("output_fields", {})))
+        src = cls._resolve_field_map("sources", list(prov))
         for field, value in prov.items():
             source = str(src.get(field, "")).lower()
             if value in ("published", "adapted") and not (

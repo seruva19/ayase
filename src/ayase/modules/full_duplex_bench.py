@@ -61,6 +61,9 @@ class FullDuplexBenchModule(PipelineModule):
     models = [{"id": "silero-vad", "type": "pip_package", "task": "User and agent speech activity"}]
     provenance = "adapted"
     sources = {"*": "https://github.com/DanielLin94144/Full-Duplex-Bench"}
+    implementation_notes = 'Full-duplex turn timing, interruptions, and backchannel similarity.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Measures dialogue timing (latency, takeover, barge-in, backchannel JSD) from separately supplied user and agent tracks.'}
     metric_info = {
         "duplex_takeover_rate": "Fraction of user turns with a non-backchannel agent onset before turn end",
         "duplex_response_latency_ms": "Mean gap from user turn end to next agent response onset (ms)",

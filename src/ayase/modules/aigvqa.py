@@ -153,6 +153,8 @@ class AIGVQAModule(PipelineModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"*": "https://github.com/IntMeGroup/AIGVQA"}
+    implementation_notes = 'AIGVQA overall quality using the published 8B two-stream regressor.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Single 8B checkpoint with deterministic center-cell fragments and uniform clips."}
     default_config = {"subsample": 8, "device": "auto"}
     models = [

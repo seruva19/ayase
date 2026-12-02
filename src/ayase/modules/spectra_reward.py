@@ -25,6 +25,8 @@ class SpectraRewardModule(PipelineModule):
         "instruction": "Describe this image.",
     }
     sources = {"spectra_reward_score": "Huang et al., https://arxiv.org/abs/2607.11886"}
+    implementation_notes = 'Image-conditioned prompt log-likelihood (SpectraReward).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"spectra_reward_score": "Qwen2.5-VL default; representative frame for video"}
     models = [
         {

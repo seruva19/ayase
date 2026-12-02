@@ -48,6 +48,9 @@ class InfographicEvalModule(_LocalImageJudgeModule):
                     "IGenBench https://arxiv.org/abs/2601.04498; "
                     "ChartAnno https://arxiv.org/abs/2608.03464; "
                     "GraphicDesignBench https://arxiv.org/abs/2604.04192"}
+    implementation_notes = 'Infographic data accuracy, layout, and typography with numeric OCR.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Evaluates infographic data accuracy, layout, and typography with a local VLM judge and OCR rather than proprietary API judges.'}
     default_config = {**_LocalImageJudgeModule.default_config, "expected_values": None}
     models = [*_LocalImageJudgeModule.models,
               {"id": "paddleocr", "type": "pip_package", "task": "Numeric label recognition"}]

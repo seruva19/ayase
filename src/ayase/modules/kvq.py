@@ -87,6 +87,8 @@ class KVQModule(PipelineModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"*": "https://github.com/qyp2000/KVQ"}
+    implementation_notes = 'Saliency-guided video quality using KVQ fusion-window attention.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Deterministic uniform clip sampling and native checkpoint score scale."}
     default_config = {"subsample": 32, "device": "auto"}
     models = [{"id": "lero233/KVQ", "type": "huggingface", "revision": _REV,

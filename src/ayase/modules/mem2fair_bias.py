@@ -59,6 +59,8 @@ class Mem2FairBiasModule(BatchMetricModule):
                       "attributes": tuple(_GROUPS), "use_classifier": True}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2611.19215"}
+    implementation_notes = 'Per-prompt demographic skew audit for neutral generated-video prompts.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Reports aggregate normalized uniform-target TV or KL over prompt/attribute groups."}
     models = [{"id": "deepface", "type": "pip_package", "task": "Benchmark's apparent attribute classifier"}]
     metric_info = {"mem2fair_demographic_skew": "Mean per-prompt normalized demographic TV or KL (0–1)"}

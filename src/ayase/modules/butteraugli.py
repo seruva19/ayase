@@ -62,6 +62,7 @@ class ButteraugliModule(ReferenceBasedModule):
 
     def setup(self) -> None:
         if self.test_mode:
+            self._backend = "unavailable"
             return
         try:
             self._butteraugli_path = resolve_butteraugli(

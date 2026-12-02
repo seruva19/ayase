@@ -31,6 +31,8 @@ class QUASARModule(PipelineModule):
         "quasar_aesthetic_score": "AVA high-versus-low aesthetic centroid probability (0–1)",
     }
     sources = {"*": "Kastryulin et al., https://github.com/photosynthesis-team/QUASAR"}
+    implementation_notes = 'QUASAR no-reference quality and aesthetics scoring.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "OpenCLIP RN50 OpenAI weights; video frame probabilities are averaged"}
     models = [
         {"id": "RN50/openai", "type": "clip", "task": "Image embeddings without position"},

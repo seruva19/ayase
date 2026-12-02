@@ -100,6 +100,8 @@ class HDRQModule(PipelineModule):
         "Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; "
         "the quality score requires a compatible local scalar score adapter."
     )
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Reports native-depth PQ/HLG luma diagnostics (clipping, shadow crush) alongside optional HDR-Q scoring when weights are provided.'}
     models = [{"id": "HDR-Q", "type": "local", "auto_download": False,
                "task": "HDR perceptual quality scalar", "url": "https://github.com/shreshthsaini/Beyond8Bits"}]
     metric_info = {

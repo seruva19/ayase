@@ -46,6 +46,8 @@ class TTScoreModule(PipelineModule):
     )
     provenance = "adapted"
     sources = {"*": "https://github.com/rsmlgen/TTScore"}
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Scores reference-free speech tokens via teacher-forced Seq2Seq likelihood when pre-extracted tokens and a compatible model are supplied.'}
     metric_info = {
         "ttscore_intelligibility": "Mean text-conditioned HuBERT content log-likelihood per token in nats",
         "ttscore_prosody": "Mean text-conditioned FACodec prosody log-likelihood per token in nats",

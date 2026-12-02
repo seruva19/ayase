@@ -30,6 +30,7 @@ class UTMOSTEMOSModule(PipelineModule):
     metric_groups = dict.fromkeys(metric_info, "audio")
     provenance = "published"
     sources = {"*": "https://github.com/sarulab-speech/UTMOST"}
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
 
     def __init__(self, config=None):
         super().__init__(config)

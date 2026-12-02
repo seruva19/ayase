@@ -34,7 +34,7 @@ def test_raft_flow_field_shape_and_crop(monkeypatch) -> None:
             flow = torch.arange(2 * h * w, dtype=torch.float32).reshape(1, 2, h, w)
             return [flow]  # torchvision RAFT returns a list of refinement iterations
 
-    def _fake_loader(device="auto", models_dir="models"):
+    def _fake_loader(device="auto", models_dir="models", config=None):
         return _FakeModel(), (lambda a, b: (a.float(), b.float())), "cpu"
 
     monkeypatch.setattr("ayase.flow.load_raft_flow_model", _fake_loader)
@@ -52,7 +52,7 @@ def test_raft_flow_field_rejects_tiny_frames(monkeypatch) -> None:
     pytest.importorskip("torch")
     monkeypatch.setattr(
         "ayase.flow.load_raft_flow_model",
-        lambda device="auto", models_dir="models": (None, None, "cpu"),
+        lambda device="auto", models_dir="models", config=None: (None, None, "cpu"),
     )
     tiny = np.zeros((4, 4, 3), dtype=np.uint8)
     with pytest.raises(ValueError):

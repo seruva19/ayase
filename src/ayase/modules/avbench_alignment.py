@@ -75,6 +75,8 @@ class AVBenchAlignmentModule(PipelineModule):
         "avbench_alignment_score": "AVBench matched probability (0–1, higher means more consistent)"
     }
     sources = {"avbench_alignment_score": "AVBench — https://github.com/YaJialiang/AVBench"}
+    implementation_notes = 'AVBench Audio-Video Matching head (higher = more consistent).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
 
     def __init__(self, config=None):
         super().__init__(config)

@@ -77,6 +77,7 @@ class PhysLastExamModule(PipelineModule):
         "phys_exam_observability": "World Models' Last Exam in Physics — https://arxiv.org/abs/2610.08791",
         "phys_exam_measurement_score": "World Models' Last Exam in Physics — https://github.com/Einsia/phys-last-exam",
     }
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {
         "phys_exam_observability": (
             "Uses thresholded silhouette coverage and event screening under caller-supplied "

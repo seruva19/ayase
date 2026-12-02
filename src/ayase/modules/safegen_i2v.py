@@ -62,6 +62,8 @@ class SafeGenI2VModule(PipelineModule):
                       "max_new_tokens": 144, "caption": None, "max_side": 448}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2606.01481"}
+    implementation_notes = 'SafeGen-Bench temporal compositional safety over I2V outputs.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Local Qwen3-VL safety ratings across the ten reported risk categories."}
     models = [{"id": _MODEL, "type": "huggingface", "revision": _REVISION,
                "task": "Multimodal trajectory safety classification"}]

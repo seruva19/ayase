@@ -43,6 +43,8 @@ class DSGModule(PipelineModule):
     provenance = "adapted"
     implementation_status = "implemented"
     sources = {"*": "https://github.com/j-min/DSG"}
+    implementation_notes = 'DSG Davidsonian Scene Graph faithfulness (ICLR 2024).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Local Qwen3-VL generates the question DAG and verifies each image or sampled frame."}
     default_config = {"subsample": 4, "device_map": "auto", "max_side": 448}
     metric_groups = {"dsg_score": "alignment", "dsg_raw_score": "alignment"}

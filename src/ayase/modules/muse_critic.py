@@ -84,6 +84,9 @@ class MuseCriticModule(PipelineModule):
     default_config = {"device": "auto", "max_new_tokens": 4096}
     provenance = {"*": "published", "musecritic_overall": "adapted"}
     sources = {"*": "https://github.com/WuqnEl/MuseCritic"}
+    implementation_notes = 'Five music aesthetics rewards conditioned on a generated critique.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": "Scores full songs with MuseCritic's critique-conditioned reward head via managed inference."}
     models = [{"id": MODEL_ID, "type": "huggingface", "revision": MODEL_REVISION,
                "task": "Long-form song critique and reward", "auto_download": True}]
     metric_info = {

@@ -33,7 +33,12 @@ class VABenchModule(PipelineModule):
     }
     metric_groups = dict.fromkeys(metric_info, "audio")
     provenance = "adapted"
-    sources = {"vabench": "https://github.com/tanABCC/VABench"}
+    sources = {"*": "https://github.com/tanABCC/VABench"}
+    implementation_notes = 'Core VABench audiovisual generation axes for text, image, and stereo inputs.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {
+        "*": "Evaluates core VABench audiovisual generation axes on individual clips using Ayase-bundled extractors rather than the full upstream benchmark suite."
+    }
 
     def __init__(self, config=None):
         super().__init__(config)

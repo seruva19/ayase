@@ -92,6 +92,8 @@ class PosterRewardModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted", "poster_overall": "published"}
     sources = {"*": "PosterReward https://arxiv.org/abs/2603.29855"}
+    implementation_notes = 'PosterReward-Lite and two-stage poster quality assessment.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Five analyser diagnostics are prompted ratings; the native reward is scalar."}
     default_config = {"mode": "lite", "prompt": None, "device": "auto", "backend_python": None,
                       "backend_timeout": 600, "max_tokens": 1024}

@@ -338,26 +338,25 @@ def test_st_lpips_image(image_sample):
 
 
 def test_kvq_dispatches_to_real_model_when_loaded():
-    """KVQ module dispatches to real model when backend=='kvq'."""
-    from ayase.modules.kvq import KVQModule
+    """KVQ module dispatches to real model via _predict when loaded."""
+    import pytest
 
-    module = KVQModule()
-    module._backend = "kvq"
-    module._ml_available = True
-    module._device = "cpu"
+    torch = pytest.importorskip("torch")
+    import ayase.modules.kvq as kvq_module
 
-    # Mock the model to return a known score
     mock_model = MagicMock()
-    mock_model.return_value = MagicMock(item=MagicMock(return_value=0.75))
-    module._model = mock_model
-
-    # Create a small test image
+    mock_model.return_value = (
+        torch.tensor([0.75]),
+        None,
+        None,
+        torch.tensor([0.70]),
+        None,
+    )
     frame = np.full((64, 64, 3), 128, dtype=np.uint8)
 
-    score = module._process_kvq_model(
-        Sample(path=Path("test.png"), is_video=False), [frame]
-    )
-    assert score is not None
+    weighted, local = kvq_module._predict(mock_model, [frame], 8, "cpu")
+    assert weighted == pytest.approx(0.75)
+    assert local == pytest.approx(0.70)
     mock_model.assert_called_once()
 
 

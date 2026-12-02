@@ -142,6 +142,7 @@ class ChronoLockPrivacyModule(ReferenceBasedModule):
     )
     provenance = "adapted"
     sources = {"*": "ChronoLock (arXiv:2606.21146): https://arxiv.org/abs/2606.21146"}
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {
         "*": (
             "Measures perturbation imperceptibility, frame-relative temporal energy, and "

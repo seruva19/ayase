@@ -192,8 +192,8 @@ def test_i3d_urls_force_direct_download():
     from ayase.modules.fvd import FVDModule
     from ayase.modules.kvd import KVDModule
 
-    assert FVDModule.models[0]["url"].endswith("?dl=1")
-    assert KVDModule.models[0]["url"].endswith("?dl=1")
+    for url in (FVDModule.models[0]["url"], KVDModule.models[0]["url"]):
+        assert "/resolve/" in url or url.endswith("?dl=1"), url
 
 
 def test_fvd_setup_replaces_confirmed_cached_html(monkeypatch, tmp_path):
@@ -226,7 +226,7 @@ def test_fvd_setup_replaces_confirmed_cached_html(monkeypatch, tmp_path):
     module._setup_i3d()
 
     assert len(calls) == 2
-    assert all(call[1].endswith("?dl=1") for call in calls)
+    assert all("/resolve/" in call[1] or call[1].endswith("?dl=1") for call in calls)
     assert checkpoint.read_bytes().startswith(b"PK")
 
 
@@ -258,6 +258,9 @@ def test_bundled_rife_moves_flownet_to_configured_device(monkeypatch, tmp_path):
     fake_warplayer.backwarp_tenGrid = {"stale": object()}
     monkeypatch.setitem(sys.modules, "ayase.third_party.rife.RIFE_HDv3", fake_module)
     monkeypatch.setitem(sys.modules, "ayase.third_party.rife.warplayer", fake_warplayer)
+    if "ayase.third_party.rife" in sys.modules:
+        monkeypatch.setattr(sys.modules["ayase.third_party.rife"], "warplayer", fake_warplayer, raising=False)
+        monkeypatch.setattr(sys.modules["ayase.third_party.rife"], "RIFE_HDv3", fake_module, raising=False)
     monkeypatch.setattr(runtime, "resolve_torch_device", lambda configured: "cpu")
     monkeypatch.setattr("ayase.modules.motion_smoothness.os.path.exists", lambda path: True)
 

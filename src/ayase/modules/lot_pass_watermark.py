@@ -54,6 +54,8 @@ class LoTPassWatermarkModule(PipelineModule):
                       "threshold": 0.9, "batch_size": 8, "max_frames": None}
     provenance = "adapted"
     sources = {"*": _REPOSITORY}
+    implementation_notes = 'LoT-Pass payload recovery across an image-to-video clip.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses the published frame decoder and adds first-failure survival length."}
     models = [{"id": "LoT-Pass model-99.pth", "type": "other", "url": _CHECKPOINT_URL,
                "task": "Official 32-bit ConvNeXt watermark decoder", "auto_download": True}]

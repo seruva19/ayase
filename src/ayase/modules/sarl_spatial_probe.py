@@ -76,6 +76,8 @@ class SARLSpatialProbeModule(PipelineModule):
     default_config = {"ridge_alpha": 1.0, "labels": None}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2606.05544"}
+    implementation_notes = 'Held-out linear probes of multichannel audio spatial cues.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Transparent interchannel and decay features instead of a fixed pretrained encoder."}
     metric_info = {
         "sarl_azimuth_r2": "Held-out circular azimuth R², which can be negative",

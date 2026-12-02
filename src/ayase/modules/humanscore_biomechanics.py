@@ -142,6 +142,7 @@ class HumanScoreBiomechanicsModule(PipelineModule):
     provenance = {"*": "adapted"}
     sources = {"*": "HumanScore https://arxiv.org/abs/2604.20157; "
                     "HuM-Eval https://arxiv.org/abs/2604.25361"}
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses torso-normalized 2D MediaPipe pose heuristics instead of "
                         "the papers' full 3D motion and learned visual/pose models."}
     default_config = {

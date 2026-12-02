@@ -22,6 +22,8 @@ class CVTGOCRNEDModule(PipelineModule):
     implementation_status = "approximate"
     provenance = "adapted"
     sources = {"*": "Tai et al., CVTG-2K, https://arxiv.org/abs/2503.23461"}
+    implementation_notes = 'Multi-region text rendering accuracy and recall.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Pairs detected OCR lines by text similarity without spatial annotations"}
     default_config = {
         "expected_regions": None,

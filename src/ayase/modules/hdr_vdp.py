@@ -138,6 +138,8 @@ class HDRVDPModule(ReferenceBasedModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"*": "https://hdrvdp.sourceforge.net/wiki/"}
+    implementation_notes = 'HDR-VDP-3 visual difference and quality (higher is better).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Arithmetic pooling of image scores over matched video timestamps."}
     metric_field = "hdr_vdp"
     default_config = {"subsample": 5, "pixels_per_degree": 60, "octave": None}
@@ -150,9 +152,13 @@ class HDRVDPModule(ReferenceBasedModule):
     def __init__(self, config=None):
         super().__init__(config)
         self._reader = self._octave = self._toolbox = self._work_dir = None
+        self._ml_available = False
+        self._backend = "unavailable"
 
     def setup(self):
         if self.test_mode:
+            self._ml_available = False
+            self._backend = "unavailable"
             return
         try:
             models_dir = self.config.get("models_dir", "models")
@@ -161,7 +167,11 @@ class HDRVDPModule(ReferenceBasedModule):
             octave, toolbox = _resolve_octave(self.config), _toolbox(self.config)
             self._reader = HDRFrameReader(models_dir)
             self._octave, self._toolbox, self._work_dir = octave, toolbox, work_dir
+            self._ml_available = True
+            self._backend = "octave"
         except Exception as exc:
+            self._ml_available = False
+            self._backend = "unavailable"
             logger.warning("HDR-VDP setup failed: %s", exc)
 
     def _scores(self, path, reference_path):

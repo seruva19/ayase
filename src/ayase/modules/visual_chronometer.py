@@ -119,6 +119,8 @@ class VisualChronometerModule(PipelineModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"*": "https://github.com/taco-group/Pulse-of-Motion"}
+    implementation_notes = 'Visual Chronometer physical FPS from contiguous video motion.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses the author's 10-60 FPS demo checkpoint and up to eight sampled contiguous windows by default."}
     metric_info = {
         "visual_chronometer_phyfps": "Mean predicted physical frame rate across contiguous windows",

@@ -29,6 +29,9 @@ class AvenueAVEditModule(ReferenceBasedModule):
     default_config = {"edit_target": "both", "instruction": None, "max_frames": 12}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2609.04253"}
+    implementation_notes = 'AVENUE-style edit execution, preservation, and cross-modal leakage.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Evaluates targeted audiovisual edits and non-target preservation per sample using Ayase-bundled vision/audio encoders.'}
     metric_info = {
         "avenue_edit_execution": "CLAP/CLIP target alignment, also gated by Synchformer for joint edits (0–1)",
         "avenue_non_target_preservation": "Video SSIM or stereo log-mel fidelity in the non-target stream (0–1)",

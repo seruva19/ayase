@@ -24,6 +24,8 @@ class MUTEMotionUnlearningModule(PipelineModule):
                       "num_windows": 3, "alternatives": ("a person standing still", "another physical action")}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2609.36832"}
+    implementation_notes = 'Target motion erasure and collateral visual preservation diagnostics.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses local X-CLIP target classification and reference-based background preservation."}
     models = [{"id": _MODEL, "type": "huggingface", "revision": _REVISION, "task": "Open-vocabulary action detection"}]
     metric_info = {

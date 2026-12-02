@@ -25,6 +25,8 @@ class UrgentMOSModule(PipelineModule):
     metric_groups = {"urgent_mos_score": "audio"}
     provenance = "published"
     sources = {"*": "https://github.com/vvwangvv/URGENT-MOS"}
+    implementation_notes = 'URGENT-MOS absolute category rating for enhanced speech.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
 
     def __init__(self, config=None):
         super().__init__(config)

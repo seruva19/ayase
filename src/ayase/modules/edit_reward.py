@@ -65,6 +65,8 @@ class EditRewardModule(ReferenceBasedModule):
     provenance = {"edit_reward_score": "published", "edit_reward_harness_score": "adapted"}
     sources = {"edit_reward_score": _SOURCE,
                "edit_reward_harness_score": "https://github.com/TIGER-AI-Lab/RewardHarness"}
+    implementation_notes = 'EditReward image-pair scoring with optional RewardHarness rubrics.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"edit_reward_harness_score": "Uses the two official rubric templates with "
                   "a frozen local judge and equal weights for both ratings."}
     default_config = {"use_harness": False, "instruction": None, "device": "auto",

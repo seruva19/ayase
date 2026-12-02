@@ -16,6 +16,9 @@ class AVHubertLipSyncModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "AV-HuBERT https://arxiv.org/abs/2201.02184"}
+    implementation_notes = 'AV-HuBERT aligned similarity and negative-control leakage.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Compares AV-HuBERT mouth and speech representations with negative controls rather than the full upstream benchmark training harness.'}
     default_config = {"max_frames": 300, "backend_timeout": 300, "shift_frames": 8}
     models = [{"id": "AV-HuBERT noise-augmented base", "type": "other", "url": _JOINT,
                "notes": f"Non-commercial research only. {_LICENSE}"}]

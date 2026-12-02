@@ -124,6 +124,7 @@ class MMPCQAModule(PipelineModule):
     implementation_notes = "Source and both modalities wired with mirrored author WPC checkpoint."
     provenance = "adapted"
     sources = {"*": "https://github.com/zzc-1998/MM-PCQA"}
+    implementation_review = 'Official WPC.pth MM_PCQAnet checkpoint validated end-to-end on CPU/GPU.'
     deviations = {"*": "CPU orthographic rasterization and deterministic patch anchors."}
     default_config = {"n_views": 4, "render_size": 224, "checkpoint": None, "device": "auto"}
     models = [{"id": "mm_pcqa/WPC.pth", "type": "huggingface", "url": _WEIGHT_URL, "auto_download": True,

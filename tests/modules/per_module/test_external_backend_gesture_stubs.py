@@ -8,7 +8,6 @@ from ayase.models import QualityMetrics, Sample
 
 @pytest.mark.parametrize("module_name,cls_name,field", [
     ("fgd", "FGDModule", "fgd"),
-    ("lip_reading_wer", "LipReadingWERModule", "lip_reading_wer"),
     ("acc_emo", "AccEmoModule", "acc_emo"),
     ("fdd", "FDDModule", "fdd"),
     ("lve", "LVEModule", "lve"),

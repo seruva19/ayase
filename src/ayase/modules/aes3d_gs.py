@@ -102,6 +102,8 @@ class Aes3DGSModule(PipelineModule):
                "task": "Aesthetic assessment from Gaussian centers, colors and camera geometry"}]
     provenance = "adapted"
     sources = {"*": "https://github.com/LouckXu/Aes3D"}
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Render-free Aes3DGSNet architecture is wired for .ply/.splat inputs; trained author weights are not publicly released.'}
     metric_info = {"aes3d_score": "Aesthetic rating from Gaussian centers and SH-DC colors (0–1)"}
     metric_groups = {"aes3d_score": "aesthetic"}
 

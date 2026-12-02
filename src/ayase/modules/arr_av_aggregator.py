@@ -28,6 +28,8 @@ class ARRAVAggregatorModule(PipelineModule):
     default_config = {"axes": _AXES, "preference_weights": _PRIORS}
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2609.37200 · https://arxiv.org/abs/2609.29816"}
+    implementation_notes = 'Adaptive Reward Routing-inspired balanced audiovisual reward.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Evaluation-only geometric balancing with fixed modality preference priors."}
     metric_info = {"arr_balanced_av_score": "Preference-weighted geometric mean of calibrated AV axes (0–1)"}
     metric_groups = {"arr_balanced_av_score": "audio"}

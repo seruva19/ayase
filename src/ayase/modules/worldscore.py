@@ -55,6 +55,7 @@ class WorldScoreModule(PipelineModule):
     description = "WorldScore static and dynamic world generation benchmark (ICCV 2025)"
     provenance = "published"
     sources = {"*": _SOURCE}
+    implementation_review = 'Official CUDA 12.8 WorldScore evaluator validated end-to-end across static and dynamic aspects on RTX 5090.'
     default_config = {
         "source_root": None, "python": None, "model_name": None, "benchmark_mode": "static",
         "report_path": None, "dataset_root": None, "runs_root": None, "timeout": 7200,

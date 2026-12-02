@@ -59,6 +59,8 @@ class WISEScoreModule(_LocalImageJudgeModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "WISE https://github.com/PKU-YuanGroup/WISE; https://arxiv.org/abs/2503.07265"}
+    implementation_notes = 'World-knowledge image evaluation with legacy WiScore weights.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses local Qwen and the original three-axis WiScore. WISE_Verified uses a "
                        "separate binary protocol."}
     metric_info = {

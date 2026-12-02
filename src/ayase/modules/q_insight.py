@@ -15,6 +15,8 @@ class QInsightModule(ImageGRPOQualityModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "Q-Insight https://arxiv.org/abs/2503.22679"}
+    implementation_notes = 'Q-Insight no-reference image quality.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses deterministic generation and averages image scores on sampled videos."}
     model_id = "ByteDance/Q-Insight"
     revision = "8dc8e4c3c119fe589c1f48143126d7e2be2f19c7"

@@ -67,6 +67,8 @@ class PrISMIQAModule(PipelineModule):
     implementation_status = "approximate"
     provenance = {"*": "adapted"}
     sources = {"*": "PrISM-IQA https://arxiv.org/abs/2606.31626"}
+    implementation_notes = 'Ordinal smartphone-image defect diagnosis inspired by PrISM-IQA.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Global issues only. Uses zero-shot CLIP severity prompts and "
                        "mutual-exclusion groups instead of the trained CoOp/HEX model."}
     default_config = {"model_id": _MODEL, "device": "auto"}

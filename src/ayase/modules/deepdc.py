@@ -25,6 +25,8 @@ class DeepDCModule(PipelineModule):
         "deepdc_score": "DeepDC (Zhu et al. 2024) via pyiqa — https://github.com/chaofengc/IQA-PyTorch",
     }
     description = "DeepDC distribution conformance FR-IQA via pyiqa (2024, lower=better)"
+    implementation_notes = 'DeepDC distribution conformance FR-IQA via pyiqa (2024, lower=better).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {
         "subsample": 8,
         "device": "auto",

@@ -48,6 +48,8 @@ class DirectorBenchModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "published"}
     sources = {"*": _REPOSITORY}
+    implementation_notes = 'DirectorBench multi-agent diagnostics for long-form generated videos.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {
         "backend_python": None,
         "backend_timeout": 1800,

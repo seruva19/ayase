@@ -27,6 +27,8 @@ class AIGVAssessorModule(PipelineModule):
     implementation_status = "implemented"
     provenance = "adapted"
     sources = {"*": "https://github.com/IntMeGroup/AIGV-Assessor"}
+    implementation_notes = 'AI-generated video quality by dimension using native AIGV-Assessor regressors.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses Ayase frame decoding and configurable uniform sampling."}
     default_config = {"subsample": 8, "dimensions": ["static"], "device": "auto"}
     models = [

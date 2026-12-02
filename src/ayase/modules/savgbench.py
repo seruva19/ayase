@@ -29,7 +29,12 @@ class SAVGBenchModule(PipelineModule):
         "silence_rms": 0.0001,
     }
     provenance = "adapted"
-    sources = {"savgbench": "https://github.com/SonyResearch/SAVGBench"}
+    sources = {"*": "https://github.com/SonyResearch/SAVGBench"}
+    implementation_notes = 'Horizontal stereo sound and visual source alignment.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {
+        "*": "Estimates horizontal audiovisual alignment from stereo panning and visual saliency on a single clip rather than the full SAVGBench multi-source evaluation protocol."
+    }
     metric_info = {
         "savg_spatial_alignment_score": "Fraction of active localized stereo windows within the horizontal tolerance",
         "savg_doa_visual_error_deg": "Mean absolute horizontal angle error for localized windows",

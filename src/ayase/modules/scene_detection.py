@@ -32,6 +32,8 @@ class SceneDetectionModule(PipelineModule):
         "avg_scene_duration": "TransNetV2 — https://github.com/soCzech/TransNetV2",
     }
     description = "Scene stability metric — penalises rapid cuts (0-1, higher=more stable)"
+    implementation_notes = 'Scene stability metric — penalises rapid cuts (0-1, higher=more stable).'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {"threshold": 0.5, "device": "auto"}
     models = [
         {"id": "transnetv2-pytorch==1.0.5", "type": "pip_package", "task": "Shot boundaries"},
@@ -51,6 +53,7 @@ class SceneDetectionModule(PipelineModule):
 
     def setup(self) -> None:
         if self.test_mode:
+            self._backend = "unavailable"
             return
 
         try:

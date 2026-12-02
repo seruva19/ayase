@@ -63,6 +63,9 @@ class CMIRMModule(PipelineModule):
     default_config = {"lyrics": "", "device": "auto", "max_duration": 30.0}
     provenance = {"*": "published", "cmi_rm_overall": "adapted"}
     sources = {"*": "https://github.com/Haiwen-Xia/CMI-RewardBench"}
+    implementation_notes = 'CMI-RM musicality and compositionally conditioned music alignment.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Scores musicality and compositional instruction alignment using Ayase-managed CMI-RM inference rather than the full benchmark runner.'}
     models = [
         {"id": _MODEL, "type": "huggingface", "revision": _MODEL_REV,
          "task": "Native CMI-RM musicality and alignment rewards"},

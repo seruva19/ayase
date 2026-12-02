@@ -166,7 +166,7 @@ def test_ttsds2_opt_in_reports_external_backend_unavailable(synthetic_wav):
     assert result.quality_metrics is None
     assert status["complete"] is False
     assert status["availability_excluded"] == {
-        "tts_system_dist": "external_backend_unavailable"
+        "tts_system_dist": "implementation_unavailable"
     }
 
 
@@ -225,7 +225,7 @@ class Scoreq:
     assert calls == [
         (
             "scoreq/onnx-models/adapt_nr_telephone.onnx",
-            "https://example.invalid/model",
+            "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_telephone.onnx",
             str(models_dir),
         )
     ]

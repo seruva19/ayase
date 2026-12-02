@@ -15,6 +15,8 @@ class VisualQualityR1Module(ImageGRPOQualityModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "VisualQuality-R1 https://arxiv.org/abs/2505.14460"}
+    implementation_notes = 'VisualQuality-R1 no-reference image quality.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses deterministic generation and averages image scores on sampled videos."}
     model_id = "TianheWu/VisualQuality-R1-7B"
     revision = "12852ce5718dac0d1bd32845d462a6027374ceec"

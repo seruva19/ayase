@@ -23,6 +23,8 @@ class CompressedVQAAEVModule(PipelineModule):
     implementation_status = "approximate"
     provenance = {"*": "adapted"}
     sources = {"*": "CompressedVQA-AEV https://arxiv.org/abs/2607.04606"}
+    implementation_notes = 'Multi-stage Swin compression fidelity and no-reference prompted video quality.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses public frozen backbones with feature similarity and prompted "
                        "quality pooling in place of the unavailable challenge regression heads."}
     default_config = {"num_frames": 8, "siglip_model": _SIGLIP, "device": "auto",

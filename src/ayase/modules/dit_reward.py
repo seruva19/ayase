@@ -22,6 +22,8 @@ class DiTRewardModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "DiT-Reward https://arxiv.org/abs/2606.23626"}
+    implementation_notes = 'SD3-family DiT feature reward with a trained pointwise head.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Supports SD3-family diffusers backbones and compatible linear or MLP heads."}
     default_config = {"dit_model_id": _MODEL, "head_checkpoint": None, "instruction": None,
                       "device": "auto", "layers": None, "image_size": 512, "noise_fraction": 0.02}

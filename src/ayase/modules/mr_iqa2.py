@@ -42,6 +42,8 @@ class MRIQA2Module(PipelineModule):
     implementation_status = "implemented"
     provenance = "published"
     sources = {"*": "https://arxiv.org/abs/2608.18579"}
+    implementation_notes = 'MR-IQA-2 Actor-3 perceptual quality and image-specific reflection.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {"device": "auto"}
     models = [{"id": _REPO, "type": "huggingface", "revision": _REVISION,
                "task": "Actor-3 Qwen3.5 image quality with faithful reflection"}]

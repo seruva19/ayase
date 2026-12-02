@@ -142,6 +142,8 @@ class HeadMotionDynamicsModule(PipelineModule):
         "head_motion_dynamics_mediapipe_score": "MediaPipe estimates angles and landmark-center translation.",
     }
     description = "THEval pose/derivative/translation head-motion complexity"
+    implementation_notes = 'THEval pose/derivative/translation head-motion complexity.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     default_config = {"num_faces": 1, "face_index": None, "batch_size": 8, "device": "auto"}
     models = [
         {"id": _FX_REPO, "type": "huggingface", "url": _FX_URL, "revision": _FX_REV,

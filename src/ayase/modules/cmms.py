@@ -16,7 +16,11 @@ logger = logging.getLogger(__name__)
 class CMMSModule(PipelineModule):
     name = "cmms"
     implementation_status = "unimplemented"
-    implementation_notes = "setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm."
+    implementation_notes = (
+        "setup only reports missing trained regression head/backend and process always returns "
+        "sample; no score-producing implementation is wired. A managed package entry alone does "
+        "not implement the algorithm."
+    )
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
     description = "CMMS learned token-space image quality (trained head unavailable)"
     input_type = "img"

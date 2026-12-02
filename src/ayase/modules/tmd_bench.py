@@ -119,6 +119,9 @@ class TMDBenchModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "TMD-Bench https://arxiv.org/abs/2605.01809"}
+    implementation_notes = 'Music quality, pose continuity and music–dance rhythmic alignment.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Evaluates dance motion consistency, music quality, and beat-accent alignment on a shared audio-video timeline.'}
     default_config = {
         "sample_rate": 22050,
         "max_pose_frames": 1800,

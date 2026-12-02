@@ -31,6 +31,8 @@ class EVRMultiRefModule(PipelineModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "EVR https://arxiv.org/abs/2607.29025"}
+    implementation_notes = 'Multi-reference editing consistency and harmony with verified criteria.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses local frozen Qwen2.5-VL for both roles and averages binary checks."}
     default_config = {"reference_paths": None, "instruction": None, "device": "auto",
                       "max_new_tokens": 512}

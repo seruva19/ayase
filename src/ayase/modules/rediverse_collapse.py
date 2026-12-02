@@ -45,6 +45,8 @@ class ReDiverseCollapseModule(BatchMetricModule):
     ]
     provenance = "adapted"
     sources = {"*": "https://arxiv.org/abs/2611.18550"}
+    implementation_notes = 'Directional variance collapse over samples from different generation seeds.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Computes the centered spectrum of supplied activation vectors or output-image embeddings."}
     metric_info = {
         "rediverse_effective_rank": "Entropy effective rank of feature covariance eigenvalues",

@@ -51,6 +51,8 @@ class GSCompQAModule(PipelineModule):
     default_config = {"max_gaussians": 50000, "subsample": 16}
     provenance = "adapted"
     sources = {"*": "https://github.com/pedrogcmartin/GScomp-QA"}
+    implementation_notes = 'Full-reference Gaussian compression quality from matched renders or scene parameters.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Uses the published benchmark's NLPD render baseline or a Gaussian parameter proxy."}
     metric_info = {"gscomp_quality_score": "Relative quality of a compressed 3DGS scene against its source (0–1)"}
     metric_groups = {"gscomp_quality_score": "nr_quality"}

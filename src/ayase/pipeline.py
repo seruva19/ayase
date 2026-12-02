@@ -141,7 +141,7 @@ _AUDITED_METRIC_WRITES = {
     ("ayase.modules.hdr_metadata", "HDRMetadataModule"): frozenset({"max_cll", "max_fall"}),
     ("ayase.modules.hdr_sdr_vqa", "FourKVQAModule"): frozenset({"hdr_technical_score"}),
     ("ayase.modules.head_motion_dynamics", "HeadMotionDynamicsModule"): frozenset(
-        {"head_motion_dynamics_score"}
+        {"head_motion_dynamics_score", "head_motion_dynamics_mediapipe_score"}
     ),
     ("ayase.modules.kandinsky_motion", "KandinskyMotionModule"): frozenset(
         {

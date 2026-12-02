@@ -112,6 +112,9 @@ class IVEBenchModule(ReferenceBasedModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "IVEBench, arXiv:2510.11647, https://github.com/RyanChenYN/IVEBench"}
+    implementation_notes = 'Video-edit quality, instruction compliance, and preservation of the source.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
+    deviations = {"*": 'Scores instruction-guided video edits for quality, compliance, and fidelity per clip with local/managed models.'}
     default_config = {
         "max_frames": 1024,
         "frame_size": 256,

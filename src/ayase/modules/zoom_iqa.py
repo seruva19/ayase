@@ -57,6 +57,8 @@ class ZoomIQAModule(ImageGRPOQualityModule):
     implementation_status = "implemented"
     provenance = {"*": "adapted"}
     sources = {"*": "Zoom-IQA https://arxiv.org/abs/2601.02918"}
+    implementation_notes = 'Zoom-IQA region-aware no-reference image quality.'
+    implementation_review = 'Source inspection; confidence medium; pretrained inference not validated.'
     deviations = {"*": "Runs the published checkpoint with direct normalized bounding-box crops."}
     model_id = "Ethanliang99/Zoom-IQA-7B"
     revision = "ad0dc2d2889190f0fb04c766f8d18ad708dfd5c4"

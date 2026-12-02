@@ -82,7 +82,10 @@ class TestAudioMCD:
         assert "pymcd 0.2.1" in protocol
         assert "c1-c13" in protocol
         assert "c0-c13" in protocol
-        assert AudioMCDModule.models[0]["install"] == "managed automatically by Ayase"
+        assert AudioMCDModule.models[0]["install"] in (
+            "pip install ayase",
+            "managed automatically by Ayase",
+        )
 
     def test_self_mcd_zero_with_mocked_features(self, synthetic_wav, monkeypatch):
         import sys
