@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 12:37 · **409 models** across **9 sources**
+> **Version 0.2.2** · Generated 2026-12-02 16:29 · **416 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**409** models · **187** HuggingFace · **42** pyiqa · **9** sources
+**416** models · **194** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (119)](#huggingface-models) · [Weight Files (68)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (23)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (39)](#local-weight-files) · [Other Models (45)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (122)](#huggingface-models) · [Weight Files (72)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (23)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (58)](#pip-packages) · [Local Weights (39)](#local-weight-files) · [Other Models (45)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -76,7 +76,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `evoquality`
-- **Parameters**: 8.3B · **Downloads**: 159
+- **Parameters**: 8.3B · **Downloads**: 155
 - **Disk**: 7B
 - **Task**: Self-evolving Qwen2.5-VL NR-IQA rating model
 - **Notes**: Loaded through transformers or served through an endpoint.
@@ -93,7 +93,7 @@
 > mit
 
 - **Used by**: `unified_reward_flex`
-- **Parameters**: 4.8B · **Downloads**: 23
+- **Parameters**: 4.8B · **Downloads**: 24
 - **Disk**: ~18.0 GB
 - **Task**: UnifiedReward flex
 - **Source**: <a href="https://arxiv.org/abs/2602.02380" target="_blank">arXiv</a>
@@ -132,7 +132,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `zoom_iqa`
-- **Parameters**: 8.3B · **Downloads**: 313
+- **Parameters**: 8.3B · **Downloads**: 310
 - **Disk**: ~30.9 GB
 - **Task**: Region-aware quality rating
 - **Source**: <a href="https://arxiv.org/abs/2601.02918" target="_blank">arXiv</a>
@@ -252,6 +252,13 @@
 - **Task**: Qwen2-VL-2B video reward model (VQ/MQ/TA)
 - **Source**: <a href="https://arxiv.org/abs/2501.13918" target="_blank">arXiv</a>
 
+### <a href="https://huggingface.co/MCG-NJU/VFIMamba_ckpts" target="_blank">`MCG-NJU/VFIMamba_ckpts`</a> [↑](#categories)
+> apache-2.0
+
+- **Used by**: `worldscore`
+- **Task**: VFIMamba motion smoothness interpolation
+- **Source**: <a href="https://arxiv.org/abs/2407.02315" target="_blank">arXiv</a>
+
 ### <a href="https://huggingface.co/MCG-NJU/videomae-large-finetuned-kinetics" target="_blank">`MCG-NJU/videomae-large-finetuned-kinetics`</a> [↑](#categories)
 > video-classification · cc-by-nc-4.0
 
@@ -274,6 +281,15 @@
 - **Used by**: `poster_reward`
 - **Task**: Qwen3-VL PosterReward Lite, Analyser and Scorer
 - **Source**: <a href="https://arxiv.org/abs/2603.29855" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/MemorySlices/Tartan-C-T-TSKH-spring540x960-M" target="_blank">`MemorySlices/Tartan-C-T-TSKH-spring540x960-M`</a> [↑](#categories)
+> bsd-3-clause
+
+- **Used by**: `worldscore`
+- **Parameters**: 20M
+- **Disk**: ~75 MB
+- **Task**: SEA-RAFT dense optical flow
+- **Source**: <a href="https://arxiv.org/abs/2405.14793" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/MizzenAI/HPSv3" target="_blank">`MizzenAI/HPSv3`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
@@ -505,7 +521,7 @@
 > other · other
 
 - **Used by**: `avc_reward`
-- **Parameters**: 31.7B · **Downloads**: 62
+- **Parameters**: 31.7B · **Downloads**: 64
 - **VRAM**: BF16 weights are 63.44 GB plus activations (CPU float32 is about 126.9 GB) · **Disk**: 63.44 GB
 - **Task**: AVC-Reward audio-video consistency judge
 - **Notes**: Research use only; checkpoint license metadata is 'other' and incomplete.
@@ -521,7 +537,7 @@
 > apache-2.0
 
 - **Used by**: `muse_critic`
-- **Parameters**: 23M · **Downloads**: 97
+- **Parameters**: 23M · **Downloads**: 99
 - **Disk**: ~86 MB
 - **Task**: Long-form song critique and reward
 - **Source**: <a href="https://arxiv.org/abs/2608.11755" target="_blank">arXiv</a>
@@ -574,7 +590,7 @@
 > image-feature-extraction · mit
 
 - **Used by**: `id_sim`
-- **Downloads**: 37
+- **Downloads**: 35
 - **Task**: Official ID-Sim adapter and projection heads
 - **Notes**: MIT; pinned to revision bcd3f388bec7db42e75b165e235196833111c4ae
 - **Source**: <a href="https://arxiv.org/abs/2604.05039" target="_blank">arXiv</a>
@@ -591,7 +607,7 @@
 > audio-text-to-text · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 1M · **Downloads**: 114
+- **Parameters**: 1M · **Downloads**: 117
 - **Disk**: ~5 MB
 - **Task**: AnyAudio-Judge audio rubric scorer
 
@@ -599,7 +615,7 @@
 > audio-text-to-text · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 1M · **Downloads**: 180
+- **Parameters**: 1M · **Downloads**: 187
 - **Disk**: ~5 MB
 - **Task**: AnyAudio-Judge audio rubric scorer
 
@@ -672,6 +688,15 @@
 - **Disk**: ~8.3 GB
 - **Task**: PE-AV audio-video encoder
 - **Source**: <a href="https://arxiv.org/abs/2512.19687" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/facebook/sam2.1-hiera-base-plus" target="_blank">`facebook/sam2.1-hiera-base-plus`</a> [↑](#categories)
+> mask-generation · apache-2.0
+
+- **Used by**: `worldscore`
+- **Parameters**: 81M · **Downloads**: 48K
+- **Disk**: ~308 MB
+- **Task**: SAM 2.1 object mask tracking for motion accuracy
+- **Source**: <a href="https://arxiv.org/abs/2408.00714" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/facebook/vjepa2-vitg-fpc64-256" target="_blank">`facebook/vjepa2-vitg-fpc64-256`</a> [↑](#categories)
 > video-classification · apache-2.0
@@ -876,7 +901,7 @@
 > video-text-to-text · apache-2.0
 
 - **Used by**: `worldphy_reward`
-- **Parameters**: 9.4B · **Downloads**: 56
+- **Parameters**: 9.4B · **Downloads**: 84
 - **Disk**: ~35.1 GB
 - **Task**: Seven-dimension robotic video physics and instruction judging
 - **Notes**: Linux CUDA/BF16; official Qwen3.5-9B protocol, Apache-2.0 model license
@@ -1025,7 +1050,7 @@
 > mit
 
 - **Used by**: `iqa_t1`
-- **Parameters**: 4.8B · **Downloads**: 150
+- **Parameters**: 4.8B · **Downloads**: 142
 - **Disk**: ~18.0 GB
 - **Task**: IQA-T1 Qwen3-VL quality judge
 - **Source**: <a href="https://arxiv.org/abs/2607.12375" target="_blank">arXiv</a>
@@ -1079,9 +1104,13 @@
 - [`sae_weights.safetensors`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/meva_music/sae_weights.safetensors) — used by `meva_music`; From `AkaneTendo25/ayase-assets` repo
 - [`scoreq/adapt_nr_synthetic.onnx`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_synthetic.onnx) — used by `scoreq`; SCOREQ no-reference MOS for data_domain=synthetic; SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models
 - [`scoreq/adapt_nr_telephone.onnx`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/scoreq/adapt_nr_telephone.onnx) — used by `scoreq`; SCOREQ no-reference MOS for data_domain=natural; SCOREQ 1.0.0/1.0.1; cached under models_dir/scoreq/onnx-models
+- [`t2v_compbench/groundingdino_swint_ogc.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/t2v_compbench/groundingdino_swint_ogc.pth) — used by `worldscore`; GroundingDINO object grounding
+- [`t2v_compbench/sam_vit_h_4b8939.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/t2v_compbench/sam_vit_h_4b8939.pth) — used by `worldscore`; SAM ViT-H segmentation
 - [`train_param.json`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lot_pass/train_param.json) — used by `lot_pass_i2v_watermark`; From `AkaneTendo25/ayase-assets` repo
 - [`wmreward/vitg.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/wmreward/vitg.pt) — used by `wmreward`; Official V-JEPA 2 ViT-g encoder and predictor; 16.46 GB
 - [`worldmodelbench/worldmodelbench.json`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/worldmodelbench/worldmodelbench.json) — used by `worldmodelbench`; Mirrored benchmark definition and VILA runtime source; WorldModelBench 00b7aa17a05f9fd1ab5c8f66bcf476d04c9c33bf; VILA 0f1426e8da9181e6e6653e10bc15f62d515fa2f6; S2Wrapper 9c008a37540e761f53574b488979db6e49a64312
+- [`worldscore/droid.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/worldscore/droid.pth) — used by `worldscore`; DROID-SLAM camera trajectory and scene reconstruction
+- [`worldscore/models.zip`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/worldscore/models.zip) — used by `worldscore`; RAFT optical flow checkpoints
 
 ### <a href="https://huggingface.co/BestWishYsh/OpenS2V-Weight" target="_blank">`BestWishYsh/OpenS2V-Weight`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
@@ -1809,7 +1838,7 @@ Bundled with `pip install torchvision`. Weights download on first use.
 ### `torchvision/zip` [↑](#categories)
 > torchvision
 
-- **Used by**: `vbench2`
+- **Used by**: `vbench2`, `worldscore`
 
 ## CLIP / OpenCLIP
 

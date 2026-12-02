@@ -1,19 +1,19 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.2** · Generated 2026-12-02 12:36 · **481 modules** · **829 metrics**
+> **Version 0.2.2** · Generated 2026-12-02 16:28 · **482 modules** · **829 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **471/481 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **472/482 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**481** modules · **956** output fields · **829** metrics · **307** tiered · **101** with GPU code detected · **21** categories
+**482** modules · **960** output fields · **829** metrics · **308** tiered · **101** with GPU code detected · **21** categories
 
-Readiness: **431** `implemented` · **50** `approximate` · **55** `unimplemented` (excluded from delivered counts above)
+Readiness: **432** `implemented` · **50** `approximate` · **54** `unimplemented` (excluded from delivered counts above)
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -55,7 +55,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-100-metrics) (100) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-128-fields) (128) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-100-metrics) (100) · [Full-Reference Quality](#full-reference-quality-81-metrics) (81) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-134-metrics) (134) · [Face & Identity](#face--identity-77-metrics) (77) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-132-fields) (132) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -13040,7 +13040,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (128 fields)
+## Dataset-Level Metrics (132 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -14625,6 +14625,54 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Provenance**: `published` — source: WorldModelBench (VILA judge) — https://huggingface.co/Efficient-Large-Model/vila-ewm-qwen2-1.5b
 - **Tests**: covered by [`test_worldmodelbench.py`](tests/modules/per_module/test_worldmodelbench.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 
+### `worldscore` [↑](#categories)
+> WorldScore generation quality · ↑ higher=better · type: float
+
+**[`worldscore`](src/ayase/modules/worldscore.py)** — Native overall score for the configured static or dynamic suite (0-100)
+
+- **Input**: batch · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
+- **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
+
+### `worldscore_components` [↑](#categories)
+> WorldScore aspect scores · ↑ higher=better · type: float
+
+**[`worldscore`](src/ayase/modules/worldscore.py)** — Native normalized WorldScore aspect scores (0-100)
+
+- **Input**: batch · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
+- **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
+
+### `worldscore_dynamic` [↑](#categories)
+> WorldScore dynamic overall (0-100) · ↑ higher=better · type: float
+
+**[`worldscore`](src/ayase/modules/worldscore.py)** — Native WorldScore-Dynamic (0-100)
+
+- **Input**: batch · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
+- **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
+
+### `worldscore_static` [↑](#categories)
+> WorldScore static overall (0-100) · ↑ higher=better · type: float
+
+**[`worldscore`](src/ayase/modules/worldscore.py)** — Native WorldScore-Static (0-100)
+
+- **Input**: batch · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Consumes native WorldScore reports and automatically provisions the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA.
+- **Review evidence**: unreviewed
+- **Field readiness**: `implemented`
+- **Provenance**: `published` — source: https://github.com/haoyi-duan/WorldScore
+- **Tests**: covered by [`test_worldscore.py`](tests/modules/per_module/test_worldscore.py)
+
 ## Utility & Validation (29 modules)
 
 Modules that perform validation, embedding, deduplication, or dataset-level analysis without writing individual QualityMetrics fields.
@@ -14661,7 +14709,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (55 modules)
+## External backend required — pending real backend (54 modules)
 
 These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **68** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
@@ -14778,11 +14826,6 @@ These modules ship in the package and stay registered, but currently have **no t
 - **[`video_memorability`](src/ayase/modules/video_memorability.py)** — Video memorability placeholder; trained regression backend unavailable · Readiness: `unimplemented` — Explicit unavailable placeholder: no trained memorability head is wired, setup sets unavailable, process returns unchanged and _compute_memorability returns None. Existing implemented status is incorrect even though no QualityMetrics output is currently discoverable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `video_memorability`
 - **[`vqathinker`](src/ayase/modules/vqathinker.py)** — VQAThinker RL-based explainable VQA (2025) · Readiness: `unimplemented` — Only imports hypothetical installed vqathinker.predict; no source/checkpoint/package managed provisioner or executable intended trained inference is supplied. No approximation produces the field by default. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `vqathinker_score` · Needs: vqathinker
   - `vqathinker_score`: `utility` — backend unavailable
-- **[`worldscore`](src/ayase/modules/worldscore.py)** — WorldScore static and dynamic world generation benchmark (ICCV 2025) · Readiness: `unimplemented` — Consumes native WorldScore reports and can run the official evaluator in a configured environment. Automatic provisioning of DROID-SLAM and the compiled evaluator stack is pending. · Review evidence: unreviewed · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: — (dataset-level / none) · Needs: PyYAML
-  - `worldscore`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
-  - `worldscore_components`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
-  - `worldscore_dynamic`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
-  - `worldscore_static`: `published` — backend unavailable — source: https://github.com/haoyi-duan/WorldScore
 
 ## Unimplemented outputs in partial modules
 
