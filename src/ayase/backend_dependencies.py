@@ -574,6 +574,9 @@ _ENTRIES = (
     BackendDependency(
         "verse_bench",
         (
+            "torch==2.7.1+cu128",
+            "torchvision==0.22.1+cu128",
+            "torchaudio==2.7.1+cu128",
             "hear21passt==0.0.26",
             "audiobox-aesthetics==0.0.4",
             "aesthetic-predictor-v2-5==2024.12.18.1",
@@ -584,6 +587,7 @@ _ENTRIES = (
             "python_speech_features==0.6",
             "yt-dlp==2026.11.23",
         ),
+        pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu128"),
         conda_packages=("ffmpeg=7.1.1",),
     ),
 )

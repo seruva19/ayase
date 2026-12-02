@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Mirrored 44 upstream model checkpoints to `AkaneTendo25/ayase-assets` (including Gamma IQA, MIQA, PANNs, S3FD, CompressedVQA-HDR, PALATE DINOv2, SAM ViT-H, JEDi V-JEPA, and WMReward V-JEPA 2) and switched all evaluation modules to resolve model downloads from Hugging Face via `resolve_assets_url()`.
+- Mirrored 46 upstream model checkpoints to `AkaneTendo25/ayase-assets` (including WorldScore DROID-SLAM/RAFT, Gamma IQA, MIQA, PANNs, S3FD, CompressedVQA-HDR, PALATE DINOv2, SAM ViT-H, JEDi V-JEPA, and WMReward V-JEPA 2) and switched all evaluation modules to resolve model downloads from Hugging Face via `resolve_assets_url()`.
+- **verse_bench**: pin PyTorch 2.7.1+cu128 in the managed backend for Blackwell/RTX 50-series GPU compatibility.
 
 ### Added
 
@@ -17,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **chronolock_privacy**: audit ChronoLock-style proactive video protection on visual imperceptibility, intra-chunk temporal disruption, and inter-chunk boundary discontinuity.
 - **mr_iqa2**: report Actor-3 perceptual quality, visible evidence and a proposed correction.
 - **head_motion_dynamics**: score published THEval inputs with FaceXFormer and preserve a separate MediaPipe fallback.
-- **worldscore**: import official static and dynamic scorecards and expose their component scores.
+- **worldscore**: automatically provision the pinned official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM/lietorch, Grounded-SAM, SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA, plus import official static and dynamic scorecards.
 - **verse_bench**: provision public benchmark inputs and suppress incomplete overall scores.
 - **visual_chronometer**: estimate physical FPS with the published VC-Common demo checkpoint.
 - **mm_pcqa**: run projection and PointNet++ fusion with the mirrored Hugging Face author WPC checkpoint.

@@ -3,7 +3,6 @@
 import json
 import logging
 import math
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -47,11 +46,11 @@ def _read_report(path, mode):
 class WorldScoreModule(PipelineModule):
     name = "worldscore"
     supports_expert_backend = True
-    requires_external_backend = True
-    implementation_status = "unimplemented"
+    implementation_status = "implemented"
     implementation_notes = (
-        "Consumes native WorldScore reports and can run the official evaluator in a configured environment. "
-        "Automatic provisioning of DROID-SLAM and the compiled evaluator stack is pending."
+        "Consumes native WorldScore reports and automatically provisions the pinned "
+        "official WorldScore CUDA 12.8 evaluator stack (DROID-SLAM, Grounded-SAM, "
+        "SEA-RAFT, SAM2, VFIMamba/Mamba) and Hugging Face checkpoints on Linux CUDA."
     )
     description = "WorldScore static and dynamic world generation benchmark (ICCV 2025)"
     provenance = "published"
@@ -61,14 +60,24 @@ class WorldScoreModule(PipelineModule):
         "report_path": None, "dataset_root": None, "runs_root": None, "timeout": 7200,
     }
     models = [
-        {"id": "DROID-SLAM", "type": "other", "url": "https://github.com/princeton-vl/DROID-SLAM",
-         "task": "Camera trajectory and scene reconstruction"},
-        {"id": "Grounded-SAM", "type": "other", "url": "https://github.com/IDEA-Research/Grounded-Segment-Anything",
-         "task": "Object grounding and segmentation"},
-        {"id": "SEA-RAFT", "type": "other", "url": "https://github.com/princeton-vl/SEA-RAFT",
-         "task": "Dense optical flow"},
-        {"id": "VFIMamba", "type": "other", "url": "https://github.com/MCG-NJU/VFIMamba",
-         "task": "Motion smoothness interpolation"},
+        {"id": "AkaneTendo25/ayase-assets", "type": "huggingface",
+         "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/worldscore/droid.pth",
+         "task": "DROID-SLAM camera trajectory and scene reconstruction"},
+        {"id": "AkaneTendo25/ayase-assets", "type": "huggingface",
+         "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/worldscore/models.zip",
+         "task": "RAFT optical flow checkpoints"},
+        {"id": "AkaneTendo25/ayase-assets", "type": "huggingface",
+         "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/t2v_compbench/groundingdino_swint_ogc.pth",
+         "task": "GroundingDINO object grounding"},
+        {"id": "AkaneTendo25/ayase-assets", "type": "huggingface",
+         "url": "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/t2v_compbench/sam_vit_h_4b8939.pth",
+         "task": "SAM ViT-H segmentation"},
+        {"id": "facebook/sam2.1-hiera-base-plus", "type": "huggingface",
+         "task": "SAM 2.1 object mask tracking for motion accuracy"},
+        {"id": "MemorySlices/Tartan-C-T-TSKH-spring540x960-M", "type": "huggingface",
+         "task": "SEA-RAFT dense optical flow"},
+        {"id": "MCG-NJU/VFIMamba_ckpts", "type": "huggingface",
+         "task": "VFIMamba motion smoothness interpolation"},
     ]
     metric_info = {
         "worldscore": "Native overall score for the configured static or dynamic suite (0-100)",
@@ -84,9 +93,7 @@ class WorldScoreModule(PipelineModule):
     def setup(self):
         if self.config["report_path"]:
             self._backend = "report"
-        elif not self.test_mode and all(self.config[key] for key in (
-            "source_root", "python", "model_name", "dataset_root", "runs_root",
-        )):
+        elif not self.test_mode and self.config["model_name"] and self.config["runs_root"]:
             self._backend = "official"
 
     def process(self, sample: Sample) -> Sample:
@@ -96,10 +103,39 @@ class WorldScoreModule(PipelineModule):
         """Compatibility API. The official evaluator operates on benchmark runs."""
         return None
 
+    def _resolve_runtime(self):
+        from ayase.managed_worldscore import (
+            provision_worldscore_checkpoints,
+            provision_worldscore_dataset,
+            provision_worldscore_runtime,
+        )
+
+        models_dir = self.config.get("models_dir", "models")
+        explicit_source = self.config["source_root"]
+        explicit_python = self.config["python"]
+        if explicit_source and explicit_python:
+            root = Path(explicit_source).resolve()
+            python_exe = Path(explicit_python).resolve()
+            if not (root / "worldscore" / "benchmark" / "metrics" / "checkpoints" / "droid.pth").is_file():
+                provision_worldscore_checkpoints(root, models_dir, self.config, python=python_exe)
+        else:
+            root, python_exe = provision_worldscore_runtime(models_dir, self.config)
+            if explicit_source:
+                root = Path(explicit_source).resolve()
+            if explicit_python:
+                python_exe = Path(explicit_python).resolve()
+
+        if self.config["dataset_root"]:
+            dataset = Path(self.config["dataset_root"]).resolve()
+        else:
+            dataset = provision_worldscore_dataset(models_dir)
+        return root, python_exe, dataset
+
     def _run_native(self):
         import yaml
+        from ayase.managed_worldscore import worldscore_subprocess_env
 
-        root = Path(self.config["source_root"]).resolve()
+        root, python_exe, dataset = self._resolve_runtime()
         name = self.config["model_name"]
         if not re.fullmatch(r"[a-zA-Z0-9_]+", name):
             raise ValueError("Invalid WorldScore model name")
@@ -107,12 +143,9 @@ class WorldScoreModule(PipelineModule):
         if not script.is_file():
             raise FileNotFoundError(script)
         runs_root = Path(self.config["runs_root"]).resolve()
-        dataset = Path(self.config["dataset_root"]).resolve()
         if dataset.name != "WorldScore-Dataset" or not dataset.is_dir():
             raise ValueError("Expected the official WorldScore-Dataset directory")
-        env = os.environ.copy()
-        env.update(WORLDSCORE_PATH=str(root.parent), DATA_PATH=str(dataset.parent),
-                   MODEL_PATH=str(runs_root), PYTHONPATH=str(root))
+        env = worldscore_subprocess_env(root, python_exe, dataset, runs_root)
         base_path = root / "config" / "base_config.yaml"
         model_path = root / "config" / "model_configs" / f"{name}.yaml"
         with base_path.open(encoding="utf-8") as file:
@@ -125,7 +158,7 @@ class WorldScoreModule(PipelineModule):
         report = model_runs / conf["output_dir"] / "worldscore.json"
         previous = report.stat().st_mtime_ns if report.is_file() else None
         subprocess.run(
-            [str(Path(self.config["python"]).resolve()), str(script), "--model_name", name],
+            [str(python_exe), str(script), "--model_name", name],
             cwd=root, env=env, check=True, capture_output=True, timeout=float(self.config["timeout"]),
         )
         if previous is not None and report.stat().st_mtime_ns == previous:
