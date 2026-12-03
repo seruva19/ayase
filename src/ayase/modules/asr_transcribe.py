@@ -147,17 +147,35 @@ def transcribe_sample(
     return transcript
 
 
+def _decode_asr_audio(path: Path, duration: Optional[float] = None):
+    import numpy as np
+
+    from ayase.audio import load_audio
+
+    audio = load_audio(path, target_sr=16000, mono=True, duration=duration)
+    if audio is None:
+        return None
+    audio = np.asarray(audio, dtype=np.float32).reshape(-1)
+    if audio.size == 0:
+        return None
+    return np.ascontiguousarray(audio, dtype=np.float32)
+
+
 def _run_backend(holder: ASRTranscribeModule, path: Path) -> Optional[str]:
     try:
+        audio = _decode_asr_audio(path, duration=holder.duration)
         if holder._backend == "faster_whisper":
+            if audio is None:
+                return None
             segments, _ = holder._model.transcribe(
-                str(path),
+                audio,
                 language=holder.language,
                 vad_filter=True,
             )
             return " ".join(seg.text.strip() for seg in segments if getattr(seg, "text", "").strip()).strip()
         if holder._backend == "whisper":
-            result = holder._model.transcribe(str(path), language=holder.language)
+            audio_input = audio if audio is not None else str(path)
+            result = holder._model.transcribe(audio_input, language=holder.language)
             text = result.get("text", "") if isinstance(result, dict) else ""
             return text.strip()
     except Exception as e:
