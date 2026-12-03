@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.5** · Generated 2026-12-03 13:08 · **504 models** across **9 sources**
+> **Version 0.2.6** · Generated 2026-12-03 13:35 · **504 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -132,7 +132,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `zoom_iqa`
-- **Parameters**: 8.3B · **Downloads**: 310
+- **Parameters**: 8.3B · **Downloads**: 294
 - **Disk**: ~30.9 GB
 - **Task**: Region-aware quality rating
 - **Source**: <a href="https://arxiv.org/abs/2601.02918" target="_blank">arXiv</a>
@@ -544,7 +544,7 @@
 > apache-2.0
 
 - **Used by**: `muse_critic`
-- **Parameters**: 23M · **Downloads**: 99
+- **Parameters**: 23M · **Downloads**: 88
 - **Disk**: ~86 MB
 - **Task**: Long-form song critique and reward
 - **Source**: <a href="https://arxiv.org/abs/2608.11755" target="_blank">arXiv</a>
@@ -1203,7 +1203,7 @@
 > mit
 
 - **Used by**: `iqa_t1`
-- **Parameters**: 4.8B · **Downloads**: 142
+- **Parameters**: 4.8B · **Downloads**: 139
 - **Disk**: ~18.0 GB
 - **Task**: IQA-T1 Qwen3-VL quality judge
 - **Source**: <a href="https://arxiv.org/abs/2607.12375" target="_blank">arXiv</a>

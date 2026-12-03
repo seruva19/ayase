@@ -5,6 +5,15 @@ All notable changes to Ayase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.6] - 2026-12-03
+
+### Fixed
+
+- Added a lazy `torchaudio.load` fallback shim in `_compat.py` (using `soundfile`/`ffmpeg` when `torchcodec` is absent on `torchaudio >= 2.9`) so third-party audio packages such as `msclap` (`pam`), `scoreq`, and `silero-vad` decode audio cleanly on `torchaudio 2.10+`.
+- Added a minimal lazy `scipy.misc` shim in `_compat.py` and removed dead `import scipy.misc` statements from bundled `brightvq` and `hdr_chipqa` NIQE helpers so `scikit-video` (`strred`, `viideo`, HDR NIQE) works on `SciPy >= 1.15`.
+- Passed explicit `weights_only=False` to remaining checkpoint `torch.load` calls (`dino_face_identity`, `facesim`, `mc360iqa`, `opens2v`, `vfips`, `runtime`, vendored `clip`) for `PyTorch >= 2.6` compatibility.
+- **viideo**: read the luminance channel (`as_grey=True`) when invoking `skvideo.io.vread` so color videos are scored instead of failing with a 3-channel error.
+
 ## [0.2.5] - 2026-12-03
 
 ### Fixed

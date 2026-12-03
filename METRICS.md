@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.5** · Generated 2026-12-03 13:06 · **509 modules** · **868 metrics**
+> **Version 0.2.6** · Generated 2026-12-03 13:34 · **509 modules** · **868 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -1693,7 +1693,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Backend**: skvideo → unavailable
 - **Provenance**: `published` — source: VIIDEO, Mittal et al. 2016; scikit-video — http://www.scikit-video.org
 - **Packages**: scikit-video
-- **Tests**: covered by [`test_viideo.py`](tests/modules/per_module/test_viideo.py) · live: ✅⏳
+- **Tests**: covered by [`test_viideo.py`](tests/modules/per_module/test_viideo.py), [`test_torchaudio_and_scipy_compat.py`](tests/test_torchaudio_and_scipy_compat.py) · live: ✅⏳
 - **Config**: `subsample=8`
 
 ### `visualquality_r1_score` [↑](#categories)
