@@ -2956,7 +2956,7 @@ class Pipeline:
             return
 
         start = 0
-        paths = set()
+        paths: Set[str] = set()
         for offset in range(0, len(inputs), size):
             chunk_paths = {str(sample.path) for sample in inputs[offset : offset + size]}
             if paths.intersection(chunk_paths):
