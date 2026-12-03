@@ -69,18 +69,35 @@ def _make_head():
     return MaxVQAHead()
 
 
+def _transformer_expects_seq_first(transformer) -> bool:
+    """Detect legacy OpenCLIP (<3.0) sequence-first text transformers.
+
+    OpenCLIP 2.x has no ``transformer.batch_first`` flag and uses
+    ``nn.MultiheadAttention(batch_first=False)`` inside ``resblocks``.
+    OpenCLIP 3.x sets ``transformer.batch_first = True``.
+    OpenCLIP 4.x removed ``transformer.batch_first`` and runs batch-first.
+    """
+    if hasattr(transformer, "batch_first"):
+        return not bool(transformer.batch_first)
+    resblocks = getattr(transformer, "resblocks", None)
+    if resblocks and len(resblocks) > 0:
+        attn = getattr(resblocks[0], "attn", None)
+        if attn is not None and hasattr(attn, "batch_first"):
+            return not bool(attn.batch_first)
+    return False
+
+
 def _text_features(model, prompts, tokens):
     """Apply CLIP's text transformer to the learned context-token embeddings."""
     import torch
 
     dtype = model.transformer.get_cast_dtype()
     x = prompts + model.positional_embedding.to(dtype)
-    # OpenCLIP 2.24 expects sequence-first input; 3.x handles that internally.
-    old_layout = not hasattr(model.transformer, "batch_first")
-    if old_layout:
+    seq_first = _transformer_expects_seq_first(model.transformer)
+    if seq_first:
         x = x.permute(1, 0, 2)
     x = model.transformer(x, attn_mask=model.attn_mask)
-    if old_layout:
+    if seq_first:
         x = x.permute(1, 0, 2)
     x = model.ln_final(x).to(dtype)
     return x[torch.arange(x.shape[0], device=x.device), tokens.argmax(dim=-1)] @ model.text_projection

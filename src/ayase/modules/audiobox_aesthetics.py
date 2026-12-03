@@ -76,9 +76,20 @@ class AudioboxAestheticsModule(PipelineModule):
     def _score_audiobox(self, path: Path) -> Optional[dict]:
         """Score using audiobox_aesthetics package, returning all 4 axes."""
         try:
-            # AesPredictor.forward expects a list of dicts keyed by data_col
-            # ("path" by default).
-            rows = self._model.forward([{self._model.data_col: str(path)}])
+            import numpy as np
+            import torch
+
+            from ayase.audio import load_audio
+
+            target_sr = int(getattr(self._model, "sample_rate", 16000) or 16000)
+            audio = load_audio(path, target_sr=target_sr, mono=True)
+            if audio is None or audio.size == 0:
+                return None
+
+            wav = torch.from_numpy(np.ascontiguousarray(audio, dtype=np.float32)).unsqueeze(0)
+            data_col = getattr(self._model, "data_col", "path")
+            # Pass pre-decoded tensor + sample_rate to avoid torchaudio>=2.10 torchcodec decoding failures.
+            rows = self._model.forward([{data_col: wav, "sample_rate": target_sr}])
             if not rows:
                 return None
             row = rows[0]

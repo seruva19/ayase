@@ -91,3 +91,56 @@ def test_maxvqa_skips_images_and_decode_failures(image_sample, video_sample, mon
     assert module.process(video_sample) is video_sample
     assert calls == [video_sample.path]
     assert video_sample.quality_metrics is None
+
+
+def test_maxvqa_text_features_respects_openclip_layouts():
+    import types
+
+    import torch
+
+    from ayase.modules.maxvqa import _text_features
+
+    class FakeTransformer:
+        def __init__(self, tf_batch_first, attn_batch_first):
+            if tf_batch_first is not None:
+                self.batch_first = tf_batch_first
+            if attn_batch_first is not None:
+                self.resblocks = [types.SimpleNamespace(attn=types.SimpleNamespace(batch_first=attn_batch_first))]
+            else:
+                self.resblocks = [types.SimpleNamespace(attn=types.SimpleNamespace())]
+            self.seen_shape = None
+
+        def get_cast_dtype(self):
+            return torch.float32
+
+        def __call__(self, x, attn_mask=None):
+            self.seen_shape = tuple(x.shape)
+            return x
+
+    class FakeClip:
+        def __init__(self, tf_batch_first, attn_batch_first):
+            self.transformer = FakeTransformer(tf_batch_first, attn_batch_first)
+            self.positional_embedding = torch.zeros(7, 4)
+            self.attn_mask = torch.zeros(7, 7)
+            self.ln_final = lambda x: x
+            self.text_projection = torch.eye(4)
+
+    prompts = torch.randn(3, 7, 4)
+    tokens = torch.tensor([[1, 2, 0, 0, 0, 0, 0], [1, 3, 0, 0, 0, 0, 0], [1, 4, 0, 0, 0, 0, 0]])
+
+    cases = [
+        # OpenCLIP 2.x: no transformer.batch_first, attn.batch_first=False -> seq-first (L, N, D)
+        (None, False, (7, 3, 4)),
+        # OpenCLIP 3.x: transformer.batch_first=True -> batch-first (N, L, D)
+        (True, True, (3, 7, 4)),
+        # OpenCLIP 3.x explicit seq-first: transformer.batch_first=False -> seq-first (L, N, D)
+        (False, False, (7, 3, 4)),
+        # OpenCLIP 4.x: no transformer.batch_first, attn.batch_first=True or omitted -> batch-first (N, L, D)
+        (None, True, (3, 7, 4)),
+        (None, None, (3, 7, 4)),
+    ]
+    for tf_bf, attn_bf, expected_shape in cases:
+        clip = FakeClip(tf_bf, attn_bf)
+        out = _text_features(clip, prompts, tokens)
+        assert clip.transformer.seen_shape == expected_shape
+        assert out.shape == (3, 4)
