@@ -1,5 +1,4 @@
-"""Tests for the published-protocol external-backend stubs (group: gesture,
-lip, identity)."""
+"""Registration and provenance of gesture, lip and identity metrics."""
 
 import pytest
 
@@ -20,16 +19,17 @@ from ayase.models import QualityMetrics, Sample
     ("behavioral_embedding", "BehavioralEmbeddingModule",
      "behavioral_embedding_distance"),
 ])
-def test_stub_registered_external_backend(module_name, cls_name, field):
+def test_registered_gesture_metric(module_name, cls_name, field):
     import importlib
 
     mod = importlib.import_module(f"ayase.modules.{module_name}")
     cls = getattr(mod, cls_name)
     assert cls.name == module_name
-    assert cls.requires_external_backend is True
+    assert not cls.requires_external_backend
     meta = cls.get_metadata()
     prov = meta["provenance"]
-    assert prov.get(field) == "published" if isinstance(prov, dict) else prov == "published"
+    expected = "published" if module_name == "poi_forensics" else "adapted"
+    assert prov[field] == expected
 
 
 def test_stub_process_passthrough(tmp_path):

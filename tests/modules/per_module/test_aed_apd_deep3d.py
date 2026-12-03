@@ -1,28 +1,24 @@
-"""Tests for the aed_apd_deep3d published-protocol stub."""
+"""Aligned TDDFA distances across dropped detections."""
+
+import numpy as np
+from unittest.mock import Mock
 
 from ..conftest import _test_module_basics
-from ayase.models import QualityMetrics, Sample
+from ayase.modules.aed_apd_deep3d import AedApdDeep3DModule
 
 
-def test_aed_apd_deep3d_basics():
-    from ayase.modules.aed_apd_deep3d import AedApdDeep3DModule
+def test_basics(video_sample):
     _test_module_basics(AedApdDeep3DModule, "aed_apd_deep3d")
+    assert AedApdDeep3DModule().process(video_sample).quality_metrics is None
 
 
-def test_aed_apd_deep3d_external_backend():
-    from ayase.modules.aed_apd_deep3d import AedApdDeep3DModule
-    assert AedApdDeep3DModule.requires_external_backend is True
-    meta = AedApdDeep3DModule.get_metadata()
-    assert meta["provenance"]["aed"] == "published"
-    assert "Deep3DFaceRecon" in meta["sources"]["aed"]
-
-
-def test_aed_apd_deep3d_process_is_passthrough(tmp_path):
-    from ayase.modules.aed_apd_deep3d import AedApdDeep3DModule
-    m = AedApdDeep3DModule()
-    sample = Sample(path=tmp_path / "v.mp4", is_video=True)
-    sample.quality_metrics = QualityMetrics()
-    out = m.process(sample)
-    assert out is sample
-    assert out.quality_metrics.aed is None
-    assert out.quality_metrics.apd is None
+def test_shared_frame_indices(video_sample):
+    mod = AedApdDeep3DModule()
+    a = np.ones((2, 62))
+    a[1, 52:] = 0
+    video_sample.reference_path = video_sample.path
+    mod._extractor = Mock()
+    mod._extractor.extract.side_effect = [(a, [0, 3]), (np.zeros_like(a), [1, 3])]
+    result = mod.process(video_sample).quality_metrics
+    assert result.tddfa_expression_l2 == 0
+    assert result.tddfa_pose_l2 == np.sqrt(12)

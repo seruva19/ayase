@@ -17,18 +17,14 @@ ChronoMagic-Bench (github.com/PKU-YuanGroup/ChronoMagic-Bench):
     summed into ``TSI_sum``; CHScore = ``1 / TSI_sum``. Higher = more coherent
     motion (fewer tracking discontinuities / hallucinated frames).
 
-No-heuristic policy: each sub-metric is a real backbone output or ``None``.
-CoTracker2 (CHScore) loads from ``torch.hub``; InternVideo2 (MTScore) needs the
-vendored ChronoMagic-Bench ``MTScore`` package plus its 1B checkpoint (neither
-pip-installable nor in the weight mirror), so MTScore is populated only when a
-local InternVideo2 checkout + checkpoint are configured, otherwise left ``None``.
-If only one backbone is present, only that sub-metric is emitted; the other stays
-``None`` (never fabricated).
+Both branches use released parameters. MTScore resolves the published four-frame
+checkpoint and uses the bundled InternVideo2 architecture.
 
 Video-only: returns unchanged for images.
 """
 
 import logging
+from ._mtscore import WEIGHTS
 from typing import List, Optional, Tuple
 
 import numpy as np
@@ -76,12 +72,12 @@ _CH_WEIGHTS = {
 
 class ChronoMagicModule(PipelineModule):
     name = "chronomagic"
-    implementation_status = "approximate"
-    implementation_notes = "Partial module: CHScore has an automatic CoTracker2 backend. MTScore is unimplemented in a standard install and requires an expert-provided InternVideo2 source checkout and checkpoint; no substitute MTScore is emitted."
-    implementation_review = "Source inspection; confidence medium; pretrained inference not validated."
+    implementation_status = "implemented"
+    implementation_notes = "CoTracker2 supplies CHScore. MTScore uses the released four-frame InternVideo2 checkpoint and published ten-prompt retrieval."
+    implementation_review = "Colab T4 pretrained inference validated for InternVideo2 MTScore and CoTracker2 CHScore."
     metric_status = {
         "chronomagic_ch_score": "implemented",
-        "chronomagic_mt_score": "unimplemented",
+        "chronomagic_mt_score": "implemented",
     }
     provenance = "published"
     sources = {
@@ -95,12 +91,15 @@ class ChronoMagicModule(PipelineModule):
         "ch_threshold": 0.1,
         "ch_size": None,          # resize shortest edge to this (None = no resize, upstream default)
         "ch_max_frames": None,    # None = all frames (upstream); int caps for memory
-        # MTScore (InternVideo2) — real backbone only when configured.
+        # Optional source and checkpoint overrides for MTScore.
         "internvideo2_repo": None,    # path to a ChronoMagic-Bench/MTScore checkout (has configs/ + models/)
         "internvideo2_config": "configs/internvideo2_stage2_config.py",
         "internvideo2_ckpt": None,    # path to InternVideo2-stage2_1b-224p-f4.pt
         "mt_topk": 5,
     }
+    models = [{"id": "InternVideo2-stage2_1b-224p-f4.pt", "type": "local", "url": WEIGHTS},
+              {"id": "facebook/cotracker", "type": "huggingface"},
+              {"id": "google-bert/bert-large-uncased", "type": "huggingface", "task": "Tokenizer"}]
     metric_groups = {
         "chronomagic_ch_score": "temporal",
         "chronomagic_mt_score": "temporal",
@@ -142,7 +141,7 @@ class ChronoMagicModule(PipelineModule):
             self._backend = "unavailable"
             logger.warning(
                 "ChronoMagic unavailable: CoTracker2 (CHScore) failed to load and "
-                "InternVideo2 (MTScore) is not configured; no scores will be emitted."
+                "InternVideo2 (MTScore) failed to load."
             )
 
     def _setup_chscore(self) -> None:
@@ -165,15 +164,26 @@ class ChronoMagicModule(PipelineModule):
             logger.info("CoTracker2 unavailable for ChronoMagic CHScore: %s", e)
 
     def _setup_mtscore(self) -> None:
-        """MTScore backbone: InternVideo2-stage2 from a vendored ChronoMagic-Bench
-        MTScore checkout + 1B checkpoint. Real model or None — no substitute."""
+        """Load released InternVideo2 weights or use an explicit source override."""
         repo = self.config.get("internvideo2_repo")
         ckpt = self.config.get("internvideo2_ckpt")
-        if not repo or not ckpt:
-            logger.info(
-                "ChronoMagic MTScore not configured (need 'internvideo2_repo' + "
-                "'internvideo2_ckpt'); mt_score will stay None."
-            )
+        if not repo:
+            try:
+                from ayase.classical_vqa import checked_asset
+                from ayase.runtime import resolve_torch_device
+                from ._mtscore import DIGEST, load_retriever, retrieve
+
+                ckpt = ckpt or checked_asset(self, WEIGHTS, DIGEST)
+                self._device = resolve_torch_device(self.config.get("device", "auto"))
+                self._intern_model = load_retriever(ckpt, self._device, _MT_TEXT_CANDIDATES)
+                self._mt_config = {"num_frames": 4}
+                self._retrieve_text = retrieve
+                self._mt_available = True
+            except Exception as exc:
+                logger.warning("InternVideo2 retrieval setup failed: %s", exc)
+            return
+        if not ckpt:
+            logger.warning("An explicit MTScore source override requires its checkpoint")
             return
 
         import os

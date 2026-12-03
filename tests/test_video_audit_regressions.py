@@ -264,7 +264,8 @@ def test_bundled_rife_moves_flownet_to_configured_device(monkeypatch, tmp_path):
     monkeypatch.setattr(runtime, "resolve_torch_device", lambda configured: "cpu")
     monkeypatch.setattr("ayase.modules.motion_smoothness.os.path.exists", lambda path: True)
 
-    module = MotionSmoothnessModule({"device": "cpu", "models_dir": str(tmp_path)})
+    module = MotionSmoothnessModule({"backend": "rife", "device": "cpu", "models_dir": str(tmp_path)})
+    monkeypatch.setattr(type(module), "test_mode", property(lambda self: False))
     module.setup()
 
     assert moved_to == ["cpu"]

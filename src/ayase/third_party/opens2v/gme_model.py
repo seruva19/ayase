@@ -28,10 +28,22 @@ class GmeQwen2VL:
         **kwargs,
     ) -> None:
         model_name = model_path or model_name
+        placement = {}
+        if str(device).startswith("cuda"):
+            device_index = torch.device(device).index
+            if device_index is None:
+                device_index = torch.cuda.current_device()
+            free_bytes, _ = torch.cuda.mem_get_info(device_index)
+            # Leave room for visual tokens and the YOLO detector during scoring.
+            placement = {"device_map": "auto", "max_memory": {
+                device_index: max(free_bytes - 2 * 1024**3, 0),
+                "cpu": "6GiB",
+            }}
         self.base = AutoModelForVision2Seq.from_pretrained(
             model_name,
-            torch_dtype=torch.float16,
+            torch_dtype=torch.float16 if str(device).startswith("cuda") else torch.float32,
             attn_implementation=attn_model,
+            **placement,
             **kwargs,
         )
         self.base.eval()
@@ -112,7 +124,8 @@ class GmeQwen2VL:
         instruction=None,
         **kwargs,
     ):
-        self.base.to(self.device)
+        if not getattr(self.base, "hf_device_map", None):
+            self.base.to(self.device)
         # Inputs must be batched
         input_texts, input_images = [], []
         for t, i in zip(texts, images):

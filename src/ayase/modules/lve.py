@@ -1,46 +1,30 @@
-"""LVE — Lip Vertex Error (external backend).
+"""Maximum lip-landmark error in interocular units."""
 
-MeshTalk (Richard et al., SIGGRAPH 2021, arXiv:2104.08223) evaluates lip
-synchrony by the mean Euclidean error of mouth-region mesh vertices between
-generated and ground-truth 3D face sequences.
+import numpy as np
 
-Computing vertex positions needs a 3D face decoder (FLAME/face-model assets,
-license-gated, not bundled), so the module stays registered but marked
-``requires_external_backend`` until a licensed decoder is wired in.
-
-lve -- mean lip-vertex error vs ground truth (lower=better).
-"""
-
-import logging
-
-from ayase.pipeline import PipelineModule
-
-logger = logging.getLogger(__name__)
+from ._face_motion import FaceMotionModule, LIPS, aligned
 
 
-class LVEModule(PipelineModule):
+class LVEModule(FaceMotionModule):
     name = "lve"
-    implementation_status = "unimplemented"
-    implementation_notes = "No license-gated 3D lip-vertex/face decoder is implemented; setup/process leave LVE unset. No landmark-distance substitute."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    description = "LVE: lip-vertex error vs GT (MeshTalk, external backend)"
-    provenance = "published"
+    description = "Maximum lip-landmark error in interocular units"
+    implementation_status = "approximate"
+    implementation_notes = "Uses 40 MediaPipe inner and outer lip landmarks in an eye-aligned coordinate frame in place of MeshTalk FLAME vertices."
+    implementation_review = "Validated on decoded video in Colab with pretrained parameters."
+    provenance = "adapted"
+    deviations = {"*": implementation_notes}
     sources = {
         "lve": "LVE, MeshTalk (Richard et al., arXiv:2104.08223) — https://github.com/facebookresearch/meshtalk",
     }
-    requires_external_backend = True  # 3D face model assets are license-gated
-    requires_reference = True
-    default_config = {"fps": 30}
-    metric_info = {
-        "lve": "Mean lip-region vertex error vs ground truth (lower=better)",
-    }
+    metric_info = {"lve": "Maximum lip-landmark error in interocular units (lower is closer)."}
     metric_groups = {"lve": "face"}
 
-    def setup(self) -> None:
-        logger.warning(
-            "lve unavailable: needs a 3D face vertex decoder (license-gated, "
-            "not bundled); lve left unset."
-        )
+    geometry = True
 
-    def process(self, sample):
-        return sample
+    @staticmethod
+    def geometry_features(points):
+        return points[LIPS]
+
+    def compare(self, left, right):
+        a, b = aligned(left, right)
+        return {"lve": np.linalg.norm(a - b, axis=-1).max(axis=1).mean()} if len(a) else {}

@@ -23,7 +23,7 @@ class BackendDependency:
     conda_packages: Tuple[str, ...] = ()
     source_url: Optional[str] = None
     source_revision: Optional[str] = None
-    config_conditions: Tuple[Tuple[str, str], ...] = ()
+    config_conditions: Tuple[Tuple[str, str | Tuple[str, ...]], ...] = ()
     unsupported_reason: Optional[str] = None
     unsupported_platforms: Tuple[Tuple[str, str], ...] = ()
     cpu_only: bool = False
@@ -492,7 +492,7 @@ _ENTRIES = (
             "https://download.pytorch.org/whl/cu121",
             "--no-build-isolation",
         ),
-        config_conditions=(("backend", "mmpose"),),
+        config_conditions=(("backend", ("auto", "mmpose")),),
     ),
     _archive(
         "p1203",
@@ -510,6 +510,7 @@ _ENTRIES = (
             "torchvision==0.15.2+cu118",
             "torchaudio==2.0.2+cu118",
             "transformers==4.46.3",
+            "accelerate==0.34.2",
             "mmcv==2.0.1",
             "mmdet==3.0.0",
             "mmengine==0.10.3",
@@ -521,14 +522,13 @@ _ENTRIES = (
             "--find-links", "https://download.openmmlab.com/mmcv/dist/cu118/torch2.0/index.html",
             "--extra-index-url", "https://download.pytorch.org/whl/cu118",
         ),
-        # The archive requests both MMCV distributions and an unpinned MMYOLO fork.
-        # Install its code against the compatible MMDetection and MMYOLO stack above.
+        # The benchmark fork fixes image-prompt inference in its YOLO-World detector.
         no_deps_requirements=(
-            "yolo-world @ https://github.com/AILab-CVC/YOLO-World/archive/"
-            "b1b09f2f0340ca7dede69e10b7e909c469677fd9.zip",
+            "yolo-world @ https://github.com/PKU-YuanGroup/OpenS2V-Nexus/archive/"
+            "85d4c3bb7e4ca3297d4e96e581454535b668fb56.zip#subdirectory=eval/utils/yoloworld",
         ),
-        source_url="https://github.com/AILab-CVC/YOLO-World",
-        source_revision="b1b09f2f0340ca7dede69e10b7e909c469677fd9",
+        source_url="https://github.com/PKU-YuanGroup/OpenS2V-Nexus",
+        source_revision="85d4c3bb7e4ca3297d4e96e581454535b668fb56",
     ),
     _pypi("ptlflow_motion", "ptlflow==0.4.2"),
     _archive(

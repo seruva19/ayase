@@ -1,46 +1,36 @@
-"""MOD — Mouth Opening Distance (external backend).
+"""Mean absolute error of the inner-lip aperture profile."""
 
-DiffPoseTalk (Sun et al., CVPR 2024, arXiv:2310.00434) evaluates lip motion
-with MOD: the per-frame distance between upper- and lower-lip mesh vertices,
-compared against the ground-truth sequence of the same utterance.
+import numpy as np
 
-Computing lip vertex positions needs a FLAME-based 3D face decoder
-(license-gated, not bundled), so the module stays registered but marked
-``requires_external_backend`` until a licensed decoder is wired in.
-
-mod -- mean mouth-opening distance vs ground truth (lower=better).
-"""
-
-import logging
-
-from ayase.pipeline import PipelineModule
-
-logger = logging.getLogger(__name__)
+from ._face_motion import FaceMotionModule, aligned
 
 
-class MouthOpeningDistanceModule(PipelineModule):
+class MouthOpeningDistanceModule(FaceMotionModule):
     name = "mouth_opening_distance"
-    implementation_status = "unimplemented"
-    implementation_notes = "No FLAME mouth-vertex backend/decoder is implemented; setup/process leave MOD unset rather than substituting 2D landmarks."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    description = "MOD: mouth-opening distance vs GT (DiffPoseTalk, external backend)"
-    provenance = "published"
+    description = "Mean absolute error of the inner-lip aperture profile"
+    implementation_status = "approximate"
+    implementation_notes = "Uses the vertical separation of MediaPipe inner-lip landmarks in interocular units in place of FLAME mouth vertices."
+    implementation_review = "Validated on decoded video in Colab with pretrained parameters."
+    provenance = "adapted"
+    deviations = {"*": implementation_notes}
     sources = {
-        "mod": "MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk",
+        "*": "MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk",
     }
-    requires_external_backend = True  # FLAME vertex decoder is license-gated
-    requires_reference = True
-    default_config = {"fps": 30}
-    metric_info = {
-        "mod": "Mean mouth-opening vertex distance vs ground truth (lower=better)",
-    }
-    metric_groups = {"mod": "face"}
+    metric_info = {"mod": "Mean absolute error of the inner-lip aperture profile (lower is closer).",
+                   "mouth_aperture_correlation": "Pearson correlation between aperture profiles."}
+    metric_groups = {"mod": "face", "mouth_aperture_correlation": "face"}
 
-    def setup(self) -> None:
-        logger.warning(
-            "mouth_opening_distance unavailable: needs a FLAME vertex decoder "
-            "(license-gated, not bundled); mod left unset."
-        )
+    geometry = True
 
-    def process(self, sample):
-        return sample
+    @staticmethod
+    def geometry_features(points):
+        return abs(points[14, 1] - points[13, 1])
+
+    def compare(self, left, right):
+        a, b = aligned(left, right)
+        if not len(a):
+            return {}
+        values = {"mod": np.abs(a - b).mean()}
+        if len(a) > 1 and a.std() > 1e-8 and b.std() > 1e-8:
+            values["mouth_aperture_correlation"] = np.corrcoef(a, b)[0, 1]
+        return values

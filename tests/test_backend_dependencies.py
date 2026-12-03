@@ -95,7 +95,7 @@ def test_pypi_requirements_are_exactly_pinned():
             if " @ https://" in spec:
                 continue
             requirement = Requirement(spec)
-            pins = [item for item in requirement.specifier if item.operator == "=="]
+            pins = [item for item in requirement.specifier if item.operator in {"==", "==="}]
             assert len(pins) == 1, (dependency.module, spec)
             assert "*" not in pins[0].version, (dependency.module, spec)
 
@@ -119,7 +119,7 @@ def test_source_requirements_use_immutable_revisions():
             continue
         archive = f"{dependency.source_url}/archive/{dependency.source_revision}.zip"
         installed = (*dependency.requirements, *dependency.no_deps_requirements)
-        assert any(requirement.endswith(archive) for requirement in installed)
+        assert any(requirement.partition("#")[0].endswith(archive) for requirement in installed)
         assert all(not requirement.startswith("git+") for requirement in installed)
 
 
@@ -243,7 +243,7 @@ def test_native_binary_packages_are_declared_for_managed_conda_prefixes():
 
 def test_configured_alternative_backend_is_conditional_and_compatible():
     dependency = BACKEND_DEPENDENCIES["object_integrity"]
-    assert dependency.config_conditions == (("backend", "mmpose"),)
+    assert dependency.config_conditions == (("backend", ("auto", "mmpose")),)
     assert "mmcv==2.1.0" in dependency.requirements
     assert "mmcv==2.2.0" not in dependency.requirements
     assert dependency.pip_options[0] == "--find-links"

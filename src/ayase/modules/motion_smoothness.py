@@ -1,18 +1,11 @@
-"""Motion smoothness via video frame interpolation reconstruction error (VBench).
-
-Follows the VBench protocol: the odd frames are dropped and re-synthesised at
-t=0.5 from their even-numbered neighbours with a VFI model; the score is
-``(255 - mean_absdiff) / 255`` between the interpolated and original odd
-frames (0-1, higher = smoother). VBench uses the AMT-S model; here the
-interpolator is RIFE HD v3 (the only remaining deviation). When RIFE is
-unavailable the metric is left unset rather than approximated with a
-differently-scaled optical-flow warping proxy."""
+"""VBench motion smoothness from AMT-S midpoint reconstruction error."""
 
 import logging
 import os
 import sys
 import numpy as np
-from typing import Optional, List
+from pathlib import Path
+from typing import List
 
 from ayase.image import sample_frames
 from ayase.models import Sample, ValidationIssue, ValidationSeverity, QualityMetrics
@@ -23,23 +16,26 @@ logger = logging.getLogger(__name__)
 
 class MotionSmoothnessModule(PipelineModule):
     name = "motion_smoothness"
-    implementation_status = "approximate"
-    implementation_notes = "VBench reconstruction protocol uses RIFE HDv3 instead of required AMT-S interpolator, changing the learned reconstruction backend under the same published field."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_status = "implemented"
+    implementation_notes = "Default evaluation uses the released AMT-S checkpoint and VBench odd-frame reconstruction protocol."
+    implementation_review = "Verified the released AMT-S on a decoded 45-frame clip on Colab T4."
     provenance = "adapted"
     sources = {
         "motion_smoothness": "VBench Motion Smoothness (Huang et al., CVPR 2024) — https://github.com/Vchitect/VBench",
     }
     deviations = {
-        "motion_smoothness": "VBench uses the AMT-S interpolator; this implementation uses RIFE HD v3 under the same even/odd-frame reconstruction protocol",
+        "motion_smoothness": "The explicit rife backend uses RIFE HD v3 instead of AMT-S.",
     }
     description = "Motion smoothness via VFI reconstruction error (VBench)"
 
     default_config = {
         "vfi_error_threshold": 0.08,
         "max_frames": 0,
+        "backend": "amt",
     }
+    amt_url = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/e67203d261c9f5f87ff9fdcc040a72b2bf08833a/motion_smoothness/amt-s.pth"
     models = [
+        {"id": "amt-s.pth", "type": "local", "url": amt_url, "task": "AMT-S interpolation"},
         {
             "id": "flownet.pkl",
             "type": "local",
@@ -83,10 +79,44 @@ class MotionSmoothnessModule(PipelineModule):
             warplayer.device = selected
             warplayer.backwarp_tenGrid.clear()
 
+    def _setup_amt(self):
+        import importlib
+        import torch
+        from ayase.classical_vqa import checked_asset
+        from ayase.config import resolve_assets_url
+        from .morpheus import _ensure_source
+
+        rev = "70f988fbfc0d3d458beba1ee49caf876e57968fe"
+        url = "https://codeload.github.com/MCG-NKU/AMT/zip/" + rev
+        cache = Path(self.config.get("models_dir", "models")).resolve()
+        root = _ensure_source(resolve_assets_url(url, self.config), rev,
+                              cache / ".ayase" / "sources" / ("amt-" + rev), ("networks/AMT-S.py",))
+        sys.path.insert(0, str(root))
+        try:
+            network = importlib.import_module("networks.AMT-S")
+            if not Path(network.__file__).resolve().is_relative_to(root):
+                raise ImportError("AMT network resolved outside its pinned source tree")
+            model = network.Model(corr_radius=3, corr_lvls=4, num_flows=3)
+        finally:
+            sys.path.remove(str(root))
+        weights = checked_asset(self, self.amt_url,
+                                "07e7e03405c213fe4405678db9b42d05671e48c56faf6a441b99bb0047d3cf77")
+        # The digest is checked above. The released pickle uses typing.OrderedDict.
+        checkpoint = torch.load(weights, map_location="cpu", weights_only=False)
+        model.load_state_dict(checkpoint["state_dict"])
+        self._amt = model.to(self._device).eval()
+        self._backend = "amt"
+
     def setup(self):
+        if self.test_mode:
+            return
         try:
             from ayase.runtime import resolve_torch_device
             self._device = resolve_torch_device(self.config.get("device", "auto"))
+
+            if self.config.get("backend", "amt") == "amt":
+                self._setup_amt()
+                return
 
             # Try bundled RIFE HD v3 (ayase.third_party.rife)
             try:
@@ -156,15 +186,52 @@ class MotionSmoothnessModule(PipelineModule):
             logger.warning("Motion smoothness setup failed: %s; motion_smoothness left unset.", e)
 
     def process(self, sample: Sample) -> Sample:
-        if not sample.is_video or not self._rife_available:
+        if not sample.is_video or not (self._backend == "amt" or self._rife_available):
             return sample
 
         try:
-            self._analyze_rife(sample)
+            if self._backend == "amt":
+                self._analyze_amt(sample)
+            else:
+                self._analyze_rife(sample)
         except Exception as e:
             logger.warning(f"Motion smoothness analysis failed: {e}")
 
         return sample
+
+    def _analyze_amt(self, sample):
+        import torch
+        import torch.nn.functional as F
+
+        frames = self._load_frames(sample)
+        if len(frames) < 3:
+            return
+        h, w = frames[0].shape[:2]
+        scale = 1.0
+        if str(self._device).startswith("cuda"):
+            mib = torch.cuda.get_device_properties(self._device).total_memory / 1024**2
+            available = 1024 * 512 / (h * w) * np.sqrt((mib - 2500) / 1500)
+            scale = 16 / np.floor(16 / np.sqrt(min(1., available)))
+        divisor = int(16 / scale)
+        dh, dw = -h % divisor, -w % divisor
+        pad = (dw // 2, dw - dw // 2, dh // 2, dh - dh // 2)
+
+        def tensor(frame):
+            data = torch.tensor(frame, device=self._device).permute(2, 0, 1)[None] / 255.
+            return F.pad(data, pad, mode="replicate")
+
+        time = torch.full((1, 1, 1, 1), .5, device=self._device)
+        errors = []
+        with torch.inference_mode():
+            left = tensor(frames[0])
+            for index in range(2, len(frames), 2):
+                right = tensor(frames[index])
+                pred = self._amt(left, right, time, scale_factor=scale, eval=True)["imgt_pred"]
+                crop = pred[0, :, pad[2]:pad[2] + h, pad[0]:pad[0] + w]
+                rgb = (crop * 255).clamp(0, 255).byte().permute(1, 2, 0).cpu().numpy()
+                errors.append(np.abs(rgb.astype(np.int16) - frames[index - 1]).mean())
+                left = right
+        self._store_error(sample, float(np.mean(errors)))
 
     def _analyze_rife(self, sample: Sample) -> None:
         """VBench VFI protocol.
@@ -204,7 +271,9 @@ class MotionSmoothnessModule(PipelineModule):
                 pred_u8 = (pred.clamp(0, 1) * 255.0).round().byte().squeeze(0).permute(1, 2, 0).cpu().numpy()
                 diffs.append(float(np.abs(pred_u8.astype(np.int16) - odd[i].astype(np.int16)).mean()))
 
-        vfi_error = float(np.mean(diffs))
+        self._store_error(sample, float(np.mean(diffs)))
+
+    def _store_error(self, sample, vfi_error):
         smoothness = max(0.0, min(1.0, (255.0 - vfi_error) / 255.0))
 
         if sample.quality_metrics is None:

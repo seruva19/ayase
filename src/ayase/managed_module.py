@@ -130,6 +130,8 @@ def _json_value(value: Any, location: str = "config") -> Any:
 
 def _worker_environment(module: Any, interpreter: Path) -> Dict[str, str]:
     environment = os.environ.copy()
+    if environment.get("MPLBACKEND") == "module://matplotlib_inline.backend_inline":
+        environment["MPLBACKEND"] = "Agg"
     cache_root = Path(module.config.get("models_dir", "models")).resolve() / ".ayase" / "cache"
     environment["HF_HOME"] = str(cache_root / "huggingface")
     environment["TORCH_HOME"] = str(cache_root / "torch")
@@ -378,7 +380,10 @@ def attach_managed_backend(module: Any) -> bool:
     if dependency is None:
         return False
     conditions = tuple(getattr(dependency, "config_conditions", ()))
-    if conditions and any(str(module.config.get(key)) != expected for key, expected in conditions):
+    if any(
+        str(module.config.get(key)) not in ((expected,) if isinstance(expected, str) else expected)
+        for key, expected in conditions
+    ):
         return False
     unsupported_reason = getattr(dependency, "unsupported_reason", None)
     if unsupported_reason:

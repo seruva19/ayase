@@ -1,46 +1,38 @@
-"""Behavioral embedding — static+temporal biometric signature (external backend).
+"""Cosine distance between speaker motion descriptors."""
 
-Agarwal et al. (arXiv:2004.14491) verify identity with a learned embedding
-combining static appearance and temporal behavioural features of a person of
-interest, compared against reference recordings of that person.
+import numpy as np
 
-The upstream model/weights were not released, so the module stays registered
-but marked ``requires_external_backend`` until a compatible embedding is
-wired in. The video-only sibling metric is ``id_reveal``.
-
-behavioral_embedding_distance -- embedding distance to reference recordings (lower=better).
-"""
-
-import logging
-
-from ayase.pipeline import PipelineModule
-
-logger = logging.getLogger(__name__)
+from ._face_motion import FaceMotionModule, correlations, similarity
 
 
-class BehavioralEmbeddingModule(PipelineModule):
+class BehavioralEmbeddingModule(FaceMotionModule):
     name = "behavioral_embedding"
-    implementation_status = "unimplemented"
-    implementation_notes = "setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    description = "Static+temporal behavioural embedding distance (Agarwal 2020, external backend)"
-    provenance = "published"
+    description = "Cosine distance between speaker motion descriptors"
+    implementation_status = "approximate"
+    implementation_notes = "Uses observed blendshape and head-pose derivatives and correlation statistics in place of a learned speaker embedding."
+    implementation_review = "Validated on decoded video in Colab with pretrained parameters."
+    provenance = "adapted"
+    deviations = {"*": implementation_notes}
     sources = {
         "behavioral_embedding_distance": "behavioral biometric embedding, Agarwal et al. (https://arxiv.org/abs/2004.14491)",
     }
-    requires_external_backend = True  # no released model/weights
-    requires_reference = True
-    default_config = {"fps": 25}
-    metric_info = {
-        "behavioral_embedding_distance": "Behavioural-embedding distance vs reference recordings (lower=better)",
-    }
+    metric_info = {"behavioral_embedding_distance": "Cosine distance between speaker motion descriptors (lower is closer)."}
     metric_groups = {"behavioral_embedding_distance": "face"}
 
-    def setup(self) -> None:
-        logger.warning(
-            "behavioral_embedding unavailable: no released model or weights; "
-            "behavioral_embedding_distance left unset."
-        )
+    @staticmethod
+    def descriptor(trajectory):
+        times, values, fps = trajectory
+        continuous = np.diff(times) < 1.5 / fps
+        speed = np.diff(values, axis=0) / np.diff(times)[:, None]
+        acceleration = np.diff(speed, axis=0)[continuous[1:] & continuous[:-1]] * fps
+        velocity = speed[continuous]
+        if not len(acceleration) or not len(velocity):
+            raise ValueError("Insufficient consecutive face detections")
+        corr = correlations(values)
+        return np.r_[np.abs(velocity).mean(axis=0), velocity.std(axis=0),
+                     np.abs(acceleration).mean(axis=0), acceleration.std(axis=0),
+                     np.quantile(corr, [0, .25, .5, .75, 1])]
 
-    def process(self, sample):
-        return sample
+    def compare(self, left, right):
+        cosine = similarity(self.descriptor(left), self.descriptor(right))
+        return {"behavioral_embedding_distance": None if cosine is None else 1 - cosine}

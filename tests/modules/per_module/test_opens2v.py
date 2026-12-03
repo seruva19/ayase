@@ -27,6 +27,7 @@ def test_opens2v_default_config():
     from ayase.modules.opens2v import OpenS2VModule
 
     cfg = OpenS2VModule.default_config
+    assert cfg["nexus_backend"] == "opens2v"
     # Required config surface per the module contract.
     for key in ("device", "max_frames", "box_threshold", "encoder"):
         assert key in cfg
@@ -232,3 +233,44 @@ def test_resolve_reference_precedence(image_sample, tmp_path):
     # 3. else None (non-existent path is ignored).
     m3 = OpenS2VModule({"reference_image": str(tmp_path / "missing.png")})
     assert m3._resolve_reference(bare) is None
+
+
+def test_benchmark_references_share_frame_denominator(monkeypatch, video_sample):
+    from unittest.mock import Mock
+    from PIL import Image
+    import torch
+    from ayase.modules import opens2v
+
+    m = opens2v.OpenS2VModule({"img_paths": ["one.png", "two.png"],
+                               "class_label": ["dog", "cat"]})
+    m._nexus_backend = "opens2v"
+    crop = Image.new("RGB", (12, 12))
+    monkeypatch.setattr(opens2v, "load_pil_image", lambda _: crop)
+    monkeypatch.setattr(opens2v, "sample_frames", lambda *a, **kw: [np.array(crop)] * 2)
+    monkeypatch.setattr(m, "_yoloworld_inference", lambda *args: {
+        "bboxes": [[0, 0, 8, 8]], "scores": [0.95],
+    })
+    m._gme = Mock()
+    m._gme.get_image_embeddings.side_effect = [torch.eye(2), torch.eye(2).repeat(2, 1)]
+    m._gme.get_text_embeddings.return_value = torch.eye(2)
+    assert m._compute_nexus(video_sample) == .5
+    assert m._gme.get_text_embeddings.call_args.kwargs["texts"] == ["dog", "cat"]
+
+
+def test_natural_score_published_grade_aggregation(video_sample):
+    from unittest.mock import Mock
+    from ayase.modules.opens2v import OpenS2VModule
+
+    module = OpenS2VModule()
+    module._openai_client = Mock()
+    create = module._openai_client.chat.completions.create
+    # Released singleface_3 grades from eval/demo_result/model_name_output_json.
+    create.side_effect = [
+        Mock(choices=[Mock(message=Mock(content=grade))]) for grade in ("3", "3", "4")
+    ]
+    assert module._natural_openai(video_sample) == pytest.approx(10 / 3)
+    for call in create.call_args_list:
+        assert call.kwargs["model"] == "gpt-4o-2024-11-20"
+        content = call.kwargs["messages"][0]["content"]
+        assert sum(part["type"] == "image_url" for part in content) == 16
+        assert content[-1]["type"] == "text"

@@ -616,6 +616,9 @@ class QualityMetrics(BaseModel):
         None  # ID-Reveal distance to reference videos (Cozzolino 2021; lower=better)
     )
     id_reveal_tracks: Optional[float] = None  # ID-Reveal face tracks contributing to the score
+    tddfa_expression_l2: Optional[float] = None
+    tddfa_pose_l2: Optional[float] = None
+    mouth_aperture_correlation: Optional[float] = None
     aed: Optional[float] = (
         None  # AED, mean 3DMM expression-coefficient distance to the driver video (PIRenderer; lower=better)
     )

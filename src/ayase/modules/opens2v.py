@@ -37,12 +37,9 @@ STRICT real-or-none policy: there is **no** whole-frame-similarity fallback. If
 the detector/encoder stack is unavailable, ``opens2v_nexus_score`` stays
 ``None``; if no judge is available, ``opens2v_natural_score`` stays ``None``.
 
-Reference subject image (precedence): ``sample.reference_path`` (an image file,
-or a directory whose images are averaged), else config ``reference_image``.
-Subject phrase (precedence): config ``subject_prompt``, else
-``sample.caption.text``. Upstream supports multiple reference images/labels per
-video; Ayase's generic sample model carries a single reference pair, which is
-the documented adaptation.
+NexusScore accepts the benchmark's paired ``img_paths`` and ``class_label``
+lists. Relative image paths resolve beside the sample. For one subject, supply
+``sample.reference_path`` or ``reference_image`` and a ``subject_prompt`` or caption.
 """
 
 import logging
@@ -62,7 +59,7 @@ from ayase.pipeline import PipelineModule
 logger = logging.getLogger(__name__)
 
 # DINOv2 backbone weights (mirror, consistent with dino_face_identity/i2v_similarity).
-_DINOV2_MIRROR_BASE = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+_DINOV2_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/dino_face_identity/dinov2_vitb14_pretrain.pth"
 _DINOV2_WEIGHTS = {
     "dinov2_vitb14": "dino_face_identity/dinov2_vitb14_pretrain.pth",
 }
@@ -95,7 +92,7 @@ Please only return the score (1-5), no additional explanation.
 
 # Upstream OpenS2V-Weight checkpoint for the image-prompt YOLO-World adapter.
 _YOLO_CKPT_NAME = "yolo_world_v2_l_image_prompt_adapter-719a7afb.pth"
-_YOLO_CKPT_URL = "https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/main/yolo_world_v2_l_image_prompt_adapter-719a7afb.pth"
+_YOLO_CKPT_URL = "https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/bea63378fd714884cf0fc152b7adfc39b7760b00/yolo_world_v2_l_image_prompt_adapter-719a7afb.pth"
 _YOLO_CFG_REL = os.path.join(
     "configs", "yolo_world_v2_l_vlpan_bn_2e-4_80e_8gpus_image_prompt_demo.py"
 )
@@ -117,9 +114,9 @@ def _mmyolo_config_path(rel_path: str) -> Optional[str]:
 
 class OpenS2VModule(PipelineModule):
     name = "opens2v"
-    implementation_status = "approximate"
-    implementation_notes = "Default auto falls back from YOLO-World+GME to GroundingDINO+CLIP/DINO and from GPT-4o to local framewise LLaVA, writing same published Nexus/Natural fields."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_status = "implemented"
+    implementation_notes = "Defaults select the managed YOLO-World and GME detector/encoder and the published NaturalScore judge. NexusScore accepts upstream reference lists or one sample reference."
+    implementation_review = "Verified pretrained NexusScore on Colab T4 with the benchmark YOLO-World detector and GME. NaturalScore request construction and averaging were tested with published judge grades. Live validation covers NexusScore only."
     provenance = "adapted"
     sources = {
         "opens2v_natural_score": "OpenS2V-Nexus NaturalScore (arXiv 2505.20292) — https://github.com/PKU-YuanGroup/OpenS2V-Nexus",
@@ -127,7 +124,7 @@ class OpenS2VModule(PipelineModule):
     }
     deviations = {
         "opens2v_natural_score": "canonical 'openai' replicates upstream (GPT-4o x3 over 16 stride-sampled frames, verbatim prompt); 'vlm' is a local VLM judge substitute (documented substitution)",
-        "opens2v_nexus_score": "canonical 'opens2v' replicates upstream (YOLO-World image-prompt + GME-Qwen2-VL-7B); 'gdino' substitutes GroundingDINO+CLIP/DINOv2 for the detector/encoder (documented substitution). A single reference pair instead of upstream's img_paths×labels list",
+        "opens2v_nexus_score": "canonical 'opens2v' replicates upstream (YOLO-World image-prompt + GME-Qwen2-VL-7B); 'gdino' substitutes GroundingDINO+CLIP/DINOv2 for the detector/encoder (documented substitution). Accepts the benchmark img_paths and class_label lists",
     }
     description = (
         "OpenS2V-Eval subject-consistency metrics: NexusScore (YOLO-World image-prompt "
@@ -136,8 +133,8 @@ class OpenS2VModule(PipelineModule):
     )
     default_config = {
         "device": "auto",
-        "nexus_backend": "auto",    # "auto" | "opens2v" | "gdino"
-        "natural_judge": "auto",    # "auto" | "openai" | "vlm"
+        "nexus_backend": "opens2v",    # "auto" | "opens2v" | "gdino"
+        "natural_judge": "openai",    # "auto" | "openai" | "vlm"
         # Canonical NexusScore stack (upstream eval/get_nexusscore.py)
         "nexus_frames": 32,          # upstream: 32 linspace frames
         "yolo_checkpoint": _YOLO_CKPT_NAME,
@@ -170,6 +167,8 @@ class OpenS2VModule(PipelineModule):
         "vlm_max_new_tokens": 8,
         # Reference / subject-phrase resolution
         "subject_prompt": None,  # explicit subject phrase; else sample.caption.text
+        "img_paths": [],  # benchmark reference paths, relative to the clip or absolute
+        "class_label": [],  # subject labels in the same order
         "reference_image": None,  # fallback subject image if sample.reference_path unset
         "warning_threshold": 0.0,
         "models_dir": "models",
@@ -335,7 +334,9 @@ class OpenS2VModule(PipelineModule):
             device = self._device
 
             def load_gme():
-                return GmeQwen2VL(model_path=gme_path, device=device)
+                revision = ("e54cb53a76dba4895a7a2f88fc8021f3679ed4f1"
+                            if gme_path == "Alibaba-NLP/gme-Qwen2-VL-7B-Instruct" else None)
+                return GmeQwen2VL(model_path=gme_path, device=device, revision=revision)
 
             self._gme = shared_runtime_resource(self, ("gme_qwen2vl", gme_path, device), load_gme)
         except Exception as e:  # noqa: BLE001
@@ -384,18 +385,27 @@ class OpenS2VModule(PipelineModule):
         tmp.write(text)
         tmp.close()
 
-        from ayase.config import download_model_file
+        from ayase.config import download_model_file, resolve_assets_url
 
         models_dir = str(self.config.get("models_dir", "models"))
         ckpt = download_model_file(
             f"opens2v/{self.config.get('yolo_checkpoint', _YOLO_CKPT_NAME)}",
-            _YOLO_CKPT_URL,
+            resolve_assets_url(_YOLO_CKPT_URL, self.config),
             models_dir,
         )
         clip_model_path = self.config.get("yolo_clip_model", "openai/clip-vit-base-patch32")
+        if clip_model_path == "openai/clip-vit-base-patch32":
+            from huggingface_hub import snapshot_download
+
+            clip_model_path = snapshot_download(
+                clip_model_path,
+                revision="3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+                allow_patterns=["*.json", "*.txt", "pytorch_model.bin"],
+            )
         device = self._device
 
         cfg = Config.fromfile(tmp.name)
+        cfg.work_dir = str(Path(models_dir) / "opens2v" / "runner")
         cfg.load_from = str(ckpt)
         cfg.text_model_name = clip_model_path
         cfg.model.vision_model = clip_model_path
@@ -411,7 +421,7 @@ class OpenS2VModule(PipelineModule):
         pipeline = cfg.test_dataloader.dataset.pipeline
         pipeline[0].type = "mmdet.LoadImageFromNDArray"
         runner.pipeline = Compose(pipeline)
-        runner.model.eval()
+        runner.model.to(device).eval()
 
         vision_processor = AutoProcessor.from_pretrained(clip_model_path)
         vision_model = CLIPVisionModelWithProjection.from_pretrained(clip_model_path)
@@ -545,7 +555,7 @@ class OpenS2VModule(PipelineModule):
 
                 ckpt = download_model_file(
                     rel,
-                    resolve_assets_url(_DINOV2_MIRROR_BASE + rel, self.config),
+                    resolve_assets_url(_DINOV2_URL, self.config),
                     models_dir,
                 )
                 model.load_state_dict(torch.load(str(ckpt), map_location="cpu"))
@@ -666,6 +676,19 @@ class OpenS2VModule(PipelineModule):
     # ------------------------------------------------------------------ #
 
     def _compute_nexus(self, sample: Sample) -> Optional[float]:
+        if self._nexus_backend == "opens2v" and self.config["img_paths"]:
+            paths, labels = self.config["img_paths"], self.config["class_label"]
+            if len(labels) != len(paths):
+                raise ValueError("Each reference image needs one class label")
+            references = []
+            for path, label in zip(paths, labels):
+                if label in ("Man", "Woman"):
+                    if "face" in sample.path.stem:
+                        continue
+                    if "human" in sample.path.stem:
+                        label = "human"
+                references.append((sample.path.parent / path, label))
+            return self._compute_nexus_official(sample, references)
         phrase = self._resolve_phrase(sample)
         ref_path = self._resolve_reference(sample)
         if not phrase or ref_path is None:
@@ -673,7 +696,7 @@ class OpenS2VModule(PipelineModule):
             return None
 
         if self._nexus_backend == "opens2v":
-            return self._compute_nexus_official(sample, ref_path, phrase)
+            return self._compute_nexus_official(sample, [(ref_path, phrase)])
         return self._compute_nexus_gdino(sample, ref_path, phrase)
 
     # -- canonical upstream path ----------------------------------------------
@@ -741,7 +764,7 @@ class OpenS2VModule(PipelineModule):
         return pred_instances.cpu().numpy()
 
     def _compute_nexus_official(
-        self, sample: Sample, ref_path: Path, phrase: str
+        self, sample: Sample, references
     ) -> Optional[float]:
         """Verbatim upstream scoring: image-prompt detections + GME + gates."""
         frames = sample_frames(
@@ -752,28 +775,24 @@ class OpenS2VModule(PipelineModule):
         if not frames:
             return None
 
-        prompt_image = load_pil_image(ref_path)
-        if prompt_image is None:
+        prompts = [load_pil_image(path) for path, _ in references]
+        if not prompts or any(image is None for image in prompts):
             return None
 
-        all_local_images: List[Image.Image] = []
-        all_yolo_conf: List[float] = []
+        all_local_images = []
+        all_yolo_conf = []
+        subject_ids = []
         frame_obj = 0
-
         for arr in frames:
             frame = Image.fromarray(arr)
-            pred = self._yoloworld_inference(frame, prompt_image)
-            bboxes = pred["bboxes"]
-            confidences = pred["scores"]
-            all_yolo_conf.extend(confidences.tolist())
-
-            if len(bboxes) != 0:
-                frame_obj += 1
-            for bbox in bboxes:
-                x1, y1, x2, y2 = [float(v) for v in bbox]
-                all_local_images.append(
-                    frame.crop((x1, y1, x2, y2))
-                )
+            previous_count = len(all_local_images)
+            for subject, image in enumerate(prompts):
+                pred = self._yoloworld_inference(frame, image)
+                for bbox, confidence in zip(pred["bboxes"], pred["scores"]):
+                    all_local_images.append(frame.crop(tuple(map(float, bbox))))
+                    all_yolo_conf.append(float(confidence))
+                    subject_ids.append(subject)
+            frame_obj += len(all_local_images) > previous_count
 
         if not all_local_images:
             return None
@@ -781,21 +800,22 @@ class OpenS2VModule(PipelineModule):
         import torch
 
         e_main = self._gme.get_image_embeddings(
-            images=[prompt_image] * len(all_local_images),
-            is_query=False,
-            show_progress_bar=False,
-        )
+            images=prompts, batch_size=1, is_query=False, show_progress_bar=False,
+        )[subject_ids]
         e_query = self._gme.get_text_embeddings(
-            texts=[phrase] * len(all_local_images),
+            texts=[label for _, label in references], batch_size=1,
             instruction="Find an image that matches the given text.",
             show_progress_bar=False,
-        )
+        )[subject_ids]
         e_local = self._gme.get_image_embeddings(
-            images=all_local_images, is_query=False, show_progress_bar=False
+            images=all_local_images, batch_size=1, is_query=False, show_progress_bar=False
         )
 
         gme_image_score = (e_main * e_local).sum(-1)
         gme_text_score = (e_query * e_local).sum(-1)
+
+        if not (torch.isfinite(gme_image_score).all() and torch.isfinite(gme_text_score).all()):
+            raise ValueError("GME returned a nonfinite similarity")
 
         kept: List[float] = []
         for bbox_conf, text_conf, nexus_score in zip(

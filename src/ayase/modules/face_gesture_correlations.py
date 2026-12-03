@@ -1,48 +1,35 @@
-"""Face+gesture correlations — 496-dim behavioural signature (external backend).
+"""Reference similarity of facial, head and wrist motion correlations."""
 
-Bohacek & Farid (PNAS 2022, arXiv:2206.12043) protect persons of interest by
-correlating facial expressions with hand gestures: a 496-dimensional
-correlation signature over face and body features separates genuine speakers
-from manipulated video.
-
-The paper describes the procedure without releasing code or the annotation
-pipeline, so the module stays registered but marked
-``requires_external_backend`` until the feature+correlation pipeline is wired
-in.
-
-face_gesture_correlation -- authenticity score of the face/gesture signature (higher=more genuine).
-"""
-
-import logging
-
-from ayase.pipeline import PipelineModule
-
-logger = logging.getLogger(__name__)
+from ._blendshape_utils import CANONICAL_BLENDSHAPES
+from ._face_motion import FaceMotionModule, FACE, POSE, correlations, similarity
 
 
-class FaceGestureCorrelationsModule(PipelineModule):
+class FaceGestureCorrelationsModule(FaceMotionModule):
     name = "face_gesture_correlations"
-    implementation_status = "unimplemented"
-    implementation_notes = "No signal extraction/correlation backend; setup warns and process returns sample unchanged."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
-    description = "Face/gesture correlation signature (Bohacek & Farid 2022, external backend)"
-    provenance = "published"
+    description = "Reference similarity of facial, head and wrist motion correlations"
+    implementation_status = "approximate"
+    implementation_notes = "Uses MediaPipe blendshapes, head rotation and shoulder-relative wrist positions with cosine similarity in place of the published behavioral classifier."
+    implementation_review = "Validated on decoded video in Colab with pretrained parameters."
+    provenance = "adapted"
+    deviations = {"*": implementation_notes}
     sources = {
         "face_gesture_correlation": "496-dim face+gesture correlations, Bohacek & Farid, PNAS 2022 (https://arxiv.org/abs/2206.12043)",
     }
-    requires_external_backend = True  # procedure only — no published code
-    requires_reference = True
-    default_config = {"fps": 25}
-    metric_info = {
-        "face_gesture_correlation": "Face/gesture signature authenticity vs reference person (higher=genuine)",
-    }
+    metric_info = {"face_gesture_correlation": "Reference similarity of facial, head and wrist motion correlations (higher is closer)."}
     metric_groups = {"face_gesture_correlation": "face"}
 
-    def setup(self) -> None:
-        logger.warning(
-            "face_gesture_correlations unavailable: the source describes the "
-            "procedure but ships no code; face_gesture_correlation left unset."
-        )
+    models = [FACE, POSE]
+    use_gestures = True
 
-    def process(self, sample):
-        return sample
+    # Seventeen expressive channels, nine head rotation entries and two 3-D wrists.
+    expressions = ("browDownLeft", "browDownRight", "browInnerUp", "browOuterUpLeft",
+                   "browOuterUpRight", "cheekPuff", "eyeBlinkLeft", "eyeBlinkRight",
+                   "jawOpen", "mouthFunnel", "mouthPucker", "mouthSmileLeft",
+                   "mouthSmileRight", "mouthFrownLeft", "mouthFrownRight",
+                   "noseSneerLeft", "noseSneerRight")
+    channels = [CANONICAL_BLENDSHAPES.index(name) for name in expressions] + list(range(52, 67))
+
+    def compare(self, left, right):
+        a = correlations(left[1][:, self.channels])
+        b = correlations(right[1][:, self.channels])
+        return {"face_gesture_correlation": similarity(a, b)}

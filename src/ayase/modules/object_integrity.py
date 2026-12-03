@@ -44,7 +44,8 @@ from ayase.pipeline import PipelineModule
 logger = logging.getLogger(__name__)
 
 # rtmlib fallback weights (mirror), shared with rtmpose_fidelity.
-_MODELS_BASE = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/"
+_DET_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/rtmpose_fidelity/yolox_m.onnx"
+_POSE_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/rtmpose_fidelity/rtmpose_m.onnx"
 _DET_REL = "rtmpose_fidelity/yolox_m.onnx"
 _POSE_REL = "rtmpose_fidelity/rtmpose_m.onnx"
 
@@ -82,9 +83,9 @@ def _mmpose_config_path(rel_path: str) -> Optional[str]:
 
 class ObjectIntegrityModule(PipelineModule):
     name = "object_integrity"
-    implementation_status = "approximate"
-    implementation_notes = "Default auto first tries official MMPose then substitutes YOLOX-m/RTMPose ONNX via rtmlib into same OIS field; canonical managed environment only activates for backend=mmpose, not auto."
-    implementation_review = "Source inspection; confidence high; pretrained inference not validated."
+    implementation_status = "implemented"
+    implementation_notes = "Auto selects the managed RTMDet-m and RTMPose-m pipeline. The rtmlib alternative uses a different detector."
+    implementation_review = "Colab T4 pretrained inference validated with the managed MMPose detector and pose estimator."
     provenance = "adapted"
     sources = {
         "object_integrity_score": "VMBench OIS (Ling et al., ICCV 2025, arXiv 2503.10076) — https://github.com/AMAP-ML/VMBench",
@@ -202,10 +203,10 @@ class ObjectIntegrityModule(PipelineModule):
         models_dir = str(self.config.get("models_dir", "models"))
         try:
             self._det_path = str(download_model_file(
-                _DET_REL, resolve_assets_url(_MODELS_BASE + _DET_REL, self.config), models_dir
+                _DET_REL, resolve_assets_url(_DET_URL, self.config), models_dir
             ))
             self._pose_path = str(download_model_file(
-                _POSE_REL, resolve_assets_url(_MODELS_BASE + _POSE_REL, self.config), models_dir
+                _POSE_REL, resolve_assets_url(_POSE_URL, self.config), models_dir
             ))
         except Exception as e:
             logger.warning("ObjectIntegrity: could not fetch ONNX weights (%s); staying unavailable", e)
@@ -325,10 +326,10 @@ class ObjectIntegrityModule(PipelineModule):
         pred_instances = data_samples.get("pred_instances", None)
         if pred_instances is None or len(pred_instances) == 0:
             return None
-        inst = pred_instances[0]  # instances[0] — what upstream scoring reads
+        person = pred_instances.cpu().numpy()
         return {
-            "keypoints": np.asarray(inst.keypoints.cpu().numpy() if hasattr(inst.keypoints, "cpu") else inst.keypoints, dtype=float),
-            "keypoint_scores": np.asarray(inst.keypoint_scores.cpu().numpy() if hasattr(inst.keypoint_scores, "cpu") else inst.keypoint_scores, dtype=float),
+            "keypoints": np.asarray(person.keypoints[0], dtype=float),
+            "keypoint_scores": np.asarray(person.keypoint_scores[0], dtype=float),
         }
 
     @staticmethod
@@ -350,15 +351,19 @@ class ObjectIntegrityModule(PipelineModule):
         if not sample.is_video or not self._ml_available:
             return sample
 
-        detpose = self._get_detpose()
-        if detpose is None:
-            return sample
+        try:
+            detpose = self._get_detpose()
+            if detpose is None:
+                return sample
 
-        frames = self._read_consecutive_frames(str(sample.path), self.config.get("max_frames", 0))
-        if len(frames) < 2:
-            return sample
+            frames = self._read_consecutive_frames(str(sample.path), self.config.get("max_frames", 0))
+            if len(frames) < 2:
+                return sample
 
-        instance_info = self._instance_info(detpose, frames)
+            instance_info = self._instance_info(detpose, frames)
+        except Exception as exc:
+            logger.warning("Object integrity inference failed for %s: %s", sample.path, exc)
+            return sample
         if len(instance_info) < 2:
             logger.debug(
                 "object_integrity: fewer than 2 frames with a detected person in %s; leaving unset",

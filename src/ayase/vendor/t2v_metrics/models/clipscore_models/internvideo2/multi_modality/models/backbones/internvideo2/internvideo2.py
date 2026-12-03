@@ -10,19 +10,18 @@ from functools import partial
 from einops import rearrange
 
 from .pos_embed import get_3d_sincos_pos_embed, get_2d_sincos_pos_embed, get_1d_sincos_pos_embed, interpolate_pos_embed_internvideo2
-from .flash_attention_class import FlashAttention
 
 logger = logging.getLogger(__name__)
 
 try:
     from flash_attn.modules.mlp import FusedMLP
-except:
+except (ImportError, OSError):
     # logger.warn(f'FusedMLP of flash_attn is not installed!!!')
     pass
 
 try:
     from flash_attn.ops.rms_norm import DropoutAddRMSNorm
-except:
+except (ImportError, OSError):
     # logger.warn(f'DropoutAddRMSNorm of flash_attn is not installed!!!')
     pass
 
@@ -175,6 +174,7 @@ class Attention(nn.Module):
         self.use_flash_attn = use_flash_attn
         if use_flash_attn:
             self.causal = causal
+            from .flash_attention_class import FlashAttention
             self.inner_attn = FlashAttention(attention_dropout=attn_drop)
         
         self.qk_normalization = qk_normalization

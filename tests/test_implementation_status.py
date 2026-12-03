@@ -99,17 +99,17 @@ def test_partial_module_statuses_and_counts_are_field_specific():
 
     assert BasicQualityModule.resolved_metric_status("brightness") == "implemented"
     assert BasicQualityModule.resolved_metric_status("vqa_t_score") == "unimplemented"
-    assert ChronoMagicModule.resolved_implementation_status() == "approximate"
+    assert ChronoMagicModule.resolved_implementation_status() == "implemented"
     assert ChronoMagicModule.resolved_metric_status("chronomagic_ch_score") == "implemented"
-    assert ChronoMagicModule.resolved_metric_status("chronomagic_mt_score") == "unimplemented"
+    assert ChronoMagicModule.resolved_metric_status("chronomagic_mt_score") == "implemented"
     modules, fields = compute_external_backend_partition(["basic_quality", "chronomagic"])
     assert not modules
-    assert fields == {"vqa_t_score", "chronomagic_mt_score"}
+    assert fields == {"vqa_t_score"}
     for detailed in (False, True):
         catalog = build_metric_catalog(["chronomagic"], detailed=detailed)
         statuses = {m.name: m.implementation_status for m in catalog.modules[0].metrics}
         assert statuses["chronomagic_ch_score"] == "implemented"
-        assert statuses["chronomagic_mt_score"] == "unimplemented"
+        assert statuses["chronomagic_mt_score"] == "implemented"
 
 
 def test_metadata_contains_resolved_status_notes_and_cache_tracks_them():
