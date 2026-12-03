@@ -117,7 +117,7 @@ class TestMetricCount:
         # fields (metric_backends) are excluded. This is the full schema and is
         # deliberately unchanged by the requires_external_backend flag.
         field_count = len(QualityMetrics.model_fields) - len(QualityMetrics._NON_METRIC_FIELDS)
-        assert field_count == 898, f"Expected 898, got {field_count}"
+        assert field_count == 901, f"Expected 901, got {field_count}"
 
     def test_readme_metric_count_matches_code(self):
         """Count metric fields served by a working default backend."""
@@ -132,7 +132,7 @@ class TestMetricCount:
             - len(QualityMetrics._NON_METRIC_FIELDS)
             - len(external_only_fields)
         )
-        assert delivered == 856
+        assert delivered == 868
         readme = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
         assert (
             f"{delivered} metrics" in readme
@@ -179,7 +179,7 @@ class TestMetricsTable:
         # SCHEMA field count — every QualityMetrics metric field, delivered and
         # requires_external_backend alike. Unchanged by the requires_external_backend flag (the model keeps
         # all fields); the delivered subset is what the README headline claims.
-        assert len(README_METRICS) == 898
+        assert len(README_METRICS) == 901
 
     @pytest.mark.parametrize("field_name", README_METRICS)
     def test_readme_metric_exists_in_model(self, field_name):

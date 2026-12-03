@@ -137,16 +137,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.aed_apd_deep3d",
     "metric_groups": {
-      "aed": "face",
-      "apd": "face"
+      "tddfa_expression_l2": "face",
+      "tddfa_pose_l2": "face"
     },
     "output_fields": [
-      "aed",
-      "apd"
+      "tddfa_expression_l2",
+      "tddfa_pose_l2"
     ],
     "provenance": {
-      "aed": "published",
-      "apd": "published"
+      "tddfa_expression_l2": "adapted",
+      "tddfa_pose_l2": "adapted"
     }
   },
   "aes3d_gs": {
@@ -1046,7 +1046,7 @@
       "behavioral_embedding_distance"
     ],
     "provenance": {
-      "behavioral_embedding_distance": "published"
+      "behavioral_embedding_distance": "adapted"
     }
   },
   "beyond_time_shifts": {
@@ -2974,7 +2974,7 @@
       "face_gesture_correlation"
     ],
     "provenance": {
-      "face_gesture_correlation": "published"
+      "face_gesture_correlation": "adapted"
     }
   },
   "face_identity_drift": {
@@ -3209,7 +3209,7 @@
       "fdd"
     ],
     "provenance": {
-      "fdd": "published"
+      "fdd": "adapted"
     }
   },
   "fgd": {
@@ -4758,7 +4758,7 @@
       "lve"
     ],
     "provenance": {
-      "lve": "published"
+      "lve": "adapted"
     }
   },
   "maclip": {
@@ -4820,7 +4820,7 @@
       "manner_correlation"
     ],
     "provenance": {
-      "manner_correlation": "published"
+      "manner_correlation": "adapted"
     }
   },
   "masc": {
@@ -5200,13 +5200,16 @@
     "dataset_output_fields": [],
     "import_path": "ayase.modules.mouth_opening_distance",
     "metric_groups": {
-      "mod": "face"
+      "mod": "face",
+      "mouth_aperture_correlation": "face"
     },
     "output_fields": [
-      "mod"
+      "mod",
+      "mouth_aperture_correlation"
     ],
     "provenance": {
-      "mod": "published"
+      "mod": "adapted",
+      "mouth_aperture_correlation": "adapted"
     }
   },
   "mouth_quality": {
@@ -7330,7 +7333,7 @@
       "srgr"
     ],
     "provenance": {
-      "srgr": "published"
+      "srgr": "adapted"
     }
   },
   "ssimc": {
@@ -8327,8 +8330,12 @@
     "metric_groups": {
       "video_memorability": "nr_quality"
     },
-    "output_fields": [],
-    "provenance": {}
+    "output_fields": [
+      "video_memorability"
+    ],
+    "provenance": {
+      "video_memorability": "adapted"
+    }
   },
   "video_reward": {
     "aliases": [],

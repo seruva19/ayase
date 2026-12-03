@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Reference comparisons for talking-head expression, pose, lip motion, speaker mannerisms, and face–gesture coordination using TDDFA and MediaPipe. Wrist accents can also be compared with audio onsets.
+- Frame-averaged ResMem video memorability, four-frame InternVideo2 MTScore, and optional event-clause queries for AQAScore.
 - FUNQUE full-reference quality and managed PEAQ Basic audio comparisons.
 - Video quality estimates using the released VIDEVAL and V-BLIINDS regressors, KoNViD-calibrated RAPIQUE and ResNet models, and a LIVE-Meta Gaming GAMIVAL model.
 - Audio-visual POI-Forensics identity distance with reference-set normalization, talking-head emotion agreement, learned gesture distribution distance, LIVE-HFR-calibrated FAVER spatial and temporal quality, and full-reference VGG and RankDVQA patch comparisons.
@@ -20,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Motion smoothness defaults to VBench AMT-S. Object integrity uses managed MMPose by default, and OpenS2V uses the benchmark YOLO-World image-prompt detector and GME encoder for NexusScore.
 - **i2i_learned** uses pretrained DINOv2 ViT-B/14 for CLS and aligned-patch similarity.
 
 ### Fixed

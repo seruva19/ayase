@@ -1,19 +1,19 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.3** · Generated 2026-12-03 01:49 · **500 modules** · **856 metrics**
+> **Version 0.2.3** · Generated 2026-12-03 03:21 · **509 modules** · **868 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **500/500 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **509/509 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**500** modules · **991** output fields · **856** metrics · **310** tiered · **104** with GPU code detected · **21** categories
+**509** modules · **1003** output fields · **868** metrics · **312** tiered · **106** with GPU code detected · **21** categories
 
-Readiness: **439** `implemented` · **61** `approximate` · **26** `unimplemented` (excluded from delivered counts above)
+Readiness: **444** `implemented` · **65** `approximate` · **17** `unimplemented` (excluded from delivered counts above)
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -55,11 +55,11 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-116-metrics) (116) · [Full-Reference Quality](#full-reference-quality-86-metrics) (86) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-56-metrics) (56) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-8-metrics) (8) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-137-metrics) (137) · [Face & Identity](#face--identity-80-metrics) (80) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-136-fields) (136) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-117-metrics) (117) · [Full-Reference Quality](#full-reference-quality-86-metrics) (86) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-57-metrics) (57) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-9-metrics) (9) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-137-metrics) (137) · [Face & Identity](#face--identity-89-metrics) (89) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-136-fields) (136) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
-## No-Reference Quality (116 metrics)
+## No-Reference Quality (117 metrics)
 
 ### `afine_score` [↑](#categories)
 > A-FINE fidelity-naturalness (CVPR 2025) · ↓ lower=better
@@ -1039,16 +1039,16 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`opens2v`](src/ayase/modules/opens2v.py)** — OpenS2V-Eval subject-consistency metrics: NexusScore (YOLO-World image-prompt subject crops vs reference subject image, GME embeddings) and NaturalScore (GPT-4o naturalness judge)
 
 - **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow · GPU code detected
-- **Readiness**: `approximate` — Default auto falls back from YOLO-World+GME to GroundingDINO+CLIP/DINO and from GPT-4o to local framewise LLaVA, writing same published Nexus/Natural fields.
-- **Field readiness**: `approximate`
-- **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
+- **Readiness**: `implemented` — Defaults select the managed YOLO-World and GME detector/encoder and the published NaturalScore judge. NexusScore accepts upstream reference lists or one sample reference.
+- **Field readiness**: `implemented`
+- **Review evidence**: Verified pretrained NexusScore on Colab T4 with the benchmark YOLO-World detector and GME. NaturalScore request construction and averaging were tested with published judge grades. Live validation covers NexusScore only.
 - **Backend**: unavailable
 - **Provenance**: `adapted` — canonical 'openai' replicates upstream (GPT-4o x3 over 16 stride-sampled frames, verbatim prompt); 'vlm' is a local VLM judge substitute (documented substitution) — source: OpenS2V-Nexus NaturalScore (arXiv 2505.20292) — https://github.com/PKU-YuanGroup/OpenS2V-Nexus
-- **Packages**: inspect, mmengine, mmyolo, openai, opencv-python, torch, torchvision, transformers
+- **Packages**: huggingface_hub, inspect, mmengine, mmyolo, openai, opencv-python, torch, torchvision, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/PKU-YuanGroup/OpenS2V-Nexus" target="_blank">GitHub</a> · <a href="https://huggingface.co/IDEA-Research/grounding-dino-tiny" target="_blank">HF</a>
 - **Tests**: covered by [`test_facesim.py`](tests/modules/per_module/test_facesim.py), [`test_opens2v.py`](tests/modules/per_module/test_opens2v.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
-- **Config**: `device=auto`, `nexus_backend=auto`, `natural_judge=auto`, `nexus_frames=32`, `yolo_checkpoint=yolo_world_v2_l_image_prompt_adapter-719a7afb.pth`, `yolo_clip_model=openai/clip-vit-base-patch32`, `gme_model=Alibaba-NLP/gme-Qwen2-VL-7B-Instruct`, `det_score_thr=0.5`, `det_nms_thr=0.7`, `det_max_boxes=100`, `keep_box_conf=0.6`, `keep_text_sim=0.3`, `detector_model=IDEA-Research/grounding-dino-tiny`, `box_threshold=0.3`, `text_threshold=0.25`, `gdino_keep_box_conf=0.3`, `gdino_keep_text_sim=0.2`, `encoder=clip`, `clip_model=openai/clip-vit-base-patch32`, `dino_model=dinov2_vitb14`, `max_frames=16`, `openai_model=gpt-4o-2024-11-20`, `natural_frames=16`, `natural_runs=3`, `vlm_model=llava-hf/llava-1.5-7b-hf`, `vlm_max_frames=4`, `vlm_max_new_tokens=8`, `warning_threshold=0.0`
+- **Config**: `device=auto`, `nexus_backend=opens2v`, `natural_judge=openai`, `nexus_frames=32`, `yolo_checkpoint=yolo_world_v2_l_image_prompt_adapter-719a7afb.pth`, `yolo_clip_model=openai/clip-vit-base-patch32`, `gme_model=Alibaba-NLP/gme-Qwen2-VL-7B-Instruct`, `det_score_thr=0.5`, `det_nms_thr=0.7`, `det_max_boxes=100`, `keep_box_conf=0.6`, `keep_text_sim=0.3`, `detector_model=IDEA-Research/grounding-dino-tiny`, `box_threshold=0.3`, `text_threshold=0.25`, `gdino_keep_box_conf=0.3`, `gdino_keep_text_sim=0.2`, `encoder=clip`, `clip_model=openai/clip-vit-base-patch32`, `dino_model=dinov2_vitb14`, `max_frames=16`, `openai_model=gpt-4o-2024-11-20`, `natural_frames=16`, `natural_runs=3`, `vlm_model=llava-hf/llava-1.5-7b-hf`, `vlm_max_frames=4`, `vlm_max_new_tokens=8`, `img_paths=[]`, `class_label=[]`, `warning_threshold=0.0`
 
 ### `paq2piq_score` [↑](#categories)
 > PaQ-2-PiQ patch-to-picture (CVPR 2020) · ↑ higher=better
@@ -1631,6 +1631,22 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Packages**: imageio_ffmpeg, opencv-python, scipy
 - **Source**: <a href="https://github.com/utlive/VideoBLIINDS" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vbliinds.py`](tests/modules/per_module/test_vbliinds.py)
+
+### `video_memorability` [↑](#categories)
+> Memorability prediction · 0–1
+
+**[`video_memorability`](src/ayase/modules/video_memorability.py)** — Mean ResMem image memorability over uniform video frames
+
+- **Input**: img/vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `approximate` — ResMem predicts memorability for individual images. Uniform frame averaging omits temporal context and video-specific training.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Backend**: resmem
+- **Provenance**: `adapted` — ResMem predicts memorability for individual images. Uniform frame averaging omits temporal context and video-specific training. — source: Needell and Bainbridge, ResMem https://github.com/Brain-Bridge-Lab/resmem
+- **Packages**: resmem, torch
+- **Source**: <a href="https://github.com/Brain-Bridge-Lab/resmem" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_video_memorability.py`](tests/modules/per_module/test_video_memorability.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), [`test_reference_and_meta_metrics.py`](tests/modules/test_reference_and_meta_metrics.py), +1 more
+- **Config**: `subsample=5`, `device=auto`
 
 ### `videoscore2_visual` [↑](#categories)
 > VideoScore2 visual quality · ↑ higher=better · 1-5
@@ -5265,7 +5281,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `device=auto`
 
 
-## Temporal Consistency (56 metrics)
+## Temporal Consistency (57 metrics)
 
 ### `aigv_temporal_est` [↑](#categories)
 > AI video temporal smoothness
@@ -5318,13 +5334,29 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`chronomagic`](src/ayase/modules/chronomagic.py)** — ChronoMagic-Bench MTScore (InternVideo2) + CHScore (CoTracker2)
 
 - **Input**: vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate` — Partial module: CHScore has an automatic CoTracker2 backend. MTScore is unimplemented in a standard install and requires an expert-provided InternVideo2 source checkout and checkpoint; no substitute MTScore is emitted.
+- **Readiness**: `implemented` — CoTracker2 supplies CHScore. MTScore uses the released four-frame InternVideo2 checkpoint and published ten-prompt retrieval.
 - **Field readiness**: `implemented`
-- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Review evidence**: Colab T4 pretrained inference validated for InternVideo2 MTScore and CoTracker2 CHScore.
 - **Backend**: real → unavailable
 - **Provenance**: `published` — source: ChronoMagic-Bench CHScore/MTScore (NeurIPS 2024) — https://github.com/PKU-YuanGroup/ChronoMagic-Bench
 - **Packages**: configs, imageio, opencv-python, torch
-- **Source**: <a href="https://github.com/PKU-YuanGroup/ChronoMagic-Bench" target="_blank">GitHub</a>
+- **Source**: <a href="https://github.com/PKU-YuanGroup/ChronoMagic-Bench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/cotracker" target="_blank">HF</a>
+- **Tests**: covered by [`test_chronomagic.py`](tests/modules/per_module/test_chronomagic.py), [`test_implementation_status.py`](tests/test_implementation_status.py), [`test_regressions.py`](tests/test_regressions.py)
+- **Config**: `ch_grid_size=30`, `ch_threshold=0.1`, `internvideo2_config=configs/internvideo2_stage2_config.py`, `mt_topk=5`
+
+### `chronomagic_mt_score` [↑](#categories)
+> Metamorphic temporal (0-1, higher=better) · ↑ higher=better · 0-1
+
+**[`chronomagic`](src/ayase/modules/chronomagic.py)** — ChronoMagic-Bench MTScore (InternVideo2) + CHScore (CoTracker2)
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — CoTracker2 supplies CHScore. MTScore uses the released four-frame InternVideo2 checkpoint and published ten-prompt retrieval.
+- **Field readiness**: `implemented`
+- **Review evidence**: Colab T4 pretrained inference validated for InternVideo2 MTScore and CoTracker2 CHScore.
+- **Backend**: real → unavailable
+- **Provenance**: `published` — source: ChronoMagic-Bench CHScore/MTScore (NeurIPS 2024) — https://github.com/PKU-YuanGroup/ChronoMagic-Bench
+- **Packages**: configs, imageio, opencv-python, torch
+- **Source**: <a href="https://github.com/PKU-YuanGroup/ChronoMagic-Bench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/cotracker" target="_blank">HF</a>
 - **Tests**: covered by [`test_chronomagic.py`](tests/modules/per_module/test_chronomagic.py), [`test_implementation_status.py`](tests/test_implementation_status.py), [`test_regressions.py`](tests/test_regressions.py)
 - **Config**: `ch_grid_size=30`, `ch_threshold=0.1`, `internvideo2_config=configs/internvideo2_stage2_config.py`, `mt_topk=5`
 
@@ -6952,16 +6984,16 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 
 **[`motion_smoothness`](src/ayase/modules/motion_smoothness.py)** — Motion smoothness via VFI reconstruction error (VBench)
 
-- **Input**: vid · **Estimated speed**: ⏱️ medium
-- **Readiness**: `approximate` — VBench reconstruction protocol uses RIFE HDv3 instead of required AMT-S interpolator, changing the learned reconstruction backend under the same published field.
-- **Field readiness**: `approximate`
-- **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
-- **Backend**: rife → unavailable
-- **Provenance**: `adapted` — VBench uses the AMT-S interpolator; this implementation uses RIFE HD v3 under the same even/odd-frame reconstruction protocol — source: VBench Motion Smoothness (Huang et al., CVPR 2024) — https://github.com/Vchitect/VBench
-- **Packages**: rife_model, torch
+- **Input**: vid · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `implemented` — Default evaluation uses the released AMT-S checkpoint and VBench odd-frame reconstruction protocol.
+- **Field readiness**: `implemented`
+- **Review evidence**: Verified the released AMT-S on a decoded 45-frame clip on Colab T4.
+- **Backend**: amt → rife → unavailable
+- **Provenance**: `adapted` — The explicit rife backend uses RIFE HD v3 instead of AMT-S. — source: VBench Motion Smoothness (Huang et al., CVPR 2024) — https://github.com/Vchitect/VBench
+- **Packages**: importlib, rife_model, torch
 - **Source**: <a href="https://github.com/Vchitect/VBench" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_motion_smoothness.py`](tests/modules/per_module/test_motion_smoothness.py), [`test_vgif_score.py`](tests/modules/test_vgif_score.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +2 more
-- **Config**: `vfi_error_threshold=0.08`, `max_frames=0`
+- **Config**: `vfi_error_threshold=0.08`, `max_frames=0`, `backend=amt`
 
 ### `object_integrity_score` [↑](#categories)
 > VMBench OIS (0-1, higher=better) · ↑ higher=better · 0-1
@@ -6969,14 +7001,14 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`object_integrity`](src/ayase/modules/object_integrity.py)** — VMBench Object Integrity Score — human bone-length/joint-angle temporal integrity (0-1, higher=better)
 
 - **Input**: vid · **Estimated speed**: ⚡ fast · GPU code detected
-- **Readiness**: `approximate` — Default auto first tries official MMPose then substitutes YOLOX-m/RTMPose ONNX via rtmlib into same OIS field; canonical managed environment only activates for backend=mmpose, not auto.
-- **Field readiness**: `approximate`
-- **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
+- **Readiness**: `implemented` — Auto selects the managed RTMDet-m and RTMPose-m pipeline. The rtmlib alternative uses a different detector.
+- **Field readiness**: `implemented`
+- **Review evidence**: Colab T4 pretrained inference validated with the managed MMPose detector and pose estimator.
 - **Backend**: unavailable → mmpose → rtmlib
 - **Provenance**: `adapted` — backend='mmpose' replicates upstream (RTMDet-m person + RTMPose-m body8, all frames); backend='rtmlib' uses ONNX YOLOX-m/RTMPose-m instead of mmdet/mmpose (documented runtime substitution) — source: VMBench OIS (Ling et al., ICCV 2025, arXiv 2503.10076) — https://github.com/AMAP-ML/VMBench
 - **Packages**: mmdet, mmpose, rtmlib
 - **Source**: <a href="https://github.com/AMAP-ML/VMBench" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_object_integrity.py`](tests/modules/per_module/test_object_integrity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `backend=auto`, `max_frames=0`, `det_input_size=[640, 640]`, `pose_input_size=[192, 256]`, `det_checkpoint=https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`, `pose_checkpoint=https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth`, `det_cat_id=0`, `bbox_thr=0.3`, `nms_thr=0.3`, `warn_threshold=0.6`, `device=auto`
 
 ### `perceptible_amplitude_score` [↑](#categories)
@@ -7613,7 +7645,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Config**: `auto_download=True`
 
 
-## Pose & Gesture (8 metrics)
+## Pose & Gesture (9 metrics)
 
 ### `akd` [↑](#categories)
 > AKD, average keypoint distance vs source (FOMM; lower=better) · ↓ lower=better
@@ -7742,6 +7774,21 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Source**: <a href="https://arxiv.org/abs/1906.04160" target="_blank">arXiv</a> · <a href="https://github.com/AliaksandrSiarohin/pose-evaluation" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_pose_fidelity.py`](tests/modules/per_module/test_pose_fidelity.py)
 - **Config**: `fps=25`, `max_frames=600`, `visibility_threshold=0.5`, `pck_threshold=0.1`
+
+### `srgr` [↑](#categories)
+> SRGR, semantic-weighted gesture PCK (BEAT; 0-1, higher=better) · higher is closer
+
+**[`srgr`](src/ayase/modules/srgr.py)** — Recall of speech accents by wrist velocity peaks
+
+- **Input**: video · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Compares MediaPipe wrist velocity peaks with librosa audio onsets in place of manual BEAT semantic weights and reference gesture PCK.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Compares MediaPipe wrist velocity peaks with librosa audio onsets in place of manual BEAT semantic weights and reference gesture PCK. — source: Liu et al., BEAT https://github.com/PantoMatrix/BEAT
+- **Packages**: librosa, mediapipe, opencv-python, scipy
+- **Source**: <a href="https://github.com/PantoMatrix/BEAT" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_srgr.py`](tests/modules/per_module/test_srgr.py)
+- **Config**: `window_seconds=0.15`, `sample_rate=22050`, `max_frames=1800`
 
 
 ## Basic Visual Quality (15 metrics)
@@ -8348,15 +8395,15 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 **[`aqascore`](src/ayase/modules/aqascore.py)** — AQAScore opt-in audio question-answering alignment (P(Yes) protocol)
 
 - **Input**: audio +cap · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `approximate` — Single whole-caption Qwen2.5-Omni yes/no probability omits the declared published multi-query caption decomposition; executable semantic proxy is present.
-- **Field readiness**: `approximate`
-- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Readiness**: `implemented` — Whole-caption mode follows AQAScore section 3. Optional clause decomposition averages additional event queries.
+- **Field readiness**: `implemented`
+- **Review evidence**: Verified Qwen2.5-Omni-7B yes/no probabilities and multi-query aggregation on Colab T4.
 - **Backend**: unavailable → qwen_omni
-- **Provenance**: `adapted` — Single-query variant rather than full caption decomposition. — source: AQAScore (Kuan, Chang, Lee, 2026) — https://arxiv.org/abs/2601.14728
+- **Provenance**: `adapted` — Optional multi_query includes the full description and its individual event clauses. The published score uses the full description alone. — source: AQAScore (Kuan, Chang, Lee, 2026) — https://arxiv.org/abs/2601.14728
 - **Packages**: torch, transformers
 - **Source**: <a href="https://arxiv.org/abs/2601.14728" target="_blank">arXiv</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-Omni-7B" target="_blank">HF</a>
-- **Tests**: covered by [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py)
-- **Config**: `enabled=False`, `model_name=Qwen/Qwen2.5-Omni-7B`, `sample_rate=16000`, `device=auto`
+- **Tests**: covered by [`test_aqascore.py`](tests/modules/per_module/test_aqascore.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py)
+- **Config**: `enabled=False`, `multi_query=False`, `model_name=Qwen/Qwen2.5-Omni-7B`, `sample_rate=16000`, `device=auto`
 
 ### `arr_balanced_av_score` [↑](#categories)
 > ↑ higher=better · 0–1
@@ -10354,7 +10401,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Config**: `device=auto`, `window_seconds=3.0`, `hop_seconds=1.5`, `min_window_seconds=1.0`, `silence_rms_threshold=0.0001`, `max_references=32`
 
 
-## Face & Identity (80 metrics)
+## Face & Identity (89 metrics)
 
 ### `acc_emo` [↑](#categories)
 
@@ -10467,6 +10514,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://huggingface.co/q-future/one-align" target="_blank">HF</a>
 - **Tests**: covered by [`test_avgen_bench.py`](tests/modules/per_module/test_avgen_bench.py), [`test_avgen_bench_remote.py`](tests/modules/per_module/test_avgen_bench_remote.py), [`test_metric_help_cli.py`](tests/test_metric_help_cli.py)
 - **Config**: `input_mode=custom`, `input_mapping={}`, `asset_overrides={}`, `dimension_config={}`, `gemini_model=gemini-3-flash-preview`, `device=auto`, `workers=1`, `timeout_s=600`, `worker_timeout_s=14400`
+
+### `behavioral_embedding_distance` [↑](#categories)
+> ↓ lower=better · lower is closer
+
+**[`behavioral_embedding`](src/ayase/modules/behavioral_embedding.py)** — Cosine distance between speaker motion descriptors
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Uses observed blendshape and head-pose derivatives and correlation statistics in place of a learned speaker embedding.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Uses observed blendshape and head-pose derivatives and correlation statistics in place of a learned speaker embedding. — source: behavioral biometric embedding, Agarwal et al. (https://arxiv.org/abs/2004.14491)
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2004.14491" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_behavioral_embedding.py`](tests/modules/per_module/test_behavioral_embedding.py), [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py)
+- **Config**: `max_frames=1800`
 
 ### `concept_face_count` [↑](#categories)
 > Number of faces detected · type: int
@@ -10827,6 +10889,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Tests**: covered by [`test_face_landmark_quality.py`](tests/modules/per_module/test_face_landmark_quality.py), [`test_face_modules.py`](tests/modules/test_face_modules.py)
 - **Config**: `subsample=2`, `max_frames=300`, `jitter_warning=30.0`
 
+### `face_gesture_correlation` [↑](#categories)
+> higher is closer
+
+**[`face_gesture_correlations`](src/ayase/modules/face_gesture_correlations.py)** — Reference similarity of facial, head and wrist motion correlations
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Uses MediaPipe blendshapes, head rotation and shoulder-relative wrist positions with cosine similarity in place of the published behavioral classifier.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Uses MediaPipe blendshapes, head rotation and shoulder-relative wrist positions with cosine similarity in place of the published behavioral classifier. — source: 496-dim face+gesture correlations, Bohacek & Farid, PNAS 2022 (https://arxiv.org/abs/2206.12043)
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://arxiv.org/abs/2206.12043" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_face_gesture_correlations.py`](tests/modules/per_module/test_face_gesture_correlations.py)
+- **Config**: `max_frames=1800`
+
 ### `face_id_similarity` [↑](#categories)
 > ↑ higher=better
 
@@ -11183,6 +11260,21 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Tests**: covered by [`test_facesim.py`](tests/modules/per_module/test_facesim.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py), +1 more
 - **Config**: `protocol=consisid`, `device=auto`
 
+### `fdd` [↑](#categories)
+> ↓ lower=better · lower is closer
+
+**[`fdd`](src/ayase/modules/fdd.py)** — Upper-face motion variance relative to the driver
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Uses eye-normalized MediaPipe brow landmarks and an absolute log variance ratio in place of CodeTalker FLAME vertex dynamics.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Uses eye-normalized MediaPipe brow landmarks and an absolute log variance ratio in place of CodeTalker FLAME vertex dynamics. — source: FDD, CodeTalker (Xing et al., CVPR 2023, arXiv:2301.02379) — https://github.com/Doubiiu/CodeTalker
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://github.com/Doubiiu/CodeTalker" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_fdd.py`](tests/modules/per_module/test_fdd.py)
+- **Config**: `max_frames=1800`
+
 ### `gaze_blendshape_binocular_disagreement_difference` [↑](#categories)
 
 **[`gaze_dynamics`](src/ayase/modules/gaze_dynamics.py)** — Reference-relative MediaPipe eye-look activation distributions and dynamics
@@ -11459,6 +11551,64 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Tests**: covered by [`test_lmd.py`](tests/modules/per_module/test_lmd.py)
 - **Config**: `fps=25`, `max_frames=600`
 
+### `lve` [↑](#categories)
+> LVE, lip-vertex error vs GT (MeshTalk; lower=better) · ↓ lower=better · lower is closer
+
+**[`lve`](src/ayase/modules/lve.py)** — Maximum lip-landmark error in interocular units
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Uses 40 MediaPipe inner and outer lip landmarks in an eye-aligned coordinate frame in place of MeshTalk FLAME vertices.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Uses 40 MediaPipe inner and outer lip landmarks in an eye-aligned coordinate frame in place of MeshTalk FLAME vertices. — source: LVE, MeshTalk (Richard et al., arXiv:2104.08223) — https://github.com/facebookresearch/meshtalk
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://github.com/facebookresearch/meshtalk" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_lve.py`](tests/modules/per_module/test_lve.py)
+- **Config**: `max_frames=1800`
+
+### `manner_correlation` [↑](#categories)
+> higher is closer
+
+**[`manner_correlations`](src/ayase/modules/manner_correlations.py)** — Reference similarity of facial expression and head-pose correlations
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Compares upper triangles of MediaPipe blendshape and head-pose Pearson matrices by cosine similarity in place of OpenFace action units and a trained one-class classifier.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Compares upper triangles of MediaPipe blendshape and head-pose Pearson matrices by cosine similarity in place of OpenFace action units and a trained one-class classifier. — source: manner correlations, Agarwal, Farid et al., CVPRW 2019 (https://openaccess.thecvf.com/content_CVPRW_2019/html/Media_Forensics/Agarwal_Protecting_World_Leaders_Against_Deep_Fakes_CVPRW_2019_paper.html)
+- **Packages**: mediapipe, opencv-python
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_manner_correlations.py`](tests/modules/per_module/test_manner_correlations.py)
+- **Config**: `max_frames=1800`
+
+### `mod` [↑](#categories)
+> MOD, mouth-opening distance vs GT (DiffPoseTalk; lower=better) · ↓ lower=better · lower is closer
+
+**[`mouth_opening_distance`](src/ayase/modules/mouth_opening_distance.py)** — Mean absolute error of the inner-lip aperture profile
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Uses the vertical separation of MediaPipe inner-lip landmarks in interocular units in place of FLAME mouth vertices.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Uses the vertical separation of MediaPipe inner-lip landmarks in interocular units in place of FLAME mouth vertices. — source: MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://github.com/DiffPoseTalk/DiffPoseTalk" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_mouth_opening_distance.py`](tests/modules/per_module/test_mouth_opening_distance.py)
+- **Config**: `max_frames=1800`
+
+### `mouth_aperture_correlation` [↑](#categories)
+
+**[`mouth_opening_distance`](src/ayase/modules/mouth_opening_distance.py)** — Mean absolute error of the inner-lip aperture profile
+
+- **Input**: video +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `approximate` — Uses the vertical separation of MediaPipe inner-lip landmarks in interocular units in place of FLAME mouth vertices.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Provenance**: `adapted` — Uses the vertical separation of MediaPipe inner-lip landmarks in interocular units in place of FLAME mouth vertices. — source: MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk
+- **Packages**: mediapipe, opencv-python
+- **Source**: <a href="https://github.com/DiffPoseTalk/DiffPoseTalk" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_external_backend_gesture_stubs.py`](tests/modules/per_module/test_external_backend_gesture_stubs.py), [`test_mouth_opening_distance.py`](tests/modules/per_module/test_mouth_opening_distance.py)
+- **Config**: `max_frames=1800`
+
 ### `multi_subject_identity_coverage` [↑](#categories)
 
 **[`multi_subject_identity`](src/ayase/modules/multi_subject_identity.py)** — Per-subject face identity in multi-person clips (worst subject reported)
@@ -11589,6 +11739,40 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Source**: <a href="https://github.com/pterhoer/FaceImageQuality" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_serfiq.py`](tests/modules/per_module/test_serfiq.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
 - **Config**: `subsample=4`, `face_model=buffalo_l`, `det_size=640`, `n_forward_passes=100`, `alpha=130.0`, `r=0.88`
+
+### `tddfa_expression_l2` [↑](#categories)
+> ↓ lower=better
+
+**[`aed_apd_deep3d`](src/ayase/modules/aed_apd_deep3d.py)** — TDDFA expression and pose L2 distance to the driver video
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `approximate` — Uses TDDFA 3DMM expression and raw pose coefficients instead of Deep3DFaceRecon/BFM09.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Backend**: unavailable → tddfa
+- **Provenance**: `adapted` — Uses TDDFA 3DMM expression and raw pose coefficients instead of Deep3DFaceRecon/BFM09. — source: PIRender talking-head evaluation https://github.com/RenYurui/PIRender
+- **Packages**: torch
+- **VRAM**: ~200 MB
+- **Source**: <a href="https://github.com/RenYurui/PIRender" target="_blank">GitHub</a> · <a href="https://huggingface.co/akhaliq/RetinaFace-R50/resolve/main/RetinaFace-R50.pth" target="_blank">HF</a>
+- **Tests**: covered by [`test_aed_apd_deep3d.py`](tests/modules/per_module/test_aed_apd_deep3d.py)
+- **Config**: `fps=25`, `read_stride=96`, `rec_stride=32`, `det_size_threshold=75`, `det_score_threshold=0.7`, `det_target_size=1280`, `device=auto`
+
+### `tddfa_pose_l2` [↑](#categories)
+> ↓ lower=better
+
+**[`aed_apd_deep3d`](src/ayase/modules/aed_apd_deep3d.py)** — TDDFA expression and pose L2 distance to the driver video
+
+- **Input**: vid +ref · **Estimated speed**: ⏱️ medium · GPU code detected
+- **Readiness**: `approximate` — Uses TDDFA 3DMM expression and raw pose coefficients instead of Deep3DFaceRecon/BFM09.
+- **Field readiness**: `approximate`
+- **Review evidence**: Validated on decoded video in Colab with pretrained parameters.
+- **Backend**: unavailable → tddfa
+- **Provenance**: `adapted` — Uses TDDFA 3DMM expression and raw pose coefficients instead of Deep3DFaceRecon/BFM09. — source: PIRender talking-head evaluation https://github.com/RenYurui/PIRender
+- **Packages**: torch
+- **VRAM**: ~200 MB
+- **Source**: <a href="https://github.com/RenYurui/PIRender" target="_blank">GitHub</a> · <a href="https://huggingface.co/akhaliq/RetinaFace-R50/resolve/main/RetinaFace-R50.pth" target="_blank">HF</a>
+- **Tests**: covered by [`test_aed_apd_deep3d.py`](tests/modules/per_module/test_aed_apd_deep3d.py)
+- **Config**: `fps=25`, `read_stride=96`, `rec_stride=32`, `det_size_threshold=75`, `det_score_threshold=0.7`, `det_target_size=1280`, `device=auto`
 
 
 ## Scene & Content (19 metrics)
@@ -13203,16 +13387,16 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`opens2v`](src/ayase/modules/opens2v.py)** — OpenS2V-Eval subject-consistency metrics: NexusScore (YOLO-World image-prompt subject crops vs reference subject image, GME embeddings) and NaturalScore (GPT-4o naturalness judge)
 
 - **Input**: vid +ref +cap · **Estimated speed**: 🐌 slow · GPU code detected
-- **Readiness**: `approximate` — Default auto falls back from YOLO-World+GME to GroundingDINO+CLIP/DINO and from GPT-4o to local framewise LLaVA, writing same published Nexus/Natural fields.
-- **Field readiness**: `approximate`
-- **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
+- **Readiness**: `implemented` — Defaults select the managed YOLO-World and GME detector/encoder and the published NaturalScore judge. NexusScore accepts upstream reference lists or one sample reference.
+- **Field readiness**: `implemented`
+- **Review evidence**: Verified pretrained NexusScore on Colab T4 with the benchmark YOLO-World detector and GME. NaturalScore request construction and averaging were tested with published judge grades. Live validation covers NexusScore only.
 - **Backend**: unavailable
-- **Provenance**: `adapted` — canonical 'opens2v' replicates upstream (YOLO-World image-prompt + GME-Qwen2-VL-7B); 'gdino' substitutes GroundingDINO+CLIP/DINOv2 for the detector/encoder (documented substitution). A single reference pair instead of upstream's img_paths×labels list — source: OpenS2V-Nexus NexusScore (arXiv 2505.20292) — https://github.com/PKU-YuanGroup/OpenS2V-Nexus
-- **Packages**: inspect, mmengine, mmyolo, openai, opencv-python, torch, torchvision, transformers
+- **Provenance**: `adapted` — canonical 'opens2v' replicates upstream (YOLO-World image-prompt + GME-Qwen2-VL-7B); 'gdino' substitutes GroundingDINO+CLIP/DINOv2 for the detector/encoder (documented substitution). Accepts the benchmark img_paths and class_label lists — source: OpenS2V-Nexus NexusScore (arXiv 2505.20292) — https://github.com/PKU-YuanGroup/OpenS2V-Nexus
+- **Packages**: huggingface_hub, inspect, mmengine, mmyolo, openai, opencv-python, torch, torchvision, transformers
 - **VRAM**: ~14 GB
 - **Source**: <a href="https://github.com/PKU-YuanGroup/OpenS2V-Nexus" target="_blank">GitHub</a> · <a href="https://huggingface.co/IDEA-Research/grounding-dino-tiny" target="_blank">HF</a>
 - **Tests**: covered by [`test_facesim.py`](tests/modules/per_module/test_facesim.py), [`test_opens2v.py`](tests/modules/per_module/test_opens2v.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
-- **Config**: `device=auto`, `nexus_backend=auto`, `natural_judge=auto`, `nexus_frames=32`, `yolo_checkpoint=yolo_world_v2_l_image_prompt_adapter-719a7afb.pth`, `yolo_clip_model=openai/clip-vit-base-patch32`, `gme_model=Alibaba-NLP/gme-Qwen2-VL-7B-Instruct`, `det_score_thr=0.5`, `det_nms_thr=0.7`, `det_max_boxes=100`, `keep_box_conf=0.6`, `keep_text_sim=0.3`, `detector_model=IDEA-Research/grounding-dino-tiny`, `box_threshold=0.3`, `text_threshold=0.25`, `gdino_keep_box_conf=0.3`, `gdino_keep_text_sim=0.2`, `encoder=clip`, `clip_model=openai/clip-vit-base-patch32`, `dino_model=dinov2_vitb14`, `max_frames=16`, `openai_model=gpt-4o-2024-11-20`, `natural_frames=16`, `natural_runs=3`, `vlm_model=llava-hf/llava-1.5-7b-hf`, `vlm_max_frames=4`, `vlm_max_new_tokens=8`, `warning_threshold=0.0`
+- **Config**: `device=auto`, `nexus_backend=opens2v`, `natural_judge=openai`, `nexus_frames=32`, `yolo_checkpoint=yolo_world_v2_l_image_prompt_adapter-719a7afb.pth`, `yolo_clip_model=openai/clip-vit-base-patch32`, `gme_model=Alibaba-NLP/gme-Qwen2-VL-7B-Instruct`, `det_score_thr=0.5`, `det_nms_thr=0.7`, `det_max_boxes=100`, `keep_box_conf=0.6`, `keep_text_sim=0.3`, `detector_model=IDEA-Research/grounding-dino-tiny`, `box_threshold=0.3`, `text_threshold=0.25`, `gdino_keep_box_conf=0.3`, `gdino_keep_text_sim=0.2`, `encoder=clip`, `clip_model=openai/clip-vit-base-patch32`, `dino_model=dinov2_vitb14`, `max_frames=16`, `openai_model=gpt-4o-2024-11-20`, `natural_frames=16`, `natural_runs=3`, `vlm_model=llava-hf/llava-1.5-7b-hf`, `vlm_max_frames=4`, `vlm_max_new_tokens=8`, `img_paths=[]`, `class_label=[]`, `warning_threshold=0.0`
 
 
 ## Meta & Curation (5 metrics)
@@ -15012,19 +15196,14 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 
 ---
 
-## External backend required — pending real backend (26 modules)
+## External backend required — pending real backend (17 modules)
 
-These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **42** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
+These modules ship in the package and stay registered, but currently have **no turnkey real backend** in a standard `pip install ayase` + network environment (uninstallable dependency, unreleased weights, needs training or a native build, or architecturally impossible). They are **excluded from the module/metric/category counts above** and produce no values until a real backend is wired. The **33** metric field(s) below stay in the `QualityMetrics` schema, reserved for that revival.
 
-- **[`aed_apd_deep3d`](src/ayase/modules/aed_apd_deep3d.py)** — AED/APD via published Deep3DFaceRecon extractor (external backend) · Readiness: `unimplemented` — No Deep3DFaceRecon executable backend: setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: — (dataset-level / none)
-  - `aed`: `published` — backend unavailable — source: AED, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
-  - `apd`: `published` — backend unavailable — source: APD, PIRenderer (Ren et al., arXiv:2109.08379) + Deep3DFaceRecon (Deng et al., arXiv:1903.08527) — https://github.com/RenYurui/PIRender
 - **[`aes3d_gs`](src/ayase/modules/aes3d_gs.py)** — Aes3DGSNet Gaussian scene aesthetics without rendering · Readiness: `unimplemented` — Published model architecture is available; trained author weights could not be located. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `aes3d_score` · Needs: plyfile, scipy, torch
   - `aes3d_score`: `adapted` — backend unavailable — source: https://github.com/LouckXu/Aes3D — Render-free Aes3DGSNet architecture is wired for .ply/.splat inputs; trained author weights are not publicly released.
 - **[`avqt`](src/ayase/modules/avqt.py)** — Apple AVQT perceptual video quality (full-reference) · Readiness: `unimplemented` — Only an externally installed Apple AVQT CLI is detected and invoked; no managed binary/source/checkpoint provisioner or standard-install executable is provided. Without that prerequisite score is unset. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `avqt_score`
   - `avqt_score`: `published` — backend unavailable — source: Apple AVQT (closed-source CLI) — https://streaminglearningcenter.com/metrics/apple-avqt-quality-metric.html — Output parsed by keyword match on stdout (no structured output mode in the AVQT CLI); scale is AVQT's native 1-5 MOS.
-- **[`behavioral_embedding`](src/ayase/modules/behavioral_embedding.py)** — Static+temporal behavioural embedding distance (Agarwal 2020, external backend) · Readiness: `unimplemented` — setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `behavioral_embedding_distance`
-  - `behavioral_embedding_distance`: `published` — backend unavailable — source: behavioral biometric embedding, Agarwal et al. (https://arxiv.org/abs/2004.14491)
 - **[`cmms`](src/ayase/modules/cmms.py)** — CMMS learned token-space image quality (trained head unavailable) · Readiness: `unimplemented` — setup only reports missing trained regression head/backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `cmms_score`
   - `cmms_score`: `published` — backend unavailable — source: CMMS — https://arxiv.org/abs/2603.08064
 - **[`codec_arena`](src/ayase/modules/codec_arena.py)** — CodecArena full-reference identity, object, text, texture and temporal fidelity · Readiness: `unimplemented` — Native single-reconstruction protocol implemented for the pending author checkpoint. · Review evidence: Source inspection; confidence medium; pretrained inference not validated. · Metrics: `codec_arena_identity`, `codec_arena_objects`, `codec_arena_overall`, `codec_arena_temporal`, `codec_arena_text`, `codec_arena_texture` · Needs: torch, transformers
@@ -15035,19 +15214,9 @@ These modules ship in the package and stay registered, but currently have **no t
   - `codec_arena_text`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
   - `codec_arena_texture`: `published` — backend unavailable — source: https://github.com/jyfu-vcl/CodecArena_public
 - **[`discovqa`](src/ayase/modules/discovqa.py)** — DisCoVQA temporal distortion-content VQA (2023) · Readiness: `unimplemented` — setup only warns, process returns sample; no trained DisCoVQA architecture/weights executed. · Review evidence: Verified VQAssessment/DisCoVQA revision 2ddb91028375546d5007a28c0a4bfe944766a7f2. Its only branch contains the README and figures, with no inference code, weights or release assets. · Metrics: `discovqa_score`
-- **[`face_gesture_correlations`](src/ayase/modules/face_gesture_correlations.py)** — Face/gesture correlation signature (Bohacek & Farid 2022, external backend) · Readiness: `unimplemented` — No signal extraction/correlation backend; setup warns and process returns sample unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `face_gesture_correlation`
-  - `face_gesture_correlation`: `published` — backend unavailable — source: 496-dim face+gesture correlations, Bohacek & Farid, PNAS 2022 (https://arxiv.org/abs/2206.12043)
-- **[`fdd`](src/ayase/modules/fdd.py)** — FDD: upper-face vertex-motion distance (CodeTalker, external backend) · Readiness: `unimplemented` — No FLAME vertex-motion decoder/backend is implemented; setup/process explicitly leave this CodeTalker vertex metric unset. License-gated prerequisite is real, not a numeric approximation. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `fdd`
-  - `fdd`: `published` — backend unavailable — source: FDD, CodeTalker (Xing et al., CVPR 2023, arXiv:2301.02379) — https://github.com/Doubiiu/CodeTalker
 - **[`internvqa`](src/ayase/modules/internvqa.py)** — InternVQA compressed-video quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — setup explicitly marks unavailable because no trained InternVQA checkpoint/inference is wired; process returns sample and helper returns no value. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `internvqa_score`
 - **[`lmmvqa`](src/ayase/modules/lmmvqa.py)** — LMM-VQA spatiotemporal quality (real model only; disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable placeholder with no loadable trained LMM-VQA checkpoint and no score computation/fallback; process returns unchanged. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lmmvqa_score`
-- **[`lve`](src/ayase/modules/lve.py)** — LVE: lip-vertex error vs GT (MeshTalk, external backend) · Readiness: `unimplemented` — No license-gated 3D lip-vertex/face decoder is implemented; setup/process leave LVE unset. No landmark-distance substitute. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `lve`
-  - `lve`: `published` — backend unavailable — source: LVE, MeshTalk (Richard et al., arXiv:2104.08223) — https://github.com/facebookresearch/meshtalk
-- **[`manner_correlations`](src/ayase/modules/manner_correlations.py)** — Per-person mannerism correlations + one-class SVM (Agarwal 2019, external backend) · Readiness: `unimplemented` — setup only reports missing intended backend and process always returns sample; no score-producing implementation is wired. A managed package entry alone does not implement the algorithm. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `manner_correlation`
-  - `manner_correlation`: `published` — backend unavailable — source: manner correlations, Agarwal, Farid et al., CVPRW 2019 (https://openaccess.thecvf.com/content_CVPRW_2019/html/Media_Forensics/Agarwal_Protecting_World_Leaders_Against_Deep_Fakes_CVPRW_2019_paper.html)
 - **[`memoryvqa`](src/ayase/modules/memoryvqa.py)** — Memory-VQA human memory system VQA (Neurocomputing 2025; real model only, disabled if unavailable) · Readiness: `unimplemented` — setup explicitly disables module because no public loadable Memory-VQA checkpoint is wired; process returns unchanged. No frame-pooling memory proxy remains. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `memoryvqa_score`
-- **[`mouth_opening_distance`](src/ayase/modules/mouth_opening_distance.py)** — MOD: mouth-opening distance vs GT (DiffPoseTalk, external backend) · Readiness: `unimplemented` — No FLAME mouth-vertex backend/decoder is implemented; setup/process leave MOD unset rather than substituting 2D landmarks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `mod`
-  - `mod`: `published` — backend unavailable — source: MOD, DiffPoseTalk (Sun et al., arXiv:2310.00434) — https://github.com/DiffPoseTalk/DiffPoseTalk
 - **[`nr_gvqm`](src/ayase/modules/nr_gvqm.py)** — NR-GVQM no-reference gaming video quality (ISM 2018; real model only, disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `nr_gvqm_score`
 - **[`oavqa`](src/ayase/modules/oavqa.py)** — OAVQA omnidirectional audio-visual QA (2024; real model only, disabled if unavailable) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `oavqa_score`
 - **[`ptmvqa`](src/ayase/modules/ptmvqa.py)** — PTM-VQA multi-PTM fusion VQA (CVPR 2024) · Readiness: `unimplemented` — setup never loads any model, _ml_available remains false, _compute_score returns None. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `ptmvqa_score`
@@ -15056,8 +15225,6 @@ These modules ship in the package and stay registered, but currently have **no t
   - `pvmaf_score`: `utility` — backend unavailable
 - **[`siamvqa`](src/ayase/modules/siamvqa.py)** — SiamVQA Siamese high-resolution VQA (real model only) · Readiness: `unimplemented` — setup never loads trained SiamVQA backend and process always returns sample. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `siamvqa_score`
 - **[`sr4kvqa`](src/ayase/modules/sr4kvqa.py)** — SR4KVQA super-resolution 4K quality (2024) · Readiness: `unimplemented` — Explicit unavailable setup/no-op scoring: no native model/dependency/weight pipeline is wired; reserved schema field is never computed. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `sr4kvqa_score`
-- **[`srgr`](src/ayase/modules/srgr.py)** — SRGR: semantic-weighted gesture PCK (BEAT, external backend) · Readiness: `unimplemented` — No BEAT semantic annotations/gesture PCK backend is implemented; setup/process explicitly leave SRGR unset. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `srgr`
-  - `srgr`: `published` — backend unavailable — source: SRGR, BEAT (Liu et al., ECCV 2022, arXiv:2203.05297) — https://github.com/PantoMatrix/BEAT
 - **[`t2v_generic_score`](src/ayase/modules/t2v_generic_score.py)** — Generic text-video alignment/quality via a configurable HF model (own) · Readiness: `unimplemented` — The authors' TVGE release contains human annotations. Their repository has no T2VScore-A inference code or T2VScore-Q fine-tuned technical expert and MetaCLIP adapter. A configured model uses the expert adapter interface. · Review evidence: Verified showlab/T2VScore main revision b37208caa03bb85abdbd8d6e971fc3688abc6714 contains only README.md with no release assets. The authors' jayw/t2v-gen-eval dataset at 457d2da22c29f03f0273012372ed0368f887d9f7 lists labels.csv and videos.tar.gz. · Expert adapter: may try a real externally provided backend; standard-install readiness remains unimplemented · Metrics: `t2v_generic_alignment`, `t2v_generic_quality`, `t2v_generic_score` · Needs: torch, transformers
   - `t2v_generic_alignment`: `own` — backend unavailable — source: T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore
   - `t2v_generic_quality`: `own` — backend unavailable — source: T2VScore, Wu et al. 2024 — name only — https://github.com/showlab/T2VScore
@@ -15071,14 +15238,12 @@ These modules ship in the package and stay registered, but currently have **no t
   - `utmost_emos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_qmos`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
   - `utmost_valence`: `published` — backend unavailable — source: https://github.com/sarulab-speech/UTMOST
-- **[`video_memorability`](src/ayase/modules/video_memorability.py)** — Video memorability placeholder; trained regression backend unavailable · Readiness: `unimplemented` — Explicit unavailable placeholder: no trained memorability head is wired, setup sets unavailable, process returns unchanged and _compute_memorability returns None. Existing implemented status is incorrect even though no QualityMetrics output is currently discoverable. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Metrics: `video_memorability`
 
 ## Unimplemented outputs in partial modules
 
 These reserved fields are excluded from delivered metric counts; other outputs of their modules remain available.
 
 - `vqa_t_score` — **unimplemented**, module `basic_quality`: Complete utility measurements: Laplacian variance, gray mean/std and HSV saturation. Composite is validation-only; advertised vqa_t_score is never assigned by this module.
-- `chronomagic_mt_score` — **unimplemented**, module `chronomagic`: Partial module: CHScore has an automatic CoTracker2 backend. MTScore is unimplemented in a standard install and requires an expert-provided InternVideo2 source checkout and checkpoint; no substitute MTScore is emitted.
 - `crave_score` — **unimplemented**, module `crave`: Loads the authors' CRAVE branch networks and trained weights. The official release writes separate branch scores and supplies no aggregate inference rule.
 - `hdr_q_score` — **unimplemented**, module `hdr_q_beyond8bits`: Native-depth luma diagnostics shipped. The original HDR-Q model is unavailable; the quality score requires a compatible local scalar score adapter.
 - `world_align_dynamic_score` — **unimplemented**, module `world_align_4d`: MiDaS depth and RANSAC planar alignment with residual-flow masking; no semantic subject tracking, 3D reconstruction, or VLM judge.

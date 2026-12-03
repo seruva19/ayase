@@ -1,12 +1,12 @@
 # Ayase Models Reference
 
-> **Version 0.2.3** · Generated 2026-12-03 01:59 · **499 models** across **9 sources**
+> **Version 0.2.3** · Generated 2026-12-03 03:23 · **504 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
 ## Summary
 
-**499** models · **233** HuggingFace · **42** pyiqa · **9** sources
+**504** models · **233** HuggingFace · **42** pyiqa · **9** sources
 
 *License labels in the model catalog cover model weights and runtime assets referenced by Ayase modules.*
 *Project and vendored runtime licensing is documented in the final section below.*
@@ -22,7 +22,7 @@
 <td width="50%" valign="top"><h4>Top Used Models</h4><img src="docs/models_top_used.png" width="100%"/></td>
 </tr></table>
 
-**Estimated total download size (all models):** ~1374 GB
+**Estimated total download size (all models):** ~1375 GB
 
 *Note: Most modules auto-download only the models they need on first use. You rarely need all models at once.*
 
@@ -31,7 +31,7 @@
 
 <a id="categories"></a>
 
-[HuggingFace (140)](#huggingface-models) · [Weight Files (93)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (27)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (60)](#pip-packages) · [Local Weights (66)](#local-weight-files) · [Other Models (56)](#other-models) · [Quick Install Guide](#quick-install-guide)
+[HuggingFace (142)](#huggingface-models) · [Weight Files (91)](#weight-file-repos) · [pyiqa (42)](#pyiqa-metrics) · [torchvision (27)](#torchvision-models) · [CLIP / OpenCLIP (5)](#clip--openclip) · [torch.hub (4)](#torchhub) · [FFmpeg (6)](#ffmpeg) · [pip Packages (60)](#pip-packages) · [Local Weights (71)](#local-weight-files) · [Other Models (56)](#other-models) · [Quick Install Guide](#quick-install-guide)
 
 ---
 
@@ -657,6 +657,13 @@
 - **Task**: Depth and camera reconstruction
 - **Source**: <a href="https://arxiv.org/abs/2503.11651" target="_blank">arXiv</a>
 
+### <a href="https://huggingface.co/facebook/cotracker" target="_blank">`facebook/cotracker`</a> [↑](#categories)
+> cc-by-nc-4.0
+
+- **Used by**: `chronomagic`
+- **Downloads**: 1K
+- **Source**: <a href="https://arxiv.org/abs/2307.07635" target="_blank">arXiv</a>
+
 ### <a href="https://huggingface.co/facebook/dino-vitb16" target="_blank">`facebook/dino-vitb16`</a> [↑](#categories)
 > image-feature-extraction · apache-2.0
 
@@ -781,6 +788,15 @@
 - **Parameters**: 110M · **Downloads**: 32.3M
 - **Disk**: ~420 MB
 - **Task**: BLIP tokenizer
+- **Source**: <a href="https://arxiv.org/abs/1810.04805" target="_blank">arXiv</a>
+
+### <a href="https://huggingface.co/google-bert/bert-large-uncased" target="_blank">`google-bert/bert-large-uncased`</a> [↑](#categories)
+> fill-mask · apache-2.0
+
+- **Used by**: `chronomagic`
+- **Parameters**: 336M · **Downloads**: 634K
+- **Disk**: ~1.3 GB
+- **Task**: Tokenizer
 - **Source**: <a href="https://arxiv.org/abs/1810.04805" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/google/siglip-base-patch16-224" target="_blank">`google/siglip-base-patch16-224`</a> [↑](#categories)
@@ -1228,7 +1244,6 @@
 - [`dinov2_vitb14_pretrain.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/i2v_similarity/dinov2_vitb14_pretrain.pth) — used by `i2v_similarity`; From `AkaneTendo25/ayase-assets` repo
 - [`dinov2_vitl14_pretrain.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/palate/dinov2_vitl14_pretrain.pth) — used by `palate`; From `AkaneTendo25/ayase-assets` repo
 - [`distill_mos_v7.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_distill_mos/distill_mos_v7.pt) — used by `audio_distill_mos`; From `AkaneTendo25/ayase-assets` repo
-- [`expression_following/face_landmarker.task`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/409c832ac7a30524a48ab642455bf963c2a95d1f/expression_following/face_landmarker.task) — used by `expression_following`, `expression_similarity`, `eyebrow_dynamics`, `face_motion_preservation`, `gaze_dynamics`, `head_motion_dynamics`, `head_pose_similarity`, `lip_dynamics`, `mouth_quality`, `silent_lip_stability`; MediaPipe face landmarks; Shared pinned Face Landmarker bundle; upstream Blendshape V2 model card is Apache-2.0 and outputs are not gaze angles
 - [`faver_features.zip`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/faver/faver_features.zip) — used by `faver`; From `AkaneTendo25/ayase-assets` repo
 - [`frames_modelparameters.mat`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/brightvq/frames_modelparameters.mat) — used by `brightrate`; From `AkaneTendo25/ayase-assets` repo
 - [`gamival_features.zip`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/gamival/gamival_features.zip) — used by `gamival`; From `AkaneTendo25/ayase-assets` repo
@@ -1246,7 +1261,6 @@
 - [`model-99.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/lot_pass/model-99.pth) — used by `lot_pass_i2v_watermark`; From `AkaneTendo25/ayase-assets` repo
 - [`model_acc_sim_step20000.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/accent_mos/model_acc_sim_step20000.pt) — used by `accent_mos`; From `AkaneTendo25/ayase-assets` repo
 - [`morpheus/collision_mass_mlp.pt`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/morpheus/collision_mass_mlp.pt) — used by `morpheus`; Released Morpheus collision mass estimator; Mirrored from pinned Morpheus source archive
-- [`pose_landmarker_full.task`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/tmd_bench/pose_landmarker_full.task) — used by `tmd_bench`; From `AkaneTendo25/ayase-assets` repo
 - [`rapique_features.zip`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/rapique/rapique_features.zip) — used by `rapique`; From `AkaneTendo25/ayase-assets` repo
 - [`rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmdet_m_8xb32-100e_coco-obj365-person-235e8209.pth) — used by `object_integrity`; From `AkaneTendo25/ayase-assets` repo
 - [`rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth`](https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/object_integrity/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.pth) — used by `object_integrity`; From `AkaneTendo25/ayase-assets` repo
@@ -1270,17 +1284,17 @@
 - [`face_extractor/models/buffalo_l/det_10g.onnx`](https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/main/face_extractor/models/buffalo_l/det_10g.onnx) — used by `csim`, `facesim`; InsightFace buffalo_l SCRFD-10GF face detector; 17 MB; License: non-commercial-research; InsightFace model: non-commercial research use only; https://github.com/deepinsight/insightface#license
 - [`face_extractor/models/buffalo_l/w600k_r50.onnx`](https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/main/face_extractor/models/buffalo_l/w600k_r50.onnx) — used by `csim`, `facesim`; InsightFace buffalo_l ArcFace R50 embedding (FaceSim-Arc); 174 MB; License: non-commercial-research; InsightFace model: non-commercial research use only; https://github.com/deepinsight/insightface#license
 - [`glint360k_curricular_face_r101_backbone.bin`](https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/main/glint360k_curricular_face_r101_backbone.bin) — used by `facesim`; CurricularFace IR-101 face embedding (FaceSim-Cur); 261 MB; License: apache-2.0; Apache-2.0 (ConsisID / OpenS2V weight repository); sha256 aa54ae6d...
-- [`yolo_world_v2_l_image_prompt_adapter-719a7afb.pth`](https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/main/yolo_world_v2_l_image_prompt_adapter-719a7afb.pth) — used by `opens2v`; License: apache-2.0; From `BestWishYsh/OpenS2V-Weight` repo
+- [`yolo_world_v2_l_image_prompt_adapter-719a7afb.pth`](https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/bea63378fd714884cf0fc152b7adfc39b7760b00/yolo_world_v2_l_image_prompt_adapter-719a7afb.pth) — used by `opens2v`; License: apache-2.0; From `BestWishYsh/OpenS2V-Weight` repo
 
 ### <a href="https://huggingface.co/Stable-Human/3ddfa_v2" target="_blank">`Stable-Human/3ddfa_v2`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
 
-- [`mb1_120x120.pth`](https://huggingface.co/Stable-Human/3ddfa_v2/resolve/main/mb1_120x120.pth) — used by `aed_apd`, `fd_3dmm`, `head_beat_align`, `head_pose_diversity`, `id_reveal`; TDDFA (3DDFA_V2) MobileNet-1 3DMM regressor; 13 MB; License: mit
+- [`mb1_120x120.pth`](https://huggingface.co/Stable-Human/3ddfa_v2/resolve/main/mb1_120x120.pth) — used by `aed_apd`, `aed_apd_deep3d`, `fd_3dmm`, `head_beat_align`, `head_pose_diversity`, `id_reveal`; TDDFA (3DDFA_V2) MobileNet-1 3DMM regressor; 13 MB; License: mit
 
 ### <a href="https://huggingface.co/akhaliq/RetinaFace-R50" target="_blank">`akhaliq/RetinaFace-R50`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
 
-- [`RetinaFace-R50.pth`](https://huggingface.co/akhaliq/RetinaFace-R50/resolve/main/RetinaFace-R50.pth) — used by `aed_apd`, `fd_3dmm`, `head_beat_align`, `head_pose_diversity`, `id_reveal`; RetinaFace ResNet-50 face detector; 104 MB
+- [`RetinaFace-R50.pth`](https://huggingface.co/akhaliq/RetinaFace-R50/resolve/main/RetinaFace-R50.pth) — used by `aed_apd`, `aed_apd_deep3d`, `fd_3dmm`, `head_beat_align`, `head_pose_diversity`, `id_reveal`; RetinaFace ResNet-50 face detector; 104 MB
 
 ### <a href="https://huggingface.co/bezzam/wavlm_large_finetune_seed_tts_eval" target="_blank">`bezzam/wavlm_large_finetune_seed_tts_eval`</a> [↑](#categories)
 > Pre-trained weight files for ayase modules
@@ -1427,6 +1441,22 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `verse_bench`
 - **Task**: SyncNet v2 lip-sync model
 
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/1fe504931775625c31c2d59ea14ea0e45f50c6b0/video_memorability/model.pt" target="_blank">`video_memorability/model.pt`</a> [↑](#categories)
+
+- **Used by**: `video_memorability`
+- **Task**: ResMem image memorability
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/409c832ac7a30524a48ab642455bf963c2a95d1f/expression_following/face_landmarker.task" target="_blank">`expression_following/face_landmarker.task`</a> [↑](#categories)
+
+- **Used by**: `behavioral_embedding`, `expression_following`, `expression_similarity`, `eyebrow_dynamics`, `face_gesture_correlations`, `face_motion_preservation`, `fdd`, `gaze_dynamics`, `head_motion_dynamics`, `head_pose_similarity`, `lip_dynamics`, `lve`, `manner_correlations`, `mouth_opening_distance`, `mouth_quality`, `silent_lip_stability`
+- **Task**: MediaPipe face landmarks
+- **Notes**: Shared pinned Face Landmarker bundle; upstream Blendshape V2 model card is Apache-2.0 and outputs are not gaze angles
+
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/e67203d261c9f5f87ff9fdcc040a72b2bf08833a/motion_smoothness/amt-s.pth" target="_blank">`motion_smoothness/amt-s.pth`</a> [↑](#categories)
+
+- **Used by**: `motion_smoothness`
+- **Task**: AMT-S interpolation
+
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/audio_squim/squim_objective_dns2020.pth" target="_blank">`audio_squim/squim_objective_dns2020.pth`</a> [↑](#categories)
 
 - **Used by**: `audio_squim_objective`
@@ -1485,7 +1515,7 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/dino_face_identity/dinov2_vitb14_pretrain.pth" target="_blank">`dino_face_identity/dinov2_vitb14_pretrain.pth`</a> [↑](#categories)
 
-- **Used by**: `dino_face_identity`
+- **Used by**: `dino_face_identity`, `opens2v`
 - **Task**: Default dinov2_vitb14 checkpoint weights
 - **Notes**: Downloaded from the mutable main revision; repo_revision does not pin this artifact.
 
@@ -1681,6 +1711,11 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 - **Used by**: `song_eval`
 - **Task**: SongEval Generator aesthetic head weights
 
+### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/tmd_bench/pose_landmarker_full.task" target="_blank">`tmd_bench/pose_landmarker_full.task`</a> [↑](#categories)
+
+- **Used by**: `face_gesture_correlations`, `srgr`, `tmd_bench`
+- **Task**: MediaPipe shoulder and wrist trajectories
+
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/uvq1p5/aggregation_net.pth" target="_blank">`uvq1p5/aggregation_net.pth`</a> [↑](#categories)
 
 - **Used by**: `uvq`
@@ -1709,6 +1744,10 @@ Checkpoint files downloaded directly by Ayase modules or supplied through a loca
 ### <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/videval/videval_parameters.npz" target="_blank">`videval/videval_parameters.npz`</a> [↑](#categories)
 
 - **Used by**: `svr60_vq`
+
+### <a href="https://huggingface.co/BestWishYsh/ChronoMagic-Bench/resolve/8ed0746ec6b8a54901e13d103a47ee3fcbcbed13/MTScore/InternVideo2-stage2_1b-224p-f4.pt" target="_blank">`MTScore/InternVideo2-stage2_1b-224p-f4.pt`</a> [↑](#categories)
+
+- **Used by**: `chronomagic`
 
 ### <a href="https://huggingface.co/IntMeGroup/ICCVW_mos0_8B/resolve/84c33af0671acab43847faf1ace46adbaf1306b2/lora_weights.pth" target="_blank">`lora_weights.pth`</a> [↑](#categories)
 
@@ -2424,7 +2463,7 @@ Require FFmpeg compiled with libvmaf. No separate download needed.
 ### `mediapipe` [↑](#categories)
 > MediaPipe (face/pose/hand detection)
 
-- **Used by**: `anatomy_check`, `beat_alignment`, `beat_consistency`, `concept_presence`, `face_fidelity`, `face_landmark_quality`, `fd_gk`, `fgd`, `gesture_diversity`, `human_fidelity`, `humanscore_biomechanics`, `lmd`, `pose_fidelity`, `tmd_bench`
+- **Used by**: `anatomy_check`, `beat_alignment`, `beat_consistency`, `behavioral_embedding`, `concept_presence`, `face_fidelity`, `face_gesture_correlations`, `face_landmark_quality`, `fd_gk`, `fdd`, `fgd`, `gesture_diversity`, `human_fidelity`, `humanscore_biomechanics`, `lmd`, `lve`, `manner_correlations`, `mouth_opening_distance`, `pose_fidelity`, `srgr`, `tmd_bench`
 - **Install**: `pip install mediapipe`
 
 ### `audio_distill_mos/distill_mos_v7.pt` [↑](#categories)
