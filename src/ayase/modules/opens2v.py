@@ -558,7 +558,7 @@ class OpenS2VModule(PipelineModule):
                     resolve_assets_url(_DINOV2_URL, self.config),
                     models_dir,
                 )
-                model.load_state_dict(torch.load(str(ckpt), map_location="cpu"))
+                model.load_state_dict(torch.load(str(ckpt), map_location="cpu", weights_only=False))
             model.eval().to(self._device)
 
             self._dino_model = model

@@ -72,6 +72,131 @@ class _ModelingUtilsLoader(importlib.abc.Loader):
         _backport_modeling_utils(module)
 
 
+def _patch_torchaudio_load(torchaudio_mod) -> None:
+    """Add a soundfile/ffmpeg fallback when torchaudio.load requires torchcodec.
+
+    torchaudio >= 2.9 switched ``torchaudio.load`` to ``torchcodec`` by default
+    and removed legacy backends. Third-party audio packages (msclap, scoreq,
+    silero-vad, speechbrain, etc.) still call ``torchaudio.load(path)`` directly.
+    When the native call succeeds it is used untouched; only when it fails due to
+    missing ``torchcodec`` or audio backend do we decode via ``soundfile`` or
+    ``ayase.audio.extract_audio_with_ffmpeg`` and return ``(Tensor, sample_rate)``.
+    """
+    original_load = getattr(torchaudio_mod, "load", None)
+    if original_load is None or getattr(original_load, "_ayase_torchaudio_compat", False):
+        return
+
+    def _compat_load(
+        uri,
+        frame_offset: int = 0,
+        num_frames: int = -1,
+        normalize: bool = True,
+        channels_first: bool = True,
+        format=None,
+        buffer_size: int = 4096,
+        backend=None,
+    ):
+        try:
+            return original_load(
+                uri,
+                frame_offset=frame_offset,
+                num_frames=num_frames,
+                normalize=normalize,
+                channels_first=channels_first,
+                format=format,
+                buffer_size=buffer_size,
+                backend=backend,
+            )
+        except (ImportError, ModuleNotFoundError, RuntimeError) as exc:
+            msg = str(exc).lower()
+            if not any(
+                tok in msg
+                for tok in ("torchcodec", "load_with_torchcodec", "audio backend", "no audio i/o")
+            ):
+                raise
+
+            import numpy as np
+            import soundfile as sf
+            import torch
+
+            data = None
+            sr = None
+            try:
+                data, sr = sf.read(
+                    str(uri) if isinstance(uri, Path) else uri,
+                    start=int(frame_offset or 0),
+                    frames=(
+                        int(num_frames)
+                        if num_frames is not None and int(num_frames) >= 0
+                        else -1
+                    ),
+                    dtype="float32" if normalize else "int16",
+                    always_2d=True,
+                )
+            except Exception:
+                if isinstance(uri, (str, Path)):
+                    from ayase.audio import extract_audio_with_ffmpeg, get_audio_metadata
+
+                    meta = get_audio_metadata(Path(uri))
+                    target_sr = int(meta.sample_rate) if meta and meta.sample_rate else 16000
+                    mono = not (meta and meta.channels and meta.channels > 1)
+                    arr = extract_audio_with_ffmpeg(Path(uri), target_sr=target_sr, mono=mono)
+                    if arr is not None:
+                        sr = target_sr
+                        arr = np.asarray(arr, dtype=np.float32)
+                        if arr.ndim == 1:
+                            arr = arr[:, None]
+                        start = max(0, int(frame_offset or 0))
+                        end = (
+                            start + int(num_frames)
+                            if num_frames is not None and int(num_frames) >= 0
+                            else None
+                        )
+                        data = arr[start:end]
+
+            if data is None or sr is None:
+                raise exc
+
+            tensor = torch.from_numpy(np.ascontiguousarray(data))
+            if channels_first:
+                tensor = tensor.transpose(0, 1).contiguous()
+            return tensor, int(sr)
+
+    _compat_load._ayase_torchaudio_compat = True  # type: ignore[attr-defined]
+    torchaudio_mod.load = _compat_load
+
+
+class _TorchaudioLoader(importlib.abc.Loader):
+    def __init__(self, loader):
+        self._loader = loader
+
+    def __getattr__(self, name):
+        return getattr(self._loader, name)
+
+    def create_module(self, spec):
+        return self._loader.create_module(spec)
+
+    def exec_module(self, module):
+        self._loader.exec_module(module)
+        _patch_torchaudio_load(module)
+
+
+class _ScipyMiscStubLoader(importlib.abc.Loader):
+    """Minimal scipy.misc shim for legacy packages (e.g. scikit-video) on SciPy >= 1.15."""
+
+    def create_module(self, spec):
+        return None
+
+    def exec_module(self, module):
+        try:
+            from scipy.special import comb, factorial
+
+            module.factorial = factorial
+            module.comb = comb
+        except Exception:
+            pass
+
+
 class _CompatibilityFinder(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
         if fullname == "clip" and fullname not in sys.modules:
@@ -86,6 +211,16 @@ class _CompatibilityFinder(importlib.abc.MetaPathFinder):
             if spec is not None and spec.loader is not None:
                 spec.loader = _ModelingUtilsLoader(spec.loader)
             return spec
+        if fullname == "torchaudio":
+            spec = importlib.machinery.PathFinder.find_spec(fullname, path, target)
+            if spec is not None and spec.loader is not None:
+                spec.loader = _TorchaudioLoader(spec.loader)
+            return spec
+        if fullname == "scipy.misc":
+            spec = importlib.machinery.PathFinder.find_spec(fullname, path, target)
+            if spec is None:
+                return importlib.util.spec_from_loader(fullname, _ScipyMiscStubLoader())
+            return None
         return None
 
 
@@ -104,6 +239,8 @@ def apply_patches() -> None:
     sys.meta_path.insert(0, _CompatibilityFinder())
     if (modeling_utils := sys.modules.get("transformers.modeling_utils")) is not None:
         _backport_modeling_utils(modeling_utils)
+    if (torchaudio_mod := sys.modules.get("torchaudio")) is not None:
+        _patch_torchaudio_load(torchaudio_mod)
     setattr(sys, _PATCHED_FLAG, True)
 
 

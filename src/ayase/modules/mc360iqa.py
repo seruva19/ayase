@@ -307,7 +307,7 @@ class MC360IQAModule(PipelineModule):
             ckpt_path = hf_hub_download(
                 repo_id=resolve_assets_repo(self.config), filename=weight_file
             )
-            state_dict = torch.load(ckpt_path, map_location="cpu")
+            state_dict = torch.load(ckpt_path, map_location="cpu", weights_only=False)
             model = _build_resnet34()
             model.load_state_dict(state_dict, strict=True)
             model.eval().to(self._device)

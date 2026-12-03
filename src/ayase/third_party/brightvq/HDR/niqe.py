@@ -5,7 +5,6 @@ from os.path import join
 import numpy as np
 import scipy.fftpack
 import scipy.io
-import scipy.misc
 import scipy.ndimage
 import scipy.stats
 

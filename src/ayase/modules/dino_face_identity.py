@@ -141,7 +141,7 @@ class DINOFaceIdentityModule(PipelineModule):
                     resolve_assets_url(_DINOV2_MIRROR_BASE + rel, self.config),
                     self.models_dir,
                 )
-                self._dino.load_state_dict(torch.load(str(ckpt), map_location="cpu"))
+                self._dino.load_state_dict(torch.load(str(ckpt), map_location="cpu", weights_only=False))
             else:
                 self._dino = torch.hub.load(repo_ref, self.model_name)
             self._dino.eval().to(self._device)

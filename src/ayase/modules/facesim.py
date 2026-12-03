@@ -161,7 +161,7 @@ class FaceSimModule(PipelineModule):
                                      allowed_modules=["detection", "recognition"])
             self._arc.prepare(ctx_id=0 if device.startswith("cuda") else -1, det_size=(320, 320))
             model = get_model("IR_101")([112, 112])
-            model.load_state_dict(torch.load(str(weight), map_location="cpu"))
+            model.load_state_dict(torch.load(str(weight), map_location="cpu", weights_only=False))
             self._cur = model.to(device).eval()
         except Exception as e:
             self._backend = "unavailable"

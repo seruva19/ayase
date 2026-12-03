@@ -145,7 +145,7 @@ def shared_dinov2_backbone(owner: Any, model_name: str, checkpoint: Any, device:
 
     def load() -> Any:
         model = torch.hub.load(repo, model_name, pretrained=False, verbose=False)
-        model.load_state_dict(torch.load(str(checkpoint), map_location="cpu"))
+        model.load_state_dict(torch.load(str(checkpoint), map_location="cpu", weights_only=False))
         return model.to(device).eval()
 
     return shared_runtime_resource(owner, key, load)

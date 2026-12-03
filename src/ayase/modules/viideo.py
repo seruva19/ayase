@@ -91,7 +91,7 @@ class VIIDEOModule(PipelineModule):
         """Use scikit-video's viideo_score() (canonical VIIDEO)."""
         import skvideo.io
 
-        video_data = skvideo.io.vread(str(sample.path))
+        video_data = skvideo.io.vread(str(sample.path), as_grey=True)
         score = self._skvideo_fn(video_data)
         if isinstance(score, np.ndarray):
             if score.size == 0:

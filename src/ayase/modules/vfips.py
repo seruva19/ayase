@@ -590,7 +590,7 @@ class VFIPSModule(ReferenceBasedModule):
             ckpt = hf_hub_download(
                 repo_id=resolve_assets_repo(self.config), filename=_HF_WEIGHTS
             )
-            state_dict = torch.load(ckpt, map_location="cpu")
+            state_dict = torch.load(ckpt, map_location="cpu", weights_only=False)
             model.load_state_dict(state_dict, strict=True)
             model.to(self._device).eval()
 
