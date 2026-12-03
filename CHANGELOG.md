@@ -5,7 +5,7 @@ All notable changes to Ayase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.4] - 2026-12-03
 
 ### Added
 
@@ -14,7 +14,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - FUNQUE full-reference quality and managed PEAQ Basic audio comparisons.
 - Video quality estimates using the released VIDEVAL and V-BLIINDS regressors, KoNViD-calibrated RAPIQUE and ResNet models, and a LIVE-Meta Gaming GAMIVAL model.
 - Audio-visual POI-Forensics identity distance with reference-set normalization, talking-head emotion agreement, learned gesture distribution distance, LIVE-HFR-calibrated FAVER spatial and temporal quality, and full-reference VGG and RankDVQA patch comparisons.
-
 - QCN and PromptIQA image quality scores with calibrated KonIQ references and LIVE Challenge prompts.
 - MaxVQA axis scores, VQAThinker ratings, C3DVQA reference comparisons, BVQI dataset-relative scores and five pretrained CRAVE branch predictions.
 - Pretrained DeepWSD, MDTVSFA, CONTRIQUE, CONVIQT, CR-FIQA and ModularBVQA scores with automatic weight resolution.
@@ -28,7 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The metric catalog counts each of ten formerly duplicated modules once. Their legacy registry names and Python imports still resolve.
-- Repaired isolated dependency sets for OpenS2V, ITU-T P.1203, and RAM++ tagging.
+- Repaired isolated dependency sets for OpenS2V, ITU-T P.1203, RAM++ tagging, and other managed backends, and restored `torchvision` compatibility for InternVL-based regressors.
+- **asr_transcribe**: pre-decode 16 kHz mono audio before calling `faster-whisper` to avoid PyAV `metadata_errors` incompatibility on Python 3.12+ and cleanly skip media without audio.
 
 ## [0.2.3] - 2026-12-02
 

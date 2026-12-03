@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.3** · Generated 2026-12-03 03:23 · **504 models** across **9 sources**
+> **Version 0.2.4** · Generated 2026-12-03 10:52 · **504 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -195,7 +195,7 @@
 > zero-shot-object-detection · apache-2.0
 
 - **Used by**: `opens2v`
-- **Parameters**: 172M · **Downloads**: 643K
+- **Parameters**: 172M · **Downloads**: 642K
 - **Disk**: ~657 MB
 - **Source**: <a href="https://arxiv.org/abs/2303.05499" target="_blank">arXiv</a>
 
@@ -465,7 +465,7 @@
 > image-text-to-text · mit
 
 - **Used by**: `captioning`
-- **Parameters**: 3.7B · **Downloads**: 272K
+- **Parameters**: 3.7B · **Downloads**: 263K
 - **VRAM**: ~6 GB · **Disk**: ~6 GB
 - **Source**: <a href="https://arxiv.org/abs/2301.12597" target="_blank">arXiv</a>
 
@@ -572,7 +572,7 @@
 ### <a href="https://huggingface.co/allenai/unifiedqa-v2-t5-large-1363200" target="_blank">`allenai/unifiedqa-v2-t5-large-1363200`</a> [↑](#categories)
 
 - **Used by**: `tifa`
-- **Downloads**: 562
+- **Downloads**: 622
 - **Task**: TIFA question filter
 
 ### <a href="https://huggingface.co/anonymousdb/LOVE-Correspondence" target="_blank">`anonymousdb/LOVE-Correspondence`</a> [↑](#categories)
@@ -668,14 +668,14 @@
 > image-feature-extraction · apache-2.0
 
 - **Used by**: `subject_consistency`
-- **Downloads**: 488K
+- **Downloads**: 500K
 - **Source**: <a href="https://arxiv.org/abs/2104.14294" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">`facebook/dinov2-base`</a> [↑](#categories)
 > image-feature-extraction · apache-2.0
 
 - **Used by**: `divid`, `entity_consistency`, `i2i_learned`, `iworld_bench`, `msvbench`, `rediverse_collapse`, `vendi`
-- **Parameters**: 87M · **Downloads**: 4.3M
+- **Parameters**: 87M · **Downloads**: 4.4M
 - **Disk**: ~330 MB
 - **Task**: DINOv2 embeddings
 - **Source**: <a href="https://arxiv.org/abs/2304.07193" target="_blank">arXiv</a>
@@ -684,7 +684,7 @@
 > image-feature-extraction · apache-2.0
 
 - **Used by**: `prove`
-- **Parameters**: 1.1B · **Downloads**: 267K
+- **Parameters**: 1.1B · **Downloads**: 270K
 - **VRAM**: ~4.5 GB · **Disk**: 4.55 GB
 - **Task**: DINOv2-Giant patch features for PROVE RC-S and RC-T
 - **Notes**: Apache-2.0; pinned to revision 611a9d42f2335e0f921f1e313ad3c1b7178d206d
@@ -694,7 +694,7 @@
 > image-feature-extraction · apache-2.0
 
 - **Used by**: `prdc_dinov2`
-- **Parameters**: 304M · **Downloads**: 667K
+- **Parameters**: 304M · **Downloads**: 669K
 - **Disk**: ~1.1 GB
 - **Task**: DINOv2 image encoder for PRDC features
 - **Source**: <a href="https://arxiv.org/abs/2304.07193" target="_blank">arXiv</a>
@@ -703,7 +703,7 @@
 > feature-extraction · apache-2.0
 
 - **Used by**: `tts_system_dist`
-- **Downloads**: 153K
+- **Downloads**: 151K
 - **Task**: HuBERT representations and speaking rate
 - **Source**: <a href="https://arxiv.org/abs/2106.07447" target="_blank">arXiv</a>
 
@@ -711,7 +711,7 @@
 > automatic-speech-recognition · apache-2.0
 
 - **Used by**: `tts_system_dist`
-- **Downloads**: 84K
+- **Downloads**: 80K
 - **Task**: HuBERT feature extractor configuration
 - **Source**: <a href="https://arxiv.org/abs/2106.07447" target="_blank">arXiv</a>
 
@@ -719,7 +719,7 @@
 > text-to-audio · cc-by-nc-4.0
 
 - **Used by**: `meva_music`
-- **Parameters**: 591M · **Downloads**: 182K
+- **Parameters**: 591M · **Downloads**: 181K
 - **Disk**: ~2.2 GB
 - **Task**: MusicGen-small audio tokenizer and teacher-forced decoder
 - **Source**: <a href="https://arxiv.org/abs/2306.05284" target="_blank">arXiv</a>
@@ -755,7 +755,7 @@
 > apache-2.0
 
 - **Used by**: `tts_system_dist`
-- **Downloads**: 2.6M
+- **Downloads**: 2.5M
 - **Task**: Wav2Vec2 representations
 - **Source**: <a href="https://arxiv.org/abs/2006.11477" target="_blank">arXiv</a>
 
@@ -772,7 +772,7 @@
 > apache-2.0
 
 - **Used by**: `accent_mos`
-- **Downloads**: 264K
+- **Downloads**: 263K
 - **Task**: XLS-R speech encoder
 - **Source**: <a href="https://arxiv.org/abs/2111.09296" target="_blank">arXiv</a>
 
@@ -785,7 +785,7 @@
 > fill-mask · apache-2.0
 
 - **Used by**: `crave`
-- **Parameters**: 110M · **Downloads**: 32.3M
+- **Parameters**: 110M · **Downloads**: 32.0M
 - **Disk**: ~420 MB
 - **Task**: BLIP tokenizer
 - **Source**: <a href="https://arxiv.org/abs/1810.04805" target="_blank">arXiv</a>
@@ -794,7 +794,7 @@
 > fill-mask · apache-2.0
 
 - **Used by**: `chronomagic`
-- **Parameters**: 336M · **Downloads**: 634K
+- **Parameters**: 336M · **Downloads**: 649K
 - **Disk**: ~1.3 GB
 - **Task**: Tokenizer
 - **Source**: <a href="https://arxiv.org/abs/1810.04805" target="_blank">arXiv</a>
@@ -803,7 +803,7 @@
 > zero-shot-image-classification · apache-2.0
 
 - **Used by**: `i2i_learned`
-- **Parameters**: 203M · **Downloads**: 877K
+- **Parameters**: 203M · **Downloads**: 874K
 - **Disk**: ~775 MB
 - **Task**: SigLIP image embedding similarity
 - **Source**: <a href="https://arxiv.org/abs/2303.15343" target="_blank">arXiv</a>
@@ -870,7 +870,7 @@
 > zero-shot-image-classification · mit
 
 - **Used by**: `pickscore`
-- **Parameters**: 986M · **Downloads**: 580K
+- **Parameters**: 986M · **Downloads**: 584K
 - **Disk**: ~3.7 GB
 - **Source**: <a href="https://arxiv.org/abs/1910.04867" target="_blank">arXiv</a>
 
@@ -878,7 +878,7 @@
 > audio-classification · apache-2.0
 
 - **Used by**: `audio_text_alignment`, `clap_score`, `human_clap`, `laion_clap_score`
-- **Parameters**: 154M · **Downloads**: 8.2M
+- **Parameters**: 154M · **Downloads**: 8.3M
 - **VRAM**: ~600 MB · **Disk**: ~600 MB
 - **Task**: LAION-CLAP audio-text encoder
 - **Source**: <a href="https://arxiv.org/abs/2211.06687" target="_blank">arXiv</a>
@@ -896,14 +896,14 @@
 > image-text-to-text · llama2
 
 - **Used by**: `commonsense`, `creativity`, `opens2v`, `vlm_judge`
-- **Parameters**: 7.1B · **Downloads**: 729K
+- **Parameters**: 7.1B · **Downloads**: 722K
 - **VRAM**: ~14 GB · **Disk**: ~14 GB
 
 ### <a href="https://huggingface.co/llava-hf/llava-v1.6-mistral-7b-hf" target="_blank">`llava-hf/llava-v1.6-mistral-7b-hf`</a> [↑](#categories)
 > image-text-to-text · apache-2.0
 
 - **Used by**: `llm_descriptive_qa`
-- **Parameters**: 7.6B · **Downloads**: 141K
+- **Parameters**: 7.6B · **Downloads**: 139K
 - **VRAM**: ~14 GB · **Disk**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2310.03744" target="_blank">arXiv</a>
 
@@ -919,7 +919,7 @@
 > audio-classification · cc-by-nc-4.0
 
 - **Used by**: `mauve_audio_divergence`
-- **Downloads**: 84K
+- **Downloads**: 82K
 - **Task**: Self-supervised music embeddings used by MAD
 - **Source**: <a href="https://arxiv.org/abs/2306.00107" target="_blank">arXiv</a>
 
@@ -934,14 +934,14 @@
 > feature-extraction
 
 - **Used by**: `tts_system_dist`
-- **Downloads**: 655K
+- **Downloads**: 670K
 - **Task**: WavLM representations
 - **Source**: <a href="https://arxiv.org/abs/1912.07875" target="_blank">arXiv</a>
 
 ### <a href="https://huggingface.co/microsoft/wavlm-base-plus-sv" target="_blank">`microsoft/wavlm-base-plus-sv`</a> [↑](#categories)
 
 - **Used by**: `tts_system_dist`
-- **Downloads**: 898K
+- **Downloads**: 915K
 - **Task**: WavLM feature extractor configuration
 - **Source**: <a href="https://arxiv.org/abs/1912.07875" target="_blank">arXiv</a>
 
@@ -967,7 +967,7 @@
 > depth-estimation · apache-2.0
 
 - **Used by**: `morpheus`
-- **Parameters**: 335M · **Downloads**: 137K
+- **Parameters**: 335M · **Downloads**: 136K
 - **Disk**: ~1.2 GB
 - **Task**: Depth Anything V1 normalized display-depth estimation
 - **Source**: <a href="https://arxiv.org/abs/2401.10891" target="_blank">arXiv</a>
@@ -992,7 +992,7 @@
 > zero-shot-image-classification
 
 - **Used by**: `action_recognition`, `clip_event_order`, `clip_feel`, `clip_image_similarity`, `clip_prompt_check`, `clip_temporal`, `concept_presence`, `dataset_analytics`, `deepfake_detection`, `divid`, `entity_consistency`, `harmful_content`, `i2i_learned`, `opens2v`, `rediverse_collapse`, `scene_tagging`, `sd_reference`, `semantic_alignment`, `umap_projection`, `vendi`, `video_text_matching`, `video_type_classifier`, `world_consistency`
-- **Downloads**: 16.5M
+- **Downloads**: 16.4M
 - **VRAM**: ~600 MB · **Disk**: ~600 MB
 - **Task**: CLIP embeddings
 - **Source**: <a href="https://arxiv.org/abs/2103.00020" target="_blank">arXiv</a>
@@ -1010,14 +1010,14 @@
 > zero-shot-image-classification
 
 - **Used by**: `cmmd`
-- **Downloads**: 717K
+- **Downloads**: 702K
 - **Task**: CLIP image encoder for CMMD features
 
 ### <a href="https://huggingface.co/openai/whisper-small.en" target="_blank">`openai/whisper-small.en`</a> [↑](#categories)
 > automatic-speech-recognition · apache-2.0
 
 - **Used by**: `tts_system_dist`
-- **Parameters**: 242M · **Downloads**: 273K
+- **Parameters**: 242M · **Downloads**: 275K
 - **Disk**: ~922 MB
 - **Task**: English intelligibility features
 - **Source**: <a href="https://arxiv.org/abs/2212.04356" target="_blank">arXiv</a>
@@ -1052,7 +1052,7 @@
 > zero-shot-image-classification · mit
 
 - **Used by**: `avgen_bench`, `q_align`, `rqvqa`, `vmbench_mss`
-- **Downloads**: 20K
+- **Downloads**: 18K
 - **Task**: OneAlign (mPLUG-Owl2) per-frame quality scorer
 - **Notes**: Loaded via vendored ayase.vendor.q_align
 - **Source**: <a href="https://arxiv.org/abs/2312.17090" target="_blank">arXiv</a>
@@ -1098,7 +1098,7 @@
 > apache-2.0
 
 - **Used by**: `accent_mos`, `mtavg_bench2`, `voice_identity`, `voice_identity_drift`
-- **Downloads**: 2.5M
+- **Downloads**: 2.6M
 - **Task**: ECAPA-TDNN speaker embeddings trained on VoxCeleb
 - **Notes**: Shared with the voice_identity module; weights are downloaded at runtime.
 - **Source**: <a href="https://arxiv.org/abs/2106.04624" target="_blank">arXiv</a>
@@ -1124,7 +1124,7 @@
 > text-generation · apache-2.0
 
 - **Used by**: `tifa`
-- **Parameters**: 6.7B · **Downloads**: 69
+- **Parameters**: 6.7B · **Downloads**: 70
 - **Disk**: ~25.1 GB
 - **Task**: TIFA question generation (fine-tuned LLaMA-2)
 - **Source**: <a href="https://arxiv.org/abs/2303.11897" target="_blank">arXiv</a>
@@ -1166,7 +1166,7 @@
 > zero-shot-image-classification
 
 - **Used by**: `pickscore`, `pref_rubric_composite`
-- **Parameters**: 986M · **Downloads**: 318K
+- **Parameters**: 986M · **Downloads**: 312K
 - **Disk**: ~3.7 GB
 - **Task**: Learned preference
 - **Source**: <a href="https://arxiv.org/abs/2305.01569" target="_blank">arXiv</a>
