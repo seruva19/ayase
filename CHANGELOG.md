@@ -5,6 +5,13 @@ All notable changes to Ayase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.5] - 2026-12-03
+
+### Fixed
+
+- **maxvqa**: detect OpenCLIP 2.x/3.x/4.x text transformer layouts via `batch_first` on the transformer or its attention blocks so OpenCLIP 4.x runs batch-first without `attn_mask` shape mismatches.
+- **audiobox_aesthetics**: pre-decode audio waveforms via `ayase.audio.load_audio` and pass `(tensor, sample_rate)` to `AesPredictor.forward` to avoid `torchaudio>=2.10` `torchcodec` decoding failures.
+
 ## [0.2.4] - 2026-12-03
 
 ### Added

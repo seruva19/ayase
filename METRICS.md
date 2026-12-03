@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.4** · Generated 2026-12-03 10:50 · **509 modules** · **868 metrics**
+> **Version 0.2.5** · Generated 2026-12-03 13:06 · **509 modules** · **868 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -8554,13 +8554,13 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 
 **[`audiobox_aesthetics`](src/ayase/modules/audiobox_aesthetics.py)** — Meta Audiobox Aesthetics audio quality (2025)
 
-- **Input**: audio · **Estimated speed**: ⚡ fast
+- **Input**: audio · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Loads official initialize_predictor checkpoint/default and forwards media paths, maps all four official output dimensions directly.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: audiobox → unavailable
 - **Provenance**: `published` — source: Meta Audiobox Aesthetics (2025), official package — https://github.com/facebookresearch/audiobox-aesthetics
-- **Packages**: audiobox_aesthetics
+- **Packages**: audiobox_aesthetics, torch
 - **Source**: <a href="https://github.com/facebookresearch/audiobox-aesthetics" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audiobox_aesthetics.py`](tests/modules/per_module/test_audiobox_aesthetics.py) · live: ✅⏳
 - **Config**: `sample_rate=16000`
@@ -8570,13 +8570,13 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 
 **[`audiobox_aesthetics`](src/ayase/modules/audiobox_aesthetics.py)** — Meta Audiobox Aesthetics audio quality (2025)
 
-- **Input**: audio · **Estimated speed**: ⚡ fast
+- **Input**: audio · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Loads official initialize_predictor checkpoint/default and forwards media paths, maps all four official output dimensions directly.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: audiobox → unavailable
 - **Provenance**: `published` — source: Meta Audiobox Aesthetics (2025), official package — https://github.com/facebookresearch/audiobox-aesthetics
-- **Packages**: audiobox_aesthetics
+- **Packages**: audiobox_aesthetics, torch
 - **Source**: <a href="https://github.com/facebookresearch/audiobox-aesthetics" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audiobox_aesthetics.py`](tests/modules/per_module/test_audiobox_aesthetics.py) · live: ✅⏳
 - **Config**: `sample_rate=16000`
@@ -8586,13 +8586,13 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 
 **[`audiobox_aesthetics`](src/ayase/modules/audiobox_aesthetics.py)** — Meta Audiobox Aesthetics audio quality (2025)
 
-- **Input**: audio · **Estimated speed**: ⚡ fast
+- **Input**: audio · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Loads official initialize_predictor checkpoint/default and forwards media paths, maps all four official output dimensions directly.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: audiobox → unavailable
 - **Provenance**: `published` — source: Meta Audiobox Aesthetics (2025), official package — https://github.com/facebookresearch/audiobox-aesthetics
-- **Packages**: audiobox_aesthetics
+- **Packages**: audiobox_aesthetics, torch
 - **Source**: <a href="https://github.com/facebookresearch/audiobox-aesthetics" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audiobox_aesthetics.py`](tests/modules/per_module/test_audiobox_aesthetics.py) · live: ✅⏳
 - **Config**: `sample_rate=16000`
@@ -8602,13 +8602,13 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 
 **[`audiobox_aesthetics`](src/ayase/modules/audiobox_aesthetics.py)** — Meta Audiobox Aesthetics audio quality (2025)
 
-- **Input**: audio · **Estimated speed**: ⚡ fast
+- **Input**: audio · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Loads official initialize_predictor checkpoint/default and forwards media paths, maps all four official output dimensions directly.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: audiobox → unavailable
 - **Provenance**: `published` — source: Meta Audiobox Aesthetics (2025), official package — https://github.com/facebookresearch/audiobox-aesthetics
-- **Packages**: audiobox_aesthetics
+- **Packages**: audiobox_aesthetics, torch
 - **Source**: <a href="https://github.com/facebookresearch/audiobox-aesthetics" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_audiobox_aesthetics.py`](tests/modules/per_module/test_audiobox_aesthetics.py) · live: ✅⏳
 - **Config**: `sample_rate=16000`

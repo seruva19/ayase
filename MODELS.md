@@ -1,6 +1,6 @@
 # Ayase Models Reference
 
-> **Version 0.2.4** · Generated 2026-12-03 10:52 · **504 models** across **9 sources**
+> **Version 0.2.5** · Generated 2026-12-03 13:08 · **504 models** across **9 sources**
 >
 > `ayase modules models -o MODELS.md` to regenerate
 
@@ -48,7 +48,7 @@
 > image-feature-extraction · apache-2.0
 
 - **Used by**: `nearid`
-- **Parameters**: 428M · **Downloads**: 54
+- **Parameters**: 428M · **Downloads**: 55
 - **Disk**: ~1.6 GB
 - **Task**: NearID identity-aware SigLIP2 image embeddings
 - **Notes**: Apache-2.0; pinned to revision 7f69f4a0c753297de708a0217ef32659fe12a008
@@ -67,7 +67,7 @@
 > text-to-video · apache-2.0
 
 - **Used by**: `opens2v`
-- **Downloads**: 176
+- **Downloads**: 214
 - **Task**: YOLO-World v2-L image-prompt subject detector (canonical)
 - **Notes**: file yolo_world_v2_l_image_prompt_adapter-719a7afb.pth
 - **Source**: <a href="https://arxiv.org/abs/2505.20292" target="_blank">arXiv</a>
@@ -76,7 +76,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `evoquality`
-- **Parameters**: 8.3B · **Downloads**: 155
+- **Parameters**: 8.3B · **Downloads**: 168
 - **Disk**: 7B
 - **Task**: Self-evolving Qwen2.5-VL NR-IQA rating model
 - **Notes**: Loaded through transformers or served through an endpoint.
@@ -93,7 +93,7 @@
 > mit
 
 - **Used by**: `unified_reward_flex`
-- **Parameters**: 4.8B · **Downloads**: 24
+- **Parameters**: 4.8B · **Downloads**: 23
 - **Disk**: ~18.0 GB
 - **Task**: UnifiedReward flex
 - **Source**: <a href="https://arxiv.org/abs/2602.02380" target="_blank">arXiv</a>
@@ -117,7 +117,7 @@
 > text-generation · other
 
 - **Used by**: `edit_score`
-- **Downloads**: 71
+- **Downloads**: 76
 - **Task**: EditScore Qwen3-VL-4B LoRA adapter
 - **Notes**: Hugging Face metadata says license:other; no standalone adapter license was identified; terms require clarification
 - **Source**: <a href="https://arxiv.org/abs/2509.23909" target="_blank">arXiv</a>
@@ -125,7 +125,7 @@
 ### <a href="https://huggingface.co/Efficient-Large-Model/vila-ewm-qwen2-1.5b" target="_blank">`Efficient-Large-Model/vila-ewm-qwen2-1.5b`</a> [↑](#categories)
 
 - **Used by**: `worldmodelbench`
-- **Downloads**: 140
+- **Downloads**: 134
 - **Task**: Human-aligned WorldModelBench video judge
 
 ### <a href="https://huggingface.co/Ethanliang99/Zoom-IQA-7B" target="_blank">`Ethanliang99/Zoom-IQA-7B`</a> [↑](#categories)
@@ -171,7 +171,7 @@
 > cc-by-nc-4.0
 
 - **Used by**: `cmi_rm`
-- **Parameters**: 701M · **Downloads**: 155
+- **Parameters**: 701M · **Downloads**: 142
 - **Disk**: ~2.6 GB
 - **Task**: Native CMI-RM musicality and alignment rewards
 
@@ -187,7 +187,7 @@
 ### <a href="https://huggingface.co/Hui519/speechllm-as-judge-qwen25omni" target="_blank">`Hui519/speechllm-as-judge-qwen25omni`</a> [↑](#categories)
 
 - **Used by**: `speechllm_judge`
-- **Parameters**: 10.7B · **Downloads**: 194
+- **Parameters**: 10.7B · **Downloads**: 189
 - **Disk**: ~40.0 GB
 - **Task**: Multilingual Qwen2.5-Omni speech quality and authenticity judging
 
@@ -232,7 +232,7 @@
 > apache-2.0
 
 - **Used by**: `finevq_raw`
-- **Parameters**: 8.2B · **Downloads**: 360
+- **Parameters**: 8.2B · **Downloads**: 375
 - **Disk**: ~30.5 GB
 - **Task**: FineVQ overall quality regression
 
@@ -319,7 +319,7 @@
 > audio-classification · cc-by-nc-4.0
 
 - **Used by**: `cmi_rm`
-- **Downloads**: 111K
+- **Downloads**: 114K
 - **Task**: Frozen music-text encoder
 - **Source**: <a href="https://arxiv.org/abs/2501.01108" target="_blank">arXiv</a>
 
@@ -327,7 +327,7 @@
 > audio-classification · cc-by-nc-4.0
 
 - **Used by**: `muq_eval`, `song_eval`
-- **Parameters**: 333M · **Downloads**: 186K
+- **Parameters**: 333M · **Downloads**: 188K
 - **Disk**: ~1.2 GB
 - **Task**: MuQ audio feature encoder for SongEval
 - **Notes**: Only config.json is downloaded; A1 includes encoder parameters. Original encoder weights are CC-BY-NC-4.0, so commercial use still requires separate review
@@ -337,7 +337,7 @@
 > image-to-text · apache-2.0
 
 - **Used by**: `avgen_bench`
-- **Downloads**: 502K
+- **Downloads**: 505K
 - **Task**: AVGen visible-text detection
 - **Source**: <a href="https://arxiv.org/abs/1212.1442" target="_blank">arXiv</a>
 
@@ -363,7 +363,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `hpsv3`
-- **Parameters**: 8.3B · **Downloads**: 412K
+- **Parameters**: 8.3B · **Downloads**: 401K
 - **VRAM**: ~16 GB · **Disk**: ~15 GB
 - **Task**: Vision-language backbone used by HPSv3
 - **Source**: <a href="https://arxiv.org/abs/2409.12191" target="_blank">arXiv</a>
@@ -372,7 +372,7 @@
 > text-generation · apache-2.0
 
 - **Used by**: `vbench2`
-- **Parameters**: 7.6B · **Downloads**: 5.6M
+- **Parameters**: 7.6B · **Downloads**: 5.5M
 - **Disk**: ~28.4 GB
 - **Source**: <a href="https://arxiv.org/abs/2309.00071" target="_blank">arXiv</a>
 
@@ -380,7 +380,7 @@
 > any-to-any · other
 
 - **Used by**: `beyond_time_shifts`
-- **Parameters**: 5.5B · **Downloads**: 97K
+- **Parameters**: 5.5B · **Downloads**: 98K
 - **Disk**: ~20.6 GB
 - **Task**: Qwen2.5-Omni-3B backbone for the AV-sync evaluator
 - **Notes**: Qwen Research License; non-commercial use only
@@ -390,7 +390,7 @@
 > any-to-any · other
 
 - **Used by**: `aqascore`, `mtavg_bench2`, `savu_spatial_av`
-- **Parameters**: 10.7B · **Downloads**: 195K
+- **Parameters**: 10.7B · **Downloads**: 190K
 - **Disk**: ~40.0 GB
 - **Task**: Multimodal spatial reasoning
 - **Notes**: Heavy opt-in backend; default module config leaves it disabled.
@@ -400,7 +400,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `camerabench`, `edit_reward`, `evr_multiref`, `infographic_eval`, `omnicontext_eval`, `pref_rubric_composite`, `spectra_reward`, `tiif_bench`, `wbench`, `wise_score`
-- **Parameters**: 8.3B · **Downloads**: 3.8M
+- **Parameters**: 8.3B · **Downloads**: 3.6M
 - **Disk**: ~30.9 GB
 - **Task**: Local image judge
 - **Source**: <a href="https://arxiv.org/abs/2309.00071" target="_blank">arXiv</a>
@@ -409,7 +409,7 @@
 > text-generation · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 30.5B · **Downloads**: 706K
+- **Parameters**: 30.5B · **Downloads**: 716K
 - **Disk**: ~113.7 GB
 - **Task**: Caption decomposition and rubric cleaning
 - **Notes**: Loaded only for caption inputs without a supplied rubric
@@ -429,7 +429,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `geneval2`
-- **Parameters**: 8.8B · **Downloads**: 3.9M
+- **Parameters**: 8.8B · **Downloads**: 3.8M
 - **Disk**: ~32.7 GB
 - **Task**: GenEval2 Soft-TIFA visual question answering
 - **Notes**: Apache-2.0 model; GenEval2 code/data are CC-BY-NC-4.0
@@ -439,7 +439,7 @@
 > cc-by-nc-4.0
 
 - **Used by**: `speechjudge`
-- **Parameters**: 10.7B · **Downloads**: 940
+- **Parameters**: 10.7B · **Downloads**: 1K
 - **Disk**: 22.36 GB (five safetensors shards)
 - **Task**: Pairwise target-text-conditioned speech naturalness judge
 - **Notes**: CC-BY-NC-4.0 model; non-commercial use only
@@ -493,7 +493,7 @@
 > image-text-to-text · apache-2.0
 
 - **Used by**: `edit_reward`
-- **Parameters**: 8.3B · **Downloads**: 358
+- **Parameters**: 8.3B · **Downloads**: 373
 - **Disk**: ~30.9 GB
 - **Task**: EditReward scorer
 - **Source**: <a href="https://arxiv.org/abs/2509.26346" target="_blank">arXiv</a>
@@ -502,7 +502,7 @@
 > visual-question-answering · apache-2.0
 
 - **Used by**: `videoscore`
-- **Parameters**: 8.3B · **Downloads**: 150
+- **Parameters**: 8.3B · **Downloads**: 145
 - **VRAM**: ~14 GB · **Disk**: ~14 GB
 - **Source**: <a href="https://arxiv.org/abs/2406.15252" target="_blank">arXiv</a>
 
@@ -519,7 +519,7 @@
 > reinforcement-learning · mit
 
 - **Used by**: `visualquality_r1`
-- **Parameters**: 8.3B · **Downloads**: 844
+- **Parameters**: 8.3B · **Downloads**: 842
 - **Disk**: ~30.9 GB
 - **Task**: VisualQuality-R1 image quality judge
 - **Source**: <a href="https://arxiv.org/abs/2505.14460" target="_blank">arXiv</a>
@@ -579,7 +579,7 @@
 > apache-2.0
 
 - **Used by**: `love_results`
-- **Parameters**: 9.2B · **Downloads**: 24
+- **Parameters**: 9.2B · **Downloads**: 23
 - **Disk**: ~34.4 GB
 - **Task**: LOVE text-video correspondence regressor
 - **Notes**: Run with the upstream LOVE repository; software license not published
@@ -588,7 +588,7 @@
 > apache-2.0
 
 - **Used by**: `love_results`
-- **Parameters**: 9.2B · **Downloads**: 26
+- **Parameters**: 9.2B · **Downloads**: 25
 - **Disk**: ~34.4 GB
 - **Task**: LOVE video perception regressor
 - **Notes**: Run with the upstream LOVE repository; software license not published
@@ -597,7 +597,7 @@
 > image-feature-extraction · other
 
 - **Used by**: `verse_bench`
-- **Parameters**: 303M · **Downloads**: 485K
+- **Parameters**: 303M · **Downloads**: 478K
 - **Disk**: ~1.1 GB
 - **Task**: DINOv3 ViT-L/16 image identity features (SHA-256 verified mirror)
 - **Source**: <a href="https://arxiv.org/abs/2508.10104" target="_blank">arXiv</a>
@@ -612,7 +612,7 @@
 > image-feature-extraction · mit
 
 - **Used by**: `id_sim`
-- **Downloads**: 35
+- **Downloads**: 36
 - **Task**: Official ID-Sim adapter and projection heads
 - **Notes**: MIT; pinned to revision bcd3f388bec7db42e75b165e235196833111c4ae
 - **Source**: <a href="https://arxiv.org/abs/2604.05039" target="_blank">arXiv</a>
@@ -621,7 +621,7 @@
 > video-text-to-text · other
 
 - **Used by**: `camerabench`
-- **Parameters**: 8.3B · **Downloads**: 254
+- **Parameters**: 8.3B · **Downloads**: 247
 - **Disk**: ~30.9 GB
 - **Source**: <a href="https://arxiv.org/abs/2404.01291" target="_blank">arXiv</a>
 
@@ -636,7 +636,7 @@
 > audio-text-to-text · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 1M · **Downloads**: 117
+- **Parameters**: 1M · **Downloads**: 113
 - **Disk**: ~5 MB
 - **Task**: AnyAudio-Judge audio rubric scorer
 
@@ -644,7 +644,7 @@
 > audio-text-to-text · apache-2.0
 
 - **Used by**: `anyaudio_judge`
-- **Parameters**: 1M · **Downloads**: 187
+- **Parameters**: 1M · **Downloads**: 180
 - **Disk**: ~5 MB
 - **Task**: AnyAudio-Judge audio rubric scorer
 
@@ -652,7 +652,7 @@
 > image-to-3d · cc-by-nc-4.0
 
 - **Used by**: `camera_trajectory`, `scene_coverage_vggt`
-- **Parameters**: 1.3B · **Downloads**: 899K
+- **Parameters**: 1.3B · **Downloads**: 901K
 - **Disk**: ~4.7 GB
 - **Task**: Depth and camera reconstruction
 - **Source**: <a href="https://arxiv.org/abs/2503.11651" target="_blank">arXiv</a>
@@ -728,7 +728,7 @@
 > apache-2.0
 
 - **Used by**: `syncreward`
-- **Parameters**: 2.2B · **Downloads**: 9K
+- **Parameters**: 2.2B · **Downloads**: 8K
 - **Disk**: ~8.3 GB
 - **Task**: PE-AV audio-video encoder
 - **Source**: <a href="https://arxiv.org/abs/2512.19687" target="_blank">arXiv</a>
@@ -737,7 +737,7 @@
 > mask-generation · apache-2.0
 
 - **Used by**: `worldscore`
-- **Parameters**: 81M · **Downloads**: 48K
+- **Parameters**: 81M · **Downloads**: 45K
 - **Disk**: ~308 MB
 - **Task**: SAM 2.1 object mask tracking for motion accuracy
 - **Source**: <a href="https://arxiv.org/abs/2408.00714" target="_blank">arXiv</a>
@@ -821,7 +821,7 @@
 > zero-shot-image-classification · apache-2.0
 
 - **Used by**: `compressedvqa_aev`
-- **Parameters**: 375M · **Downloads**: 1.2M
+- **Parameters**: 375M · **Downloads**: 1.3M
 - **Disk**: ~1.4 GB
 - **Task**: Prompt-based perceptual quality
 - **Source**: <a href="https://arxiv.org/abs/2502.14786" target="_blank">arXiv</a>
@@ -830,7 +830,7 @@
 > zero-shot-image-classification · apache-2.0
 
 - **Used by**: `masc`
-- **Parameters**: 1.1B · **Downloads**: 139K
+- **Parameters**: 1.1B · **Downloads**: 131K
 - **Disk**: ~4.2 GB
 - **Task**: Frozen SigLIP2 NaFlex patch embeddings for MaSC
 - **Notes**: Apache-2.0; pinned to revision cc24074f717b612951c2dead130904ab9b65a81e
@@ -839,7 +839,7 @@
 ### <a href="https://huggingface.co/guanq/Tool-IQA-8B" target="_blank">`guanq/Tool-IQA-8B`</a> [↑](#categories)
 
 - **Used by**: `tool_iqa`
-- **Parameters**: 8.8B · **Downloads**: 17
+- **Parameters**: 8.8B · **Downloads**: 16
 - **Disk**: ~32.7 GB
 - **Task**: Tool-IQA-8B quality judge
 
@@ -861,7 +861,7 @@
 ### <a href="https://huggingface.co/kkkkkklinhan/InternVL3-VQAThinker-8B" target="_blank">`kkkkkklinhan/InternVL3-VQAThinker-8B`</a> [↑](#categories)
 
 - **Used by**: `vqathinker`
-- **Parameters**: 8.0B · **Downloads**: 43
+- **Parameters**: 8.0B · **Downloads**: 45
 - **Disk**: 16 GB
 - **Task**: VQAThinker video quality and motion assessment
 - **Notes**: Official checkpoint; model license not declared by its publisher.
@@ -1043,7 +1043,7 @@
 > apache-2.0
 
 - **Used by**: `vqa2`
-- **Parameters**: 8.1B · **Downloads**: 66
+- **Parameters**: 8.1B · **Downloads**: 63
 - **VRAM**: ~18 GB · **Disk**: 16.2 GB
 - **Task**: VQA² UGC image/video quality scorer
 - **Notes**: Apache-2.0; pinned revision 297de10254d0b4d435db436e1fcaacce5d976fd6
@@ -1074,7 +1074,7 @@
 ### <a href="https://huggingface.co/sarulab-speech/human-clap-wsce-mae" target="_blank">`sarulab-speech/human-clap-wsce-mae`</a> [↑](#categories)
 
 - **Used by**: `human_clap`
-- **Parameters**: 154M · **Downloads**: 583
+- **Parameters**: 154M · **Downloads**: 606
 - **Disk**: ~586 MB
 - **Task**: Human-CLAP audio-text encoder (official fine-tuned weights)
 
@@ -1107,7 +1107,7 @@
 > text-to-image · other
 
 - **Used by**: `dit_reward`
-- **Parameters**: 8.1B · **Downloads**: 36K
+- **Parameters**: 8.1B · **Downloads**: 37K
 - **Disk**: ~30.3 GB
 - **Task**: Text-conditioned DiT features
 - **Source**: <a href="https://arxiv.org/abs/2403.03206" target="_blank">arXiv</a>
@@ -1133,7 +1133,7 @@
 > zero-shot-image-classification · mit
 
 - **Used by**: `bvqi`, `maxvqa`
-- **Parameters**: 38M · **Downloads**: 174K
+- **Parameters**: 38M · **Downloads**: 182K
 - **Disk**: ~146 MB
 - **Task**: OpenAI CLIP RN50 visual and text encoder
 - **Notes**: Pinned revision ec3d92cf63a5f9d591f0d611b736895966c73076
@@ -1148,7 +1148,7 @@
 > mit
 
 - **Used by**: `avgen_bench`, `videophy2_autoeval`
-- **Downloads**: 335
+- **Downloads**: 346
 - **Task**: VideoPhy-2 semantic adherence and physical commonsense AutoEval
 - **Notes**: Official mPLUG-Owl-Video checkpoint revision ca38370e1dcc79c99c7017dd8755d0a087299afc; source revision 01d366c979e4a82875852adbf427ccc036e7373a
 
@@ -1156,7 +1156,7 @@
 > apache-2.0
 
 - **Used by**: `chd`
-- **Parameters**: 641M · **Downloads**: 947
+- **Parameters**: 641M · **Downloads**: 945
 - **Disk**: 2,564,295,300 bytes
 - **Task**: ImageNet TiTok-L-32 tokenizer for released CHD-1D
 - **Notes**: Apache-2.0; model.safetensors SHA256 fecb8ed7aa6f2a620269b0ad141098ba1628f4a41290b6057dd91dbf5e9bf840
@@ -1193,7 +1193,7 @@
 > audio-classification · mit
 
 - **Used by**: `muq_eval`
-- **Downloads**: 919
+- **Downloads**: 913
 - **Disk**: 1.34 GB
 - **Task**: MuQ-Eval A1 attention-pooling and MOS prediction heads
 - **Notes**: MIT model repository; upstream recommended A1 checkpoint
