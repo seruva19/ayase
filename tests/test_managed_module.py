@@ -135,6 +135,16 @@ class TinyManagedModule(PipelineModule):
         for sample in all_samples:
             sample.metadata["post_processed"] = True
         self.pipeline.add_dataset_metric("kvd", 12.5)
+
+    def on_dispose(self):
+        if self.config.get("update_on_dispose"):
+            for sample in self.retained:
+                sample.metadata["disposed"] = True
+            self.pipeline.add_dataset_metric("fvd", 0.0)
+            self.pipeline.add_dataset_metric("kvd", 13.5)
+        if self.config.get("fail_on_dispose"):
+            raise RuntimeError("deferred score failed")
+        super().on_dispose()
 """
 
 
@@ -170,6 +180,7 @@ def test_real_worker_preserves_identity_and_forwards_lifecycle(
     module = _tiny_module(tmp_path, monkeypatch)
     pipeline = Pipeline([module])
     module.pipeline = pipeline
+    module.config["update_on_dispose"] = True
     original_process = module.process.__func__
     bridge = ManagedModuleBridge(module, Path(sys.executable), tmp_path / "runtime")
     module._managed_bridge = bridge
@@ -197,7 +208,12 @@ def test_real_worker_preserves_identity_and_forwards_lifecycle(
     assert all(item.metadata["retained_post_processed"] for item in batch)
     assert pipeline.stats.kvd == 12.5
 
+    pipeline.results[str(sample.path)] = sample
+    sample.metadata["later"] = True
     module.on_dispose()
+    assert pipeline.stats.fvd == 0.0
+    assert pipeline.stats.kvd == 13.5
+    assert sample.metadata["disposed"] and sample.metadata["later"]
     assert module.process.__func__ is original_process
     assert module._managed_bridge is None
     assert module._mounted is False
@@ -499,3 +515,76 @@ def test_native_worker_environment_prepends_conda_dll_paths(
         str(prefix / "Scripts"),
         str(prefix),
     ]
+
+
+def test_stateless_worker_releases_samples_and_skips_empty_post_process(tmp_path, monkeypatch):
+    from ayase.models import QualityMetrics
+    from ayase.pipeline import PipelineModule
+
+    name = f"stateless_{abs(hash(str(tmp_path)))}"
+    source = tmp_path / f"{name}.py"
+    source.write_text(
+        "from ayase.pipeline import PipelineModule\n"
+        "class Stateless(PipelineModule):\n"
+        "    def process(self, sample):\n"
+        "        sample.metadata['ok'] = True\n"
+        "        return sample\n"
+        "    def on_dispose(self):\n"
+        "        self.pipeline.add_dataset_metric('fvd', 0.0)\n"
+        "        super().on_dispose()\n",
+        encoding="utf-8",
+    )
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
+    module = importlib.import_module(name).Stateless(
+        {"models_dir": str(tmp_path), "profile_resources": True}
+    )
+    pipeline = Pipeline([module])
+    bridge = ManagedModuleBridge(module, Path(sys.executable), tmp_path / "runtime")
+    bridge.start()
+    module._mounted = True
+    try:
+        pipeline.start()
+        outputs = pipeline.process_samples(
+            [
+                Sample(
+                    path=tmp_path / f"{i}.png",
+                    is_video=False,
+                    quality_metrics=QualityMetrics(technical_score=0.5),
+                )
+                for i in range(50)
+            ],
+            batch_size=10,
+        )
+        assert all(s.metadata.get("ok") for s in outputs)
+        assert module.post_process.__func__ is PipelineModule.post_process
+        assert bridge.request("retained", {})["tokens"] == []
+    finally:
+        pipeline.stop()
+    status = pipeline.get_run_status()
+    assert status["complete"] and pipeline.stats.fvd == 0.0
+    profile = status["profile"]
+    assert "unnamed_module" in profile["workers"]
+    assert profile["operations"]["rpc.unnamed_module.process_batch"]["calls"] == 5
+    assert "rpc.unnamed_module.post_process" not in profile["operations"]
+
+
+def test_remote_disposal_failure_marks_run_and_releases_worker(tmp_path, monkeypatch):
+    module = _tiny_module(tmp_path, monkeypatch)
+    module.config.update(update_on_dispose=True, fail_on_dispose=True)
+    pipeline = Pipeline([module])
+    bridge = ManagedModuleBridge(module, Path(sys.executable), tmp_path / "runtime")
+    bridge.start()
+    module._mounted = True
+    process = bridge._process
+    try:
+        pipeline.start()
+        sample = pipeline.process_sample(Sample(path=tmp_path / "one.png", is_video=False))
+    finally:
+        pipeline.stop()
+    assert process.poll() is not None
+    assert not pipeline.get_run_status()["complete"]
+    assert module.name in sample.failed_modules
+    assert "deferred score failed" in pipeline.module_failures[module.name]
+    assert "disposed" not in sample.metadata
+    assert pipeline.stats.fvd == 7.5

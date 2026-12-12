@@ -11,6 +11,8 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
+import signal
 import os
 import platform
 import re
@@ -35,40 +37,86 @@ def _creation_flags() -> int:
     return int(getattr(subprocess, "CREATE_NO_WINDOW", 0)) if os.name == "nt" else 0
 
 
-def _run(
+def _setup_timeout() -> float:
+    seconds = float(os.environ.get("AYASE_SETUP_TIMEOUT", "1800"))
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("AYASE_SETUP_TIMEOUT must be a finite positive number of seconds")
+    return seconds
+
+
+def _terminate_tree(process: subprocess.Popen) -> None:
+    if process.poll() is not None:
+        return
+    try:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/T", "/F", "/PID", str(process.pid)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=10,
+                creationflags=_creation_flags(),
+            )
+        else:
+            os.killpg(process.pid, signal.SIGKILL)
+    except (OSError, subprocess.TimeoutExpired):
+        logger.warning("Could not stop child process group %s", process.pid)
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.wait(timeout=10)
+
+
+def _run_setup(
     command: Sequence[str],
     *,
     cwd: Optional[Path] = None,
     env: Optional[Dict[str, str]] = None,
+    stdout=subprocess.PIPE,
 ) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
+    timeout = _setup_timeout()
+    operation = Path(command[0]).name
+    if command[1:2] == ["-m"] and len(command) > 2:
+        operation += " -m " + command[2]
+    logger.info("Starting managed setup %s (timeout %.1fs)", operation, timeout)
+    process = subprocess.Popen(
         list(command),
-        cwd=str(cwd) if cwd else None,
-        check=False,
-        stdout=subprocess.PIPE,
+        cwd=cwd,
+        stdin=subprocess.DEVNULL,
+        stdout=stdout,
         stderr=subprocess.STDOUT,
         text=True,
         encoding="utf-8",
         errors="replace",
         creationflags=_creation_flags(),
         env=env,
+        start_new_session=os.name != "nt",
     )
+    try:
+        output, _ = process.communicate(timeout=timeout)
+    except BaseException as exc:
+        _terminate_tree(process)
+        if isinstance(exc, subprocess.TimeoutExpired):
+            raise TimeoutError(f"Managed setup {operation} timed out after {timeout:g}s") from None
+        raise
+    finally:
+        if process.stdout is not None:
+            process.stdout.close()
+    return subprocess.CompletedProcess(command, process.returncode, output)
+
+
+def _run(
+    command: Sequence[str],
+    *,
+    cwd: Optional[Path] = None,
+    env: Optional[Dict[str, str]] = None,
+) -> subprocess.CompletedProcess[str]:
+    return _run_setup(command, cwd=cwd, env=env)
 
 
 def _run_logged(command: Sequence[str], log_path: Path) -> int:
-    """Run a potentially verbose command while streaming all output to disk."""
-
+    """Stream installation output without buffering an unbounded log in memory."""
     with log_path.open("a", encoding="utf-8") as stream:
-        process = subprocess.Popen(
-            list(command),
-            stdout=stream,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            creationflags=_creation_flags(),
-        )
-        return process.wait()
+        return _run_setup(command, stdout=stream).returncode
 
 
 def _python_identity(python: Path) -> Dict[str, str]:

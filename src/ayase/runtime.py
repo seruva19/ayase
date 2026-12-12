@@ -90,6 +90,9 @@ def runtime_module_config(config: Optional[Any]) -> Dict[str, Any]:
         "video_decoder": general.video_decoder,
         "timing_enabled": general.timing_enabled,
         "sample_batch_size": general.sample_batch_size,
+        "staged_cohort_size": general.staged_cohort_size,
+        "video_decode_timeout": general.video_decode_timeout,
+        "profile_resources": general.profile_resources,
         "max_clip_images_per_forward": general.max_clip_images_per_forward,
         "allow_provenance": list(getattr(pipeline_cfg, "allow_provenance", []) or []),
     }

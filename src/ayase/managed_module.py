@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import hashlib
 import logging
+import math
 import os
 import re
 import subprocess
@@ -12,14 +13,14 @@ import sys
 import types
 import uuid
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
-from contextlib import suppress
+from contextlib import nullcontext, suppress
 from copy import deepcopy
 from enum import Enum
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from ._managed_protocol import dump_sample, read_message, write_message
-from .managed_runtime import ensure_managed_environment
+from .managed_runtime import _terminate_tree, ensure_managed_environment
 from .models import Sample
 
 logger = logging.getLogger(__name__)
@@ -160,6 +161,8 @@ class ManagedModuleBridge:
         self.timeout = float(
             module.config.get("managed_operation_timeout", _DEFAULT_OPERATION_TIMEOUT)
         )
+        if not math.isfinite(self.timeout) or self.timeout <= 0:
+            raise ValueError("managed_operation_timeout must be finite and positive")
         self._originals: Dict[str, Callable[..., Any]] = {
             name: getattr(module, name) for name in _METHODS
         }
@@ -195,6 +198,7 @@ class ManagedModuleBridge:
                 stderr=self._log_stream,
                 env=environment,
                 creationflags=_creation_flags(),
+                start_new_session=os.name != "nt",
             )
             self._transport = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ayase-worker")
             response = self.request("mount", {"config": config_payload}, timeout=_SETUP_TIMEOUT)
@@ -213,15 +217,18 @@ class ManagedModuleBridge:
         self._bind_proxies()
 
     def _bind_proxies(self) -> None:
+        from .pipeline import PipelineModule
+
         self.module.process = types.MethodType(
             lambda _module, sample: self.process(sample), self.module
         )
         self.module.process_batch = types.MethodType(
             lambda _module, samples: self.process_batch(samples), self.module
         )
-        self.module.post_process = types.MethodType(
-            lambda _module, samples: self.post_process(samples), self.module
-        )
+        if type(self.module).post_process is not PipelineModule.post_process:
+            self.module.post_process = types.MethodType(
+                lambda _module, samples: self.post_process(samples), self.module
+            )
         self.module.on_execute = types.MethodType(lambda _module: self.on_execute(), self.module)
         self.module.on_dispose = types.MethodType(lambda _module: self.dispose(), self.module)
 
@@ -231,11 +238,16 @@ class ManagedModuleBridge:
         process, transport = self._process, self._transport
         if process is None or transport is None or process.poll() is not None:
             raise RuntimeError("Managed module worker is not running")
-        future = transport.submit(
-            self._exchange, process, {"operation": operation, "payload": payload}
+        profile = getattr(self.module.pipeline, "_profile", None)
+        measurement = (
+            profile.measure(f"rpc.{self.module.name}.{operation}") if profile else nullcontext()
         )
         try:
-            response = future.result(timeout=self.timeout if timeout is None else timeout)
+            with measurement:
+                future = transport.submit(
+                    self._exchange, process, {"operation": operation, "payload": payload}
+                )
+                response = future.result(timeout=self.timeout if timeout is None else timeout)
         except FutureTimeout as exc:
             self._close_worker()
             raise TimeoutError(
@@ -255,7 +267,10 @@ class ManagedModuleBridge:
                 f"Managed worker {operation!r} failed for {self.module.name}: "
                 f"{response.get('error')}\n{response.get('traceback', '')}"
             )
-        return dict(response.get("result", {}))
+        result = dict(response.get("result", {}))
+        if profile and "process_peaks" in result:
+            profile.workers[self.module.name] = result["process_peaks"]
+        return result
 
     @staticmethod
     def _exchange(
@@ -335,8 +350,7 @@ class ManagedModuleBridge:
     def _close_worker(self) -> None:
         process, self._process = self._process, None
         if process is not None and process.poll() is None:
-            process.kill()
-            process.wait(timeout=10)
+            _terminate_tree(process)
         if self._transport is not None:
             self._transport.shutdown(cancel_futures=True)
             self._transport = None
@@ -352,8 +366,31 @@ class ManagedModuleBridge:
 
     def dispose(self) -> None:
         try:
-            if self._process is not None and self._process.poll() is None:
-                self.request("on_dispose", {})
+            if self._process is not None:
+                if self._process.poll() is not None:
+                    raise RuntimeError(
+                        f"Managed worker for {self.module.name} exited before disposal"
+                    )
+                from .pipeline import PipelineModule
+
+                targets = {}
+                if type(self.module).on_dispose is not PipelineModule.on_dispose or (
+                    type(self.module).teardown is not PipelineModule.teardown
+                ):
+                    # Only synchronize samples actually held by a stateful module.
+                    retained = set(self.request("retained", {})["tokens"])
+                    if retained and self.module.pipeline is not None:
+                        targets = {
+                            str(id(s)): s
+                            for s in self.module.pipeline.results.values()
+                            if str(id(s)) in retained
+                        }
+                result = self.request(
+                    "on_dispose", {"records": [self._record(s) for s in targets.values()]}
+                )
+                self._forward_dataset_metrics(result)
+                for token, update in result.get("changed", {}).items():
+                    _copy_sample(targets[token], update["sample"], update["fields"])
                 self._process.wait(timeout=10)
         finally:
             self._close_worker()

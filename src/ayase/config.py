@@ -211,6 +211,9 @@ class GeneralConfig(BaseModel):
     video_decoder: Literal["opencv", "decord", "auto"] = "opencv"
     timing_enabled: bool = True
     sample_batch_size: int = 1
+    staged_cohort_size: int = Field(default=256, ge=1)
+    video_decode_timeout: Optional[float] = Field(default=None, ge=0, allow_inf_nan=False)
+    profile_resources: bool = False
     execution_mode: Literal["sample_first", "staged"] = "sample_first"
     max_clip_images_per_forward: int = 64
 

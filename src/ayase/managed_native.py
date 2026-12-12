@@ -7,7 +7,6 @@ import json
 import os
 import platform
 import shutil
-import subprocess
 import tarfile
 import tempfile
 import urllib.request
@@ -15,7 +14,7 @@ import uuid
 from pathlib import Path
 from typing import Dict, Sequence, Tuple, Union
 
-from ayase.managed_runtime import _SetupLock
+from ayase.managed_runtime import _SetupLock, _run_setup
 
 _MICROMAMBA_VERSION = "2.9.0"
 _MICROMAMBA_BUILDS: Dict[str, Tuple[str, str]] = {
@@ -166,16 +165,10 @@ def ensure_managed_native_environment(
             *conda_packages,
         ]
         with install_log.open("w", encoding="utf-8", errors="replace") as output:
-            result = subprocess.run(
+            result = _run_setup(
                 command,
-                check=False,
                 stdout=output,
-                stderr=subprocess.STDOUT,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
                 env=process_environment,
-                creationflags=int(getattr(subprocess, "CREATE_NO_WINDOW", 0)),
             )
         if result.returncode != 0:
             shutil.rmtree(environment, ignore_errors=True)
@@ -184,16 +177,10 @@ def ensure_managed_native_environment(
         interpreter = _python(environment)
         if pip_requirements:
             with install_log.open("a", encoding="utf-8", errors="replace") as output:
-                pip_result = subprocess.run(
+                pip_result = _run_setup(
                     [str(interpreter), "-m", "pip", "install", *pip_options, *pip_requirements],
-                    check=False,
                     stdout=output,
-                    stderr=subprocess.STDOUT,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
                     env=process_environment,
-                    creationflags=int(getattr(subprocess, "CREATE_NO_WINDOW", 0)),
                 )
             if pip_result.returncode != 0:
                 shutil.rmtree(environment, ignore_errors=True)

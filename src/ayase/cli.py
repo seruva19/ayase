@@ -18,6 +18,7 @@ from typing_extensions import Annotated
 
 from . import __version__
 from .config import AyaseConfig
+from ._reporting import CheckpointJournal, atomic_output
 from .pipeline import (
     Pipeline,
     ModuleRegistry,
@@ -35,6 +36,7 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 console = Console()
+diagnostics = Console(stderr=True)
 
 # Metrics where a LOWER value means BETTER quality (distances / error / severity).
 # Used to warn when someone filters these with --min-score (which would keep the
@@ -247,7 +249,8 @@ def _process_samples(
     ):
         for processed in pipeline.iter_processed_batches(samples, batch_size=batch_size):
             processed_count += len(processed)
-            _maybe_checkpoint()
+            if getattr(pipeline, "_cohort_complete", True):
+                _maybe_checkpoint()
         _maybe_checkpoint(force=True)
         return processed_count
 
@@ -306,17 +309,21 @@ def _iter_dataset_samples(
     include_videos: bool = True,
     include_images: bool = True,
     recursive: bool = True,
+    parallel_jobs: int = 1,
 ) -> Iterable[Sample]:
     scanner = DatasetScanner(
         dataset_path=dataset_path,
         include_videos=include_videos,
         include_images=include_images,
         recursive=recursive,
+        parallel_jobs=parallel_jobs,
     )
     return scanner.scan()
 
 
-def _iter_input_samples(paths: Iterable[Path], *, recursive: bool) -> Iterable[Sample]:
+def _iter_input_samples(
+    paths: Iterable[Path], *, recursive: bool, parallel_jobs: int = 1
+) -> Iterable[Sample]:
     for path in paths:
         if path.is_dir():
             yield from _iter_dataset_samples(
@@ -324,12 +331,13 @@ def _iter_input_samples(paths: Iterable[Path], *, recursive: bool) -> Iterable[S
                 include_videos=True,
                 include_images=True,
                 recursive=recursive,
+                parallel_jobs=parallel_jobs,
             )
             continue
 
         sample = sample_from_path(path)
         if sample is None:
-            console.print(f"[red]Unsupported file type: {path}[/red]")
+            diagnostics.print(f"[red]Unsupported file type: {path}[/red]")
             continue
         yield sample
 
@@ -364,10 +372,10 @@ def _export_artifacts(pipeline: Pipeline, config: AyaseConfig, label: str) -> Op
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
         output_path = output_dir / f"ayase_{label}_{timestamp}.{fmt}"
         pipeline.export_report(output_path, format=fmt)
-        console.print(f"[green]Artifact saved:[/green] {output_path}")
+        diagnostics.print(f"[green]Artifact saved:[/green] {output_path}")
         return output_path
     except Exception as e:
-        console.print(f"[yellow]Artifact export failed: {e}[/yellow]")
+        diagnostics.print(f"[yellow]Artifact export failed: {e}[/yellow]")
         return None
 
 
@@ -426,7 +434,7 @@ def main(
         import logging
 
         logging.basicConfig(level=logging.DEBUG, format="%(name)s %(levelname)s: %(message)s")
-        console.print("[dim]Verbose mode enabled[/dim]")
+        diagnostics.print("[dim]Verbose mode enabled[/dim]")
 
 
 @app.command("compare")
@@ -517,7 +525,9 @@ def scan(
     ] = None,
     jobs: Annotated[
         Optional[int],
-        typer.Option("--jobs", "-j", help="Parallel job hint for capable modules/backends"),
+        typer.Option(
+            "--jobs", "-j", help="Parallel sidecar reads and job hint for capable backends"
+        ),
     ] = None,
     quick: Annotated[
         bool,
@@ -585,13 +595,14 @@ def scan(
         )
 
     p = Pipeline(modules, execution_mode=config.general.execution_mode)
-    samples = _iter_dataset_samples(dataset_path, include_videos=True, include_images=True)
+    samples = _iter_dataset_samples(dataset_path, parallel_jobs=config.general.parallel_jobs)
     _run_pipeline(p, samples)
 
     if format == "markdown":
         report = _write_markdown_report(p)
         if output:
-            output.write_text(report, encoding="utf-8")
+            with atomic_output(output) as temporary:
+                temporary.write_text(report, encoding="utf-8")
         else:
             console.print(report)
         return
@@ -601,6 +612,7 @@ def scan(
     else:
         if format == "json":
             data = {
+                "run_status": p.get_run_status(),
                 "stats": p.stats.model_dump(),
                 "samples": [p.dump_sample(s) for s in p.results.values()],
             }
@@ -636,6 +648,22 @@ def scan(
 
 
 @app.command()
+def recover(
+    journal: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    output: Annotated[Path, typer.Option("--output", "-o")],
+) -> None:
+    """Recover a partial JSON report from an interrupted run's JSONL journal."""
+    from ._reporting import recover_report
+
+    try:
+        count = recover_report(journal, output)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        console.print(f"[red]Cannot recover report: {exc}[/red]")
+        raise typer.Exit(code=1) from exc
+    console.print(f"Recovered {count} samples to {output}")
+
+
+@app.command()
 def run(
     paths: Annotated[List[Path], typer.Argument(help="Paths to files or directories")],
     pipeline: Annotated[
@@ -659,7 +687,7 @@ def run(
         int,
         typer.Option(
             "--checkpoint-every",
-            help="When --format=json with --output, write partial results every N samples (0=only at end). Survives crashes / kills.",
+            help="Append partial results to a sibling JSONL journal every N samples until JSON export.",
         ),
     ] = 0,
     allow_provenance: Annotated[
@@ -670,6 +698,9 @@ def run(
             "(adapted,own). Default runs published+utility only.",
         ),
     ] = None,
+    strict: Annotated[
+        bool, typer.Option("--strict", help="Exit with code 2 after exporting an incomplete run.")
+    ] = False,
 ) -> None:
     """Run a specific quality assessment pipeline on target paths."""
     if format not in {"json", "csv", "markdown"}:
@@ -686,24 +717,22 @@ def run(
     modules = _parse_pipeline_str(pipeline, config)
     p = Pipeline(modules, execution_mode=config.general.execution_mode)
 
+    journal = None
     checkpoint_fn = None
     if checkpoint_every > 0 and format == "json" and output is not None:
+        p.staged_cohort_size = min(p.staged_cohort_size, checkpoint_every)
+        journal = CheckpointJournal(p, output)
 
         def _write_checkpoint(pipeline: Pipeline, count: int) -> None:
-            data = {
-                "stats": pipeline.stats.model_dump(),
-                "samples": [pipeline.dump_sample(s) for s in pipeline.results.values()],
-            }
-            tmp = output.with_suffix(output.suffix + ".tmp")
-            tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
-            tmp.replace(output)
-            console.print(f"[dim]checkpoint: {count} samples written to {output}[/dim]")
+            if journal.pending:
+                journal(pipeline, count)
+                console.print(f"[dim]checkpoint: {count} samples journaled to {journal.path}[/dim]")
 
         checkpoint_fn = _write_checkpoint
 
     processed_count = _run_pipeline(
         p,
-        _iter_input_samples(paths, recursive=recursive),
+        _iter_input_samples(paths, recursive=recursive, parallel_jobs=config.general.parallel_jobs),
         checkpoint_every=checkpoint_every,
         checkpoint_fn=checkpoint_fn,
     )
@@ -712,18 +741,23 @@ def run(
         raise typer.Exit(code=0)
 
     if format == "json":
-        data = {
-            "stats": p.stats.model_dump(),
-            "samples": [p.dump_sample(s) for s in p.results.values()],
-        }
         if output:
-            output.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            p.export_report(output, format="json")
+            if journal is not None:
+                journal.finish(p)
         else:
-            console.print_json(data=data)
+            console.print_json(
+                data={
+                    "run_status": p.get_run_status(),
+                    "stats": p.stats.model_dump(),
+                    "samples": [p.dump_sample(s) for s in p.results.values()],
+                }
+            )
     elif format == "markdown":
         report = _write_markdown_report(p)
         if output:
-            output.write_text(report, encoding="utf-8")
+            with atomic_output(output) as temporary:
+                temporary.write_text(report, encoding="utf-8")
         else:
             console.print(report)
     elif format == "csv":
@@ -747,6 +781,8 @@ def run(
 
     # Persist a standalone report using the configured artifact directory and format.
     _export_artifacts(p, config, "run")
+    if strict and not p.get_run_status()["complete"]:
+        raise typer.Exit(code=2)
 
 
 @app.command()
@@ -820,7 +856,7 @@ def filter(
     modules = _instantiate_modules(module_names, config, allow_empty=True)
     pipeline = Pipeline(modules, execution_mode=config.general.execution_mode)
 
-    samples = _iter_dataset_samples(dataset_path, include_videos=True, include_images=True)
+    samples = _iter_dataset_samples(dataset_path, parallel_jobs=config.general.parallel_jobs)
     _run_pipeline(pipeline, samples)
 
     target_ar = None
@@ -939,7 +975,7 @@ def stats(
     module_names = _select_modules(quick=True, deep=False, config=config)
     modules = _instantiate_modules(module_names, config, allow_empty=True)
     pipeline = Pipeline(modules, execution_mode=config.general.execution_mode)
-    samples = _iter_dataset_samples(dataset_path, include_videos=True, include_images=True)
+    samples = _iter_dataset_samples(dataset_path, parallel_jobs=config.general.parallel_jobs)
     _run_pipeline(pipeline, samples)
 
     if format == "json":

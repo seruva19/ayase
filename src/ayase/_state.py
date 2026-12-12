@@ -71,7 +71,8 @@ def load_state(pipeline: "Pipeline", path: Path) -> None:
         pipeline._start_needs_reset = False
         logger.info("Skipping legacy state file without pipeline fingerprint: %s", path)
         return
-    if saved_fingerprint != current_fingerprint:
+    # Arbitrary hook closures have no stable, serializable identity.
+    if pipeline._hooks or saved_fingerprint != current_fingerprint:
         pipeline._clear_loaded_state()
         pipeline._start_needs_reset = False
         logger.info("Skipping state file with incompatible pipeline fingerprint: %s", path)

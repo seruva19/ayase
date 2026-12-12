@@ -81,6 +81,7 @@ def load_representative_frame(path: Path, color: str = "rgb") -> Optional[np.nda
     ``frame.copy()`` first if you need a writable array. Returns ``None`` when
     the frame cannot be decoded.
     """
+    pipeline = None
     try:
         from .runtime import current_pipeline
 
@@ -88,7 +89,8 @@ def load_representative_frame(path: Path, color: str = "rgb") -> Optional[np.nda
         if pipeline is not None and hasattr(pipeline, "load_representative_frame"):
             return pipeline.load_representative_frame(path, color=color)
     except Exception:
-        pass
+        if getattr(pipeline, "video_decode_timeout", 0):
+            raise
     # Uncached fallback: mark read-only so the contract is identical to the
     # cached path — a module mutating a returned frame fails in tests too,
     # rather than only in production under a live pipeline.
@@ -147,6 +149,7 @@ def sample_frames(
     known video inputs, including uncommon suffixes. It takes at most max_frames
     at a step of max(1, total // max_frames).
     """
+    pipeline = None
     try:
         from .runtime import current_pipeline
 
@@ -162,7 +165,8 @@ def sample_frames(
                 )
             return pipeline.sample_frames(path, max_frames=max_frames, color=color)
     except Exception:
-        pass
+        if getattr(pipeline, "video_decode_timeout", 0):
+            raise
     # Uncached fallback: return read-only views so the contract matches the
     # cached path (a violating in-place mutation fails in tests, not only in
     # production under a live pipeline).

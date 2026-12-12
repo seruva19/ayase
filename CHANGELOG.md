@@ -5,6 +5,25 @@ All notable changes to Ayase will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Added `ayase recover` for interrupted JSONL checkpoints, `ayase run --strict` for incomplete runs and optional resource profiles in JSON reports.
+- Added configurable time limits for managed setup and isolated video decoding.
+
+### Changed
+
+- Scans now read sidecar captions concurrently in path order. Staged runs process bounded windows and support seven more CPU modules.
+- JSON checkpoints append changed samples beside the destination. Completed reports replace the destination atomically.
+- Reduced snapshot overhead and memory retained by isolated workers.
+
+### Fixed
+
+- Preserved dataset scores and deferred sample changes when managed workers shut down.
+- Invalidated stale cached results after changes to masks, style references, provenance permissions or hooks.
+- Counted repeated inputs consistently across batch sizes and released mounted resources after exclusion or interruption.
+
 ## [0.2.6] - 2026-12-03
 
 ### Fixed

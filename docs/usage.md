@@ -29,6 +29,37 @@ model downloads and compute. Select modules explicitly for a targeted run.
 See the [metric catalog](../METRICS.md) for inputs, score directions, provenance,
 and backend requirements. Scores from different metrics use different scales.
 
+## Long runs and interrupted reports
+
+```bash
+ayase run ./dataset -p metadata,basic_quality -o report.json --checkpoint-every 100 --strict
+ayase recover report.json.EXAMPLE.partial.jsonl -o recovered.json
+```
+
+With JSON file output, `--checkpoint-every N` appends changed sample records to
+a unique `*.partial.jsonl` file beside the requested report. Ayase prints its
+path at each successful checkpoint. Use the actual path in the recovery
+command. The final report replaces the destination atomically, then Ayase
+removes its journal. An interruption leaves earlier output intact.
+
+Recovery includes only intervals with a complete statistics record. Later
+updates for a path supersede earlier ones. The recovered report has
+`run_status.complete = false` because modules may still have pending work
+at shutdown. Recovery produces a partial report. Python callers that need
+to resume computation can use `Pipeline.save_state()` and `load_state()`.
+Pass the full dataset again when resuming distribution metrics.
+
+Check `run_status` for the effective execution mode, excluded modules and
+failures. With `--strict`, an incomplete run exits with code 2 after export.
+A metric can legitimately be absent on an inapplicable sample.
+
+For dataset accumulators, each path contributes once, including repeats
+inside a batch and runs with result caching disabled. Conflicting inputs
+for one path raise an error. Use distinct paths for distinct observations.
+Checkpoint compatibility includes mask and style files and the effective
+provenance policy. Pipelines with arbitrary Python hooks reprocess inputs
+because callback state cannot be reliably fingerprinted.
+
 ## Pairwise model comparison
 
 Run `ayase compare judgments.jsonl --draws 1000 --seed 0 -o comparison.json`.
@@ -89,7 +120,9 @@ Both modules provision their runtimes and model weights on first use.
 
 ```toml
 [general]
-parallel_jobs = 8  # concurrency hint passed to capable modules/backends
+parallel_jobs = 8  # concurrent caption reads and hint for capable backends
+staged_cohort_size = 256
+profile_resources = false
 prefetch_workers = 0  # opt-in: number of background video readers
 video_decoder = "opencv"
 assets_repo = "AkaneTendo25/ayase-assets"  # owner/repo or its huggingface.co URL
@@ -114,6 +147,26 @@ modules and requires the shared frame cache. Module processing, hooks and
 checkpoints run sequentially in input order. For video with no reliable frame
 count, the normal reader handles the request when the metric runs.
 
+Scanning sorts paths one directory at a time. `ayase scan --jobs N` limits
+concurrent caption reads while preserving path order. Module execution and
+dataset accumulation stay on the calling thread.
+
+With prefetch enabled, Ayase runs its shared video readers in reusable
+subprocesses with a default deadline of 120 seconds per request. A positive
+`video_decode_timeout` in seconds also enables isolated reads without prefetch.
+Set it to 0 for in-process decoding without a hard deadline. The default
+without prefetch is in-process decoding. These limits apply to Ayase's shared
+frame readers. A backend opening video through its own decoder has its own
+timeout behavior. Set `AYASE_SETUP_TIMEOUT` to a positive number of seconds
+to change the 1800-second limit per managed installation command.
+
+Set `profile_resources = true` to include module times, decoding, managed
+request round trips, finalization and process memory in `run_status.profile`.
+Timings can overlap. RSS and PyTorch CUDA allocation peaks are lifetime
+high-water marks for the reporting process. CUDA counters require an
+already initialized CUDA context. Use `ayase --verbose run ...` for operation
+and module logs.
+
 For repeated Python API calls, `AyasePipeline(..., reuse_model_weights=True)`
 keeps supported CLIP, FID and FVD inference weights between runs. Each run
 has fresh module instances, accumulators and results. Call
@@ -133,8 +186,14 @@ The selected stack may include sample-local modules and supported dataset
 accumulators such as FID and FVD. They release their feature extractors after
 their stages, retain the features until finalization, and rebuild features
 from the full input cohort after resume.
-Stacks with hooks or other modules use sample-first execution. Staged runs
-hold the cohort in memory and publish results only after the final stage.
+Stacks with hooks or unsupported modules fall back to sample-first execution
+and log the reason. Metadata, exposure, flicker detection, color consistency,
+UIQM, UCIQE and tonal dynamic range can share a CPU stage.
+Each staged window holds at most `staged_cohort_size` inputs (default 256).
+A smaller CLI checkpoint interval reduces this limit. Ayase commits a
+window after its last stage. Smaller windows reduce intermediate memory
+and can increase model reloads. The final results and accumulated features
+still grow with the number of unique samples.
 
 `assets_repo` selects the Hugging Face repository used for Ayase-managed
 checkpoints and source archives. It can also be set with

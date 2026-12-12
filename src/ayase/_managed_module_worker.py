@@ -13,7 +13,8 @@ import sys
 import traceback
 from copy import deepcopy
 from itertools import chain
-from typing import Any, BinaryIO, Dict, Iterator, List, Mapping
+from typing import Any, BinaryIO, Dict, Iterator, List, Mapping, MutableMapping
+from weakref import WeakValueDictionary
 
 from ayase._managed_protocol import dump_sample, read_message, write_message
 from ayase.models import QualityMetrics, Sample, observe_metric_writes
@@ -36,7 +37,9 @@ def _copy_sample(target: Sample, document: Mapping[str, Any]) -> Sample:
     return target
 
 
-def _samples(records: List[Dict[str, Any]], identities: Dict[str, Sample]) -> List[Sample]:
+def _samples(
+    records: List[Dict[str, Any]], identities: MutableMapping[str, Sample]
+) -> List[Sample]:
     samples: List[Sample] = []
     for record in records:
         token = str(record["token"])
@@ -109,7 +112,7 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
     module = module_class(config)
     pipeline = Pipeline([module])
     module.pipeline = pipeline
-    identities: Dict[str, Sample] = {}
+    identities: MutableMapping[str, Sample] = WeakValueDictionary()
     reported_stats = pipeline.stats.model_dump(mode="json")
 
     for request in chain((first,), messages):
@@ -184,14 +187,35 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                         for sample in samples
                     ],
                 }
+            elif operation == "retained":
+                result = {"tokens": list(identities)}
             elif operation == "on_dispose":
-                module.on_dispose()
-                result = {}
+                records = payload.get("records", [])
+                retained = _samples(records, identities)
+                written = {}
+                with observe_metric_writes(
+                    lambda metrics, field: written.setdefault(id(metrics), set()).add(field)
+                ):
+                    module.on_dispose()
+                changed = {}
+                for record, item in zip(records, retained):
+                    document = dump_sample(item)
+                    fields = sorted(written.get(id(item.quality_metrics), ()))
+                    if fields or document != record["sample"]:
+                        changed[record["token"]] = {"sample": document, "fields": fields}
+                result = {"changed": changed}
             else:
                 raise ValueError(f"Unknown managed worker operation: {operation}")
+            if operation == "on_dispose" and config.get("profile_resources"):
+                from ayase._profiling import process_peaks
+
+                result["process_peaks"] = process_peaks()
             result["dataset_metrics"] = _dataset_metrics(pipeline, reported_stats)
             reported_stats = pipeline.stats.model_dump(mode="json")
             write_message(replies, {"ok": True, "result": result})
+            # Loop locals must not keep the last batch or post-process cohort alive.
+            sample = processed = samples = processed_samples = records = record = None
+            result = {}
             if operation == "on_dispose":
                 return 0
         except Exception as exc:

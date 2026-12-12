@@ -1215,7 +1215,10 @@ def test_prefetch_overlaps_one_batch_and_keeps_pipeline_on_owner(tmp_path, monke
     paths = [_media(tmp_path, f"{index}.mp4") for index in range(5)]
 
     def run(workers):
-        module = PrefetchProbe({"prefetch_workers": workers, "sample_batch_size": size})
+        # This fixture replaces the in-process decoder and observes thread events.
+        module = PrefetchProbe(
+            {"prefetch_workers": workers, "sample_batch_size": size, "video_decode_timeout": 0}
+        )
         module._mounted = True
         pipeline = Pipeline([module])
 

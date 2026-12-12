@@ -5,6 +5,7 @@ import importlib.util
 import inspect
 import json
 import logging
+import math
 import os
 import pkgutil
 import sys
@@ -62,10 +63,22 @@ from ._introspection import (
     _metric_source_fields,
     _metric_source_fields_cached,
 )
+from ._profiling import RunProfile, timed
 from ._module_index import load_module_index
 from ._registry import MODULE_ALIASES, ModuleRegistry
 
 logger = logging.getLogger(__name__)
+
+# Stateless CPU stages can share decoded frames with basic_quality and motion.
+_CPU_STAGES = {
+    ("ayase.modules.metadata", "MetadataModule"),
+    ("ayase.modules.exposure", "ExposureModule"),
+    ("ayase.modules.flicker_detection", "FlickerDetectionModule"),
+    ("ayase.modules.color_consistency", "ColorConsistencyModule"),
+    ("ayase.modules.uiqm", "UIQMModule"),
+    ("ayase.modules.uciqe", "UCIQEModule"),
+    ("ayase.modules.tonal_dynamic_range", "TonalDynamicRangeModule"),
+}
 
 # Exact built-in classes whose synchronous processing only writes these
 # canonical metric fields. A provenance declaration alone is not a write contract.
@@ -202,7 +215,7 @@ class _SelectiveMetricState(dict[str, Any]):
     """Declared values plus the original model for the missing-model rollback path."""
 
     def __init__(self, metrics: QualityMetrics, fields: FrozenSet[str]) -> None:
-        super().__init__(deepcopy(metrics.canonical_model_dump(include=set(fields))))
+        super().__init__((key, deepcopy(getattr(metrics, key))) for key in fields)
         self["metric_provenance"] = {
             field: metrics.metric_provenance[field]
             for field in fields
@@ -1024,6 +1037,7 @@ class Pipeline:
         "video_decoder",
         "prefetch_workers",
         "timing_enabled",
+        "profile_resources",
         "cache_enabled",
     }
 
@@ -1165,12 +1179,23 @@ class Pipeline:
             if classes and not (classes & self._module_allowed_provenance[id(module)]):
                 self._provenance_excluded[module.name] = "+".join(sorted(classes))
         self.results: Dict[str, Sample] = {}
+        self._checkpoint_changes: Optional[Dict[str, None]] = None
+        self._cohort_complete = True
+        self.staged_cohort_size = min(
+            (max(1, int(m.config.get("staged_cohort_size", 256))) for m in self.modules),
+            default=256,
+        )
+        self.effective_execution_mode = "sample_first"
         self._result_signatures: Dict[str, tuple[object, ...]] = {}
         self._result_manifests: Dict[str, Dict[str, Any]] = {}
         self.stats = DatasetStats(total_samples=0, valid_samples=0, invalid_samples=0, total_size=0)
+        self._owned_modules: Set[int] = {id(m) for m in self.modules if m._mounted}
         self._batch_modules: List[PipelineModule] = []  # Modules that need batch processing
         self._restored_checkpoint = False
         self._hooks: Dict[str, Dict[str, Callable[[Sample], Sample]]] = {}
+        self._profile = (
+            RunProfile() if any(m.config.get("profile_resources") for m in self.modules) else None
+        )
         self.module_timings: Dict[str, float] = {}
         self.module_call_counts: Dict[str, int] = {}
         self.module_failures: Dict[str, str] = {}
@@ -1182,6 +1207,16 @@ class Pipeline:
         self.prefetch_workers = max(
             (int(module.config.get("prefetch_workers", 0)) for module in self.modules), default=0
         )
+        deadlines = [
+            float(m.config["video_decode_timeout"])
+            for m in self.modules
+            if m.config.get("video_decode_timeout") is not None
+        ]
+        if any(not math.isfinite(t) or t < 0 for t in deadlines):
+            raise ValueError("video_decode_timeout must be finite and non-negative")
+        self.video_decode_timeout = max(deadlines, default=120.0 if self.prefetch_workers else 0.0)
+        self._decoder: Any = None
+        self._decode_errors: Dict[Path, str] = {}
         self._runtime_resource_cache: Dict[tuple[Any, ...], Any] = {}
         self._weight_pool = _weight_pool
         self._runtime_value_cache: Dict[tuple[Any, ...], Any] = {}
@@ -1254,6 +1289,40 @@ class Pipeline:
             return base + (content_digest(path),)
         return base
 
+    def _decode_video(
+        self, path: Path, limit: Optional[int], color: str, known: bool = False, floor: bool = False
+    ) -> List[Any]:
+        from ._decode import DecodeError, Decoder
+        from .image import _FrameCache
+
+        if self._decoder is None:
+            self._decoder = Decoder(self.video_decode_timeout)
+        cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
+        try:
+            return cast(
+                List[Any],
+                self._decoder.read(
+                    cache,
+                    path,
+                    self._path_cache_state(path),
+                    limit,
+                    color,
+                    self._video_decoder,
+                    known,
+                    floor,
+                ),
+            )
+        except DecodeError as exc:
+            self._decode_errors[path] = str(exc)
+            logger.warning("%s", exc)
+            raise
+
+    def _close_decoder(self) -> None:
+        if self._decoder is not None:
+            self._decoder.close()
+            self._decoder = None
+
+    @timed("decode.frames")
     def sample_frames(
         self, path: Path, max_frames: int = 8, color: str = "rgb", *, known_count_only: bool = False,
         floor_stride: bool = False,
@@ -1266,6 +1335,8 @@ class Pipeline:
         max_frames = max(0, int(max_frames))
         color = str(color)
         path = Path(path)
+        if self.video_decode_timeout and (floor_stride or is_video_path(path)):
+            return self._decode_video(path, max_frames, color, known_count_only, floor_stride)
         if self._video_decoder == "decord" and (floor_stride or is_video_path(path)):
             cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
             return cast(
@@ -1292,12 +1363,16 @@ class Pipeline:
             )
         )
 
+    @timed("decode.representative")
     def load_representative_frame(self, path: Path, color: str = "rgb") -> Optional[Any]:
         """Load the middle frame, including a cache hit from any earlier sampling grid."""
         from .image import _FrameCache, _load_representative_frame_uncached, is_video_path
 
         color = str(color)
         path = Path(path)
+        if self.video_decode_timeout and is_video_path(path):
+            frames = self._decode_video(path, None, color)
+            return frames[0] if frames else None
         if self._video_decoder == "decord" and is_video_path(path):
             cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
             frames = cache.read(path, self._path_cache_state(path), None, color, decoder="decord")
@@ -1365,6 +1440,12 @@ class Pipeline:
         """Return the parts of a sample that materially affect processing output."""
         caption = sample.caption
         input_context = {
+            "reference_mask_path": (
+                str(sample.reference_mask_path) if sample.reference_mask_path else None
+            ),
+            "style_reference_path": (
+                str(sample.style_reference_path) if sample.style_reference_path else None
+            ),
             "video_metadata": (
                 sample.video_metadata.model_dump(mode="json") if sample.video_metadata else None
             ),
@@ -1398,6 +1479,13 @@ class Pipeline:
             caption.text if caption else None,
             str(caption.source_file) if caption and caption.source_file else None,
             context_digest,
+        )
+
+    def _can_process(self, module: PipelineModule) -> bool:
+        return (
+            module._mounted
+            and module.name not in self.module_failures
+            and not self._module_is_excluded(module.name)
         )
 
     def _module_is_excluded(self, module_name: str) -> bool:
@@ -1563,15 +1651,22 @@ class Pipeline:
     def _pipeline_fingerprint(self) -> Dict[str, Any]:
         """Describe the active module stack for cache/state compatibility checks."""
         return {
+            "cache_protocol": 2,
+            "allow_provenance": sorted(self._allowed_provenance),
+            "hooks": sorted(self._hooks),
             **({"video_decoder": self._video_decoder} if self._video_decoder != "opencv" else {}),
-            **({
-                "execution_mode": "staged",
-                "effective_execution_mode": (
-                    "staged" if self._can_run_staged() else "sample_first"
-                ),
-                "stage_protocol": 6,
-                "video_decoder": self._video_decoder,
-            } if self.execution_mode == "staged" else {}),
+            **(
+                {
+                    "execution_mode": "staged",
+                    "effective_execution_mode": (
+                        "staged" if self._can_run_staged() else "sample_first"
+                    ),
+                    "stage_protocol": 6,
+                    "video_decoder": self._video_decoder,
+                }
+                if self.execution_mode == "staged"
+                else {}
+            ),
             "runtime": self._runtime_environment_fingerprint(),
             "modules": [
                 {
@@ -1608,6 +1703,8 @@ class Pipeline:
         manifest = {
             "media": cls._path_state_snapshot(sample.path),
             "reference": cls._path_state_snapshot(sample.reference_path),
+            "mask": cls._path_state_snapshot(sample.reference_mask_path),
+            "style": cls._path_state_snapshot(sample.style_reference_path),
             "caption_source": cls._path_state_snapshot(caption_source),
         }
         if sample.source_video is not None:
@@ -1637,7 +1734,7 @@ class Pipeline:
         """Return whether all files referenced by a manifest are unchanged."""
         return all(
             cls._path_matches_snapshot(manifest.get(field))
-            for field in ("media", "reference", "caption_source", "source_video")
+            for field in ("media", "reference", "caption_source", "source_video", "mask", "style")
         )
 
     @staticmethod
@@ -1753,6 +1850,8 @@ class Pipeline:
         if previous is not None:
             self._apply_sample_stats(previous, -1)
         self.results[key] = sample
+        if self._checkpoint_changes is not None:
+            self._checkpoint_changes[key] = None
         self._result_signatures[key] = signature
         self._result_manifests[key] = manifest
         self._apply_sample_stats(sample, 1)
@@ -1833,6 +1932,8 @@ class Pipeline:
             entry["after"] = after
         if entry:
             canonical_name = self._legacy_module_aliases.get(module_name, module_name)
+            if self._restored_checkpoint:
+                self._clear_loaded_state()
             self._hooks[canonical_name] = entry
 
     def add_dataset_metric(self, metric_name: str, value: Any) -> None:
@@ -1846,6 +1947,8 @@ class Pipeline:
         """
         prov_class: Optional[str] = None
         active = self._active_dataset_module
+        if active is not None and self._module_is_excluded(active.name):
+            return
         if active is not None:
             prov_class = type(active).field_provenance().get(metric_name)
             allowed = self._module_allowed_provenance.get(id(active), self._allowed_provenance)
@@ -1874,10 +1977,27 @@ class Pipeline:
 
     def start(self) -> None:
         """Prepare all modules for execution."""
+        try:
+            self._start_run()
+        except BaseException:
+            try:
+                self._dispose_modules(self.modules, [])
+            finally:
+                self._close_decoder()
+                self._runtime_resource_cache.clear()
+                self._start_needs_reset = True
+            raise
+
+    def _start_run(self) -> None:
         self._reset_run()
         self._staged_active = self._can_run_staged()
+        self.effective_execution_mode = "staged" if self._staged_active else "sample_first"
         if not self._staged_active and self.execution_mode == "staged":
-            logger.info("Using sample-first execution for a stack with hooks or non-stage-safe modules")
+            logger.warning(
+                "Falling back to sample_first execution (hooks=%s, incompatible=%s)",
+                sorted(self._hooks),
+                [m.name for m in self.modules if not self._stage_supported(m)],
+            )
         if not self._staged_active:
             self._mount_modules(self.modules)
 
@@ -1898,23 +2018,25 @@ class Pipeline:
         if self.execution_mode != "staged" or self._hooks or not self.modules:
             return False
 
+        return all(self._stage_supported(m) for m in self.modules)
+
+    @classmethod
+    def _stage_supported(cls, module: PipelineModule) -> bool:
         from .base_modules import BatchMetricModule
 
-        return all(
-            self._stage_can_release(module)
-            or (
-                isinstance(module, BatchMetricModule)
-                and type(module).__dict__.get("stage_accumulator_safe", False)
-            )
-            for module in self.modules
+        return cls._stage_can_release(module) or (
+            isinstance(module, BatchMetricModule)
+            and bool(type(module).__dict__.get("stage_accumulator_safe", False))
         )
 
     @staticmethod
     def _stage_can_release(module: PipelineModule) -> bool:
+        cls = type(module)
+        # Exact stateless built-ins only. Plugins and subclasses must opt in.
+        local = (cls.__module__, cls.__name__) in _CPU_STAGES
         return (
-            bool(type(module).__dict__.get("stage_safe", False))
-            and type(module).post_process is PipelineModule.post_process
-        )
+            local or bool(cls.__dict__.get("stage_safe", False))
+        ) and cls.post_process is PipelineModule.post_process
 
     def _run_lifecycle_modules(self) -> List[PipelineModule]:
         if not self._staged_active:
@@ -1923,7 +2045,10 @@ class Pipeline:
 
     def _stage_key(self, module: PipelineModule) -> object:
         if self._stage_can_release(module):
-            group = type(module).__dict__.get("stage_group")
+            cls = type(module)
+            if (cls.__module__, cls.__name__) in _CPU_STAGES:
+                return "cpu"
+            group = cls.__dict__.get("stage_group")
             if group is not None:
                 return group
         return object()
@@ -1933,6 +2058,9 @@ class Pipeline:
         if self._start_needs_reset:
             self._clear_loaded_state()
             self._start_needs_reset = False
+        if self._profile is not None:
+            self._profile = RunProfile()
+        self._cohort_complete = True
         self.module_timings = {}
         self.module_call_counts = {}
         self.module_failures = {}
@@ -1966,11 +2094,18 @@ class Pipeline:
                 ", ".join(sorted(self._availability_excluded)),
             )
 
+    @timed("mount")
     def _mount_modules(self, modules: Sequence[PipelineModule]) -> None:
         """Mount a module group and run its per-run setup in order."""
+        from .base_modules import BatchMetricModule
+
         for module in modules:
             if self._module_is_excluded(module.name):
                 continue
+            logger.debug("Mounting module %s", module.name)
+            self._owned_modules.add(id(module))
+            if module._mounted and isinstance(module, BatchMetricModule):
+                self.register_batch_module(module)
             try:
                 if not getattr(module, "_mounted", False):
                     module.on_mount()
@@ -2026,6 +2161,12 @@ class Pipeline:
                 and not self._availability_excluded
                 and not self._provenance_excluded
             ),
+            **(
+                {"profile": {**self._profile.report(), "modules": self.get_timing_report()}}
+                if self._profile is not None
+                else {}
+            ),
+            "execution_mode": self.effective_execution_mode,
             "requested_modules": requested,
             "mounted_modules": [
                 name
@@ -2065,6 +2206,22 @@ class Pipeline:
         all_samples = list(self.results.values())
         lifecycle_modules = self._run_lifecycle_modules()
 
+        try:
+            self._finalize_results(lifecycle_modules, all_samples)
+        finally:
+            try:
+                self._dispose_modules(lifecycle_modules, all_samples)
+            finally:
+                self._close_decoder()
+                self._runtime_resource_cache.clear()
+                self._staged_active = False
+                self._start_needs_reset = True
+        self._rebuild_sample_stats()
+
+    @timed("finalize")
+    def _finalize_results(
+        self, lifecycle_modules: List[PipelineModule], all_samples: List[Sample]
+    ) -> None:
         # Call post_process on all modules first
         for module in lifecycle_modules:
             if module.name in self.module_failures or self._module_is_excluded(module.name):
@@ -2088,46 +2245,38 @@ class Pipeline:
         # stored; refold those into the sample-derived aggregate stats.
         self._rebuild_sample_stats()
 
-        self._dispose_modules(lifecycle_modules, all_samples)
-
-        # on_dispose() (e.g. dedup batch modules) can flip validity or write
-        # metrics onto samples AFTER post_process ran; refold those into the
-        # sample-derived aggregate stats so exported numbers match the final
-        # sample states. Rebuild recomputes from scratch, so it is idempotent
-        # and does not double-count the earlier post_process rebuild.
-        self._rebuild_sample_stats()
-
-        # Log batch metrics if any were computed
-        if self._batch_modules:
-            logger.info(f"Processed {len(self._batch_modules)} batch metric modules")
-            for module in self._batch_modules:
-                logger.debug(f"  - {module.name}")
-        self._runtime_resource_cache = {}
-        self._staged_active = False
-        self._start_needs_reset = True
-
+    @timed("dispose")
     def _dispose_modules(
         self, modules: Sequence[PipelineModule], all_samples: List[Sample]
     ) -> None:
         """Run teardown for a module group with the supplied result cohort."""
+        interrupted: Optional[BaseException] = None
         for module in modules:
-            if self._module_is_excluded(module.name):
+            if id(module) not in self._owned_modules:
                 continue
+            self._owned_modules.discard(id(module))
             on_dispose = getattr(module, "on_dispose", None)
             if not callable(on_dispose):
                 continue
             try:
                 self._active_dataset_module = module
-                self._call_metric_finalizer(module, all_samples, on_dispose)
+                if self._module_is_excluded(module.name):
+                    on_dispose()
+                else:
+                    self._call_metric_finalizer(module, all_samples, on_dispose)
             except Exception as e:
                 logger.error(f"Error in on_dispose for module {module.name}: {e}")
                 detail = f"on_dispose failed: {type(e).__name__}: {e}"
                 self.module_failures[module.name] = detail
                 for sample in all_samples:
                     self._register_module_failure(sample, module.name, detail)
+            except BaseException as exc:
+                interrupted = exc
             finally:
                 module._mounted = False
                 self._active_dataset_module = None
+        if interrupted is not None:
+            raise interrupted
 
     @staticmethod
     def _sample_is_complete(sample: Sample) -> bool:
@@ -2157,7 +2306,11 @@ class Pipeline:
         if base_post_process or base_cleanup:
             callback(*args)
             return
-        before = {id(sample): self._metric_state(sample) for sample in samples}
+        # Sparse baselines avoid a full field dictionary per sample at shutdown.
+        before = {
+            id(sample): {k: v for k, v in self._metric_state(sample).items() if v is not None}
+            for sample in samples
+        }
         previous_models = {id(sample): sample.quality_metrics for sample in samples}
         written_by_model: Dict[int, Set[str]] = {}
 
@@ -2292,7 +2445,16 @@ class Pipeline:
         """Snapshot metric values before a module runs."""
         if sample.quality_metrics is None:
             return {}
-        return deepcopy(sample.quality_metrics.canonical_model_dump())
+        metrics = sample.quality_metrics
+        if type(metrics) is not QualityMetrics:
+            return deepcopy(metrics.canonical_model_dump())
+        # Preserve explicit None keys for rollback while avoiding a recursive copy
+        # of hundreds of absent scalar values. Include mutable defaults too.
+        state = vars(metrics).copy()
+        for key, value in state.items():
+            if value is not None and type(value) not in (float, int, str, bool):
+                state[key] = deepcopy(value)
+        return state
 
     def _module_metric_state(
         self, sample: Sample, module: "PipelineModule", *, batch: bool = False
@@ -2450,6 +2612,35 @@ class Pipeline:
             else:
                 qm.metric_provenance[field] = cls_value
 
+    def _has_accumulators(self) -> bool:
+        modules = self._run_lifecycle_modules() if self._staged_active else self._batch_modules
+        return any(not self._module_is_excluded(m.name) for m in modules)
+
+    def _cached_input(
+        self, sample: Sample, signature: tuple[object, ...], manifest: Dict[str, Any]
+    ) -> Optional[Sample]:
+        key = str(sample.path)
+        cached = self.results.get(key)
+        if cached is None:
+            return None
+        same_files = self._result_manifests.get(key) == manifest
+        same_context = self._result_signatures.get(key) == signature
+        if self._has_accumulators():
+            # A repeated object may already contain the preceding module outputs.
+            # Distribution features cannot be replaced by overwriting results[key].
+            if not same_files or (cached is not sample and not same_context):
+                raise ValueError(f"Conflicting inputs for accumulated path: {key}")
+            return cached
+        if (
+            self._cache_enabled
+            and not self._hooks
+            and same_files
+            and same_context
+            and self._sample_is_complete(cached)
+        ):
+            return cached
+        return None
+
     def process_sample(self, sample: Sample) -> Sample:
         """Run all active modules on a sample."""
 
@@ -2460,14 +2651,8 @@ class Pipeline:
         str_path = str(sample.path)
         signature = self._sample_cache_signature(sample)
         manifest = self._sample_state_manifest(sample)
-        cached = self.results.get(str_path)
-        if (
-            self._cache_enabled
-            and cached is not None
-            and self._result_signatures.get(str_path) == signature
-            and self._result_manifests.get(str_path) == manifest
-            and self._sample_is_complete(cached)
-        ):
+        cached = self._cached_input(sample, signature, manifest)
+        if cached is not None:
             return cached
 
         for module_name, detail in self.module_failures.items():
@@ -2480,13 +2665,10 @@ class Pipeline:
         try:
             with pipeline_context(self):
                 for module in self.modules:
-                    if (
-                        not getattr(module, "_mounted", False)
-                        or module.name in self.module_failures
-                        or self._module_is_excluded(module.name)
-                    ):
+                    if not self._can_process(module):
                         continue
                     started_at = perf_counter()
+                    logger.debug("Processing %s with %s", str_path, module.name)
                     metric_state: Dict[str, Any] = {}
                     written_by_model: Dict[int, Set[str]] = {}
                     hooks = self._hooks.get(module.name)
@@ -2542,9 +2724,12 @@ class Pipeline:
                         def record_write(metrics: QualityMetrics, field: str) -> None:
                             written_by_model.setdefault(id(metrics), set()).add(field)
 
+                        self._decode_errors.clear()
                         try:
                             with observe_metric_writes(record_write):
                                 processed = module.process(sample)
+                            if self._decode_errors:
+                                raise RuntimeError(next(iter(self._decode_errors.values())))
                         except Exception as e:
                             logger.error(
                                 f"Error in module {module.name} for "
@@ -2669,6 +2854,7 @@ class Pipeline:
             return []
 
         started_at = perf_counter()
+        logger.debug("Processing %d samples with %s", len(samples), module.name)
         working = list(samples)
         hooks = self._hooks.get(module.name)
         eligible_samples: List[Sample] = []
@@ -2730,6 +2916,7 @@ class Pipeline:
                     def record_write(metrics: QualityMetrics, field: str) -> None:
                         written_by_model.setdefault(id(metrics), set()).add(field)
 
+                    self._decode_errors.clear()
                     with observe_metric_writes(record_write):
                         processed_batch = module.process_batch(eligible_samples)
                 except Exception as e:
@@ -2801,6 +2988,25 @@ class Pipeline:
                                 )
                                 continue
                             working[pos] = processed
+                            if self._decode_errors:
+                                paths = (
+                                    previous.path,
+                                    previous.reference_path,
+                                    previous.source_video,
+                                    previous.reference_mask_path,
+                                    previous.style_reference_path,
+                                )
+                                errors = [
+                                    self._decode_errors[path]
+                                    for path in paths
+                                    if path is not None and path in self._decode_errors
+                                ]
+                                if errors:
+                                    self._register_module_failure(processed, module.name, errors[0])
+                                    self._restore_metric_state(
+                                        processed, module, metric_states[pos]
+                                    )
+                                    continue
                             succeeded_positions.append(pos)
         finally:
             # Always revert hook state for entered positions (consistent with
@@ -2879,6 +3085,15 @@ class Pipeline:
         if not samples:
             return []
 
+        if self._cache_enabled or self._has_accumulators():
+            # Commit earlier occurrences before consulting the cache for a repeat.
+            if len({str(s.path) for s in samples}) < len(samples):
+                return [
+                    result
+                    for chunk in self._unique_chunks(samples)
+                    for result in self._process_sample_batch(chunk)
+                ]
+
         outputs: List[Optional[Sample]] = [None] * len(samples)
         pending_samples: List[Sample] = []
         pending_meta: List[tuple[int, str, tuple[object, ...], Dict[str, Any]]] = []
@@ -2887,14 +3102,8 @@ class Pipeline:
             str_path = str(sample.path)
             signature = self._sample_cache_signature(sample)
             manifest = self._sample_state_manifest(sample)
-            cached = self.results.get(str_path)
-            if (
-                self._cache_enabled
-                and cached is not None
-                and self._result_signatures.get(str_path) == signature
-                and self._result_manifests.get(str_path) == manifest
-                and self._sample_is_complete(cached)
-            ):
+            cached = self._cached_input(sample, signature, manifest)
+            if cached is not None:
                 outputs[idx] = cached
                 continue
 
@@ -2914,10 +3123,7 @@ class Pipeline:
             try:
                 with pipeline_context(self):
                     for module in self.modules:
-                        if (
-                            not getattr(module, "_mounted", False)
-                            or module.name in self.module_failures
-                        ):
+                        if not self._can_process(module):
                             continue
                         active_samples = self._process_module_batch(module, active_samples)
             finally:
@@ -2949,24 +3155,28 @@ class Pipeline:
             for result in batch
         ]
 
-    def _iter_staged_batches(self, samples: Iterable[Sample], size: int) -> Iterable[List[Sample]]:
-        inputs = list(samples)
-        if not self._cache_enabled:
-            yield from self._iter_staged_cohort(inputs, size)
-            return
-
-        start = 0
+    @staticmethod
+    def _unique_chunks(samples: Iterable[Sample]) -> Iterable[List[Sample]]:
+        chunk: List[Sample] = []
         paths: Set[str] = set()
-        for offset in range(0, len(inputs), size):
-            chunk_paths = {str(sample.path) for sample in inputs[offset : offset + size]}
-            if paths.intersection(chunk_paths):
-                # A repeated path can reuse a prior complete result only
-                # after the preceding chunk has finished all stages.
-                yield from self._iter_staged_cohort(inputs[start:offset], size)
-                start = offset
+        for sample in samples:
+            if str(sample.path) in paths:
+                yield chunk
                 paths.clear()
-            paths.update(chunk_paths)
-        yield from self._iter_staged_cohort(inputs[start:], size)
+                chunk = []
+            paths.add(str(sample.path))
+            chunk.append(sample)
+        if chunk:
+            yield chunk
+
+    def _iter_staged_batches(self, samples: Iterable[Sample], size: int) -> Iterable[List[Sample]]:
+        source = iter(samples)
+        while window := list(islice(source, self.staged_cohort_size)):
+            if self._cache_enabled or self._has_accumulators():
+                for cohort in self._unique_chunks(window):
+                    yield from self._iter_staged_cohort(cohort, size)
+            else:
+                yield from self._iter_staged_cohort(window, size)
 
     def _iter_staged_cohort(self, inputs: List[Sample], size: int) -> Iterable[List[Sample]]:
         outputs = list(inputs)
@@ -2975,14 +3185,8 @@ class Pipeline:
             path = str(sample.path)
             signature = self._sample_cache_signature(sample)
             manifest = self._sample_state_manifest(sample)
-            cached = self.results.get(path)
-            if (
-                self._cache_enabled
-                and cached is not None
-                and self._result_signatures.get(path) == signature
-                and self._result_manifests.get(path) == manifest
-                and self._sample_is_complete(cached)
-            ):
+            cached = self._cached_input(sample, signature, manifest)
+            if cached is not None:
                 outputs[index] = cached
             else:
                 pending.append((index, path, signature, manifest))
@@ -2997,6 +3201,7 @@ class Pipeline:
         for index, path, signature, manifest in pending:
             self._store_result(path, outputs[index], signature=signature, manifest=manifest)
         for offset in range(0, len(outputs), size):
+            self._cohort_complete = offset + size >= len(outputs)
             yield outputs[offset : offset + size]
 
     def _run_stages(self, outputs: List[Sample], indices: List[int], size: int) -> None:
@@ -3027,11 +3232,7 @@ class Pipeline:
                             chunk = indices[offset : offset + size]
                             processed = [outputs[index] for index in chunk]
                             for module in stage:
-                                if (
-                                    module._mounted
-                                    and module.name not in self.module_failures
-                                    and not self._module_is_excluded(module.name)
-                                ):
+                                if self._can_process(module):
                                     processed = self._process_module_batch(module, processed)
                             for index, sample in zip(chunk, processed):
                                 outputs[index] = sample
@@ -3068,13 +3269,15 @@ class Pipeline:
             return
         source = iter(samples)
         if self.prefetch_workers > 0 and self._frame_cache_enabled:
-            limits = tuple(dict.fromkeys(
-                limit
-                for module in self.modules
-                if module._mounted and module.name not in self.module_failures
-                for limit in module.frame_prefetch_limits()
-                if limit is None or limit > 0
-            ))
+            limits = tuple(
+                dict.fromkeys(
+                    limit
+                    for module in self.modules
+                    if self._can_process(module)
+                    for limit in module.frame_prefetch_limits()
+                    if limit is None or limit > 0
+                )
+            )
         else:
             limits = ()
 
@@ -3086,7 +3289,38 @@ class Pipeline:
                 yield execute(batch)
             return
 
-        with ThreadPoolExecutor(max_workers=min(size, self.prefetch_workers)) as executor:
+        from threading import Lock, get_ident
+        from ._decode import Decoder
+
+        workers = min(size, self.prefetch_workers)
+        executor = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="ayase-decode")
+        decoders: Dict[int, Decoder] = {}
+        lock = Lock()
+        closed = False
+
+        def decode(path: Path, key: tuple[Any, ...], budget: int) -> _FrameCache:
+            if not self.video_decode_timeout:
+                return _prefetch_frames(path, key, limits, self._video_decoder, budget)
+            with lock:
+                if closed:
+                    return _FrameCache(0)
+                thread = get_ident()
+                if thread not in decoders:
+                    decoders[thread] = Decoder(self.video_decode_timeout)
+                decoder = decoders[thread]
+            cache = _FrameCache(budget)
+            decoder.read(cache, path, key, None, "bgr", self._video_decoder, limits=limits)
+            return cache
+
+        profile = self._profile
+
+        def prefetch(path: Path, key: tuple[Any, ...], budget: int) -> _FrameCache:
+            if profile is None:
+                return decode(path, key, budget)
+            with profile.measure("decode.prefetch"):
+                return decode(path, key, budget)
+
+        try:
             def submit(batch: List[Sample]) -> List[Future[_FrameCache]]:
                 requests = {
                     Path(sample.path): self._path_cache_state(Path(sample.path))
@@ -3095,8 +3329,7 @@ class Pipeline:
                 }
                 budget = self._frame_cache.max_bytes // max(1, len(requests))
                 return [
-                    executor.submit(_prefetch_frames, path, key, limits, self._video_decoder, budget)
-                    for path, key in requests.items()
+                    executor.submit(prefetch, path, key, budget) for path, key in requests.items()
                 ]
 
             batch = list(islice(source, size))
@@ -3104,11 +3337,15 @@ class Pipeline:
             try:
                 while batch:
                     ready = []
+                    deadline = perf_counter() + (self.video_decode_timeout or 120) * (
+                        1 + (len(pending) - 1) // workers
+                    )
                     for future in pending:
                         try:
-                            ready.append(future.result())
+                            ready.append(future.result(timeout=max(0, deadline - perf_counter())))
                         except Exception as exc:
-                            logger.debug("Frame prefetch failed; reading on demand: %s", exc)
+                            future.cancel()
+                            logger.warning("Frame prefetch failed; reading on demand: %s", exc)
                     following = list(islice(source, size))
                     pending = submit(following)
                     self._prefetched_frame_caches = tuple(ready)
@@ -3122,6 +3359,12 @@ class Pipeline:
             finally:
                 for future in pending:
                     future.cancel()
+        finally:
+            with lock:
+                closed = True
+            executor.shutdown(wait=False, cancel_futures=True)
+            for decoder in decoders.values():
+                decoder.close()
 
     def export_report(self, path: Path, format: str = "json") -> None:
         """Export a detailed validation report.
@@ -3404,16 +3647,21 @@ class AyasePipeline:
         Returns:
             Dict mapping file paths to processed Sample objects.
         """
-        from .scanner import scan_dataset
+        from .scanner import DatasetScanner
 
         if samples is None:
-            samples = scan_dataset(Path(dataset_path), recursive=recursive)
+            samples = DatasetScanner(
+                Path(dataset_path),
+                recursive=recursive,
+                parallel_jobs=self.config.general.parallel_jobs,
+            ).scan()
 
         pipeline = self._rebuild_pipeline(preserve_public_state=True)
         pipeline.start()
         try:
             batch_size = getattr(self.config.general, "sample_batch_size", 1)
-            pipeline.process_samples(samples, batch_size=batch_size)
+            for _ in pipeline.iter_processed_batches(samples, batch_size=batch_size):
+                pass
         finally:
             pipeline.stop()
 

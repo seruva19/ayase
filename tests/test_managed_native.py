@@ -72,7 +72,7 @@ def test_environment_creation_uses_conda_forge_and_reuses_manifest(monkeypatch, 
         kwargs["stdout"].write("created")
         return subprocess.CompletedProcess(command, 0)
 
-    monkeypatch.setattr(native.subprocess, "run", run)
+    monkeypatch.setattr(native, "_run_setup", run)
     first = native.ensure_managed_native_environment(
         "audio-native", ("pesq=0.0.4", "pyworld=0.3.5"), tmp_path
     )
@@ -111,7 +111,7 @@ def test_pip_requirements_install_into_native_prefix(monkeypatch, tmp_path):
         kwargs["stdout"].write("ok")
         return subprocess.CompletedProcess(command, 0)
 
-    monkeypatch.setattr(native.subprocess, "run", run)
+    monkeypatch.setattr(native, "_run_setup", run)
     native.ensure_managed_native_environment(
         "mixed",
         ("pyworld=0.3.5",),
@@ -136,7 +136,7 @@ def test_failed_creation_is_not_cached(monkeypatch, tmp_path):
         kwargs["stdout"].write("solver failed")
         return subprocess.CompletedProcess(command, 1)
 
-    monkeypatch.setattr(native.subprocess, "run", fail)
+    monkeypatch.setattr(native, "_run_setup", fail)
     with pytest.raises(RuntimeError, match="solver failed"):
         native.ensure_managed_native_environment("broken", ("pesq=0.0.4",), tmp_path)
     assert not list((tmp_path / ".ayase" / "environments").glob("native-broken-*"))

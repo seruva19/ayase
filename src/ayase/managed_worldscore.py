@@ -331,17 +331,10 @@ def _build_env(env_dir: Path, cuda_arch: str) -> Dict[str, str]:
 
 
 def _run_step(cmd: Sequence[str], log_path: Path, *, cwd: Optional[Path] = None, env: Optional[Dict[str, str]] = None) -> None:
+    from .managed_runtime import _run_setup
+
     with log_path.open("a", encoding="utf-8") as stream:
-        stream.write(f"\n$ {' '.join(cmd)}\n")
-        stream.flush()
-        result = subprocess.run(
-            list(cmd),
-            cwd=str(cwd) if cwd else None,
-            env=env,
-            stdout=stream,
-            stderr=subprocess.STDOUT,
-            check=False,
-        )
+        result = _run_setup(cmd, cwd=cwd, env=env, stdout=stream)
     if result.returncode != 0:
         tail = "\n".join(log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-30:])
         raise RuntimeError(f"WorldScore provisioning command failed ({result.returncode}); log: {log_path}\n{tail}")
