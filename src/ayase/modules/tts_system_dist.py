@@ -107,6 +107,7 @@ def _phone_benchmark(archive, directory):
 
 class TTSDS2Module(PipelineModule):
     name = "tts_system_dist"
+    cohort_policy = "rows"
     implementation_status = "implemented"
     implementation_notes = "Corpus evaluation uses the managed ttsds 2.1.3 BenchmarkSuite with its published noise anchors and weighted OVERALL result."
     implementation_review = (

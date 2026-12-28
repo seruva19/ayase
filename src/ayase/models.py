@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from enum import Enum
 from pathlib import Path
-from typing import Any, ClassVar, Dict, Iterator, List, Optional, cast
+from typing import Any, ClassVar, Dict, Iterator, List, Optional, cast, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationInfo, model_serializer, model_validator
 
@@ -187,6 +187,15 @@ class CaptionMetadata(BaseModel):
     length: int
     language: Optional[str] = None
     source_file: Optional[Path] = None
+
+
+def scalar_fields(model: type[BaseModel]) -> frozenset[str]:
+    """Numeric outputs, including nullable scalars but excluding booleans and containers."""
+    return frozenset(
+        name for name, field in model.model_fields.items()
+        if field.annotation in (int, float)
+        or (get_args(field.annotation) in ((int, type(None)), (float, type(None))))
+    )
 
 
 class QualityMetrics(BaseModel):
@@ -400,6 +409,10 @@ class QualityMetrics(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _translate_legacy_field_keys(cls, data: Any, info: ValidationInfo) -> Any:
+        if isinstance(data, Mapping):
+            for key, value in data.items():
+                if isinstance(value, bool) and key in SAMPLE_SCALARS:
+                    raise ValueError(f"boolean is not a numeric metric: {key}")
         legacy_provenance = data.get("metric_provenance") if isinstance(data, Mapping) else None
         has_legacy_lip_sync = isinstance(data, Mapping) and (
             "lse_c" in data
@@ -2047,6 +2060,7 @@ class Sample(BaseModel):
 
     path: Path
     is_video: bool
+    input_version: Optional[str] = None  # Caller-supplied generation identifier.
     reference_path: Optional[Path] = None
     reference_mask_path: Optional[Path] = None
     style_reference_path: Optional[Path] = None
@@ -2079,7 +2093,7 @@ class Sample(BaseModel):
     @model_serializer(mode="wrap")
     def _serialize_edit_inputs(self, handler: Any) -> Dict[str, Any]:
         document = cast(Dict[str, Any], handler(self))
-        for field in ("source_video", "edit_instruction", "video_alignment"):
+        for field in ("source_video", "edit_instruction", "video_alignment", "input_version"):
             if document.get(field) is None:
                 document.pop(field, None)
         return document
@@ -2193,6 +2207,10 @@ class DatasetStats(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _translate_legacy_field_keys(cls, data: Any) -> Any:
+        if isinstance(data, Mapping):
+            for key, value in data.items():
+                if isinstance(value, bool) and key in DATASET_SCALARS:
+                    raise ValueError(f"boolean is not a numeric metric: {key}")
         return _translate_legacy_fields(cls, data)
 
     total_samples: int
@@ -2410,3 +2428,6 @@ class DatasetStats(BaseModel):
     # ``Pipeline.add_dataset_metric()`` from the producing module's
     # ``provenance`` declaration. Bookkeeping, not a metric.
     metric_provenance: Dict[str, str] = Field(default_factory=dict)
+
+SAMPLE_SCALARS = scalar_fields(QualityMetrics)
+DATASET_SCALARS = scalar_fields(DatasetStats)

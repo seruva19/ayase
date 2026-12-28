@@ -11,14 +11,14 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union, cast
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-from .config import AyaseConfig
-from .pipeline import ModuleRegistry, PipelineModule, instantiate_module_requests
+from .config import AyaseConfig, OutputRequirements
+from .pipeline import ModuleRegistry, PipelineModule, _ProfileModules, instantiate_module_requests
 from .runtime import opt_in_all_provenance, runtime_module_config
 
 
-class PipelineProfile(BaseModel):
+class PipelineProfile(OutputRequirements):
     """External profile schema for assembling Ayase pipelines."""
 
     name: Optional[str] = None
@@ -72,8 +72,12 @@ def instantiate_profile_modules(
 
     ModuleRegistry.prepare_named_lookup(cfg.pipeline.plugin_folders)
 
+    modules = _ProfileModules()
+    modules.requirements = cfg.pipeline.merged(
+        loaded.required_fields, loaded.required_dataset_fields, loaded.required_backends
+    )
     if not loaded.modules:
-        return []
+        return modules
 
     requests: List[tuple[str, Dict[str, Any]]] = []
     for module_name in loaded.modules:
@@ -90,4 +94,5 @@ def instantiate_profile_modules(
 
         requests.append((module_name, params))
 
-    return instantiate_module_requests(requests)
+    modules.extend(instantiate_module_requests(requests))
+    return modules

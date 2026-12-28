@@ -107,6 +107,7 @@ def find_duplicate_groups(hashes: List[int], n_bits: int, threshold: int) -> Lis
 
 class DeduplicationModule(PipelineModule):
     name = "deduplication"
+    cohort_policy = "rows"
     implementation_status = "implemented"
     implementation_notes = "Complete utility uses actual imagehash pHash, exact Hamming comparisons with disjoint-set grouping and priority-selected representatives."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."

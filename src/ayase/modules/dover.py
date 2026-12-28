@@ -40,6 +40,7 @@ def _fuse_results(results):
 
 
 class DOVERModule(PipelineModule):
+    video_decoder = "custom"
     name = "dover"
     implementation_status = "implemented"
     implementation_notes = "Bundled official dual backbone/checkpoint with exact spatial-temporal samplers, normalization and published sigmoid fusion; ONNX path uses same views/fusion."

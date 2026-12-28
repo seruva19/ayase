@@ -57,6 +57,10 @@ class DatasetAnalyticsModule(BatchMetricModule):
         "class_balance_score": "Class/category balance score (0-1, higher=balanced)",
     }
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._hashes.clear()
+
     def __init__(self, config=None):
         super().__init__(config)
         self.duplicate_threshold = self.config.get("duplicate_threshold", 5)

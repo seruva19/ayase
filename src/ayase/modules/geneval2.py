@@ -27,6 +27,7 @@ BENCHMARK_PROMPTS = 800
 
 class GenEval2Module(PipelineModule):
     name = "geneval2"
+    cohort_policy = "rows"
     implementation_status = "implemented"
     implementation_notes = "Pinned real Qwen3-VL and bundled benchmark/Soft-TIFA protocol compute answer probabilities, atom AM/GM and complete-benchmark guarded aggregates."
     implementation_review = "Source inspection; confidence medium; pretrained inference not validated."

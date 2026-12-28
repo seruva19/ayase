@@ -9,6 +9,7 @@ Uses the ``pyiqa`` package.
 """
 
 import logging
+from pathlib import Path
 from typing import Optional
 
 import numpy as np
@@ -106,15 +107,9 @@ class WaDIQaMFRModule(PipelineModule):
         subsample = self.config.get("subsample", 8)
         frames = []
         if is_video:
-            cap = cv2.VideoCapture(path)
-            total = max(int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), 0)
-            indices = list(range(0, total, max(1, total // subsample)))[:subsample]
-            for idx in indices:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-                ret, frame = cap.read()
-                if ret:
-                    frames.append(frame)
-            cap.release()
+            from ayase.image import sample_frames
+
+            frames = sample_frames(Path(path), subsample, "bgr", floor_stride=True)
         else:
             frame = cv2.imread(path)
             if frame is not None:

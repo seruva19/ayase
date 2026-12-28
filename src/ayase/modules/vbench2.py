@@ -97,6 +97,7 @@ class VBench2Module(PipelineModule):
     """Run the VBench 2.0 evaluator after sample processing."""
 
     name = "vbench2"
+    cohort_policy = "rows"
     implementation_status = "implemented"
     implementation_notes = "Bundled real VBench2 dimension evaluators, automatic source/checkpoint layout and native evaluation are wired. Wrapper also computes explicit category means/total; those aggregate provenance values merit independent protocol validation, but are not evidence the entire native benchmark is unimplemented."
     implementation_review = "Source inspection; confidence medium; pretrained inference not validated."

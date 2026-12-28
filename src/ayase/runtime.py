@@ -85,6 +85,7 @@ def runtime_module_config(config: Optional[Any]) -> Dict[str, Any]:
         "amp_enabled": general.amp_enabled,
         "attention_backend": general.attention_backend,
         "cache_enabled": general.cache_enabled,
+        "content_hash_keys": getattr(general, "content_hash_keys", False),
         "frame_cache_enabled": general.frame_cache_enabled,
         "prefetch_workers": general.prefetch_workers,
         "video_decoder": general.video_decoder,
@@ -134,6 +135,8 @@ def shared_runtime_resource(owner: Any, key: tuple[Any, ...], factory: Any) -> A
 def shared_model_weights(owner: Any, key: tuple[Any, ...], factory: Any) -> Any:
     """Share inference-only weights across runs when the facade owns a weight pool."""
     pipeline = getattr(owner, "pipeline", None)
+    config = _runtime_config(owner)
+    key = ("weights", config.get("model_revision"), config.get("revision"), *key)
     if pipeline is not None and hasattr(pipeline, "get_model_weights"):
         return pipeline.get_model_weights(key, factory)
     return shared_runtime_resource(owner, key, factory)
@@ -172,8 +175,12 @@ def shared_hf_clip_resource(
     config = _runtime_config(owner)
     resolved = resolve_model_path(model_name, config.get("models_dir", "models"))
     cache_options = {"cache_dir": cache_dir} if cache_dir is not None else {}
+    revision = config.get("model_revision") or config.get("revision")
+    if revision:
+        cache_options["revision"] = revision
     resource = (
-        "hf_clip", resolved, str(device), str(config.get("attention_backend", "auto")), cache_dir
+        "hf_clip", resolved, str(device), str(config.get("attention_backend", "auto")),
+        cache_dir, revision,
     )
 
     def load(use_safetensors: bool):
@@ -741,54 +748,48 @@ def cached_openai_clip_image_feature_groups(
 
 
 def content_digest(path: Any, max_bytes: int = 8_388_608) -> Optional[str]:
-    """Return a short content hash for a media file.
-
-    For files up to ``max_bytes`` the whole content is hashed; larger files
-    are hashed by head and tail chunks plus size to bound the cost on big
-    media. Returns ``None`` if the file is unreadable.
-    """
-
+    """Hash the entire file. The legacy max_bytes argument now bounds each read."""
     import hashlib
+    import os
     from pathlib import Path
 
+    def version(stat: os.stat_result) -> tuple[int, ...]:
+        return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
     try:
-        size = Path(path).stat().st_size
         digest = hashlib.blake2b(digest_size=16)
+        chunk_size = max(1, min(max_bytes, 1024 * 1024))
         with open(path, "rb") as handle:
-            if size <= max_bytes:
-                digest.update(handle.read())
-            else:
-                half = max_bytes // 2
-                digest.update(handle.read(half))
-                handle.seek(-half, 2)
-                digest.update(handle.read())
-        digest.update(str(size).encode())
+            before = os.fstat(handle.fileno())
+            while chunk := handle.read(chunk_size):
+                digest.update(chunk)
+            if handle.tell() != before.st_size or version(before) != version(Path(path).stat()):
+                return None
+        digest.update(str(before.st_size).encode())
         return digest.hexdigest()
     except OSError:
         return None
 
 
-def media_state_key(path: Any) -> tuple[Any, ...]:
-    """Return a stable cache key fragment for a media file's current state.
+def media_state_key(path: Any, *, strict: Optional[bool] = None) -> tuple[Any, ...]:
+    """Media identity for frames and features, independent of row annotations.
 
-    By default the key is ``(resolved_path, size, mtime_ns)``. If the active
-    pipeline has content-hash keys enabled, a content digest is appended so
-    the key stays correct even if a file is overwritten in place without a
-    detectable change of size or modification time.
+    Fast mode cannot detect rewrites preserving size and modification time.
+    A failed strict read gets a unique key so no pixels or features are reused.
     """
-
     from pathlib import Path
 
-    resolved = str(Path(path).resolve())
+    if strict is None:
+        strict = bool(getattr(current_pipeline(), "_content_hash_keys", False))
+    path = Path(path)
+    resolved = str(path.resolve())
     try:
-        stat = Path(path).stat()
+        stat = path.stat()
         base: tuple[Any, ...] = (resolved, stat.st_size, stat.st_mtime_ns)
     except OSError:
         base = (resolved, None, None)
-
-    pipeline = current_pipeline()
-    if pipeline is not None and getattr(pipeline, "_content_hash_keys", False):
-        return base + (content_digest(path),)
+    if strict:
+        return base + (content_digest(path) or object(),)
     return base
 
 

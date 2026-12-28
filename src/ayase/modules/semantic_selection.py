@@ -17,6 +17,7 @@ class SemanticSelectionModule(PipelineModule):
     This module uses the 'style_traits' detection data produced by the VLMJudgeModule.
     """
     name = "semantic_selection"
+    cohort_policy = "rows"
     implementation_status = "implemented"
     implementation_notes = "Complete utility greedily selects style-trait coverage plus aesthetic quality; produces selection-rank validation annotations."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."

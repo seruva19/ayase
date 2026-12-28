@@ -295,6 +295,10 @@ class FADModule(BatchMetricModule):
 
     # ------------------------------------------------------------------ setup
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._processed_count = 0
+
     def setup(self) -> None:
         if self.backbone not in ("vggish", "panns_cnn14", "passt"):
             logger.warning(

@@ -98,9 +98,8 @@ def _requirements_with_core(requirements: Sequence[str]) -> Sequence[str]:
 
 
 def _copy_sample(
-    target: Sample, document: Mapping[str, Any], written_fields: Sequence[str] = ()
+    target: Sample, updated: Sample, written_fields: Sequence[str] = ()
 ) -> Sample:
-    updated = Sample.model_validate(document)
     for field in Sample.model_fields:
         setattr(target, field, deepcopy(getattr(updated, field)))
     if target.quality_metrics is not None:
@@ -286,9 +285,6 @@ class ManagedModuleBridge:
         detail = f"managed backend {operation} failed: {type(exc).__name__}: {exc}"
         logger.error("Module %s %s", self.module.name, detail)
         Pipeline._register_module_failure(sample, self.module.name, detail)
-        pipeline = self.module.pipeline
-        if pipeline is not None:
-            pipeline.module_failures[self.module.name] = detail
         return sample
 
     @staticmethod
@@ -298,6 +294,10 @@ class ManagedModuleBridge:
     def _forward_dataset_metrics(self, result: Mapping[str, Any]) -> None:
         pipeline = self.module.pipeline
         if pipeline is not None:
+            invalid = result.get("invalid_dataset_values", 0)
+            if invalid:
+                pipeline._invalid_dataset_values += invalid
+                logger.warning("Rejected %d non-finite dataset values from %s", invalid, self.module.name)
             previous = getattr(pipeline, "_active_dataset_module", None)
             pipeline._active_dataset_module = self.module
             try:
@@ -306,11 +306,63 @@ class ManagedModuleBridge:
             finally:
                 pipeline._active_dataset_module = previous
 
+    def _apply_reply(
+        self, samples: List[Sample], result: Mapping[str, Any], *, single: bool = False
+    ) -> List[Sample]:
+        from .pipeline import Pipeline, _Attempt, _non_finite_count
+
+        if result.get("ok") is False or result.get("error") or result.get("failed"):
+            raise RuntimeError(result.get("error") or "managed operation failed")
+        documents = [result["sample"]] if single else result["samples"]
+        written = [result.get("written_fields", [])] if single else result.get(
+            "written_fields", [[] for _ in samples]
+        )
+        if not isinstance(documents, list) or len(documents) != len(samples) or len(written) != len(samples):
+            raise RuntimeError("managed worker returned a different batch size")
+        # Validate the entire response before changing any host-owned object.
+        invalid_counts = [
+            doc.get("_non_finite_count") or _non_finite_count(doc.get("quality_metrics"))
+            for doc in documents
+        ]
+        updates = [
+            Sample.model_validate({**doc, "quality_metrics": None} if invalid else doc)
+            for doc, invalid in zip(documents, invalid_counts)
+        ]
+        if any(item.path != target.path for item, target in zip(updates, samples)) or any(
+            not isinstance(fields, list) or not all(isinstance(f, str) for f in fields)
+            for fields in written
+        ):
+            raise RuntimeError("invalid managed worker positions or fields")
+        success = True
+        for target, item, doc, fields, invalid in zip(
+            samples, updates, documents, written, invalid_counts
+        ):
+            if invalid:
+                Pipeline._register_module_failure(
+                    target, self.module.name, f"non-finite metric values ({invalid})",
+                    non_finite=invalid,
+                )
+                success = False
+                continue
+            attempt = _Attempt(target, Pipeline._metric_state(target))
+            error = str(doc.get("error") or "")
+            if doc.get("ok") is False or doc.get("failed"):
+                error = error or "managed position failed"
+            committed = attempt.finish(self.module, item, error)
+            if committed is item:
+                _copy_sample(target, item, fields)
+            else:
+                success = False
+        if success:
+            self._forward_dataset_metrics(result)
+        elif self.module.pipeline is not None:
+            self.module.pipeline._invalid_dataset_values += result.get("invalid_dataset_values", 0)
+        return samples
+
     def process(self, sample: Sample) -> Sample:
         try:
             result = self.request("process", {"record": self._record(sample)})
-            self._forward_dataset_metrics(result)
-            return _copy_sample(sample, result["sample"], result.get("written_fields", ()))
+            return self._apply_reply([sample], result, single=True)[0]
         except Exception as exc:
             return self._record_sample_error(sample, "process", exc)
 
@@ -319,15 +371,7 @@ class ManagedModuleBridge:
             result = self.request(
                 "process_batch", {"records": [self._record(sample) for sample in samples]}
             )
-            self._forward_dataset_metrics(result)
-            documents = result["samples"]
-            if len(documents) != len(samples):
-                raise RuntimeError("managed worker returned a different batch size")
-            written = result.get("written_fields", [[] for _ in samples])
-            return [
-                _copy_sample(sample, document, fields)
-                for sample, document, fields in zip(samples, documents, written)
-            ]
+            return self._apply_reply(samples, result)
         except Exception as exc:
             return [self._record_sample_error(sample, "process_batch", exc) for sample in samples]
 
@@ -339,13 +383,7 @@ class ManagedModuleBridge:
         result = self.request(
             "post_process", {"records": [self._record(sample) for sample in samples]}
         )
-        documents = result["samples"]
-        if len(documents) != len(samples):
-            raise RuntimeError("managed worker returned a different post-process batch size")
-        written = result.get("written_fields", [[] for _ in samples])
-        for sample, document, fields in zip(samples, documents, written):
-            _copy_sample(sample, document, fields)
-        self._forward_dataset_metrics(result)
+        self._apply_reply(samples, result)
 
     def _close_worker(self) -> None:
         process, self._process = self._process, None
@@ -388,9 +426,12 @@ class ManagedModuleBridge:
                 result = self.request(
                     "on_dispose", {"records": [self._record(s) for s in targets.values()]}
                 )
-                self._forward_dataset_metrics(result)
-                for token, update in result.get("changed", {}).items():
-                    _copy_sample(targets[token], update["sample"], update["fields"])
+                changes = result.get("changed", {})
+                self._apply_reply([targets[token] for token in changes], {
+                    **result,
+                    "samples": [update["sample"] for update in changes.values()],
+                    "written_fields": [update["fields"] for update in changes.values()],
+                })
                 self._process.wait(timeout=10)
         finally:
             self._close_worker()

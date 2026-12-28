@@ -156,17 +156,9 @@ class DynamicsControllabilityModule(PipelineModule):
         import torch
 
         num_frames = self.config.get("subsample", 16)
-        cap = cv2.VideoCapture(str(sample.path))
-        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        indices = list(range(0, total, max(1, total // num_frames)))[:num_frames]
+        from ayase.image import sample_frames
 
-        frames = []
-        for idx in indices:
-            cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-            ret, frame = cap.read()
-            if ret:
-                frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-        cap.release()
+        frames = sample_frames(sample.path, num_frames, "rgb", floor_stride=True)
 
         if len(frames) < 3:
             return None, "unknown"

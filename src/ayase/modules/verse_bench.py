@@ -81,6 +81,7 @@ _WEIGHTS = {
 
 class VerseBenchModule(PipelineModule):
     name = "verse_bench"
+    cohort_policy = "rows"
     supports_expert_backend = True
     implementation_status = "implemented"
     implementation_notes = (

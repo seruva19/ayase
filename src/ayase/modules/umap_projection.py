@@ -59,6 +59,10 @@ class UMAPProjectionModule(BatchMetricModule):
         "umap_coverage": "Coverage of occupied projection space (0-1, higher=better)",
     }
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._sample_refs.clear()
+
     def __init__(self, config=None):
         super().__init__(config)
         self.device_config = self.config.get("device", "auto")

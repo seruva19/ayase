@@ -298,6 +298,7 @@ Path(sys.argv[2]).write_text(json.dumps(out), encoding="utf-8")"""
 
 class PALATEModule(PipelineModule):
     name = "palate"
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Executable source-faithful released DINOv2 PALATE/KDE path, verified source/checkpoint provisioning, MMD, retention and M_PALATE; released-vs-paper difference explicitly adapted."
     implementation_review = "Source inspection; confidence medium; pretrained inference not validated."
@@ -609,6 +610,10 @@ class PALATEModule(PipelineModule):
             logger.warning("PALATE computation failed: %s", exc)
 
     def on_execute(self):
+        self.reset_cohort()
+
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
         self._generated_paths.clear()
         self._invalid_generated = False
         self.last_metadata = {}

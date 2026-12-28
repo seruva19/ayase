@@ -23,6 +23,7 @@ def _rating(output):
 
 class OmniContextEvalModule(_LocalImageJudgeModule):
     name = "omnicontext_eval"
+    cohort_policy = "rows"
     description = "Reference subject consistency and image-set style coherence"
     input_type = "image"
     implementation_status = "implemented"

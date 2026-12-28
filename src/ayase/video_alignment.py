@@ -10,8 +10,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, model_validator
 
 
-def _timestamps(values: Iterable[float]) -> tuple[float, ...]:
-    times = tuple(float(value) for value in values)
+def _timestamps(values: Iterable[float | None]) -> tuple[float, ...]:
+    times = tuple(float(value) if value is not None else float("nan") for value in values)
     if not all(isfinite(time) for time in times) or any(a >= b for a, b in zip(times, times[1:])):
         raise ValueError("frame timestamps must be finite and strictly increasing")
     if not times:
@@ -20,6 +20,38 @@ def _timestamps(values: Iterable[float]) -> tuple[float, ...]:
     if not isfinite(elapsed[-1]):
         raise ValueError("frame timestamp span must be finite")
     return elapsed
+
+
+def pts_indices(
+    pts: Iterable[float | None], times: Iterable[float]
+) -> list[int | None]:
+    """Resolve elapsed seconds to ordinals, preserving request order and repeats.
+
+    The first PTS is time zero. Nearest presentation wins, including the
+    earlier frame at a midpoint. Outside coverage or with an incomplete,
+    duplicate or non-monotone timeline, no temporal match is available.
+    """
+    try:
+        source = _timestamps(pts)
+    except (TypeError, ValueError, OverflowError):
+        source = ()
+    return _nearest(source, times)
+
+
+def _nearest(
+    source: tuple[float, ...], mapped: Iterable[float | None]
+) -> list[int | None]:
+    result: list[int | None] = []
+    for time in mapped:
+        if not source or time is None or not isfinite(time) or time < 0 or time > source[-1]:
+            result.append(None)
+            continue
+        right = bisect_left(source, time)
+        if right > 0 and time - source[right - 1] <= source[right] - time:
+            result.append(right - 1)
+        else:
+            result.append(right)
+    return result
 
 
 class VideoAlignment(BaseModel):
@@ -64,17 +96,7 @@ class VideoAlignment(BaseModel):
         elif self.mode == "anchors":
             mapped = self._interpolate(edited)
 
-        result: list[int | None] = []
-        for time in mapped:
-            if time is None or time < 0 or time > source[-1]:
-                result.append(None)
-                continue
-            right = bisect_left(source, time)
-            if right > 0 and time - source[right - 1] <= source[right] - time:
-                result.append(right - 1)
-            else:
-                result.append(right)
-        return result
+        return _nearest(source, mapped)
 
     def _interpolate(self, times: Iterable[float]) -> Iterable[float | None]:
         edited = tuple(pair[0] for pair in self.anchors)

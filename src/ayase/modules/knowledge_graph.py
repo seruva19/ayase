@@ -19,6 +19,7 @@ class KnowledgeGraphModule(PipelineModule):
     Edges: Relationships based on presence, co-occurrence, and semantic similarity.
     """
     name = "knowledge_graph"
+    cohort_policy = "rows"
     implementation_status = "implemented"
     implementation_notes = "Complete utility exports sample/action/style nodes, confidence edges and optional KMeans clusters. include_similarity_edges branch is only pass, so that opt-in feature is unimplemented."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."

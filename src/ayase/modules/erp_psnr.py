@@ -52,6 +52,9 @@ class SphericalPSNRModule(ReferenceBasedModule):
     def process(self, sample: Sample) -> Sample:
         ref = getattr(sample, "reference_path", None)
         if ref is None:
+            for field in self.provenance:
+                if getattr(sample.quality_metrics, field, None) is None:
+                    sample.metadata.setdefault("metric_status", {})[field] = "not_applicable"
             return sample
         if not isinstance(ref, Path):
             ref = Path(ref)
@@ -62,6 +65,13 @@ class SphericalPSNRModule(ReferenceBasedModule):
             if scores:
                 if sample.quality_metrics is None:
                     sample.quality_metrics = QualityMetrics()
+                if scores["psnr_sphw"] is None:
+                    sample.metadata.setdefault("metric_status", {}).update(
+                        {field: "exact_match" for field in scores}
+                    )
+                else:
+                    for field in scores:
+                        sample.metadata.get("metric_status", {}).pop(field, None)
                 sample.quality_metrics.psnr_sphw = scores["psnr_sphw"]
                 sample.quality_metrics.ws_psnr_linw = scores["ws_psnr_linw"]
                 sample.quality_metrics.psnr_cosw = scores["psnr_cosw"]
@@ -93,7 +103,9 @@ class SphericalPSNRModule(ReferenceBasedModule):
 
         # Standard (unweighted) equirectangular PSNR
         mse = np.mean(diff_sq)
-        psnr_sphw = 10 * np.log10(255**2 / max(mse, 1e-10))
+        if mse == 0:
+            return dict.fromkeys(("psnr_sphw", "ws_psnr_linw", "psnr_cosw"))
+        psnr_sphw = 10 * np.log10(255**2 / mse)
 
         # WS-PSNR (JVET-D0040): latitude weights evaluated at pixel centres,
         # cos((j + 0.5 - H/2) * pi / H).

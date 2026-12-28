@@ -45,6 +45,7 @@ def _read_report(path, mode):
 
 class WorldScoreModule(PipelineModule):
     name = "worldscore"
+    cohort_policy = "rows"
     supports_expert_backend = True
     implementation_status = "implemented"
     implementation_notes = (

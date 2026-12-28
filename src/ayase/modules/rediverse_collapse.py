@@ -61,6 +61,10 @@ class ReDiverseCollapseModule(BatchMetricModule):
         self._encoder_lock = Lock()
         self._device = "cpu"
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._attempted = False
+
     def _load_encoder(self, source):
         from transformers import AutoImageProcessor, AutoModel
 
@@ -86,7 +90,7 @@ class ReDiverseCollapseModule(BatchMetricModule):
         if self.test_mode:
             return None
         with self._encoder_lock:
-            if not self._attempted:
+            if self._encoder is None and not self._attempted:
                 self._attempted = True
                 self._load_encoder(source)
         if self._encoder is None:

@@ -13,7 +13,7 @@ _FRAME_LENGTH = Struct("!I")
 
 
 def write_message(stream: BinaryIO, message: Mapping[str, Any]) -> None:
-    payload = json.dumps(message, separators=(",", ":")).encode("utf-8")
+    payload = json.dumps(message, allow_nan=False, separators=(",", ":")).encode("utf-8")
     stream.write(_FRAME_LENGTH.pack(len(payload)))
     stream.write(payload)
     stream.flush()
@@ -35,8 +35,15 @@ def read_message(stream: BinaryIO) -> Dict[str, Any]:
 
 def dump_sample(sample: Sample) -> Dict[str, Any]:
     """Omit null metric defaults that the receiver restores on validation."""
+    from .pipeline import Pipeline, _non_finite_count
+
     metrics = sample.quality_metrics
-    if metrics is None or metrics._legacy_lip_sync_protocol is not None:
-        return sample.model_dump(mode="json")
-    excluded = {name for name in _NULL_METRIC_DEFAULTS if getattr(metrics, name) is None}
-    return sample.model_dump(mode="json", exclude={"quality_metrics": excluded})
+    excluded = set()
+    if metrics is not None and metrics._legacy_lip_sync_protocol is None:
+        excluded = {name for name in _NULL_METRIC_DEFAULTS if getattr(metrics, name) is None}
+    document = sample.model_dump(mode="json", exclude={"quality_metrics": excluded})
+    # Preserve the error across serializers that silently turn non-finite floats into null.
+    invalid = _non_finite_count(vars(metrics)) if metrics is not None else 0
+    if invalid:
+        document["_non_finite_count"] = invalid
+    return Pipeline._json_safe(document)

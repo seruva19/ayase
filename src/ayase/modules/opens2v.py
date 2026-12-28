@@ -997,23 +997,18 @@ class OpenS2VModule(PipelineModule):
         import base64
         import cv2
 
-        cap = cv2.VideoCapture(video_path)
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        frame_interval = max(total_frames // num_frames, 1)
+        from ayase.image import sample_frames
+
         frames_b64 = []
-        for i in range(num_frames):
-            cap.set(cv2.CAP_PROP_POS_FRAMES, i * frame_interval)
-            ret, frame = cap.read()
-            if ret:
-                h, w = frame.shape[:2]
-                if h >= w:
-                    new_size = (int(w * 512 / h), 512)
-                else:
-                    new_size = (512, int(h * 512 / w))
-                frame = cv2.resize(frame, new_size, interpolation=cv2.INTER_AREA)
-                _, buffer = cv2.imencode(".jpg", frame)
-                frames_b64.append(base64.b64encode(buffer).decode("utf-8"))
-        cap.release()
+        for frame in sample_frames(Path(video_path), num_frames, "bgr", floor_stride=True):
+            h, w = frame.shape[:2]
+            if h >= w:
+                new_size = (int(w * 512 / h), 512)
+            else:
+                new_size = (512, int(h * 512 / w))
+            frame = cv2.resize(frame, new_size, interpolation=cv2.INTER_AREA)
+            _, buffer = cv2.imencode(".jpg", frame)
+            frames_b64.append(base64.b64encode(buffer).decode("utf-8"))
         return frames_b64
 
     def _natural_openai(self, sample: Sample) -> Optional[float]:

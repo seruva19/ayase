@@ -22,6 +22,7 @@ _PRIORS = {"video": 0.2, "audio": 0.2, "text_video": 0.125, "text_audio": 0.125,
 
 class ARRAVAggregatorModule(PipelineModule):
     name = "arr_av_aggregator"
+    cohort_policy = "rows"
     description = "Adaptive Reward Routing-inspired balanced audiovisual reward"
     input_type = "video"
     implementation_status = "implemented"

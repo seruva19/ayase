@@ -129,6 +129,10 @@ class WorldEmbeddingBenchModule(BatchMetricModule):
         self._published = False
 
     def on_execute(self):
+        self.reset_cohort()
+
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
         self._published = False
 
     def extract_reference_features(self, sample):

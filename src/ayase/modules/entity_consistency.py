@@ -58,6 +58,10 @@ class EntityBenchModule(BatchMetricModule):
         "entity_identity_cos": "temporal",
     }
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._groups.clear()
+
     def __init__(self, config=None):
         super().__init__(config)
         self.backend_pref = self.config.get("backend", "auto")

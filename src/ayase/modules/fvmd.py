@@ -92,6 +92,10 @@ class FVMDModule(BatchMetricModule):
         self._backend = "unavailable"
         self._processed_count = 0
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._processed_count = 0
+
     def setup(self) -> None:
         self._processed_count = 0
         try:

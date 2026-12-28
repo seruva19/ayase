@@ -37,6 +37,7 @@ logger = logging.getLogger(__name__)
 
 class FaceCrossSimilarityModule(PipelineModule):
     name = "face_cross_similarity"
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Complete own utility uses real normalized ArcFace embeddings, mean sample representation, cross-similarity matrix and threshold-connected identity clusters. Detection count is embeddings count, not deduplicated persons."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
@@ -87,6 +88,9 @@ class FaceCrossSimilarityModule(PipelineModule):
         "face_cross_similarity": "face",
         "face_identity_count": "face",
     }
+
+    def reset_cohort(self) -> None:
+        self._embeddings_cache.clear()
 
     def __init__(self, config=None):
         super().__init__(config)
@@ -376,5 +380,5 @@ class FaceCrossSimilarityModule(PipelineModule):
 
     def on_dispose(self) -> None:
         """Release cached embeddings."""
-        self._embeddings_cache.clear()
+        self.reset_cohort()
         super().on_dispose()

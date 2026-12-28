@@ -34,6 +34,7 @@ research use only.
 """
 
 import logging
+import sys
 from pathlib import Path
 from typing import List, Optional
 
@@ -209,30 +210,10 @@ class CSIMModule(PipelineModule):
             from PIL import Image
 
             return [np.array(Image.open(path).convert("RGB"))]
-        import cv2
+        from ayase.image import sample_frames
 
-        cap = cv2.VideoCapture(str(path))
-        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        if total <= 0:
-            cap.release()
-            return []
-        if self.max_frames > 0 and total > self.max_frames:
-            idx = np.linspace(0, total - 1, self.max_frames, dtype=int)
-            frames = []
-            for i in idx:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, int(i))
-                ok, frame = cap.read()
-                if ok:
-                    frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-        else:
-            frames = []
-            while True:
-                ok, frame = cap.read()
-                if not ok:
-                    break
-                frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-        cap.release()
-        return frames
+        limit = self.max_frames if self.max_frames > 0 else sys.maxsize
+        return sample_frames(path, limit, "rgb", known_count_only=True)
 
     @staticmethod
     def _cosine(a, b) -> float:

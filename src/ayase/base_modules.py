@@ -74,7 +74,21 @@ class BatchMetricModule(PipelineModule):
 
     # Opt in when feature extraction is sample-local and rollback restores
     # every accumulator changed by the current cohort.
+    cohort_policy = "replay"
     stage_accumulator_safe = False
+
+    def reset_cohort(self) -> None:
+        self._feature_cache.clear()
+        self._reference_cache.clear()
+
+    def _feature_position(self):
+        return len(self._feature_cache), len(self._reference_cache), getattr(self, "_processed_count", None)
+
+    def _restore_features(self, position):
+        generated, reference, processed = position
+        self._rollback_stage_features(generated, reference)
+        if processed is not None:
+            self._processed_count = processed
 
     def _rollback_stage_features(self, generated_count: int, reference_count: int) -> None:
         del self._feature_cache[generated_count:]

@@ -37,6 +37,7 @@ from typing import (
     cast,
 )
 
+from .config import OutputRequirements
 from .models import (
     Sample,
     DatasetStats,
@@ -222,6 +223,114 @@ class _SelectiveMetricState(dict[str, Any]):
             if field in metrics.metric_provenance
         }
         self.original = metrics
+        self.backends = dict(metrics.metric_backends)
+
+
+def _non_finite_count(value: Any) -> int:
+    if isinstance(value, float):
+        return int(not math.isfinite(value))
+    if isinstance(value, dict):
+        return sum(_non_finite_count(v) for v in value.values() if v is not None)
+    if isinstance(value, (tuple, list, set, frozenset)):
+        return sum(_non_finite_count(v) for v in value)
+    if type(value).__module__.startswith("numpy") and hasattr(value, "tolist"):
+        import numpy as np
+
+        if np.issubdtype(value.dtype, np.number):
+            return int(np.count_nonzero(~np.isfinite(value)))
+        return _non_finite_count(value.tolist())
+    return 0
+
+
+class _Attempt:
+    """Keep row identity for modules retaining references across lifecycle calls."""
+
+    def __init__(self, sample: Sample, metrics: Dict[str, Any]):
+        self.row = sample
+        self.metrics = metrics
+        self.previous = sample.quality_metrics
+        self.state = deepcopy({k: v for k, v in vars(sample).items() if k != "quality_metrics"})
+
+    def finish(
+        self, module: "PipelineModule", result: Any, error: str = "", *, check_path: bool = True
+    ) -> Sample:
+        row = self.row
+        if not isinstance(result, Sample):
+            error = error or f"returned {type(result).__name__}, expected Sample"
+            result = row
+        if check_path and result.path != self.state["path"]:
+            error = error or "changed sample path"
+        qm = result.quality_metrics
+        if qm is not None and not isinstance(qm, QualityMetrics):
+            error = error or "invalid quality_metrics"
+        count = _non_finite_count(vars(qm)) if isinstance(qm, QualityMetrics) else 0
+        if count:
+            error = f"{error + ', ' if error else ''}non-finite metric values ({count})"
+        failed = module.name in self.state["failed_modules"] or any(
+            module.name in item.failed_modules
+            or set(item.failed_modules).difference(self.state["failed_modules"])
+            for item in (row, result)
+        )
+        if not error and not failed:
+            Pipeline._restore_failure_state(
+                result,
+                self.state["failed_modules"],
+                [
+                    issue
+                    for issue in self.state["validation_issues"]
+                    if issue.issue_type == "module_error"
+                ],
+            )
+            return cast(Sample, result)
+
+        diagnostics = [Pipeline._snapshot_failure_state(item) for item in (row, result)]
+        added = [
+            issue
+            for item in (row, result)
+            for issue in item.validation_issues
+            if issue.issue_type != "module_error" and issue not in self.state["validation_issues"]
+        ]
+        row.__dict__.update(self.state)
+        for issue in added:
+            if issue not in row.validation_issues:
+                row.validation_issues.append(issue)
+        row.quality_metrics = self.previous
+        if self.previous is not None:
+            Pipeline._restore_metric_state(row, module, self.metrics)
+        for names, issues in diagnostics:
+            Pipeline._restore_failure_state(row, names, issues)
+        if error or not any(
+            i.issue_type == "module_error" and (i.details or {}).get("module") == module.name
+            for i in row.validation_issues
+        ):
+            Pipeline._register_module_failure(
+                row, module.name, error or "reported failure", non_finite=count
+            )
+        return row
+
+    def run(self, module: "PipelineModule") -> Sample:
+        from .base_modules import BatchMetricModule
+
+        pipeline = module.pipeline
+        stats = pipeline._stats_snapshot() if pipeline is not None else None
+        if pipeline is not None:
+            pipeline._decode_errors.clear()
+        if isinstance(module, BatchMetricModule):
+            positions = module._feature_position()
+        try:
+            result = module.process(self.row)
+        except Exception as exc:
+            committed = self.finish(module, self.row, f"{type(exc).__name__}: {exc}")
+        else:
+            error = next(iter(pipeline._decode_errors.values()), "") if pipeline else ""
+            committed = self.finish(module, result, error)
+        if pipeline is not None and stats is not None:
+            pipeline._sanitize_stats(stats)
+            if module.name in committed.failed_modules:
+                pipeline.stats = stats
+        if isinstance(module, BatchMetricModule) and module.name in committed.failed_modules:
+            module._restore_features(positions)
+        return committed
 
 
 class PipelineModule(ABC):
@@ -239,6 +348,13 @@ class PipelineModule(ABC):
     ``_ml_available = False``.  ``process()`` then returns the
     sample unchanged (no metrics computed).
     """
+
+    # "rows" finalizes from saved samples. "replay" needs every process call
+    # in input order, including for previously completed samples.
+    cohort_policy: Literal["independent", "rows", "replay"] = "independent"
+
+    def reset_cohort(self) -> None:
+        """Discard per-run contributions without unloading the backend."""
 
     name: str = "unnamed_module"
     description: str = "No description provided"
@@ -396,31 +512,7 @@ class PipelineModule(ABC):
         implementation preserves legacy single-sample behavior and catches
         per-sample failures so one bad item does not abort the whole batch.
         """
-        processed_samples = []
-        for sample in samples:
-            try:
-                processed = self.process(sample)
-            except Exception as e:
-                logger.error(f"Error in module {self.name} for {sample.path}: {e}")
-                Pipeline._register_module_failure(sample, self.name, f"{type(e).__name__}: {e}")
-                processed_samples.append(sample)
-                continue
-            if not isinstance(processed, Sample):
-                logger.error(
-                    "Module %s returned %s for %s; keeping previous sample",
-                    self.name,
-                    type(processed).__name__,
-                    sample.path,
-                )
-                Pipeline._register_module_failure(
-                    sample,
-                    self.name,
-                    f"returned {type(processed).__name__}, expected Sample",
-                )
-                processed_samples.append(sample)
-                continue
-            processed_samples.append(processed)
-        return processed_samples
+        return [_Attempt(sample, Pipeline._metric_state(sample)).run(self) for sample in samples]
 
     def frame_prefetch_limits(self) -> tuple[Optional[int], ...]:
         """Declare fixed shared-reader requests for the main video. None means middle frame."""
@@ -864,6 +956,11 @@ class PipelineModule(ABC):
             "name": cls.name,
             "description": cls.description,
             "input_type": input_type,
+            "video_decoder": getattr(cls, "video_decoder", None) or (
+                "custom" if "VideoCapture(" in source or "VideoReader(" in source
+                else "shared" if "sample_frames(" in source or "load_representative_frame(" in source
+                else None
+            ),
             "output_fields": outputs,
             "dataset_output_fields": dataset_outputs,
             "default_config": dict(cls.default_config) if cls.default_config else {},
@@ -1017,6 +1114,12 @@ class PipelineModule(ABC):
                 logger.warning(f"Failed to download {url}: {e}")
 
 
+class _ProfileModules(list[PipelineModule]):
+    """Keep the output contract when passing a profile's module list to Pipeline."""
+
+    requirements: OutputRequirements
+
+
 class Pipeline:
     """Manages the execution of quality assessment modules."""
 
@@ -1087,10 +1190,27 @@ class Pipeline:
         allow_provenance: Optional[Iterable[str]] = None,
         *,
         execution_mode: Literal["sample_first", "staged"] = "sample_first",
+        required_fields: Optional[List[str]] = None,
+        required_dataset_fields: Optional[List[str]] = None,
+        required_backends: Optional[Dict[str, str]] = None,
         _weight_pool: Optional[Dict[tuple[Any, ...], Any]] = None,
     ):
         if execution_mode not in ("sample_first", "staged"):
             raise ValueError(f"Unsupported pipeline execution mode: {execution_mode!r}")
+        defaults = modules.requirements if isinstance(modules, _ProfileModules) else OutputRequirements()
+        self.requirements = defaults.merged(
+            required_fields, required_dataset_fields, required_backends
+        )
+        self._seen_inputs: Set[Path] = set()
+        self._seen_ids: Set[str] = set()
+        self._output_writers: Dict[tuple[Path, str], str] = {}
+        self._backend_versions: Dict[tuple[Path, str], str] = {}
+        self._dataset_writers: Dict[str, str] = {}
+        self._dataset_backends: Dict[str, tuple[Optional[str], Optional[str]]] = {}
+        self._result_keys: Dict[Path, str] = {}
+        self._decode_misses: Set[Path] = set()
+        self._invalid_stats_fields: Set[str] = set()
+        self._output_metadata: Dict[str, Dict[str, Any]] = {}
         self.execution_mode = execution_mode
         self._staged_active = False
         self.modules = self._deduplicate_modules(modules)
@@ -1160,11 +1280,13 @@ class Pipeline:
         # add_dataset_metric() (the metric name is the only identifier there).
         self._dataset_field_provenance: Dict[str, str] = {}
         self._active_dataset_module: Optional[PipelineModule] = None
+        dataset_owners: Dict[str, str] = {}
         for module in self.modules:
             try:
                 meta = type(module)._runtime_metadata()
             except Exception:
                 continue
+            self._output_metadata[module.name] = meta
             prov_map = meta.get("provenance") or {}
             # Consider every marked output — including service side-channels
             # declared in ``provenance`` (e.g. ``detections`` on Sample) — so a
@@ -1174,6 +1296,11 @@ class Pipeline:
             if not classes and isinstance(getattr(type(module), "provenance", None), str):
                 classes = {type(module).provenance}
             for f in meta.get("dataset_output_fields", {}):
+                owner = dataset_owners.setdefault(f, module.name)
+                if owner != module.name:
+                    raise ValueError(
+                        f"Conflicting dataset output {f!r} from {owner!r} and {module.name!r}"
+                    )
                 if f in prov_map and f not in self._dataset_field_provenance:
                     self._dataset_field_provenance[f] = prov_map[f]
             if classes and not (classes & self._module_allowed_provenance[id(module)]):
@@ -1190,7 +1317,12 @@ class Pipeline:
         self._result_manifests: Dict[str, Dict[str, Any]] = {}
         self.stats = DatasetStats(total_samples=0, valid_samples=0, invalid_samples=0, total_size=0)
         self._owned_modules: Set[int] = {id(m) for m in self.modules if m._mounted}
-        self._batch_modules: List[PipelineModule] = []  # Modules that need batch processing
+        self._batch_modules: List[PipelineModule] = []
+        self._cohort_paths: Dict[str, None] = {}
+        self._duplicate_inputs = 0
+        self._invalid_dataset_values = 0
+        self._incomplete_cohort = False
+        self._accumulated_outputs: Dict[str, tuple[object, ...]] = {}
         self._restored_checkpoint = False
         self._hooks: Dict[str, Dict[str, Callable[[Sample], Sample]]] = {}
         self._profile = (
@@ -1272,25 +1404,14 @@ class Pipeline:
             module.pipeline = self
 
     def _path_cache_state(self, path: Path) -> tuple[Any, ...]:
-        """Return a file state tuple suitable for runtime cache keys.
+        """Key only decoded pixels by media state, independently of row inputs."""
+        from .runtime import media_state_key
 
-        Base key is ``(resolved_path, size, mtime_ns)``; when content-hash
-        keys are enabled, a content digest is appended.
-        """
-        resolved = str(Path(path).resolve())
-        try:
-            stat = Path(path).stat()
-            base: tuple[Any, ...] = (resolved, stat.st_size, stat.st_mtime_ns)
-        except OSError:
-            base = (resolved, None, None)
-        if self._content_hash_keys:
-            from .runtime import content_digest
-
-            return base + (content_digest(path),)
-        return base
+        return cast(tuple[Any, ...], media_state_key(path, strict=self._content_hash_keys))
 
     def _decode_video(
-        self, path: Path, limit: Optional[int], color: str, known: bool = False, floor: bool = False
+        self, path: Path, limit: Optional[int], color: str, known: bool = False, floor: bool = False,
+        ordinals: Optional[Sequence[int]] = None,
     ) -> List[Any]:
         from ._decode import DecodeError, Decoder
         from .image import _FrameCache
@@ -1310,10 +1431,13 @@ class Pipeline:
                     self._video_decoder,
                     known,
                     floor,
+                    (),
+                    ordinals,
                 ),
             )
         except DecodeError as exc:
             self._decode_errors[path] = str(exc)
+            self._decode_misses.add(path)
             logger.warning("%s", exc)
             raise
 
@@ -1325,7 +1449,7 @@ class Pipeline:
     @timed("decode.frames")
     def sample_frames(
         self, path: Path, max_frames: int = 8, color: str = "rgb", *, known_count_only: bool = False,
-        floor_stride: bool = False,
+        floor_stride: bool = False, ordinals: Optional[Sequence[int]] = None,
     ) -> List[Any]:
         """Build the exact sampling grid and reuse frames shared with earlier grids."""
         from .image import (
@@ -1335,33 +1459,38 @@ class Pipeline:
         max_frames = max(0, int(max_frames))
         color = str(color)
         path = Path(path)
-        if self.video_decode_timeout and (floor_stride or is_video_path(path)):
-            return self._decode_video(path, max_frames, color, known_count_only, floor_stride)
-        if self._video_decoder == "decord" and (floor_stride or is_video_path(path)):
-            cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
-            return cast(
-                List[Any], cache.read(
-                    path, self._path_cache_state(path), max_frames, color, decoder="decord",
-                    floor_stride=floor_stride,
-                )
+        if ordinals is not None:
+            ordinals = tuple(ordinals)
+        if max_frames == 0 or ordinals == ():
+            return []
+        if self.video_decode_timeout and (ordinals is not None or floor_stride or is_video_path(path)):
+            frames = self._decode_video(
+                path, max_frames, color, known_count_only, floor_stride, ordinals
             )
-
-        if not self._frame_cache_enabled or max_frames <= 0:
+        elif ordinals is not None or (
+            self._video_decoder == "decord" and (floor_stride or is_video_path(path))
+        ):
+            cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
+            frames = cache.read(
+                path, self._path_cache_state(path), max_frames, color,
+                decoder=self._video_decoder, ordinals=ordinals, floor_stride=floor_stride,
+            )
+        elif not self._frame_cache_enabled:
             if known_count_only or floor_stride:
                 frames, _ = _sample_frames_uncached_detailed(
                     path, max_frames, color, known_count_only=True, floor_stride=floor_stride
                 )
             else:
                 frames = _sample_frames_uncached(path, max_frames=max_frames, color=color)
-            return cast(List[Any], clone_frames(frames))
-
-        path = Path(path)
-        return cast(
-            List[Any], self._frame_cache.read(
+            frames = clone_frames(frames)
+        else:
+            frames = self._frame_cache.read(
                 path, self._path_cache_state(path), max_frames, color,
                 known_count_only=known_count_only, floor_stride=floor_stride,
             )
-        )
+        if not frames:
+            self._decode_misses.add(path)
+        return cast(List[Any], frames)
 
     @timed("decode.representative")
     def load_representative_frame(self, path: Path, color: str = "rgb") -> Optional[Any]:
@@ -1372,17 +1501,18 @@ class Pipeline:
         path = Path(path)
         if self.video_decode_timeout and is_video_path(path):
             frames = self._decode_video(path, None, color)
-            return frames[0] if frames else None
-        if self._video_decoder == "decord" and is_video_path(path):
+        elif self._video_decoder == "decord" and is_video_path(path):
             cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
             frames = cache.read(path, self._path_cache_state(path), None, color, decoder="decord")
-            return frames[0] if frames else None
-        if not self._frame_cache_enabled:
+        elif not self._frame_cache_enabled:
             frame = _load_representative_frame_uncached(path, color=color)
+            if frame is None:
+                self._decode_misses.add(path)
             return readonly_view(frame) if frame is not None else None
-
-        path = Path(path)
-        frames = self._frame_cache.read(path, self._path_cache_state(path), None, color)
+        else:
+            frames = self._frame_cache.read(path, self._path_cache_state(path), None, color)
+        if not frames:
+            self._decode_misses.add(path)
         return frames[0] if frames else None
 
     def _record_module_timing(self, module_name: str, elapsed: float, calls: int = 1) -> None:
@@ -1436,50 +1566,35 @@ class Pipeline:
         self._runtime_value_cache[key] = value
 
     @classmethod
-    def _sample_cache_signature(cls, sample: Sample) -> tuple[object, ...]:
-        """Return the parts of a sample that materially affect processing output."""
-        caption = sample.caption
-        input_context = {
-            "reference_mask_path": (
-                str(sample.reference_mask_path) if sample.reference_mask_path else None
-            ),
-            "style_reference_path": (
-                str(sample.style_reference_path) if sample.style_reference_path else None
-            ),
-            "video_metadata": (
-                sample.video_metadata.model_dump(mode="json") if sample.video_metadata else None
-            ),
-            "image_metadata": (
-                sample.image_metadata.model_dump(mode="json") if sample.image_metadata else None
-            ),
-            "audio_metadata": (
-                sample.audio_metadata.model_dump(mode="json") if sample.audio_metadata else None
-            ),
-            "caption": caption.model_dump(mode="json") if caption else None,
-            "detections": sample.detections,
-            "embedding": sample.embedding,
-            "metadata": sample.metadata,
-        }
-        if sample.source_video is not None:
-            input_context["source_video"] = str(sample.source_video)
-        if sample.edit_instruction is not None:
-            input_context["edit_instruction"] = sample.edit_instruction
-        if sample.video_alignment is not None:
-            input_context["video_alignment"] = sample.video_alignment.model_dump(mode="json")
-        normalized = cls._normalize_fingerprint_value(input_context)
-        context_digest = hashlib.sha256(
-            json.dumps(normalized, sort_keys=True, separators=(",", ":"), default=str).encode(
-                "utf-8"
-            )
-        ).hexdigest()
-        return (
-            str(sample.path),
-            sample.is_video,
-            str(sample.reference_path) if sample.reference_path else None,
-            caption.text if caption else None,
-            str(caption.source_file) if caption and caption.source_file else None,
-            context_digest,
+    def _identity_digest(cls, value: Any) -> str:
+        payload = json.dumps(
+            value, sort_keys=True, separators=(",", ":"), default=cls._normalize_fingerprint_value
         )
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    @classmethod
+    def _sample_cache_signature(cls, sample: Sample) -> tuple[object, ...]:
+        """Freeze caller inputs, including pre-existing metrics, before module writes."""
+        context = sample.canonical_model_dump(exclude_none=True)
+        return ("sample", cls._identity_digest(context))
+
+    def _input_snapshot(self, sample: Sample) -> tuple[tuple[object, ...], Dict[str, Any]]:
+        key = Path(os.path.abspath(sample.path))
+        identifier = sample.metadata.get("sample_id", sample.metadata.get("id"))
+        if key in self._seen_inputs or (
+            identifier is not None and str(identifier) in self._seen_ids
+        ):
+            self._duplicate_inputs += 1
+        self._seen_inputs.add(key)
+        if identifier is not None:
+            self._seen_ids.add(str(identifier))
+        canonical = self._result_keys.get(key)
+        source = sample
+        if canonical is not None and canonical != str(sample.path):
+            source = sample.model_copy(update={"path": Path(canonical)})
+        snapshot = self._sample_cache_signature(source), self._sample_state_manifest(source)
+        self._sanitize_input(sample)
+        return snapshot
 
     def _can_process(self, module: PipelineModule) -> bool:
         return (
@@ -1651,7 +1766,8 @@ class Pipeline:
     def _pipeline_fingerprint(self) -> Dict[str, Any]:
         """Describe the active module stack for cache/state compatibility checks."""
         return {
-            "cache_protocol": 2,
+            "cache_protocol": 3,
+            "content_hash_keys": self._content_hash_keys,
             "allow_provenance": sorted(self._allowed_provenance),
             "hooks": sorted(self._hooks),
             **({"video_decoder": self._video_decoder} if self._video_decoder != "opencv" else {}),
@@ -1681,61 +1797,69 @@ class Pipeline:
             ],
         }
 
-    @staticmethod
-    def _path_state_snapshot(path: Optional[Path]) -> Optional[Dict[str, Any]]:
-        """Capture the current filesystem state needed to validate a cached file."""
+    def _module_cache_identity(self) -> str:
+        modules = [
+            (module.name, module.config, module.models, module.test_mode)
+            for module in self.modules
+        ]
+        return self._identity_digest(self._normalize_fingerprint_value(modules))
+
+    def _path_state_snapshot(self, path: Optional[Path]) -> Optional[Dict[str, Any]]:
         if path is None:
             return None
-        try:
-            stat = path.stat()
-        except OSError:
-            return {"path": str(path), "missing": True}
-        return {
-            "path": str(path),
-            "size": stat.st_size,
-            "mtime_ns": stat.st_mtime_ns,
-        }
+        resolved, size, mtime, *digest = self._path_cache_state(path)
+        state = {"path": str(path), "resolved": resolved, "size": size, "mtime_ns": mtime}
+        if digest:
+            state["digest"] = digest[0] if isinstance(digest[0], str) else None
+        return state
 
-    @classmethod
-    def _sample_state_manifest(cls, sample: Sample) -> Dict[str, Any]:
-        """Build a manifest used to validate persisted cache entries on resume."""
-        caption_source = sample.caption.source_file if sample.caption else None
-        manifest = {
-            "media": cls._path_state_snapshot(sample.path),
-            "reference": cls._path_state_snapshot(sample.reference_path),
-            "mask": cls._path_state_snapshot(sample.reference_mask_path),
-            "style": cls._path_state_snapshot(sample.style_reference_path),
-            "caption_source": cls._path_state_snapshot(caption_source),
+    _INPUT_FILES = ("media", "reference", "mask", "style", "caption_source", "source_video")
+
+    def _sample_state_manifest(self, sample: Sample) -> Dict[str, Any]:
+        """Record the original dependencies, never paths inferred from module output."""
+        manifest: Dict[str, Any] = {
+            "strict": self._content_hash_keys,
+            "modules": self._module_cache_identity(),
+            "media": self._path_state_snapshot(sample.path),
+            "reference": self._path_state_snapshot(sample.reference_path),
+            "mask": self._path_state_snapshot(sample.reference_mask_path),
+            "style": self._path_state_snapshot(sample.style_reference_path),
+            "caption_source": self._path_state_snapshot(
+                sample.caption.source_file if sample.caption else None
+            ),
+            "source_video": self._path_state_snapshot(sample.source_video),
         }
-        if sample.source_video is not None:
-            manifest["source_video"] = cls._path_state_snapshot(sample.source_video)
+        if sample.input_version is not None and not sample.input_version.strip():
+            manifest["invalid"] = True
+        for field in self._INPUT_FILES:
+            state = manifest[field]
+            if state is not None and (
+                state["size"] is None or (self._content_hash_keys and not state["digest"])
+            ):
+                # Keep path occurrences for cohort deduplication even without a usable key.
+                manifest["invalid"] = True
         return manifest
 
-    @staticmethod
-    def _path_matches_snapshot(snapshot: Optional[Dict[str, Any]]) -> bool:
-        """Return whether a file still matches its saved snapshot."""
-        if snapshot is None:
-            return True
-        path = Path(snapshot["path"])
-        missing = bool(snapshot.get("missing"))
-        exists = path.exists()
-        if missing:
-            return not exists
-        if not exists:
+    def _sample_matches_manifest(self, manifest: Dict[str, Any]) -> bool:
+        """Recheck the original dependency set at commit, checkpoint and restore."""
+        if (
+            manifest.get("invalid")
+            or manifest.get("strict") != self._content_hash_keys
+            or manifest.get("modules") != self._module_cache_identity()
+            or not manifest.get("media")
+        ):
             return False
-        try:
-            stat = path.stat()
-        except OSError:
-            return False
-        return stat.st_size == snapshot.get("size") and stat.st_mtime_ns == snapshot.get("mtime_ns")
-
-    @classmethod
-    def _sample_matches_manifest(cls, manifest: Dict[str, Any]) -> bool:
-        """Return whether all files referenced by a manifest are unchanged."""
-        return all(
-            cls._path_matches_snapshot(manifest.get(field))
-            for field in ("media", "reference", "caption_source", "source_video", "mask", "style")
-        )
+        for field in self._INPUT_FILES:
+            if field not in manifest:
+                return False
+            state = manifest[field]
+            if state is None:
+                continue
+            if state["size"] is None or (self._content_hash_keys and not state.get("digest")):
+                return False
+            if state != self._path_state_snapshot(Path(state["path"])):
+                return False
+        return True
 
     @staticmethod
     def _sample_size(sample: Sample) -> int:
@@ -1758,13 +1882,19 @@ class Pipeline:
 
     def _update_average_stat(self, stats_field: str, value: Optional[float], delta: int) -> None:
         """Apply or remove a sample value from a running average."""
-        if value is None:
+        try:
+            if value is None or not math.isfinite(value):
+                return
+        except OverflowError:
+            # The exact integer is reportable but cannot enter a float average.
             return
         count = self._metric_counts[stats_field]
         prev_avg = getattr(self.stats, stats_field, None) or 0.0
         if delta > 0:
             new_count = count + 1
             new_avg = ((prev_avg * count) + value) / new_count
+            if not math.isfinite(new_avg):
+                new_avg = prev_avg * (count / new_count) + value / new_count
         else:
             if count == 0:
                 return
@@ -1774,6 +1904,8 @@ class Pipeline:
                 setattr(self.stats, stats_field, None)
                 return
             new_avg = ((prev_avg * count) - value) / new_count
+            if not math.isfinite(new_avg):
+                new_avg = prev_avg + (prev_avg - value) / new_count
         self._metric_counts[stats_field] = new_count
         setattr(self.stats, stats_field, new_avg)
 
@@ -1846,12 +1978,23 @@ class Pipeline:
         """Store a processed sample while keeping aggregate stats consistent."""
         if sample.quality_metrics is not None and self._legacy_lip_sync_protocol is not None:
             sample.quality_metrics._set_lip_sync_legacy_protocol(self._legacy_lip_sync_protocol)
+        key = self._result_keys.setdefault(Path(os.path.abspath(key)), key)
         previous = self.results.get(key)
         if previous is not None:
             self._apply_sample_stats(previous, -1)
         self.results[key] = sample
+        self._cohort_paths.setdefault(key, None)
+        if self._has_accumulators():
+            # A module can populate metadata or embeddings in place. Remember
+            # that output only when it differs from the original input.
+            output_signature = self._sample_cache_signature(sample)
+            if output_signature != signature:
+                self._accumulated_outputs[key] = output_signature
         if self._checkpoint_changes is not None:
             self._checkpoint_changes[key] = None
+        if not manifest.get("invalid") and not self._sample_matches_manifest(manifest):
+            logger.warning("Input changed or unavailable, skipping cache for %s", key)
+            manifest["invalid"] = True
         self._result_signatures[key] = signature
         self._result_manifests[key] = manifest
         self._apply_sample_stats(sample, 1)
@@ -1863,27 +2006,22 @@ class Pipeline:
                 continue
             setattr(self.stats, field, getattr(saved_stats, field))
 
-    def _clear_loaded_state(self) -> None:
+    def _clear_loaded_state(self, *, keep_paths: bool = False) -> None:
         """Reset cached results and rebuilt stats before replacing state."""
         self._restored_checkpoint = False
+        self._invalid_dataset_values = 0
+        if not keep_paths:
+            self._cohort_paths = {}
+        self._incomplete_cohort = False
         self.results = {}
         self._result_signatures = {}
         self._result_manifests = {}
+        self._result_keys = {Path(os.path.abspath(k)): k for k in self._cohort_paths}
+        self._output_writers = {}
+        self._backend_versions = {}
+        self._dataset_writers = {}
+        self._dataset_backends = {}
         self._reset_rebuilt_stats()
-
-    @staticmethod
-    def _sample_matches_basic_cache(sample: Sample) -> bool:
-        """Backward-compatible stale-cache validation for legacy state files."""
-        try:
-            stat = sample.path.stat()
-        except OSError:
-            return False
-        cached_size = None
-        if sample.video_metadata:
-            cached_size = sample.video_metadata.file_size
-        elif sample.image_metadata:
-            cached_size = sample.image_metadata.file_size
-        return cached_size is None or stat.st_size == cached_size
 
     def register_batch_module(self, module: PipelineModule) -> None:
         """Register a module that needs batch processing.
@@ -1933,7 +2071,7 @@ class Pipeline:
         if entry:
             canonical_name = self._legacy_module_aliases.get(module_name, module_name)
             if self._restored_checkpoint:
-                self._clear_loaded_state()
+                self._clear_loaded_state(keep_paths=True)
             self._hooks[canonical_name] = entry
 
     def add_dataset_metric(self, metric_name: str, value: Any) -> None:
@@ -1945,6 +2083,8 @@ class Pipeline:
             metric_name: Name of the metric (e.g., "fvd", "kvd")
             value: Metric value
         """
+        if self._incomplete_cohort:
+            return
         prov_class: Optional[str] = None
         active = self._active_dataset_module
         if active is not None and self._module_is_excluded(active.name):
@@ -1963,10 +2103,25 @@ class Pipeline:
         if prov_class is None:
             prov_class = self._dataset_field_provenance.get(metric_name)
 
+        invalid = _non_finite_count(value)
+        if invalid:
+            self._invalid_stats_fields.add(metric_name)
+            self._invalid_dataset_values += invalid
+            logger.warning("Rejected %d non-finite values in %s", invalid, metric_name)
+            return
         # Store in DatasetStats
         if hasattr(self.stats, metric_name):
             setattr(self.stats, metric_name, value)
-            if prov_class:
+            if active is not None and metric_name in self.requirements.required_dataset_fields:
+                self._dataset_writers[metric_name] = active.name
+                backend = getattr(active, "_backend", None)
+                version = getattr(active, "backend_version", None) or getattr(active, "_backend_version", None)
+                self._dataset_backends[metric_name] = (
+                    str(backend) if backend else None, str(version) if version is not None else None
+                )
+            if value is None:
+                self.stats.metric_provenance.pop(metric_name, None)
+            elif prov_class:
                 self.stats.metric_provenance[metric_name] = prov_class
             if isinstance(value, (int, float)) and not isinstance(value, bool):
                 logger.info("Dataset metric %s = %.4f", metric_name, value)
@@ -2001,18 +2156,11 @@ class Pipeline:
         if not self._staged_active:
             self._mount_modules(self.modules)
 
-        accumulators = self._run_lifecycle_modules() if self._staged_active else self._batch_modules
-        if self._restored_checkpoint and any(
-            module.name not in self.module_failures and not self._module_is_excluded(module.name)
-            for module in accumulators
-        ):
+        if self.results and self._has_accumulators():
             # Checkpoints contain sample results, not the accumulators of
             # distribution metrics. Replay the input cohort to rebuild them.
-            logger.info("Replaying checkpoint input cohort for dataset-level metrics")
-            self._clear_loaded_state()
-            self.stats = DatasetStats(
-                total_samples=0, valid_samples=0, invalid_samples=0, total_size=0
-            )
+            logger.info("Replaying input cohort for dataset-level metrics")
+            self._clear_loaded_state(keep_paths=True)
 
     def _can_run_staged(self) -> bool:
         if self.execution_mode != "staged" or self._hooks or not self.modules:
@@ -2035,8 +2183,10 @@ class Pipeline:
         # Exact stateless built-ins only. Plugins and subclasses must opt in.
         local = (cls.__module__, cls.__name__) in _CPU_STAGES
         return (
-            local or bool(cls.__dict__.get("stage_safe", False))
-        ) and cls.post_process is PipelineModule.post_process
+            (local or bool(cls.__dict__.get("stage_safe", False)))
+            and cls.post_process is PipelineModule.post_process
+            and module.cohort_policy == "independent"
+        )
 
     def _run_lifecycle_modules(self) -> List[PipelineModule]:
         if not self._staged_active:
@@ -2058,9 +2208,28 @@ class Pipeline:
         if self._start_needs_reset:
             self._clear_loaded_state()
             self._start_needs_reset = False
+        elif self._invalid_dataset_values:
+            # Dataset writes cannot be attributed to individual cache rows.
+            self._clear_loaded_state(keep_paths=True)
         if self._profile is not None:
             self._profile = RunProfile()
         self._cohort_complete = True
+        self._duplicate_inputs = 0
+        self._seen_inputs.clear()
+        self._seen_ids.clear()
+        if not self._restored_checkpoint:
+            self._output_writers.clear()
+            self._backend_versions.clear()
+            self._dataset_writers.clear()
+            self._dataset_backends.clear()
+        self._decode_misses.clear()
+        self._invalid_stats_fields.clear()
+        self._invalid_dataset_values = 0
+        self._accumulated_outputs.clear()
+        for module in self.modules:
+            if module.cohort_policy == "replay":
+                self.register_batch_module(module)
+                module.reset_cohort()
         self.module_timings = {}
         self.module_call_counts = {}
         self.module_failures = {}
@@ -2097,15 +2266,11 @@ class Pipeline:
     @timed("mount")
     def _mount_modules(self, modules: Sequence[PipelineModule]) -> None:
         """Mount a module group and run its per-run setup in order."""
-        from .base_modules import BatchMetricModule
-
         for module in modules:
             if self._module_is_excluded(module.name):
                 continue
             logger.debug("Mounting module %s", module.name)
             self._owned_modules.add(id(module))
-            if module._mounted and isinstance(module, BatchMetricModule):
-                self.register_batch_module(module)
             try:
                 if not getattr(module, "_mounted", False):
                     module.on_mount()
@@ -2145,6 +2310,13 @@ class Pipeline:
                 logger.error(f"Error in on_execute for module {module.name}: {e}")
                 self.module_failures[module.name] = f"on_execute failed: {type(e).__name__}: {e}"
 
+    def _cohort_covered(self) -> bool:
+        if self._has_accumulators():
+            return list(self.results) == list(self._cohort_paths)
+        if any(m.cohort_policy == "rows" for m in self.modules):
+            return len(self.results) == len(self._cohort_paths)
+        return True
+
     def get_run_status(self) -> Dict[str, Any]:
         """Return requested/mounted module coverage for the current run."""
         requested = [module.name for module in self.modules]
@@ -2154,9 +2326,19 @@ class Pipeline:
             for path, sample in self.results.items()
             if sample.failed_modules
         }
-        return {
+        incomplete = self._incomplete_cohort or not self._cohort_covered()
+        status: Dict[str, Any] = {
+            "non_finite_count": self._invalid_dataset_values + sum(
+                (issue.details or {}).get("non_finite_count", 0)
+                for sample in self.results.values()
+                for issue in sample.validation_issues if issue.issue_type == "module_error"
+            ),
+            "duplicate_inputs": self._duplicate_inputs,
+            "incomplete_cohort": incomplete,
             "complete": (
-                not failed
+                not incomplete
+                and not self._invalid_dataset_values
+                and not failed
                 and not failed_samples
                 and not self._availability_excluded
                 and not self._provenance_excluded
@@ -2179,6 +2361,52 @@ class Pipeline:
             "availability_excluded": dict(self._availability_excluded),
         }
 
+        if self.requirements.enabled:
+            from ._reporting import output_coverage
+
+            status.update(output_coverage(self))
+            status["complete"] = status["complete"] and status["required_outputs_satisfied"]
+        return status
+
+    def _stats_snapshot(self) -> DatasetStats:
+        snapshot: DatasetStats = self.stats.model_copy()
+        for key, value in vars(snapshot).items():
+            if value is not None and type(value) not in (int, float, str, bool):
+                snapshot.__dict__[key] = deepcopy(value)
+        return snapshot
+
+    def _sanitize_stats(self, previous: Optional[DatasetStats] = None) -> None:
+        for field, value in vars(self.stats).items():
+            if value is None:
+                continue
+            invalid = _non_finite_count(value)
+            if invalid:
+                self._invalid_stats_fields.add(field)
+                self._invalid_dataset_values += invalid
+                logger.warning("Rejected %d non-finite values in %s", invalid, field)
+                setattr(self.stats, field, getattr(previous, field) if previous else None)
+                prior = previous.metric_provenance.get(field) if previous else None
+                if prior:
+                    self.stats.metric_provenance[field] = prior
+                else:
+                    self.stats.metric_provenance.pop(field, None)
+
+    @classmethod
+    def _sanitize_input(cls, sample: Sample) -> None:
+        qm = sample.quality_metrics
+        if qm is None:
+            return
+        for field, value in vars(qm).items():
+            if value is None or field in qm._NON_METRIC_FIELDS:
+                continue
+            count = _non_finite_count(value)
+            if count:
+                setattr(qm, field, None)
+                qm.metric_provenance.pop(field, None)
+                cls._register_module_failure(
+                    sample, "input", f"non-finite metric {field}", non_finite=count
+                )
+
     def _rebuild_sample_stats(self) -> None:
         """Recompute sample-derived aggregate stats from the stored results.
 
@@ -2191,6 +2419,7 @@ class Pipeline:
         Dataset-level and distribution fields not derived from samples are
         preserved.
         """
+        self._sanitize_stats()
         previous = self.stats
         self.stats = DatasetStats(total_samples=0, valid_samples=0, invalid_samples=0, total_size=0)
         self._metric_counts = {k: 0 for k in self._AVG_METRIC_MAP}
@@ -2203,11 +2432,18 @@ class Pipeline:
 
     def stop(self) -> None:
         """Finalize and cleanup all modules."""
+        if self._start_needs_reset:
+            return
         all_samples = list(self.results.values())
         lifecycle_modules = self._run_lifecycle_modules()
-
+        self._incomplete_cohort = self._incomplete_cohort or not self._cohort_covered()
         try:
-            self._finalize_results(lifecycle_modules, all_samples)
+            if self._incomplete_cohort:
+                logger.warning("Incomplete or reordered cohort. Dataset metrics suppressed.")
+                for module in self._batch_modules:
+                    module.reset_cohort()
+            else:
+                self._finalize_results(lifecycle_modules, all_samples)
         finally:
             try:
                 self._dispose_modules(lifecycle_modules, all_samples)
@@ -2217,6 +2453,8 @@ class Pipeline:
                 self._staged_active = False
                 self._start_needs_reset = True
         self._rebuild_sample_stats()
+        if self._checkpoint_changes is not None:
+            self._checkpoint_changes.update(dict.fromkeys(self.results))
 
     @timed("finalize")
     def _finalize_results(
@@ -2306,12 +2544,14 @@ class Pipeline:
         if base_post_process or base_cleanup:
             callback(*args)
             return
-        # Sparse baselines avoid a full field dictionary per sample at shutdown.
-        before = {
-            id(sample): {k: v for k, v in self._metric_state(sample).items() if v is not None}
-            for sample in samples
-        }
-        previous_models = {id(sample): sample.quality_metrics for sample in samples}
+        # Finalizers see the entire cohort. Retain only populated fields per row.
+        attempts = [
+            _Attempt(row, {k: v for k, v in self._metric_state(row).items() if v is not None})
+            for row in samples
+        ]
+        stats = self._stats_snapshot()
+        writers = self._dataset_writers.copy()
+        backends = self._dataset_backends.copy()
         written_by_model: Dict[int, Set[str]] = {}
 
         def record_write(metrics: QualityMetrics, field: str) -> None:
@@ -2320,19 +2560,33 @@ class Pipeline:
         try:
             with observe_metric_writes(record_write):
                 callback(*args)
-        except Exception:
-            for sample in samples:
-                self._restore_metric_state(sample, module, before.get(id(sample), {}))
+            if len(samples) != len(attempts) or any(
+                row is not a.row or row.path != a.state["path"] for row, a in zip(samples, attempts)
+            ):
+                raise ValueError("finalizer lost sample correspondence")
+        except BaseException as exc:
+            self.stats = stats
+            self._dataset_writers, self._dataset_backends = writers, backends
+            samples[:] = [a.row for a in attempts]
+            for attempt in attempts:
+                attempt.finish(
+                    module,
+                    attempt.row,
+                    f"{'post_process' if args else 'on_dispose'} failed: {type(exc).__name__}: {exc}",
+                )
             raise
+        self._sanitize_stats(stats)
+
         provenance = type(module).field_provenance()
-        for sample in samples:
-            baseline = before.get(id(sample), {})
+        tracked_fields = set(provenance).union(self.requirements.required_fields)
+        for attempt in attempts:
+            sample = attempt.finish(module, attempt.row)
+            baseline = attempt.metrics
             if module.name in sample.failed_modules:
-                self._restore_metric_state(sample, module, baseline)
                 continue
             metrics = sample.quality_metrics
             written = written_by_model.get(id(metrics)) if metrics is not None else None
-            if metrics is not None and metrics is not previous_models.get(id(sample)):
+            if metrics is not None and metrics is not attempt.previous:
                 written = set(written or ()) | {
                     field for field in metrics.model_fields_set if field in provenance
                 }
@@ -2344,12 +2598,17 @@ class Pipeline:
                     (written is not None and field in written)
                     or not self._metric_values_equal(baseline.get(field), getattr(metrics, field))
                 )
-                for field in provenance
+                for field in tracked_fields
             ):
                 self._persist_backend(sample, module)
+        if any(module.name in a.row.failed_modules for a in attempts):
+            self.stats = stats
+            self._dataset_writers, self._dataset_backends = writers, backends
 
     @staticmethod
-    def _register_module_failure(sample: Sample, module_name: str, detail: str) -> None:
+    def _register_module_failure(
+        sample: Sample, module_name: str, detail: str, *, non_finite: int = 0
+    ) -> None:
         """Mark a module failure on *sample* (visible + marks it incomplete).
 
         Records the module in ``sample.failed_modules`` (so the sample is
@@ -2369,7 +2628,8 @@ class Pipeline:
                     severity=ValidationSeverity.WARNING,
                     issue_type="module_error",
                     message=message,
-                    details={"module": module_name, "detail": detail},
+                    details={"module": module_name, "detail": detail,
+                             **({"non_finite_count": non_finite} if non_finite else {})},
                     recommendation=(
                         "Module raised or returned invalid output; this sample will "
                         "be reprocessed on the next run instead of served from cache."
@@ -2419,8 +2679,7 @@ class Pipeline:
         ]
         return failed, issues
 
-    @staticmethod
-    def _persist_backend(sample: Sample, module: "PipelineModule") -> None:
+    def _persist_backend(self, sample: Sample, module: "PipelineModule") -> None:
         """Persist a module's active backend/tier onto the sample's metrics.
 
         Zero per-module code required: any module that tracks ``self._backend``
@@ -2439,6 +2698,10 @@ class Pipeline:
         if sample.quality_metrics is None:
             sample.quality_metrics = QualityMetrics()
         sample.quality_metrics.metric_backends[module.name] = str(backend)
+        if self.requirements.enabled:
+            version = getattr(module, "backend_version", None) or getattr(module, "_backend_version", None)
+            if version is not None:
+                self._backend_versions[sample.path, module.name] = str(version)
 
     @staticmethod
     def _metric_state(sample: Sample) -> Dict[str, Any]:
@@ -2497,32 +2760,27 @@ class Pipeline:
     def _restore_metric_state(
         sample: Sample, module: "PipelineModule", before: Dict[str, Any]
     ) -> None:
-        """Roll back declared metric fields after a failed module execution."""
-        qm = sample.quality_metrics
-        if qm is None:
-            if not before:
-                return
-            if isinstance(before, _SelectiveMetricState):
-                # Only owned fields could have changed on the previous model.
-                values = before.original.canonical_model_dump()
-                values.update(
-                    (field, value)
-                    for field, value in before.items()
-                    if field != "metric_provenance"
-                )
-                qm = QualityMetrics(**deepcopy(values))
-            else:
-                qm = QualityMetrics(**deepcopy(before))
-            sample.quality_metrics = qm
-        provenance_before = before.get("metric_provenance", {})
-        for field in type(module).field_provenance():
-            if field not in type(qm).model_fields or field in qm._NON_METRIC_FIELDS:
-                continue
-            setattr(qm, field, deepcopy(before.get(field)))
-            if isinstance(provenance_before, dict) and field in provenance_before:
-                qm.metric_provenance[field] = provenance_before[field]
-            else:
+        """Restore mutable values and lineage, including undeclared plugin writes."""
+        if isinstance(before, _SelectiveMetricState):
+            qm = before.original
+            for field, value in before.items():
+                if field == "metric_provenance":
+                    continue
+                setattr(qm, field, value)
                 qm.metric_provenance.pop(field, None)
+            qm.metric_provenance.update(before["metric_provenance"])
+            qm.metric_backends = before.backends
+            sample.quality_metrics = qm
+        elif not before:
+            sample.quality_metrics = QualityMetrics()
+        elif sample.quality_metrics is None:
+            sample.quality_metrics = QualityMetrics(**before)
+        else:
+            qm = sample.quality_metrics
+            for key, value in vars(qm).items():
+                if value is not None and key not in before:
+                    setattr(qm, key, None)
+            qm.__dict__.update(before)
 
     @classmethod
     def _reconcile_after_hook_metrics(
@@ -2538,6 +2796,24 @@ class Pipeline:
             return
         provenance_before = before.get("metric_provenance", {})
         provenance_process_end = process_end.get("metric_provenance", {})
+        owned = type(module).field_provenance().keys()
+        if owned and any(
+            process_end.get(field) is not None
+            and cls._metric_values_equal(process_end[field], getattr(qm, field, None))
+            for field in owned
+        ):
+            previous = process_end.get("metric_backends", {})
+        else:
+            previous = (
+                before.backends
+                if isinstance(before, _SelectiveMetricState)
+                else before.get("metric_backends", {})
+            )
+        if owned:
+            if module.name in previous:
+                qm.metric_backends[module.name] = previous[module.name]
+            else:
+                qm.metric_backends.pop(module.name, None)
         for field in type(module).field_provenance():
             if field not in type(qm).model_fields or field in qm._NON_METRIC_FIELDS:
                 continue
@@ -2576,13 +2852,11 @@ class Pipeline:
         qm = sample.quality_metrics
         if qm is None:
             return
+        before = before or {}
         try:
             prov = type(module).field_provenance()
         except Exception:
-            return
-        if not prov:
-            return
-        before = before or {}
+            prov = {}
         allowed = self._module_allowed_provenance.get(id(module), self._allowed_provenance)
         for field, cls_value in prov.items():
             if field not in type(qm).model_fields or field in qm._NON_METRIC_FIELDS:
@@ -2612,33 +2886,60 @@ class Pipeline:
             else:
                 qm.metric_provenance[field] = cls_value
 
+        for field in self.requirements.required_fields:
+            if isinstance(before, _SelectiveMetricState) and field not in before:
+                continue
+            if field in prov and prov[field] not in allowed:
+                continue
+            value = getattr(qm, field)
+            if value is not None and (
+                field in (written_fields or ()) or not self._metric_values_equal(before.get(field), value)
+            ):
+                self._output_writers[sample.path, field] = module.name
+
     def _has_accumulators(self) -> bool:
-        modules = self._run_lifecycle_modules() if self._staged_active else self._batch_modules
-        return any(not self._module_is_excluded(m.name) for m in modules)
+        return any(
+            not self._module_is_excluded(m.name) and m.name not in self.module_failures
+            for m in self._batch_modules
+        )
 
     def _cached_input(
         self, sample: Sample, signature: tuple[object, ...], manifest: Dict[str, Any]
     ) -> Optional[Sample]:
-        key = str(sample.path)
+        key = self._result_keys.get(Path(os.path.abspath(sample.path)), str(sample.path))
         cached = self.results.get(key)
         if cached is None:
             return None
-        same_files = self._result_manifests.get(key) == manifest
+        previous = self._result_manifests.get(key, {})
+        same_files = previous == manifest
         same_context = self._result_signatures.get(key) == signature
         if self._has_accumulators():
             # A repeated object may already contain the preceding module outputs.
             # Distribution features cannot be replaced by overwriting results[key].
-            if not same_files or (cached is not sample and not same_context):
+            if cached is sample and not same_context:
+                same_context = self._accumulated_outputs.get(key) == signature
+            if not same_files or not same_context:
                 raise ValueError(f"Conflicting inputs for accumulated path: {key}")
             return cached
         if (
             self._cache_enabled
             and not self._hooks
             and same_files
+            and not previous.get("invalid")
             and same_context
             and self._sample_is_complete(cached)
         ):
             return cached
+        if cached is sample:
+            # Keep the old contribution intact until _store_result removes it.
+            self.results[key] = cached.model_copy(deep=True)
+        if sample.failed_modules:
+            retry = {m.name for m in self.modules}.intersection(sample.failed_modules)
+            sample.failed_modules = [name for name in sample.failed_modules if name not in retry]
+            sample.validation_issues = [
+                issue for issue in sample.validation_issues
+                if issue.issue_type != "module_error" or (issue.details or {}).get("module") not in retry
+            ]
         return None
 
     def process_sample(self, sample: Sample) -> Sample:
@@ -2649,8 +2950,7 @@ class Pipeline:
 
         # Check if we already have a result for this file in memory (from load_state)
         str_path = str(sample.path)
-        signature = self._sample_cache_signature(sample)
-        manifest = self._sample_state_manifest(sample)
+        signature, manifest = self._input_snapshot(sample)
         cached = self._cached_input(sample, signature, manifest)
         if cached is not None:
             return cached
@@ -2667,166 +2967,7 @@ class Pipeline:
                 for module in self.modules:
                     if not self._can_process(module):
                         continue
-                    started_at = perf_counter()
-                    logger.debug("Processing %s with %s", str_path, module.name)
-                    metric_state: Dict[str, Any] = {}
-                    written_by_model: Dict[int, Set[str]] = {}
-                    hooks = self._hooks.get(module.name)
-                    entered = True
-                    succeeded = False
-                    try:
-                        if hooks and "before" in hooks:
-                            hook_raised = False
-                            try:
-                                hooked = hooks["before"](sample)
-                            except Exception as e:
-                                hook_raised = True
-                                logger.error(
-                                    "Before-hook for module %s raised for %s: %s; "
-                                    "skipping module",
-                                    module.name,
-                                    str_path,
-                                    e,
-                                )
-                                hooked = None
-                                self._register_module_failure(
-                                    sample,
-                                    module.name,
-                                    f"before hook raised {type(e).__name__}: {e}",
-                                )
-                            if not isinstance(hooked, Sample):
-                                if hooked is not None:
-                                    logger.error(
-                                        "Before-hook for module %s returned %s for %s; "
-                                        "skipping module",
-                                        module.name,
-                                        type(hooked).__name__,
-                                        str_path,
-                                    )
-                                    self._register_module_failure(
-                                        sample,
-                                        module.name,
-                                        f"before hook returned {type(hooked).__name__}, "
-                                        "expected Sample",
-                                    )
-                                elif not hook_raised:
-                                    self._register_module_failure(
-                                        sample,
-                                        module.name,
-                                        "before hook returned None, expected Sample",
-                                    )
-                                entered = False
-                                continue
-                            sample = hooked
-
-                        metric_state = self._module_metric_state(sample, module)
-
-                        def record_write(metrics: QualityMetrics, field: str) -> None:
-                            written_by_model.setdefault(id(metrics), set()).add(field)
-
-                        self._decode_errors.clear()
-                        try:
-                            with observe_metric_writes(record_write):
-                                processed = module.process(sample)
-                            if self._decode_errors:
-                                raise RuntimeError(next(iter(self._decode_errors.values())))
-                        except Exception as e:
-                            logger.error(
-                                f"Error in module {module.name} for "
-                                f"{getattr(sample, 'path', str_path)}: {e}"
-                            )
-                            self._register_module_failure(
-                                sample, module.name, f"{type(e).__name__}: {e}"
-                            )
-                            self._restore_metric_state(sample, module, metric_state)
-                        else:
-                            if isinstance(processed, Sample):
-                                sample = processed
-                                succeeded = True
-                            else:
-                                logger.error(
-                                    "Module %s returned %s for %s; keeping previous sample",
-                                    module.name,
-                                    type(processed).__name__,
-                                    str_path,
-                                )
-                                self._register_module_failure(
-                                    sample,
-                                    module.name,
-                                    f"returned {type(processed).__name__}, expected Sample",
-                                )
-                                self._restore_metric_state(sample, module, metric_state)
-                    finally:
-                        process_end_state: Dict[str, Any] = {}
-                        run_after_hook = entered and hooks is not None and "after" in hooks
-                        if succeeded:
-                            self._persist_backend(sample, module)
-                            qm = sample.quality_metrics
-                            self._persist_provenance(
-                                sample,
-                                module,
-                                metric_state,
-                                written_by_model.get(id(qm)) if qm is not None else None,
-                            )
-                            if not run_after_hook and qm is not None:
-                                # Match the previous single-sample reconciliation for
-                                # non-reflexive values such as NaN without a snapshot.
-                                fields = type(module).field_provenance().keys()
-                                for field in fields & qm.metric_provenance.keys():
-                                    if field in qm._NON_METRIC_FIELDS:
-                                        continue
-                                    value = getattr(qm, field, None)
-                                    if not self._metric_values_equal(value, value):
-                                        qm.metric_provenance.pop(field, None)
-                        # Always revert before-hook state so mutations do not
-                        # propagate to later modules or the stored result.
-                        if entered and hooks and "after" in hooks:
-                            if succeeded:
-                                process_end_state = self._module_metric_state(sample, module)
-                            # Snapshot failure markers before the revert; an
-                            # after-hook that returns a fresh Sample would
-                            # otherwise discard them (caching a failed sample as
-                            # complete so it is never retried).
-                            pre_failed, pre_issues = self._snapshot_failure_state(sample)
-                            restored: Optional[Sample]
-                            try:
-                                restored = hooks["after"](sample)
-                            except Exception as e:
-                                logger.error(
-                                    "After-hook for module %s raised for %s: %s; "
-                                    "keeping module output",
-                                    module.name,
-                                    str_path,
-                                    e,
-                                )
-                                restored = None
-                                self._register_module_failure(
-                                    sample,
-                                    module.name,
-                                    f"after hook raised {type(e).__name__}: {e}",
-                                )
-                            if isinstance(restored, Sample):
-                                sample = restored
-                                self._restore_failure_state(sample, pre_failed, pre_issues)
-                            elif restored is not None:
-                                logger.error(
-                                    "After-hook for module %s returned %s for %s; "
-                                    "keeping module output",
-                                    module.name,
-                                    type(restored).__name__,
-                                    str_path,
-                                )
-                                self._register_module_failure(
-                                    sample,
-                                    module.name,
-                                    f"after hook returned {type(restored).__name__}, "
-                                    "expected Sample",
-                                )
-                        if succeeded and process_end_state:
-                            self._reconcile_after_hook_metrics(
-                                sample, module, metric_state, process_end_state
-                            )
-                        self._record_module_timing(module.name, perf_counter() - started_at)
+                    sample = self._process_module_batch(module, [sample], single=True)[0]
         finally:
             self._frame_cache.clear()
             self._runtime_value_cache = {}
@@ -2843,240 +2984,127 @@ class Pipeline:
         except (TypeError, ValueError):
             return 1
 
-    def _process_module_batch(
-        self,
-        module: PipelineModule,
-        samples: List[Sample],
-    ) -> List[Sample]:
-        """Run one module across a sample batch while preserving hook semantics."""
+    def _run_custom_batch(
+        self, module: PipelineModule, attempts: Dict[int, _Attempt], working: List[Sample]
+    ) -> None:
+        from .base_modules import BatchMetricModule
 
-        if not samples:
-            return []
-
-        started_at = perf_counter()
-        logger.debug("Processing %d samples with %s", len(samples), module.name)
-        working = list(samples)
-        hooks = self._hooks.get(module.name)
-        eligible_samples: List[Sample] = []
-        eligible_positions: List[int] = []
-        succeeded_positions: List[int] = []
-        metric_states: Dict[int, Dict[str, Any]] = {}
-        written_by_model: Dict[int, Set[str]] = {}
+        if isinstance(module, BatchMetricModule):
+            position = module._feature_position()
+        writers = self._dataset_writers.copy()
+        backends = self._dataset_backends.copy()
+        stats = self._stats_snapshot()
         try:
-            for idx, sample in enumerate(working):
-                str_path = str(sample.path)
-                if hooks and "before" in hooks:
-                    hook_raised = False
-                    try:
-                        hooked = hooks["before"](sample)
-                    except Exception as e:
-                        hook_raised = True
-                        logger.error(
-                            "Before-hook for module %s raised for %s: %s; " "skipping module",
-                            module.name,
-                            str_path,
-                            e,
-                        )
-                        hooked = None
-                        self._register_module_failure(
-                            working[idx],
-                            module.name,
-                            f"before hook raised {type(e).__name__}: {e}",
-                        )
-                    if not isinstance(hooked, Sample):
-                        if hooked is not None:
-                            logger.error(
-                                "Before-hook for module %s returned %s for %s; " "skipping module",
-                                module.name,
-                                type(hooked).__name__,
-                                str_path,
-                            )
-                            self._register_module_failure(
-                                working[idx],
-                                module.name,
-                                f"before hook returned {type(hooked).__name__}, " "expected Sample",
-                            )
-                        elif not hook_raised:
-                            self._register_module_failure(
-                                working[idx],
-                                module.name,
-                                "before hook returned None, expected Sample",
-                            )
-                        continue
-                    working[idx] = hooked
-                    sample = hooked
-
-                eligible_samples.append(sample)
-                eligible_positions.append(idx)
-                metric_states[idx] = self._module_metric_state(sample, module, batch=True)
-
-            if eligible_samples:
-                try:
-
-                    def record_write(metrics: QualityMetrics, field: str) -> None:
-                        written_by_model.setdefault(id(metrics), set()).add(field)
-
-                    self._decode_errors.clear()
-                    with observe_metric_writes(record_write):
-                        processed_batch = module.process_batch(eligible_samples)
-                except Exception as e:
-                    sample_path = getattr(eligible_samples[0], "path", "<batch>")
-                    logger.error(
-                        f"Error in module {module.name} for batch starting at "
-                        f"{sample_path}: {e}"
-                    )
-                    for pos in eligible_positions:
-                        self._register_module_failure(
-                            working[pos], module.name, f"{type(e).__name__}: {e}"
-                        )
-                        self._restore_metric_state(working[pos], module, metric_states.get(pos, {}))
-                else:
-                    if not isinstance(processed_batch, list):
-                        logger.error(
-                            "Module %s returned %s for a batch; keeping previous samples",
-                            module.name,
-                            type(processed_batch).__name__,
-                        )
-                        for pos in eligible_positions:
-                            self._register_module_failure(
-                                working[pos],
-                                module.name,
-                                f"process_batch returned {type(processed_batch).__name__}, "
-                                "expected list",
-                            )
-                            self._restore_metric_state(
-                                working[pos], module, metric_states.get(pos, {})
-                            )
-                    elif len(processed_batch) != len(eligible_samples):
-                        logger.error(
-                            "Module %s returned %d samples for a batch of %d; "
-                            "keeping previous samples",
-                            module.name,
-                            len(processed_batch),
-                            len(eligible_samples),
-                        )
-                        for pos in eligible_positions:
-                            self._register_module_failure(
-                                working[pos],
-                                module.name,
-                                f"process_batch returned {len(processed_batch)} samples "
-                                f"for a batch of {len(eligible_samples)}",
-                            )
-                            self._restore_metric_state(
-                                working[pos], module, metric_states.get(pos, {})
-                            )
-                    else:
-                        for pos, previous, processed in zip(
-                            eligible_positions,
-                            eligible_samples,
-                            processed_batch,
-                        ):
-                            if not isinstance(processed, Sample):
-                                logger.error(
-                                    "Module %s returned %s for %s; keeping previous sample",
-                                    module.name,
-                                    type(processed).__name__,
-                                    previous.path,
-                                )
-                                self._register_module_failure(
-                                    working[pos],
-                                    module.name,
-                                    f"returned {type(processed).__name__}, expected Sample",
-                                )
-                                self._restore_metric_state(
-                                    working[pos], module, metric_states.get(pos, {})
-                                )
-                                continue
-                            working[pos] = processed
-                            if self._decode_errors:
-                                paths = (
-                                    previous.path,
-                                    previous.reference_path,
-                                    previous.source_video,
-                                    previous.reference_mask_path,
-                                    previous.style_reference_path,
-                                )
-                                errors = [
-                                    self._decode_errors[path]
-                                    for path in paths
-                                    if path is not None and path in self._decode_errors
-                                ]
-                                if errors:
-                                    self._register_module_failure(processed, module.name, errors[0])
-                                    self._restore_metric_state(
-                                        processed, module, metric_states[pos]
-                                    )
-                                    continue
-                            succeeded_positions.append(pos)
-        finally:
-            # Always revert hook state for entered positions (consistent with
-            # the single-sample path), then persist backends for the positions
-            # that produced valid output, then record timing.
-            process_end_states: Dict[int, Dict[str, Any]] = {}
-            for pos in succeeded_positions:
-                self._persist_backend(working[pos], module)
-                qm = working[pos].quality_metrics
-                self._persist_provenance(
-                    working[pos],
-                    module,
-                    metric_states.get(pos),
-                    written_by_model.get(id(qm)) if qm is not None else None,
+            batch = module.process_batch([a.row for a in attempts.values()])
+            if (
+                not isinstance(batch, list)
+                or len(batch) != len(attempts)
+                or any(
+                    item is not a.row or item.path != a.state["path"]
+                    for item, a in zip(batch, attempts.values())
                 )
-                if hooks and "after" in hooks:
-                    process_end_states[pos] = self._module_metric_state(
-                        working[pos], module, batch=True
-                    )
-            if hooks and "after" in hooks:
-                for pos in eligible_positions:
-                    # Snapshot failure markers before the revert. An after-hook
-                    # returning a fresh Sample (or a marker recorded internally
-                    # by the default process_batch) would otherwise be dropped,
-                    # caching a failed sample as complete so it is never retried.
-                    pre_failed, pre_issues = self._snapshot_failure_state(working[pos])
-                    restored: Optional[Sample]
-                    try:
-                        restored = hooks["after"](working[pos])
-                    except Exception as e:
-                        logger.error(
-                            "After-hook for module %s raised for %s: %s; " "keeping module output",
-                            module.name,
-                            working[pos].path,
-                            e,
-                        )
-                        restored = None
-                        self._register_module_failure(
-                            working[pos],
-                            module.name,
-                            f"after hook raised {type(e).__name__}: {e}",
-                        )
-                    if isinstance(restored, Sample):
-                        working[pos] = restored
-                        self._restore_failure_state(working[pos], pre_failed, pre_issues)
-                    elif restored is not None:
-                        logger.error(
-                            "After-hook for module %s returned %s for %s; " "keeping module output",
-                            module.name,
-                            type(restored).__name__,
-                            working[pos].path,
-                        )
-                        self._register_module_failure(
-                            working[pos],
-                            module.name,
-                            f"after hook returned {type(restored).__name__}, expected Sample",
-                        )
-                    if pos in process_end_states:
-                        self._reconcile_after_hook_metrics(
-                            working[pos],
-                            module,
-                            metric_states.get(pos, {}),
-                            process_end_states[pos],
-                        )
-            self._record_module_timing(
-                module.name,
-                perf_counter() - started_at,
-                calls=len(samples),
-            )
+            ):
+                raise ValueError("process_batch lost sample correspondence")
+        except Exception as exc:
+            for pos, attempt in attempts.items():
+                working[pos] = attempt.finish(
+                    module, attempt.row, f"{type(exc).__name__}: {exc}"
+                )
+        else:
+            for pos, attempt in attempts.items():
+                item = attempt.row
+                paths = (
+                    item.path,
+                    item.reference_path,
+                    item.source_video,
+                    item.reference_mask_path,
+                    item.style_reference_path,
+                )
+                error = next(
+                    (
+                        self._decode_errors[path]
+                        for path in paths
+                        if path is not None and path in self._decode_errors
+                    ),
+                    "",
+                )
+                working[pos] = attempt.finish(module, item, error)
+        self._sanitize_stats(stats)
+        if any(module.name in working[pos].failed_modules for pos in attempts):
+            # A batch-level write cannot be assigned to one successful row.
+            self.stats = stats
+            self._dataset_writers, self._dataset_backends = writers, backends
+            if isinstance(module, BatchMetricModule):
+                # Custom batches need not append one feature per row.
+                module._restore_features(position)
+                for pos, attempt in attempts.items():
+                    if module.name not in working[pos].failed_modules:
+                        working[pos] = attempt.finish(module, attempt.row, "incomplete feature batch")
 
+    def _process_module_batch(
+        self, module: PipelineModule, samples: List[Sample], *, single: bool = False
+    ) -> List[Sample]:
+        """Validate correspondence before committing any custom batch output."""
+        started = perf_counter()
+        working = list(samples)
+        hooks = self._hooks.get(module.name, {})
+        originals: Dict[int, _Attempt] = {}
+        attempts: Dict[int, _Attempt] = {}
+        writes: Dict[int, Set[str]] = {}
+
+        def record_write(metrics: QualityMetrics, field: str) -> None:
+            writes.setdefault(id(metrics), set()).add(field)
+
+        for pos, sample in enumerate(samples):
+            if "before" in hooks:
+                before = originals[pos] = _Attempt(sample, Pipeline._metric_state(sample))
+                try:
+                    candidate = hooks["before"](sample)
+                except Exception as exc:
+                    working[pos] = before.finish(module, sample, f"before hook raised {exc}")
+                    continue
+                sample = working[pos] = before.finish(module, candidate, check_path=False)
+                if module.name in sample.failed_modules:
+                    continue
+            state = self._module_metric_state(sample, module, batch=not single)
+            attempts[pos] = _Attempt(sample, state)
+
+        self._decode_errors.clear()
+        per_row = single or getattr(module.process_batch, "__func__", None) is PipelineModule.process_batch
+        if attempts:
+            with observe_metric_writes(record_write):
+                if per_row:
+                    for pos, attempt in attempts.items():
+                        working[pos] = attempt.run(module)
+                        # A fallback selected for this row may change on the next call.
+                        self._persist_backend(working[pos], module)
+                else:
+                    self._run_custom_batch(module, attempts, working)
+
+        for pos, attempt in attempts.items():
+            item = working[pos]
+            success = module.name not in item.failed_modules
+            if success:
+                if not per_row:
+                    self._persist_backend(item, module)
+                self._persist_provenance(
+                    item, module, attempt.metrics, writes.get(id(item.quality_metrics))
+                )
+            if "after" in hooks:
+                end = _Attempt(item, self._metric_state(item))
+                try:
+                    restored = hooks["after"](item)
+                except Exception as exc:
+                    working[pos] = end.finish(module, item, f"after hook raised {exc}")
+                else:
+                    working[pos] = end.finish(module, restored, check_path=False)
+                    if success:
+                        self._reconcile_after_hook_metrics(
+                            working[pos], module, attempt.metrics, end.metrics
+                        )
+            if not success and pos in originals:
+                working[pos] = originals[pos].finish(module, working[pos], check_path=False)
+        self._record_module_timing(module.name, perf_counter() - started, calls=len(samples))
         return working
 
     def _process_sample_batch(self, samples: List[Sample]) -> List[Sample]:
@@ -3087,7 +3115,7 @@ class Pipeline:
 
         if self._cache_enabled or self._has_accumulators():
             # Commit earlier occurrences before consulting the cache for a repeat.
-            if len({str(s.path) for s in samples}) < len(samples):
+            if len({Path(os.path.abspath(s.path)) for s in samples}) < len(samples):
                 return [
                     result
                     for chunk in self._unique_chunks(samples)
@@ -3100,8 +3128,7 @@ class Pipeline:
 
         for idx, sample in enumerate(samples):
             str_path = str(sample.path)
-            signature = self._sample_cache_signature(sample)
-            manifest = self._sample_state_manifest(sample)
+            signature, manifest = self._input_snapshot(sample)
             cached = self._cached_input(sample, signature, manifest)
             if cached is not None:
                 outputs[idx] = cached
@@ -3158,13 +3185,14 @@ class Pipeline:
     @staticmethod
     def _unique_chunks(samples: Iterable[Sample]) -> Iterable[List[Sample]]:
         chunk: List[Sample] = []
-        paths: Set[str] = set()
+        paths: Set[Path] = set()
         for sample in samples:
-            if str(sample.path) in paths:
+            key = Path(os.path.abspath(sample.path))
+            if key in paths:
                 yield chunk
                 paths.clear()
                 chunk = []
-            paths.add(str(sample.path))
+            paths.add(key)
             chunk.append(sample)
         if chunk:
             yield chunk
@@ -3183,8 +3211,7 @@ class Pipeline:
         pending = []
         for index, sample in enumerate(inputs):
             path = str(sample.path)
-            signature = self._sample_cache_signature(sample)
-            manifest = self._sample_state_manifest(sample)
+            signature, manifest = self._input_snapshot(sample)
             cached = self._cached_input(sample, signature, manifest)
             if cached is not None:
                 outputs[index] = cached
@@ -3210,7 +3237,7 @@ class Pipeline:
         # Distribution accumulators remain mounted for stop(). If the current
         # cohort is interrupted, discard only the features added by its stages.
         positions = [
-            (module, len(module._feature_cache), len(module._reference_cache))
+            (module, module._feature_position())
             for module in self._run_lifecycle_modules()
             if isinstance(module, BatchMetricModule)
         ]
@@ -3251,8 +3278,8 @@ class Pipeline:
                     self._frame_cache.clear()
                     self._runtime_value_cache.clear()
         except BaseException:
-            for module, generated_count, reference_count in positions:
-                module._rollback_stage_features(generated_count, reference_count)
+            for module, position in positions:
+                module._restore_features(position)
             raise
 
     def iter_processed_batches(
@@ -3264,6 +3291,12 @@ class Pipeline:
         from .image import _FrameCache, _prefetch_frames, is_video_path
 
         size = self._coerce_batch_size(batch_size)
+        # Keep streaming inputs lazy. For a known sequence record even the
+        # positions beyond the next checkpoint before processing its prefix.
+        if isinstance(samples, Sequence):
+            for sample in samples:
+                key = self._result_keys.setdefault(Path(os.path.abspath(sample.path)), str(sample.path))
+                self._cohort_paths.setdefault(key, None)
         if self._staged_active:
             yield from self._iter_staged_batches(samples, size)
             return
@@ -3366,7 +3399,7 @@ class Pipeline:
             for decoder in decoders.values():
                 decoder.close()
 
-    def export_report(self, path: Path, format: str = "json") -> None:
+    def export_report(self, path: Path, format: str = "json", *, compact: bool = False) -> None:
         """Export a detailed validation report.
 
         Args:
@@ -3375,7 +3408,7 @@ class Pipeline:
         """
         from ._reporting import export_report
 
-        export_report(self, path, format=format)
+        export_report(self, path, format=format, compact=compact)
 
     @staticmethod
     def _json_safe(value: Any) -> Any:
@@ -3391,6 +3424,8 @@ class Pipeline:
             return [Pipeline._json_safe(v) for v in value]
         if isinstance(value, (set, frozenset)):
             return [Pipeline._json_safe(v) for v in value]
+        if isinstance(value, float) and not math.isfinite(value):
+            return None
         if isinstance(value, (str, bool, int, float)) or value is None:
             return value
         try:
@@ -3408,7 +3443,7 @@ class Pipeline:
 
     def dump_sample(self, sample: Sample) -> Dict[str, Any]:
         """Serialize a public result, applying requested legacy output names once."""
-        dumped = self._dump_sample_state(str(sample.path), sample)
+        dumped = cast(Dict[str, Any], self._json_safe(self._dump_sample_state(str(sample.path), sample)))
         if not self._legacy_output_aliases:
             return dumped
         metrics = dumped.get("quality_metrics")
@@ -3432,6 +3467,9 @@ class Pipeline:
         try:
             return cast(Dict[str, Any], sample.canonical_model_dump(mode="json"))
         except Exception as exc:
+            # Pydantic coerces integers in float fields during JSON serialization.
+            if isinstance(exc, OverflowError) or isinstance(exc.__cause__, OverflowError):
+                return cast(Dict[str, Any], cls._json_safe(sample.canonical_model_dump()))
             logger.warning(
                 "Sample %s has non-serializable metadata; coercing to JSON-safe "
                 "types for state save: %s",
@@ -3493,7 +3531,8 @@ class Pipeline:
         """Load pipeline state from disk.
 
         When resuming distribution metrics, pass the full input cohort so their
-        feature accumulators can be rebuilt.
+        feature accumulators can be rebuilt. A missing or reordered prefix
+        suppresses dataset metrics and marks the run incomplete.
         """
         from ._state import load_state
 
@@ -3550,6 +3589,9 @@ class AyasePipeline:
         config: Optional[Any] = None,
         profile: Optional[Union[Path, str, Dict[str, Any]]] = None,
         modules: Optional[List[str]] = None,
+        required_fields: Optional[List[str]] = None,
+        required_dataset_fields: Optional[List[str]] = None,
+        required_backends: Optional[Dict[str, str]] = None,
         reuse_model_weights: bool = False,
     ):
         from .config import AyaseConfig
@@ -3577,6 +3619,12 @@ class AyasePipeline:
         else:
             self._modules = []
 
+        defaults = (
+            self._modules.requirements
+            if isinstance(self._modules, _ProfileModules)
+            else self.config.pipeline
+        )
+        self.requirements = defaults.merged(required_fields, required_dataset_fields, required_backends)
         self._weight_pool: Optional[Dict[tuple[Any, ...], Any]] = {} if reuse_model_weights else None
         self.pipeline: Pipeline
         self._rebuild_pipeline()
@@ -3626,6 +3674,7 @@ class AyasePipeline:
             self._clone_modules(module_templates),
             execution_mode=self.config.general.execution_mode,
             _weight_pool=self._weight_pool,
+            **self.requirements.model_dump(),
         )
         self.pipeline._hooks = hooks
         return self.pipeline
@@ -3679,9 +3728,9 @@ class AyasePipeline:
         except Exception:
             logger.debug("Could not clear the CUDA allocator cache", exc_info=True)
 
-    def export(self, path: Union[str, Path], format: str = "json") -> None:
+    def export(self, path: Union[str, Path], format: str = "json", *, compact: bool = False) -> None:
         """Export the pipeline report."""
-        self.pipeline.export_report(Path(path), format=format)
+        self.pipeline.export_report(Path(path), format=format, compact=compact)
 
     @property
     def results(self) -> Dict[str, Sample]:

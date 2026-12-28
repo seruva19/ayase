@@ -31,6 +31,7 @@ logger = logging.getLogger(__name__)
 
 class ImageLPIPSModule(PipelineModule):
     name = "image_lpips"
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Loads official trained LPIPS and computes real normalized image-pair distance and conditional pairwise diversity. Image output clips unbounded LPIPS to [0,1], requiring adapted provenance; diversity uses raw distances."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
@@ -63,6 +64,9 @@ class ImageLPIPSModule(PipelineModule):
     metric_groups = {
         "image_lpips": "fr_quality",
     }
+
+    def reset_cohort(self) -> None:
+        self._tensor_cache.clear()
 
     def __init__(self, config: Optional[dict] = None) -> None:
         super().__init__(config)
@@ -160,7 +164,7 @@ class ImageLPIPSModule(PipelineModule):
             rng = random.Random(seed)
 
             per_condition: List[float] = []
-            for key in sorted(groups):
+            for key in sorted(groups, key=lambda ref: (ref is None, ref)):
                 indices = groups[key]
                 if len(indices) < 2:
                     continue

@@ -57,6 +57,10 @@ class FVDModule(BatchMetricModule):
         "fvd": "Frechet Video Distance between generated and reference video distributions (lower=better)",
     }
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._processed_count = 0
+
     def __init__(self, config=None):
         super().__init__(config)
         self.num_frames = self.config.get("num_frames", 16)

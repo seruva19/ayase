@@ -257,15 +257,9 @@ class HDRVQMModule(PipelineModule):
         subsample = self.config.get("subsample", 8)
         frames = []
         if sample.is_video:
-            cap = cv2.VideoCapture(str(sample.path))
-            total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-            indices = list(range(0, total, max(1, total // subsample)))[:subsample]
-            for idx in indices:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-                ret, frame = cap.read()
-                if ret:
-                    frames.append(frame)
-            cap.release()
+            from ayase.image import sample_frames
+
+            frames = sample_frames(sample.path, subsample, "bgr", floor_stride=True)
         else:
             frame = cv2.imread(str(sample.path))
             if frame is not None:
@@ -277,17 +271,9 @@ class HDRVQMModule(PipelineModule):
 
         subsample = self.config.get("subsample", 8)
         if path.suffix.lower() in (".mp4", ".avi", ".mov", ".mkv", ".webm"):
-            frames = []
-            cap = cv2.VideoCapture(str(path))
-            total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-            indices = list(range(0, total, max(1, total // subsample)))[:subsample]
-            for idx in indices:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-                ret, frame = cap.read()
-                if ret:
-                    frames.append(frame)
-            cap.release()
-            return frames
+            from ayase.image import sample_frames
+
+            return sample_frames(path, subsample, "bgr", floor_stride=True)
         else:
             frame = cv2.imread(str(path))
             return [frame] if frame is not None else []

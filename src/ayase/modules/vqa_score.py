@@ -102,7 +102,7 @@ class VQAScoreModule(PipelineModule):
         subsample = self.config.get("subsample", 4)
 
         if sample.is_video:
-            import cv2
+            from ayase.image import sample_frames
 
             frame_input = self.config.get("video_frame_input", "jpeg")
             if frame_input == "pil":
@@ -117,26 +117,16 @@ class VQAScoreModule(PipelineModule):
 
             scores = []
             with frame_directory as directory:
-                cap = cv2.VideoCapture(str(sample.path))
-                try:
-                    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-                    indices = list(range(0, total, max(1, total // subsample)))[:subsample]
-                    for idx in indices:
-                        cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-                        ret, frame = cap.read()
-                        if not ret:
-                            continue
-                        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                        image = Image.fromarray(rgb)
-                        if directory is not None:
-                            frame_path = Path(directory) / f"{idx}.jpg"
-                            image.save(frame_path, "JPEG", quality=95)
-                            frame_source = str(frame_path)
-                        else:
-                            frame_source = image
-                        scores.append(self._model(images=[frame_source], texts=[text]).item())
-                finally:
-                    cap.release()
+                frames = sample_frames(sample.path, subsample, "rgb", floor_stride=True)
+                for idx, rgb in enumerate(frames):
+                    image = Image.fromarray(rgb)
+                    if directory is not None:
+                        frame_path = Path(directory) / f"{idx}.jpg"
+                        image.save(frame_path, "JPEG", quality=95)
+                        frame_source = str(frame_path)
+                    else:
+                        frame_source = image
+                    scores.append(self._model(images=[frame_source], texts=[text]).item())
             return float(np.mean(scores)) if scores else None
 
         return self._model(images=[str(sample.path)], texts=[text]).item()

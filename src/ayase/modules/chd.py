@@ -176,6 +176,7 @@ class CHDModule(PipelineModule):
     """Released marginal-histogram CHD-1D for two independent image sets."""
 
     name = "chd"
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Pinned TiTok-L32 source/model and worker invocation produce real discrete-code histograms; Hellinger distance against required reference distribution is computed. CHD-1D sampling/protocol adaptation is explicit, not an unrelated histogram proxy."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
@@ -465,6 +466,10 @@ class CHDModule(PipelineModule):
             logger.warning("CHD computation failed: %s", exc)
 
     def on_execute(self) -> None:
+        self.reset_cohort()
+
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
         self._generated_paths.clear()
         self._invalid_generated = False
         self.last_metadata = {}

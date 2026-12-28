@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Mapping, Optional, cast
 from urllib.parse import urlsplit
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -200,6 +200,9 @@ class GeneralConfig(BaseModel):
     parallel_jobs: int = 8
     prefetch_workers: int = Field(default=0, ge=0)
     cache_enabled: bool = True
+    # Fast keys miss in-place replacements preserving size and mtime. Strict
+    # keys read every byte of media and conditioning files on each check.
+    content_hash_keys: bool = False
     cache_dir: Path = Path.home() / ".cache" / "ayase"
     models_dir: Path = Path("models")
     assets_repo: str = DEFAULT_ASSETS_REPO
@@ -245,7 +248,49 @@ class OutputConfig(BaseModel):
     artifacts_format: str = "json"
 
 
-class PipelineConfig(BaseModel):
+class OutputRequirements(BaseModel):
+    """Optional numeric outputs and per-module backend constraints."""
+
+    required_fields: List[str] = Field(default_factory=list)
+    required_dataset_fields: List[str] = Field(default_factory=list)
+    required_backends: Dict[str, str] = Field(default_factory=dict)
+
+    @field_validator("required_fields", "required_dataset_fields")
+    @classmethod
+    def validate_outputs(cls, names: List[str], info: ValidationInfo) -> List[str]:
+        from .models import DATASET_SCALARS, SAMPLE_SCALARS
+
+        allowed = SAMPLE_SCALARS if info.field_name == "required_fields" else DATASET_SCALARS
+        for name in names:
+            if name not in allowed:
+                raise ValueError(f"Unknown or non-numeric field in {info.field_name}: {name!r}")
+        return list(dict.fromkeys(names))
+
+    @field_validator("required_backends")
+    @classmethod
+    def validate_backends(cls, values: Dict[str, str]) -> Dict[str, str]:
+        if any(not key.strip() or not value.strip() for key, value in values.items()):
+            raise ValueError("Expected nonempty module and backend names")
+        return values
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.required_fields or self.required_dataset_fields or self.required_backends)
+
+    def merged(
+        self,
+        required_fields: Optional[List[str]] = None,
+        required_dataset_fields: Optional[List[str]] = None,
+        required_backends: Optional[Dict[str, str]] = None,
+    ) -> "OutputRequirements":
+        return OutputRequirements(
+            required_fields=self.required_fields + (required_fields or []),
+            required_dataset_fields=self.required_dataset_fields + (required_dataset_fields or []),
+            required_backends={**self.required_backends, **(required_backends or {})},
+        )
+
+
+class PipelineConfig(OutputRequirements):
     """Pipeline configuration."""
 
     dataset_path: Optional[Path] = None

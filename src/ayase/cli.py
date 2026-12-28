@@ -1,6 +1,5 @@
 """CLI interface for Ayase using Typer."""
 
-import csv
 import datetime
 import json
 import os
@@ -18,7 +17,9 @@ from typing_extensions import Annotated
 
 from . import __version__
 from .config import AyaseConfig
-from ._reporting import CheckpointJournal, atomic_output
+from ._reporting import (
+    CheckpointJournal, atomic_output, metric_cells, metric_columns, write_csv, write_json,
+)
 from .pipeline import (
     Pipeline,
     ModuleRegistry,
@@ -27,7 +28,7 @@ from .pipeline import (
     instantiate_module_requests,
 )
 from .runtime import opt_in_all_provenance, runtime_module_config
-from .scanner import DatasetScanner, scan_dataset, sample_from_path
+from .scanner import DatasetScanner, _ScanCache, scan_dataset, sample_from_path
 from .models import Sample
 
 app = typer.Typer(
@@ -310,6 +311,7 @@ def _iter_dataset_samples(
     include_images: bool = True,
     recursive: bool = True,
     parallel_jobs: int = 1,
+    _cache: Optional[_ScanCache] = None,
 ) -> Iterable[Sample]:
     scanner = DatasetScanner(
         dataset_path=dataset_path,
@@ -318,12 +320,13 @@ def _iter_dataset_samples(
         recursive=recursive,
         parallel_jobs=parallel_jobs,
     )
-    return scanner.scan()
+    return scanner.scan(_cache=_cache)
 
 
 def _iter_input_samples(
-    paths: Iterable[Path], *, recursive: bool, parallel_jobs: int = 1
+    paths: Iterable[Path], *, recursive: bool, parallel_jobs: int = 1, include_missing: bool = False
 ) -> Iterable[Sample]:
+    cache: _ScanCache = {}
     for path in paths:
         if path.is_dir():
             yield from _iter_dataset_samples(
@@ -332,11 +335,17 @@ def _iter_input_samples(
                 include_images=True,
                 recursive=recursive,
                 parallel_jobs=parallel_jobs,
+                _cache=cache,
             )
             continue
 
-        sample = sample_from_path(path)
+        sample = sample_from_path(path, _cache=cache)
         if sample is None:
+            if include_missing and not path.exists():
+                from .scanner import VIDEO_EXTENSIONS
+
+                yield Sample(path=path, is_video=path.suffix.lower() in VIDEO_EXTENSIONS)
+                continue
             diagnostics.print(f"[red]Unsupported file type: {path}[/red]")
             continue
         yield sample
@@ -351,9 +360,16 @@ def _write_markdown_report(pipeline: Pipeline) -> str:
         f"- Valid samples: {stats.valid_samples}",
         f"- Invalid samples: {stats.invalid_samples}",
         "",
-        "## Issues",
-        "",
     ]
+    columns = metric_columns(pipeline)
+    if columns:
+        lines.extend(["## Metrics", "", "| Path | " + " | ".join(columns) + " |",
+                      "| --- |" + " --- |" * len(columns)])
+        for row in pipeline.results.values():
+            cells = " | ".join(cell or "NA" for cell in metric_cells(row, columns))
+            lines.append(f"| {row.path} | {cells} |")
+        lines.append("")
+    lines.extend(["## Issues", ""])
     for sample in pipeline.results.values():
         if not sample.validation_issues:
             continue
@@ -364,14 +380,14 @@ def _write_markdown_report(pipeline: Pipeline) -> str:
     return "\n".join(lines).strip()
 
 
-def _export_artifacts(pipeline: Pipeline, config: AyaseConfig, label: str) -> Optional[Path]:
+def _export_artifacts(pipeline: Pipeline, config: AyaseConfig, label: str, *, compact: bool = False) -> Optional[Path]:
     output_dir = Path(config.output.artifacts_dir) if config and config.output else Path("reports")
     fmt = (config.output.artifacts_format if config and config.output else None) or "json"
     try:
         output_dir.mkdir(parents=True, exist_ok=True)
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
         output_path = output_dir / f"ayase_{label}_{timestamp}.{fmt}"
-        pipeline.export_report(output_path, format=fmt)
+        pipeline.export_report(output_path, format=fmt, compact=compact)
         diagnostics.print(f"[green]Artifact saved:[/green] {output_path}")
         return output_path
     except Exception as e:
@@ -496,6 +512,30 @@ def metric_help(
         raise typer.Exit(code=2)
 
 
+def _configured_pipeline(modules, config, fields, dataset_fields, backends):
+    constraints = {}
+    for pair in backends or ():
+        key, _, value = pair.partition("=")
+        if not key or not value or key in constraints:
+            raise typer.BadParameter("Expected distinct MODULE=BACKEND options")
+        constraints[key] = value
+    try:
+        requirements = config.pipeline.merged(fields, dataset_fields, constraints)
+        return Pipeline(
+            modules, execution_mode=config.general.execution_mode, **requirements.model_dump()
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+
+
+def _check_outputs(pipeline):
+    if pipeline.requirements.enabled:
+        status = pipeline.get_run_status()
+        if not status["required_outputs_satisfied"]:
+            diagnostics.print("Required outputs incomplete: " + ", ".join(status["violations"]))
+            raise typer.Exit(code=2)
+
+
 @app.command()
 def scan(
     dataset_path: Annotated[
@@ -545,6 +585,14 @@ def scan(
             "(adapted,own). Default runs published+utility only.",
         ),
     ] = None,
+    required_field: Annotated[Optional[List[str]], typer.Option("--required-field")] = None,
+    required_dataset_field: Annotated[
+        Optional[List[str]], typer.Option("--required-dataset-field")
+    ] = None,
+    required_backend: Annotated[
+        Optional[List[str]], typer.Option("--required-backend", help="MODULE=BACKEND")
+    ] = None,
+    compact_report: Annotated[bool, typer.Option("--compact-report")] = False,
 ) -> None:
     """Scan a dataset and generate a quality metrics report."""
     if format not in {"json", "csv", "markdown", "html"}:
@@ -553,7 +601,7 @@ def scan(
     if output is not None:
         output.parent.mkdir(parents=True, exist_ok=True)
 
-    is_quiet = format == "json" and output is None
+    is_quiet = format in {"json", "csv"} and output is None
 
     if not is_quiet:
         console.print(f"[bold blue]Scanning dataset:[/bold blue] {dataset_path}")
@@ -594,7 +642,7 @@ def scan(
             module_names, config, allow_empty=True, provenance_opt_in=opt_in
         )
 
-    p = Pipeline(modules, execution_mode=config.general.execution_mode)
+    p = _configured_pipeline(modules, config, required_field, required_dataset_field, required_backend)
     samples = _iter_dataset_samples(dataset_path, parallel_jobs=config.general.parallel_jobs)
     _run_pipeline(p, samples)
 
@@ -605,33 +653,13 @@ def scan(
                 temporary.write_text(report, encoding="utf-8")
         else:
             console.print(report)
-        return
-
-    if output:
-        p.export_report(output, format=format)
+    elif output:
+        p.export_report(output, format=format, compact=compact_report)
     else:
         if format == "json":
-            data = {
-                "run_status": p.get_run_status(),
-                "stats": p.stats.model_dump(),
-                "samples": [p.dump_sample(s) for s in p.results.values()],
-            }
-            console.print_json(data=data)
+            write_json(p, sys.stdout, compact_report)
         elif format == "csv":
-            writer = csv.writer(sys.stdout)
-            writer.writerow(["Path", "Valid", "Issues", "Recommendations", "Technical Score"])
-            for s in p.results.values():
-                issues_str = "; ".join([i.message for i in s.validation_issues])
-                recs_str = "; ".join(
-                    [i.recommendation for i in s.validation_issues if i.recommendation]
-                )
-                score = (
-                    s.quality_metrics.model_dump().get("technical_score")
-                    if s.quality_metrics
-                    else None
-                )
-                score_str = f"{score:.2f}" if score is not None else "NA"
-                writer.writerow([str(s.path), s.is_valid, issues_str, recs_str, score_str])
+            write_csv(p, sys.stdout)
         elif format == "html":
             import tempfile
 
@@ -645,6 +673,8 @@ def scan(
         else:
             console.print(f"[red]Unknown format: {format}[/red]")
             raise typer.Exit(code=1)
+
+    _check_outputs(p)
 
 
 @app.command()
@@ -701,6 +731,14 @@ def run(
     strict: Annotated[
         bool, typer.Option("--strict", help="Exit with code 2 after exporting an incomplete run.")
     ] = False,
+    required_field: Annotated[Optional[List[str]], typer.Option("--required-field")] = None,
+    required_dataset_field: Annotated[
+        Optional[List[str]], typer.Option("--required-dataset-field")
+    ] = None,
+    required_backend: Annotated[
+        Optional[List[str]], typer.Option("--required-backend", help="MODULE=BACKEND")
+    ] = None,
+    compact_report: Annotated[bool, typer.Option("--compact-report")] = False,
 ) -> None:
     """Run a specific quality assessment pipeline on target paths."""
     if format not in {"json", "csv", "markdown"}:
@@ -715,7 +753,7 @@ def run(
             c.strip() for c in allow_provenance.split(",") if c.strip()
         ]
     modules = _parse_pipeline_str(pipeline, config)
-    p = Pipeline(modules, execution_mode=config.general.execution_mode)
+    p = _configured_pipeline(modules, config, required_field, required_dataset_field, required_backend)
 
     journal = None
     checkpoint_fn = None
@@ -732,27 +770,24 @@ def run(
 
     processed_count = _run_pipeline(
         p,
-        _iter_input_samples(paths, recursive=recursive, parallel_jobs=config.general.parallel_jobs),
+        _iter_input_samples(
+            paths, recursive=recursive, parallel_jobs=config.general.parallel_jobs,
+            include_missing=p.requirements.enabled,
+        ),
         checkpoint_every=checkpoint_every,
         checkpoint_fn=checkpoint_fn,
     )
-    if processed_count == 0:
+    if processed_count == 0 and not p.requirements.enabled:
         console.print("[yellow]No valid files found to process.[/yellow]")
         raise typer.Exit(code=0)
 
     if format == "json":
         if output:
-            p.export_report(output, format="json")
+            p.export_report(output, format="json", compact=compact_report)
             if journal is not None:
                 journal.finish(p)
         else:
-            console.print_json(
-                data={
-                    "run_status": p.get_run_status(),
-                    "stats": p.stats.model_dump(),
-                    "samples": [p.dump_sample(s) for s in p.results.values()],
-                }
-            )
+            write_json(p, sys.stdout, compact_report)
     elif format == "markdown":
         report = _write_markdown_report(p)
         if output:
@@ -764,23 +799,17 @@ def run(
         if output:
             p.export_report(output, format="csv")
         else:
-            writer = csv.writer(sys.stdout)
-            writer.writerow(["Path", "Valid", "Issues", "Technical Score"])
-            for s in p.results.values():
-                issues = "; ".join([i.message for i in s.validation_issues])
-                score = (
-                    s.quality_metrics.model_dump().get("technical_score")
-                    if s.quality_metrics
-                    else None
-                )
-                score_str = f"{score:.2f}" if score is not None else "NA"
-                writer.writerow([str(s.path), s.is_valid, issues, score_str])
+            write_csv(p, sys.stdout)
     else:
         console.print(f"[red]Unknown format: {format}[/red]")
         raise typer.Exit(code=1)
 
     # Persist a standalone report using the configured artifact directory and format.
-    _export_artifacts(p, config, "run")
+    if compact_report:
+        _export_artifacts(p, config, "run", compact=True)
+    else:
+        _export_artifacts(p, config, "run")
+    _check_outputs(p)
     if strict and not p.get_run_status()["complete"]:
         raise typer.Exit(code=2)
 

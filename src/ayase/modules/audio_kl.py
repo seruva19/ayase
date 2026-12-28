@@ -91,6 +91,11 @@ class AudioKLModule(BatchMetricModule):
         ),
     }
 
+    def reset_cohort(self) -> None:
+        super().reset_cohort()
+        self._feature_names.clear()
+        self._reference_names.clear()
+
     def __init__(self, config=None):
         super().__init__(config)
         self.backend = str(self.config.get("backend", "panns_cnn14")).lower()
@@ -329,9 +334,10 @@ class AudioKLModule(BatchMetricModule):
         return float(max(per_pair.mean(), 0.0))
 
     def on_dispose(self) -> None:
-        self._feature_names = []
-        self._reference_names = []
-        super().on_dispose()
+        try:
+            super().on_dispose()
+        finally:
+            self.reset_cohort()
 
 
 # ---------------------------------------------------------------------------

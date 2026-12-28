@@ -29,6 +29,7 @@ _NIQE_REVISION = "f480f1d8f73dfa374670097cb4098d4a13704165"
 
 class BVQIModule(PipelineModule):
     name = "bvqi"
+    cohort_policy = "rows"
     input_type = "video"
     implementation_status = "approximate"
     implementation_notes = "V1-only BVQI Python variant with CLIP, NIQE, and dataset-normalized temporal naturalness. At least two valid videos with nonzero component variance are required."

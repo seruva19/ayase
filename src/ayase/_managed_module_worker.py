@@ -18,7 +18,7 @@ from weakref import WeakValueDictionary
 
 from ayase._managed_protocol import dump_sample, read_message, write_message
 from ayase.models import QualityMetrics, Sample, observe_metric_writes
-from ayase.pipeline import Pipeline
+from ayase.pipeline import Pipeline, PipelineModule, _Attempt
 
 
 def _resolve_class(module_name: str, qualname: str) -> type:
@@ -116,12 +116,16 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
     reported_stats = pipeline.stats.model_dump(mode="json")
 
     for request in chain((first,), messages):
+        stats_before = pipeline.stats.model_copy(deep=True)
+        pipeline._invalid_dataset_values = 0
         try:
             operation = request["operation"]
             payload = request.get("payload", {})
             if operation == "mount":
                 module.on_mount()
                 backend = getattr(module, "_backend", "not-declared")
+                if backend is not None and not isinstance(backend, bool):
+                    backend = str(backend)
                 ml_available = getattr(module, "_ml_available", "not-declared")
                 unavailable = backend in {None, "unavailable"} or ml_available is False
                 result: Dict[str, Any] = {
@@ -139,7 +143,7 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                 with observe_metric_writes(
                     lambda metrics, field: written.setdefault(id(metrics), set()).add(field)
                 ):
-                    processed = module.process(sample)
+                    processed = _Attempt(sample, pipeline._metric_state(sample)).run(module)
                 identities[str(record["token"])] = processed
                 result = {
                     "sample": dump_sample(processed),
@@ -155,7 +159,18 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                 with observe_metric_writes(
                     lambda metrics, field: written.setdefault(id(metrics), set()).add(field)
                 ):
-                    processed_samples = module.process_batch(_samples(records, identities))
+                    samples = _samples(records, identities)
+                    if type(module).process_batch is PipelineModule.process_batch:
+                        processed_samples = module.process_batch(list(samples))
+                    else:
+                        pipeline._decode_errors.clear()
+                        processed_samples = list(samples)
+                        attempts = {
+                            i: _Attempt(row, pipeline._metric_state(row))
+                            for i, row in enumerate(samples)
+                        }
+                        pipeline._run_custom_batch(module, attempts, processed_samples)
+                        del attempts
                 for record, sample in zip(records, processed_samples):
                     identities[str(record["token"])] = sample
                 result = {
@@ -210,15 +225,20 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                 from ayase._profiling import process_peaks
 
                 result["process_peaks"] = process_peaks()
+            pipeline._sanitize_stats(stats_before)
+            if pipeline._invalid_dataset_values:
+                result["invalid_dataset_values"] = pipeline._invalid_dataset_values
             result["dataset_metrics"] = _dataset_metrics(pipeline, reported_stats)
-            reported_stats = pipeline.stats.model_dump(mode="json")
+            next_stats = pipeline.stats.model_dump(mode="json")
             write_message(replies, {"ok": True, "result": result})
+            reported_stats = next_stats
             # Loop locals must not keep the last batch or post-process cohort alive.
             sample = processed = samples = processed_samples = records = record = None
             result = {}
             if operation == "on_dispose":
                 return 0
         except Exception as exc:
+            pipeline.stats = stats_before
             write_message(
                 replies,
                 {

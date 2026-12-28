@@ -38,7 +38,9 @@ _PYTORCH_INDEX = "https://download.pytorch.org/whl/cu124"
 class OfficialJEDiModule(PipelineModule):
     """Run the official JEDi backend on generated and reference collections."""
 
+    video_decoder = "custom"
     name = "jedi_official"
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Private pinned videojedi/vjepa environment and official encoder assets are automatically provisioned. Concrete worker decodes RGB[0,1]16-frame videos, supplies real reference/generated loaders to JEDiMetric.load_features and compute_metric; decoder protocol is adapted."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
@@ -110,6 +112,10 @@ class OfficialJEDiModule(PipelineModule):
         "jedi_reference_manifest_sha256": "SHA-256 of the ordered reference path manifest",
         "jedi_preprocessing_sha256": "SHA-256 of Ayase's fixed JEDi loader policy",
     }
+
+    def reset_cohort(self) -> None:
+        self._generated_paths.clear()
+        self._paired_reference_paths.clear()
 
     def __init__(self, config: Optional[dict] = None) -> None:
         super().__init__(config)
@@ -258,8 +264,9 @@ class OfficialJEDiModule(PipelineModule):
         if not sample.is_video:
             return sample
         path = Path(sample.path)
-        if path.is_file():
-            self._generated_paths.append(path.resolve())
+        if not path.is_file():
+            return sample
+        self._generated_paths.append(path.resolve())
         reference = getattr(sample, "reference_path", None)
         if reference is not None:
             reference_path = Path(reference)
@@ -274,10 +281,10 @@ class OfficialJEDiModule(PipelineModule):
             if not root.is_dir():
                 logger.warning("jedi_official reference_dir does not exist: %s", root)
                 return []
-            return sorted(
+            return sorted({
                 path.resolve() for path in root.rglob("*")
                 if path.is_file() and path.suffix.lower() in _VIDEO_SUFFIXES
-            )
+            }, key=str)
         # A shared reference may occur on every sample; distributions contain files once.
         return sorted(set(self._paired_reference_paths), key=lambda path: str(path))
 
@@ -398,6 +405,5 @@ class OfficialJEDiModule(PipelineModule):
         })
 
     def on_dispose(self) -> None:
-        self._generated_paths.clear()
-        self._paired_reference_paths.clear()
+        self.reset_cohort()
         super().on_dispose()

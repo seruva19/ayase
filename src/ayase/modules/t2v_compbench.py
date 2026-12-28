@@ -79,6 +79,7 @@ _PINNED_BLOBS = {
 
 class T2VCompBenchOfficialModule(PipelineModule):
     name = "t2v_compbench_official"
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Pinned official T2V-CompBench source, managed category runtimes/checkpoints, source/CLI contracts, benchmark ID staging and category result parsing are implemented. Output IDs are verified before per-sample/dataset writes; do not mistake expert path overrides for prerequisites."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
@@ -161,6 +162,11 @@ class T2VCompBenchOfficialModule(PipelineModule):
             for category in _CATEGORIES
         }
     )
+
+    def reset_cohort(self) -> None:
+        for samples in self._samples.values():
+            samples.clear()
+        self._invalid_categories.clear()
 
     def __init__(self, config: Optional[dict] = None) -> None:
         super().__init__(config)
@@ -589,9 +595,7 @@ class T2VCompBenchOfficialModule(PipelineModule):
                 logger.warning("T2V-CompBench %s failed: %s", category, exc)
 
     def on_dispose(self) -> None:
-        for samples in self._samples.values():
-            samples.clear()
-        self._invalid_categories.clear()
+        self.reset_cohort()
         self._available = False
         self._backend = None
         super().on_dispose()

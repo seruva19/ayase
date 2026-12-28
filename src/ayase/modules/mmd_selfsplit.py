@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 class JEDiModule(PipelineModule):
     name = "mmd_selfsplit"
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Own V-JEPA2 embedding self-split RBF MMD path is fully coded; static gap: model-specific pixel normalization/layout compatibility was not runtime verified."
     implementation_review = "Source inspection; confidence medium; pretrained inference not validated."
@@ -48,6 +49,9 @@ class JEDiModule(PipelineModule):
     metric_info = {
         "mmd_selfsplit": "V-JEPA self-split embedding MMD (own metric, lower=better)",
     }
+
+    def reset_cohort(self) -> None:
+        self._feature_cache.clear()
 
     def __init__(self, config: Optional[dict] = None) -> None:
         super().__init__(config)

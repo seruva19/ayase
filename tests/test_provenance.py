@@ -820,11 +820,10 @@ def test_metric_snapshot_count(tmp_path, monkeypatch, batch, after_hook):
     assert result.quality_metrics.metric_provenance["vmaf"] == "published"
 
 
-def test_single_without_hook_preserves_nan_lineage_behavior(tmp_path):
-    import math
-
+@pytest.mark.parametrize("seed", [False, True])
+def test_single_without_hook_rejects_nonfinite_write(tmp_path, seed):
     class NonFiniteModule(_PublishedModule):
-        name = "test_nonfinite_provenance"
+        name = f"test_nonfinite_provenance_{seed}"
         provenance = {"vmaf": "published"}
 
         def process(self, sample):
@@ -833,9 +832,15 @@ def test_single_without_hook_preserves_nan_lineage_behavior(tmp_path):
 
     module = NonFiniteModule()
     module._mounted = True
-    result = Pipeline([module]).process_sample(Sample(path=tmp_path / "x.png", is_video=False))
-    assert math.isnan(result.quality_metrics.vmaf)
-    assert "vmaf" not in result.quality_metrics.metric_provenance
+    sample = Sample(path=tmp_path / "x.png", is_video=False,
+                    quality_metrics=QualityMetrics() if seed else None)
+    result = Pipeline([module]).process_sample(sample)
+    assert result.failed_modules == [module.name]
+    if seed:
+        assert result.quality_metrics.vmaf is None
+        assert "vmaf" not in result.quality_metrics.metric_provenance
+    else:
+        assert result.quality_metrics is None
 
 
 @pytest.mark.parametrize("batch", [False, True])
