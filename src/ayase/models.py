@@ -1620,6 +1620,15 @@ class QualityMetrics(BaseModel):
     phyprobe_violation: Optional[float] = (
         None  # PhyProbe physical consistency violation score (0-1, lower=better)
     )
+    dense_reward_vq: Optional[float] = (
+        None  # DenseReward visual quality score (higher=better)
+    )
+    dense_reward_mq: Optional[float] = (
+        None  # DenseReward motion quality score (higher=better)
+    )
+    dense_reward_ta: Optional[float] = (
+        None  # DenseReward text alignment score (higher=better)
+    )
 
     # 2025-2026 reference video-generation evaluator result adapters
     love_perception_score: Optional[float] = None  # LOVE raw perception regressor score
