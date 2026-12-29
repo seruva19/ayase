@@ -1617,6 +1617,9 @@ class QualityMetrics(BaseModel):
     physics_iq_p00: Optional[float] = None
     physics_iq_ref_activity: Optional[float] = None
     physics_iq_valid_frames: Optional[int] = None
+    phyprobe_violation: Optional[float] = (
+        None  # PhyProbe physical consistency violation score (0-1, lower=better)
+    )
 
     # 2025-2026 reference video-generation evaluator result adapters
     love_perception_score: Optional[float] = None  # LOVE raw perception regressor score

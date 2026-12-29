@@ -13,7 +13,7 @@ import sys
 import traceback
 from copy import deepcopy
 from itertools import chain
-from typing import Any, BinaryIO, Dict, Iterator, List, Mapping, MutableMapping
+from typing import Any, BinaryIO, Dict, Iterator, List, Mapping, MutableMapping, Optional
 from weakref import WeakValueDictionary
 
 from ayase._managed_protocol import dump_sample, read_message, write_message
@@ -112,12 +112,91 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
     module = module_class(config)
     pipeline = Pipeline([module])
     module.pipeline = pipeline
+    pending_sidecars: list[Dict[str, Any]] = []
+
+    def _worker_record_sidecar(
+        sample: Sample,
+        method: str,
+        payload: Dict[str, Any],
+        *,
+        summary: Optional[Dict[str, Any]] = None,
+        coverage: Optional[float] = None,
+        schema_version: int = 1,
+    ) -> Any:
+        from ayase.sidecar import SidecarRef
+
+        pending_sidecars.append(
+            {
+                "dataset": False,
+                "sample_path": str(sample.path),
+                "method": method,
+                "payload": payload,
+                "summary": summary,
+                "coverage": coverage,
+                "schema_version": schema_version,
+            }
+        )
+        return SidecarRef(
+            run_id="managed-worker",
+            sample_key=str(sample.path),
+            candidate_id=(
+                str(sample.metadata["candidate_id"])
+                if sample.metadata.get("candidate_id") is not None
+                else None
+            ),
+            method=method,
+            schema_version=schema_version,
+            path=f"{method}.jsonl",
+            offset=0,
+            length=0,
+            sha256="",
+            summary=dict(summary or {}),
+            coverage=coverage,
+        )
+
+    def _worker_record_dataset_sidecar(
+        method: str,
+        payload: Dict[str, Any],
+        *,
+        summary: Optional[Dict[str, Any]] = None,
+        coverage: Optional[float] = None,
+        schema_version: int = 1,
+    ) -> Any:
+        from ayase.sidecar import SidecarRef
+
+        pending_sidecars.append(
+            {
+                "dataset": True,
+                "method": method,
+                "payload": payload,
+                "summary": summary,
+                "coverage": coverage,
+                "schema_version": schema_version,
+            }
+        )
+        return SidecarRef(
+            run_id="managed-worker",
+            sample_key="",
+            candidate_id=None,
+            method=method,
+            schema_version=schema_version,
+            path=f"{method}.jsonl",
+            offset=0,
+            length=0,
+            sha256="",
+            summary=dict(summary or {}),
+            coverage=coverage,
+        )
+
+    pipeline.record_sidecar = _worker_record_sidecar  # type: ignore[method-assign]
+    pipeline.record_dataset_sidecar = _worker_record_dataset_sidecar  # type: ignore[method-assign]
     identities: MutableMapping[str, Sample] = WeakValueDictionary()
     reported_stats = pipeline.stats.model_dump(mode="json")
 
     for request in chain((first,), messages):
         stats_before = pipeline.stats.model_copy(deep=True)
         pipeline._invalid_dataset_values = 0
+        pending_sidecars.clear()
         try:
             operation = request["operation"]
             payload = request.get("payload", {})
@@ -228,6 +307,8 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
             pipeline._sanitize_stats(stats_before)
             if pipeline._invalid_dataset_values:
                 result["invalid_dataset_values"] = pipeline._invalid_dataset_values
+            if pending_sidecars:
+                result["sidecars"] = list(pending_sidecars)
             result["dataset_metrics"] = _dataset_metrics(pipeline, reported_stats)
             next_stats = pipeline.stats.model_dump(mode="json")
             write_message(replies, {"ok": True, "result": result})

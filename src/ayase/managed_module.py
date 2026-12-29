@@ -357,7 +357,54 @@ class ManagedModuleBridge:
             self._forward_dataset_metrics(result)
         elif self.module.pipeline is not None:
             self.module.pipeline._invalid_dataset_values += result.get("invalid_dataset_values", 0)
+        self._forward_sidecars(samples, result)
         return samples
+
+    def _forward_sidecars(
+        self, samples: Sequence[Sample], result: Mapping[str, Any]
+    ) -> None:
+        pipeline = self.module.pipeline
+        entries = result.get("sidecars")
+        if pipeline is None or not entries:
+            return
+        buckets: Dict[str, List[Sample]] = {}
+        for sample in samples:
+            buckets.setdefault(str(sample.path), []).append(sample)
+        offsets: Dict[str, int] = {}
+        for entry in entries:
+            if not isinstance(entry, Mapping):
+                continue
+            method = str(entry.get("method") or self.module.name)
+            payload = entry.get("payload")
+            if not isinstance(payload, dict):
+                continue
+            summary = entry.get("summary")
+            coverage = entry.get("coverage")
+            schema_version = int(entry.get("schema_version", 1))
+            if entry.get("dataset"):
+                pipeline.record_dataset_sidecar(
+                    method,
+                    payload,
+                    summary=summary,
+                    coverage=coverage,
+                    schema_version=schema_version,
+                )
+                continue
+            key = str(entry.get("sample_path", ""))
+            candidates = buckets.get(key)
+            if not candidates:
+                continue
+            idx = offsets.get(key, 0)
+            target = candidates[min(idx, len(candidates) - 1)]
+            offsets[key] = idx + 1
+            pipeline.record_sidecar(
+                target,
+                method,
+                payload,
+                summary=summary,
+                coverage=coverage,
+                schema_version=schema_version,
+            )
 
     def process(self, sample: Sample) -> Sample:
         try:

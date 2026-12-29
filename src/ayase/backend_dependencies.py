@@ -171,6 +171,25 @@ _ENTRIES = (
     ),
     _pypi("pqsg", "google-genai==1.31.0", "openai==2.7.2", cpu_only=True),
     BackendDependency(
+        "phyprobe",
+        (
+            "decord==0.6.0",
+            "einops==0.8.1",
+            "timm==1.0.15",
+            "ftfy==6.3.1",
+            "regex==2024.11.6",
+        ),
+        python_version="3.11",
+        no_deps_requirements=(
+            "perception_models @ https://github.com/facebookresearch/perception_models/"
+            "archive/3e352cca660658d4b5c90f42a7808b11469e4c66.zip",
+            "phyprobe @ https://github.com/vinesmsuic/PhyProbe/"
+            "archive/30e78e35ca25586f48fa19ecf0dd153741003338.zip",
+        ),
+        source_url="https://github.com/vinesmsuic/PhyProbe",
+        source_revision="30e78e35ca25586f48fa19ecf0dd153741003338",
+    ),
+    BackendDependency(
         "avc_reward",
         (
             "qwen-omni-utils==0.0.8",
