@@ -1,4 +1,4 @@
-"""Offline unit and contract tests for Stage 4B.3 (G5 DynSC-Eval)."""
+"""Offline unit and contract tests for DynSC-Eval dynamic subject consistency."""
 
 from __future__ import annotations
 

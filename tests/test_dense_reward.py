@@ -1,4 +1,4 @@
-"""Offline unit and contract tests for DenseRewardModule (G4)."""
+"""Offline unit and contract tests for DenseRewardModule."""
 
 from __future__ import annotations
 

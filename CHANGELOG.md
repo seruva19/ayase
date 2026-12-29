@@ -9,17 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added `ayase recover` for interrupted JSONL checkpoints, `ayase run --strict` for incomplete runs and optional resource profiles in JSON reports.
-- Added configurable time limits for managed setup and isolated video decoding.
+- Added `ayase recover` for interrupted JSONL checkpoints, `ayase run --strict` for incomplete runs, versioned per-method JSONL sidecar storage (`SidecarRef` / `SidecarReader` / `recover_report`), and optional resource profiles in JSON reports.
+- Added configurable time limits for managed setup and isolated video decoding, plus an in-memory RGB evaluation API (`InMemoryMedia` / `RgbVideoInput`), thread-safe `ModelWeightPool`, and isolated candidate cohort ranking (`CandidateGroup`, `GroupRankingPolicy`, `AyasePipeline.evaluate_group` / `evaluate_groups`) with tie detection and FP32 dispute re-evaluation.
+- **physics_iq**: upgraded to PhysicsIQ* with strict/opt-in resampled temporal alignment, spatiotemporal `ST*` / `p00` / dataset `IQ*` aggregation, and versioned sidecar diagnostics.
+- **motion_texture_reward**: added two-phase motion–texture reward filtering with lazy WMReward gating and in-memory RGB support.
+- **phyprobe**: added physical consistency violation scoring (`phyprobe_violation`) using a low-memory mmap PE-Core-G14-448 vision loader, frame chunking, `clip_sec` trimming, VFR diagnostics, and managed-worker sidecar forwarding.
+- **dense_reward**: added spatiotemporal video reward evaluation (`dense_reward_vq`, `dense_reward_mq`, `dense_reward_ta`) with single-pass 24 fps window decoding, `full_frame` and `grid_2x2` modes, strict/resampled cadence control, and per-window/crop sidecar maps.
+- **dynsc_eval**: added dynamic multi-subject consistency evaluation (6 local/global drift and break metrics) with vendored GroundingDINO + SAM 2.1 tracking, bit-packed masks, exit/re-entry Re-ID, versioned DINOv2/DINOv3 encoders, and per-track sidecar trajectories.
+- **geophys**: added latent-trajectory physical plausibility scoring (5 Gram trajectory signals + calibrated mid-rank `geophys_anomaly`), explicit `rate`/`compare`/`pick` workflows, immutable external calibration pools with SHA-256 fingerprints and feature caching, and in-memory RGB + sidecar support.
 
 ### Changed
 
 - Scans now read sidecar captions concurrently in path order. Staged runs process bounded windows and support seven more CPU modules.
 - JSON checkpoints append changed samples beside the destination. Completed reports replace the destination atomically.
+- Accelerated incremental dataset statistics aggregation, distribution metrics (`FID`, `FVD`, `LPIPS`, `MMD`), shared video frame decoding/caching, adaptive prefetching, and early CLIP feature reuse across modules.
 - Reduced snapshot overhead and memory retained by isolated workers.
 
 ### Fixed
 
+- Hardened cohort accumulator recovery across checkpoint resume and duplicate inputs, content-aware cache identity, VFR frame timestamp decoding, and CLI export/filtering edge cases.
 - Preserved dataset scores and deferred sample changes when managed workers shut down.
 - Invalidated stale cached results after changes to masks, style references, provenance permissions or hooks.
 - Counted repeated inputs consistently across batch sizes and released mounted resources after exclusion or interruption.

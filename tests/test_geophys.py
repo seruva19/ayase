@@ -1,4 +1,4 @@
-"""Offline unit and contract tests for GeoPhys (G6) latent-trajectory plausibility."""
+"""Offline unit and contract tests for GeoPhys latent-trajectory plausibility."""
 
 from __future__ import annotations
 
@@ -532,12 +532,15 @@ def test_dinov3_gated_fails_closed_without_silent_fallback(monkeypatch):
 
 
 def test_geophys_published_table_cross_check():
-    """Verify published GeoPhys-features MAGI-1 selector table when local evidence exists."""
-    csv_path = Path(
-        "F:/projects/seruva19/ayase/.private/docs/ayase-pipeline/evidence/geophys-meta.csv"
-    )
+    """Verify published GeoPhys-features MAGI-1 selector table when opt-in CSV is provided."""
+    import os
+
+    env_csv = os.environ.get("AYASE_GEOPHYS_META_CSV")
+    if not env_csv:
+        pytest.skip("AYASE_GEOPHYS_META_CSV not set")
+    csv_path = Path(env_csv)
     if not csv_path.is_file():
-        pytest.skip("Local GeoPhys evidence CSV not present in CI")
+        pytest.skip("AYASE_GEOPHYS_META_CSV file not found")
 
     groups: Dict[str, List[dict]] = {}
     with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
@@ -560,3 +563,43 @@ def test_geophys_published_table_cross_check():
     assert sum(uniform_means) / len(uniform_means) == pytest.approx(53.76, abs=0.02)
     assert sum(geophys_means) / len(geophys_means) == pytest.approx(63.59, abs=0.02)
     assert sum(geophys_pp_means) / len(geophys_pp_means) == pytest.approx(65.51, abs=0.02)
+
+
+def test_geophys_lifecycle_dispose_test_mode_reset_cohort_and_provenance(monkeypatch, tmp_path):
+    # 1. Config test_mode=True skips loading even when AYASE_TEST_MODE is unset/0
+    monkeypatch.setenv("AYASE_TEST_MODE", "0")
+    mod_tm = GeoPhysModule({"encoder_variant": "dinov2_vitl14", "test_mode": True})
+    mod_tm.setup()
+    assert mod_tm._ml_available is False
+
+    # 2. Adapted variant updates instance provenance & deviations without mutating class defaults
+    mod_adapted = GeoPhysModule({"encoder_variant": "dinov2_vitb14", "test_mode": True})
+    assert GeoPhysModule.provenance["geophys_anomaly"] == "published"
+    assert mod_adapted.provenance["geophys_anomaly"] == "adapted"
+    assert "geophys_anomaly" in mod_adapted.deviations
+
+    # 3. reset_cohort clears pending samples while preserving pool; on_dispose resets mount state
+    vpath = _write_synthetic_video(tmp_path / "clip.mp4", _make_smooth_video_frames(n=8))
+    mod = GeoPhysModule(
+        {
+            "mode": "pick",
+            "encoder_variant": "dinov2_vitl14",
+            "encoder_fn": _deterministic_frame_encoder,
+        }
+    )
+    mod.on_mount()
+    assert mod._mounted is True and mod._ml_available is True
+    mod.process(Sample(path=vpath, is_video=True))
+    assert len(mod._pending_samples) == 1
+    mod.reset_cohort()
+    assert mod._pending_samples == []
+
+    mod.on_dispose()
+    assert mod._ml_available is False
+    assert mod._backend is None
+    assert mod._model is None
+    # Re-mounting the same instance works cleanly
+    mod.on_mount()
+    assert mod._ml_available is True
+    res = mod.compare(vpath, vpath)
+    assert res.winner == "tie"

@@ -733,6 +733,16 @@ class GeoPhysModule(PipelineModule):
             or self.calibration_cache_path is not None
         ):
             self.cohort_policy = "independent"
+        if self._encoder_fn is None and self.variant_provenance != "published":
+            self.provenance = {fname: self.variant_provenance for fname in _GEOPHYS_ALL_FIELDS}
+            self.deviations = {
+                fname: (
+                    f"Uses {self.encoder_variant} ({self.encoder_config['model_id']}, "
+                    f"layer {self.encoder_config['readout_layer']}) instead of the published "
+                    "DINOv3/DINOv2-L reference configuration."
+                )
+                for fname in _GEOPHYS_ALL_FIELDS
+            }
 
     @property
     def variant_provenance(self) -> str:
@@ -797,8 +807,8 @@ class GeoPhysModule(PipelineModule):
             self._prepare_calibration_pool()
             return
 
-        if os.environ.get("AYASE_TEST_MODE"):
-            logger.info("AYASE_TEST_MODE active; skipping GeoPhys model download/load.")
+        if self.test_mode:
+            logger.info("Test mode active; skipping GeoPhys model download/load.")
             self._ml_available = False
             self._backend = None
             return
@@ -858,12 +868,21 @@ class GeoPhysModule(PipelineModule):
 
     def on_execute(self) -> None:
         self._pending_samples = []
+        self._direct_in_memory.clear()
+
+    def reset_cohort(self) -> None:
+        self._pending_samples = []
+        self._direct_in_memory.clear()
 
     def on_dispose(self) -> None:
         self._pending_samples = []
+        self._direct_in_memory.clear()
         self._model = None
         self._mean = None
         self._std = None
+        self._ml_available = False
+        self._backend = None
+        super().on_dispose()
 
     def _default_cache_path_for_pool(self, pool_root: Path) -> Path:
         base = pool_root if pool_root.is_dir() else pool_root.parent
@@ -1103,9 +1122,12 @@ class GeoPhysModule(PipelineModule):
     def _apply_raw_signals(self, sample: Sample, sigs: Dict[str, float]) -> None:
         if sample.quality_metrics is None:
             sample.quality_metrics = QualityMetrics()
+        prov = self.variant_provenance if self._encoder_fn is None else None
         for sig_key, field_name in GEOPHYS_SIGNAL_TO_FIELD.items():
             val = float(sigs[sig_key])
             setattr(sample.quality_metrics, field_name, val if math.isfinite(val) else None)
+            if prov is not None and prov != "published":
+                sample.quality_metrics.metric_provenance[field_name] = prov
 
     def _check_pool_overlap(self, sample: Sample) -> bool:
         if (
@@ -1389,7 +1411,7 @@ class GeoPhysModule(PipelineModule):
             )
 
     # ------------------------------------------------------------------
-    # Explicit high-level APIs separating rate, compare, and pick (G6.2)
+    # Explicit high-level APIs separating rate, compare, and pick
     # ------------------------------------------------------------------
 
     def _ensure_ready(self) -> None:

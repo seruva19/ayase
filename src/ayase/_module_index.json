@@ -2330,6 +2330,27 @@
       "delta_ictcp": "adapted"
     }
   },
+  "dense_reward": {
+    "aliases": [],
+    "class_name": "DenseRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.dense_reward",
+    "metric_groups": {
+      "dense_reward_mq": "alignment",
+      "dense_reward_ta": "alignment",
+      "dense_reward_vq": "alignment"
+    },
+    "output_fields": [
+      "dense_reward_mq",
+      "dense_reward_ta",
+      "dense_reward_vq"
+    ],
+    "provenance": {
+      "dense_reward_mq": "published",
+      "dense_reward_ta": "published",
+      "dense_reward_vq": "published"
+    }
+  },
   "depth_anything": {
     "aliases": [],
     "class_name": "DepthAnythingModule",
@@ -2671,6 +2692,36 @@
     ],
     "provenance": {
       "dynamics_controllability": "own"
+    }
+  },
+  "dynsc_eval": {
+    "aliases": [],
+    "class_name": "DynSCEvalModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.dynsc_eval",
+    "metric_groups": {
+      "dynsc_adjacent_distance": "temporal",
+      "dynsc_break_track_ratio": "temporal",
+      "dynsc_endpoint_drift": "temporal",
+      "dynsc_events_per_100s": "temporal",
+      "dynsc_max_deviation": "temporal",
+      "dynsc_mean_deviation": "temporal"
+    },
+    "output_fields": [
+      "dynsc_adjacent_distance",
+      "dynsc_break_track_ratio",
+      "dynsc_endpoint_drift",
+      "dynsc_events_per_100s",
+      "dynsc_max_deviation",
+      "dynsc_mean_deviation"
+    ],
+    "provenance": {
+      "dynsc_adjacent_distance": "adapted",
+      "dynsc_break_track_ratio": "adapted",
+      "dynsc_endpoint_drift": "adapted",
+      "dynsc_events_per_100s": "adapted",
+      "dynsc_max_deviation": "adapted",
+      "dynsc_mean_deviation": "adapted"
     }
   },
   "edit_reward": {
@@ -3531,6 +3582,36 @@
       "geneval2_gm_score": "published",
       "soft_tifa_am_score": "published",
       "soft_tifa_gm_score": "published"
+    }
+  },
+  "geophys": {
+    "aliases": [],
+    "class_name": "GeoPhysModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.geophys",
+    "metric_groups": {
+      "geophys_acceleration": "motion",
+      "geophys_angular_consistency": "motion",
+      "geophys_anomaly": "motion",
+      "geophys_curvature": "motion",
+      "geophys_prediction_error": "motion",
+      "geophys_speed_variation": "motion"
+    },
+    "output_fields": [
+      "geophys_acceleration",
+      "geophys_angular_consistency",
+      "geophys_anomaly",
+      "geophys_curvature",
+      "geophys_prediction_error",
+      "geophys_speed_variation"
+    ],
+    "provenance": {
+      "geophys_acceleration": "published",
+      "geophys_angular_consistency": "published",
+      "geophys_anomaly": "published",
+      "geophys_curvature": "published",
+      "geophys_prediction_error": "published",
+      "geophys_speed_variation": "published"
     }
   },
   "gesture_diversity": {
@@ -6003,6 +6084,21 @@
       "phyground_physical_score": "utility",
       "phyground_prompt_temporal_validity_score": "utility",
       "phyground_spatial_alignment_score": "utility"
+    }
+  },
+  "phyprobe": {
+    "aliases": [],
+    "class_name": "PhyProbeModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.phyprobe",
+    "metric_groups": {
+      "phyprobe_violation": "motion"
+    },
+    "output_fields": [
+      "phyprobe_violation"
+    ],
+    "provenance": {
+      "phyprobe_violation": "published"
     }
   },
   "phys_last_exam": {

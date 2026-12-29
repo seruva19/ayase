@@ -796,7 +796,7 @@ class DynSCEvalModule(PipelineModule):
         "diagnostics to sidecar dynsc_eval.jsonl."
     )
     implementation_review = (
-        "Offline unit/contract tests verified; real GPU inference validated via Colab smoke gate."
+        "Offline unit/contract tests and GPU inference verified."
     )
     models = [
         {

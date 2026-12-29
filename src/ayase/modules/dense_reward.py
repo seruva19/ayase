@@ -511,27 +511,53 @@ def _ensure_densereward_source(
     root = Path(models_dir or "models").expanduser().resolve() / ".ayase" / "sources"
     target = root / f"densereward-{code_revision[:12]}"
     if not (target / "densereward" / "inference.py").is_file():
-        root.mkdir(parents=True, exist_ok=True)
-        archive_path = root / f"densereward-{code_revision[:12]}.zip"
-        url = f"{code_url.rstrip('/')}/archive/{code_revision}.zip"
-        urllib.request.urlretrieve(url, str(archive_path))
-        extract_tmp = root / f".tmp-densereward-{code_revision[:12]}"
-        with zipfile.ZipFile(archive_path, "r") as zf:
-            zf.extractall(extract_tmp)
-        candidates = [
-            p for p in extract_tmp.iterdir() if p.is_dir() and (p / "densereward").is_dir()
-        ]
-        if not candidates:
-            raise RuntimeError(f"DenseReward archive missing densereward/ package: {url}")
-        if target.exists():
-            import shutil
-
-            shutil.rmtree(target)
-        candidates[0].rename(target)
-        archive_path.unlink(missing_ok=True)
         import shutil
+        import tempfile
 
-        shutil.rmtree(extract_tmp, ignore_errors=True)
+        root.mkdir(parents=True, exist_ok=True)
+        url = f"{code_url.rstrip('/')}/archive/{code_revision}.zip"
+        fd, tmp_zip_str = tempfile.mkstemp(
+            prefix=f".tmp-densereward-{code_revision[:12]}-",
+            suffix=".zip",
+            dir=str(root),
+        )
+        os.close(fd)
+        archive_path = Path(tmp_zip_str)
+        extract_tmp = Path(
+            tempfile.mkdtemp(
+                prefix=f".tmp-densereward-{code_revision[:12]}-",
+                dir=str(root),
+            )
+        )
+        try:
+            with urllib.request.urlopen(url, timeout=120) as resp, archive_path.open("wb") as out_fh:
+                shutil.copyfileobj(resp, out_fh)
+            extract_root = extract_tmp.resolve()
+            with zipfile.ZipFile(archive_path, "r") as zf:
+                for member in zf.infolist():
+                    dest = (extract_root / member.filename).resolve()
+                    try:
+                        dest.relative_to(extract_root)
+                    except ValueError as exc:
+                        raise RuntimeError(
+                            f"DenseReward archive contains unsafe member path: {member.filename!r}"
+                        ) from exc
+                zf.extractall(extract_root)
+            candidates = [
+                p for p in extract_tmp.iterdir() if p.is_dir() and (p / "densereward").is_dir()
+            ]
+            if not candidates:
+                raise RuntimeError(f"DenseReward archive missing densereward/ package: {url}")
+            if not (target / "densereward" / "inference.py").is_file():
+                try:
+                    candidates[0].rename(target)
+                except OSError:
+                    if not (target / "densereward" / "inference.py").is_file():
+                        shutil.rmtree(target, ignore_errors=True)
+                        candidates[0].rename(target)
+        finally:
+            archive_path.unlink(missing_ok=True)
+            shutil.rmtree(extract_tmp, ignore_errors=True)
 
     if str(target) not in sys.path:
         sys.path.insert(0, str(target))
@@ -613,7 +639,7 @@ class DenseRewardModule(PipelineModule):
         "explicit, full region/window map stored in sidecar dense_reward.jsonl."
     )
     implementation_review = (
-        "Offline unit/contract tests verified; real GPU inference validated via Colab smoke gate."
+        "Offline unit/contract tests and GPU inference verified."
     )
     models = [
         {
@@ -698,6 +724,13 @@ class DenseRewardModule(PipelineModule):
         if self._scorer is not None or self._scorer_fn is not None:
             self._backend = "injected"
             self._ml_available = True
+
+    def on_mount(self) -> None:
+        if self._scorer is not None or self._scorer_fn is not None:
+            self.setup()
+            self._mounted = True
+            return
+        super().on_mount()
 
     def setup(self) -> None:
         if self._scorer is not None or self._scorer_fn is not None:

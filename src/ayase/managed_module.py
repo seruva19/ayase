@@ -334,14 +334,18 @@ class ManagedModuleBridge:
         ):
             raise RuntimeError("invalid managed worker positions or fields")
         success = True
+        committed_by_token: Dict[str, Sample] = {}
+        failed_tokens: set[str] = set()
         for target, item, doc, fields, invalid in zip(
             samples, updates, documents, written, invalid_counts
         ):
+            tok = str(id(target))
             if invalid:
                 Pipeline._register_module_failure(
                     target, self.module.name, f"non-finite metric values ({invalid})",
                     non_finite=invalid,
                 )
+                failed_tokens.add(tok)
                 success = False
                 continue
             attempt = _Attempt(target, Pipeline._metric_state(target))
@@ -351,24 +355,40 @@ class ManagedModuleBridge:
             committed = attempt.finish(self.module, item, error)
             if committed is item:
                 _copy_sample(target, item, fields)
+                committed_by_token[tok] = target
             else:
+                failed_tokens.add(tok)
                 success = False
         if success:
             self._forward_dataset_metrics(result)
         elif self.module.pipeline is not None:
             self.module.pipeline._invalid_dataset_values += result.get("invalid_dataset_values", 0)
-        self._forward_sidecars(samples, result)
+        extra_targets = result.get("_extra_sidecar_targets")
+        if isinstance(extra_targets, Mapping):
+            for tok, target in extra_targets.items():
+                if tok not in failed_tokens:
+                    committed_by_token.setdefault(tok, target)
+        self._forward_sidecars(committed_by_token, result, allow_dataset=success)
         return samples
 
     def _forward_sidecars(
-        self, samples: Sequence[Sample], result: Mapping[str, Any]
+        self,
+        samples_by_token: Mapping[str, Sample] | List[Sample],
+        result: Mapping[str, Any],
+        *,
+        allow_dataset: bool = True,
     ) -> None:
         pipeline = self.module.pipeline
         entries = result.get("sidecars")
         if pipeline is None or not entries:
             return
+        token_map: Mapping[str, Sample] = (
+            samples_by_token
+            if isinstance(samples_by_token, Mapping)
+            else {str(id(s)): s for s in samples_by_token}
+        )
         buckets: Dict[str, List[Sample]] = {}
-        for sample in samples:
+        for sample in token_map.values():
             buckets.setdefault(str(sample.path), []).append(sample)
         offsets: Dict[str, int] = {}
         for entry in entries:
@@ -382,21 +402,27 @@ class ManagedModuleBridge:
             coverage = entry.get("coverage")
             schema_version = int(entry.get("schema_version", 1))
             if entry.get("dataset"):
-                pipeline.record_dataset_sidecar(
-                    method,
-                    payload,
-                    summary=summary,
-                    coverage=coverage,
-                    schema_version=schema_version,
-                )
+                if allow_dataset:
+                    pipeline.record_dataset_sidecar(
+                        method,
+                        payload,
+                        summary=summary,
+                        coverage=coverage,
+                        schema_version=schema_version,
+                    )
                 continue
-            key = str(entry.get("sample_path", ""))
-            candidates = buckets.get(key)
-            if not candidates:
+            target: Optional[Sample] = None
+            if "token" in entry and entry["token"] is not None:
+                target = token_map.get(str(entry["token"]))
+            else:
+                key = str(entry.get("sample_path", ""))
+                candidates = buckets.get(key)
+                if candidates:
+                    idx = offsets.get(key, 0)
+                    target = candidates[min(idx, len(candidates) - 1)]
+                    offsets[key] = idx + 1
+            if target is None:
                 continue
-            idx = offsets.get(key, 0)
-            target = candidates[min(idx, len(candidates) - 1)]
-            offsets[key] = idx + 1
             pipeline.record_sidecar(
                 target,
                 method,
@@ -478,6 +504,7 @@ class ManagedModuleBridge:
                     **result,
                     "samples": [update["sample"] for update in changes.values()],
                     "written_fields": [update["fields"] for update in changes.values()],
+                    "_extra_sidecar_targets": targets,
                 })
                 self._process.wait(timeout=10)
         finally:
@@ -499,6 +526,10 @@ def attach_managed_backend(module: Any) -> bool:
         module.test_mode
         or module.config.get("_ayase_managed_worker")
         or module.config.get("managed_runtime") is False
+        or any(
+            module.config.get(key) is not None
+            for key in getattr(module, "borrowed_config_keys", ())
+        )
     ):
         return False
     dependency = _dependency_for(module.name)

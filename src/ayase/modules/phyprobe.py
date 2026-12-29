@@ -531,7 +531,7 @@ class PhyProbeModule(PipelineModule):
         "(16 FPS resampling, 48 frames, 480x480 gray letterbox)."
     )
     implementation_review = (
-        "Offline unit/contract tests verified; real GPU inference validated via Colab smoke gate."
+        "Offline unit/contract tests and GPU inference verified."
     )
     models = [
         {
@@ -598,6 +598,13 @@ class PhyProbeModule(PipelineModule):
         if self._scorer is not None or self._scorer_fn is not None:
             self._backend = "injected"
             self._ml_available = True
+
+    def on_mount(self) -> None:
+        if self._scorer is not None or self._scorer_fn is not None:
+            self.setup()
+            self._mounted = True
+            return
+        super().on_mount()
 
     def setup(self) -> None:
         if self._scorer is not None or self._scorer_fn is not None:

@@ -1,4 +1,4 @@
-"""Offline unit and contract tests for the PhyProbe module (G2)."""
+"""Offline unit and contract tests for the PhyProbe module."""
 
 from __future__ import annotations
 
@@ -263,7 +263,7 @@ def test_phyprobe_precision_resolution_and_managed_sidecar_forwarding(tmp_path, 
     bridge = ManagedModuleBridge(host_mod, Path("python"), tmp_path)
     sample = Sample(path=tmp_path / "x.mp4", is_video=True)
     bridge._forward_sidecars(
-        [sample],
+        {str(id(sample)): sample},
         {
             "sidecars": [
                 {
@@ -316,3 +316,78 @@ def test_vision_only_clip_shim_locks_dtype_and_encodes():
     assert out.dtype == torch.float16
     out_norm = shim.encode_image(x, normalize=True)
     assert torch.allclose(out_norm.float().norm(dim=-1), torch.ones(2), atol=1e-3)
+
+
+def test_phyprobe_on_mount_with_injected_scorer_bypasses_managed_runtime(monkeypatch):
+    from ayase.modules.dense_reward import DenseRewardModule
+    from ayase.modules.phyprobe import PhyProbeModule
+    from ayase.pipeline import PipelineModule
+
+    monkeypatch.delenv("AYASE_TEST_MODE", raising=False)
+    prev = PipelineModule._global_test_mode
+    PipelineModule.set_test_mode(False)
+    try:
+        mod_pp = PhyProbeModule({"scorer_fn": lambda frames: 0.25})
+        mod_pp.on_mount()
+        assert mod_pp._mounted is True
+        assert mod_pp._backend == "injected"
+        assert getattr(mod_pp, "_managed_bridge", None) is None
+
+        mod_dr = DenseRewardModule({"scorer_fn": lambda batch: [(1.0, 1.0, 1.0)] * len(batch)})
+        mod_dr.on_mount()
+        assert mod_dr._mounted is True
+        assert mod_dr._backend == "injected"
+        assert getattr(mod_dr, "_managed_bridge", None) is None
+    finally:
+        PipelineModule.set_test_mode(prev)
+
+
+def test_managed_sidecar_forwarding_token_attribution_and_rollback(tmp_path):
+    from ayase.managed_module import ManagedModuleBridge
+    from ayase.models import Sample
+    from ayase.modules.phyprobe import PhyProbeModule
+    from ayase.pipeline import Pipeline
+    from ayase.sidecar import SidecarReader, SidecarRef
+
+    vpath = tmp_path / "dup.mp4"
+    vpath.write_bytes(b"stub")
+    s1 = Sample(path=vpath, is_video=True, metadata={"candidate_id": "c1"})
+    s2 = Sample(path=vpath, is_video=True, metadata={"candidate_id": "c2"})
+
+    mod = PhyProbeModule({"scorer_fn": lambda frames: 0.1})
+    sidecar_dir = tmp_path / "sidecars"
+    Pipeline([mod], sidecar_dir=sidecar_dir)
+    bridge = ManagedModuleBridge.__new__(ManagedModuleBridge)
+    bridge.module = mod
+
+    bridge._forward_sidecars(
+        {str(id(s2)): s2},
+        {
+            "sidecars": [
+                {
+                    "dataset": False,
+                    "token": str(id(s1)),
+                    "sample_path": str(vpath),
+                    "method": "phyprobe",
+                    "payload": {"tag": "should_drop_rolled_back"},
+                    "summary": {"status": "failed"},
+                    "schema_version": 1,
+                },
+                {
+                    "dataset": False,
+                    "token": str(id(s2)),
+                    "sample_path": str(vpath),
+                    "method": "phyprobe",
+                    "payload": {"tag": "belongs_to_s2"},
+                    "summary": {"status": "ok"},
+                    "schema_version": 1,
+                },
+            ]
+        },
+        allow_dataset=False,
+    )
+    assert "sidecar_refs" not in s1.metadata
+    ref = SidecarRef(**s2.metadata["sidecar_refs"]["phyprobe"])
+    rec = SidecarReader.read(ref, sidecar_dir)
+    assert rec.status == "ok" and rec.record is not None
+    assert rec.record.payload["tag"] == "belongs_to_s2"

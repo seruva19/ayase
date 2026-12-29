@@ -113,6 +113,23 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
     pipeline = Pipeline([module])
     module.pipeline = pipeline
     pending_sidecars: list[Dict[str, Any]] = []
+    identities: MutableMapping[str, Sample] = WeakValueDictionary()
+    active_tokens: Dict[int, str] = {}
+
+    def _resolve_token(sample: Sample) -> Optional[str]:
+        tok = active_tokens.get(id(sample))
+        if tok is not None:
+            return tok
+        for existing_tok, existing_sample in list(identities.items()):
+            if existing_sample is sample:
+                return existing_tok
+        return None
+
+    def _normalize_json(value: Any) -> Any:
+        import json
+        from ayase.sidecar import _native
+
+        return json.loads(json.dumps(value, allow_nan=False, default=_native))
 
     def _worker_record_sidecar(
         sample: Sample,
@@ -125,14 +142,20 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
     ) -> Any:
         from ayase.sidecar import SidecarRef
 
+        if not isinstance(payload, dict):
+            raise ValueError("Sidecar payload must be an object")
+        native_payload = _normalize_json(payload)
+        native_summary = _normalize_json(summary) if summary is not None else None
+        native_coverage = _normalize_json(coverage) if coverage is not None else None
         pending_sidecars.append(
             {
                 "dataset": False,
+                "token": _resolve_token(sample),
                 "sample_path": str(sample.path),
                 "method": method,
-                "payload": payload,
-                "summary": summary,
-                "coverage": coverage,
+                "payload": native_payload,
+                "summary": native_summary,
+                "coverage": native_coverage,
                 "schema_version": schema_version,
             }
         )
@@ -150,8 +173,8 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
             offset=0,
             length=0,
             sha256="",
-            summary=dict(summary or {}),
-            coverage=coverage,
+            summary=dict(native_summary or {}),
+            coverage=native_coverage,
         )
 
     def _worker_record_dataset_sidecar(
@@ -164,13 +187,18 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
     ) -> Any:
         from ayase.sidecar import SidecarRef
 
+        if not isinstance(payload, dict):
+            raise ValueError("Sidecar payload must be an object")
+        native_payload = _normalize_json(payload)
+        native_summary = _normalize_json(summary) if summary is not None else None
+        native_coverage = _normalize_json(coverage) if coverage is not None else None
         pending_sidecars.append(
             {
                 "dataset": True,
                 "method": method,
-                "payload": payload,
-                "summary": summary,
-                "coverage": coverage,
+                "payload": native_payload,
+                "summary": native_summary,
+                "coverage": native_coverage,
                 "schema_version": schema_version,
             }
         )
@@ -184,19 +212,19 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
             offset=0,
             length=0,
             sha256="",
-            summary=dict(summary or {}),
-            coverage=coverage,
+            summary=dict(native_summary or {}),
+            coverage=native_coverage,
         )
 
     pipeline.record_sidecar = _worker_record_sidecar  # type: ignore[method-assign]
     pipeline.record_dataset_sidecar = _worker_record_dataset_sidecar  # type: ignore[method-assign]
-    identities: MutableMapping[str, Sample] = WeakValueDictionary()
     reported_stats = pipeline.stats.model_dump(mode="json")
 
     for request in chain((first,), messages):
         stats_before = pipeline.stats.model_copy(deep=True)
         pipeline._invalid_dataset_values = 0
         pending_sidecars.clear()
+        active_tokens.clear()
         try:
             operation = request["operation"]
             payload = request.get("payload", {})
@@ -218,12 +246,14 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
             elif operation == "process":
                 record = payload["record"]
                 sample = _samples([record], identities)[0]
+                active_tokens[id(sample)] = str(record["token"])
                 written: Dict[int, set[str]] = {}
                 with observe_metric_writes(
                     lambda metrics, field: written.setdefault(id(metrics), set()).add(field)
                 ):
                     processed = _Attempt(sample, pipeline._metric_state(sample)).run(module)
                 identities[str(record["token"])] = processed
+                active_tokens[id(processed)] = str(record["token"])
                 result = {
                     "sample": dump_sample(processed),
                     "written_fields": sorted(
@@ -239,6 +269,8 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                     lambda metrics, field: written.setdefault(id(metrics), set()).add(field)
                 ):
                     samples = _samples(records, identities)
+                    for record, row in zip(records, samples):
+                        active_tokens[id(row)] = str(record["token"])
                     if type(module).process_batch is PipelineModule.process_batch:
                         processed_samples = module.process_batch(list(samples))
                     else:
@@ -252,6 +284,7 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                         del attempts
                 for record, sample in zip(records, processed_samples):
                     identities[str(record["token"])] = sample
+                    active_tokens[id(sample)] = str(record["token"])
                 result = {
                     "samples": _dump_samples(processed_samples),
                     "written_fields": [
@@ -264,7 +297,10 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                     ],
                 }
             elif operation == "post_process":
-                samples = _samples(payload["records"], identities)
+                records = payload["records"]
+                samples = _samples(records, identities)
+                for record, row in zip(records, samples):
+                    active_tokens[id(row)] = str(record["token"])
                 written = {}
                 with observe_metric_writes(
                     lambda metrics, field: written.setdefault(id(metrics), set()).add(field)
@@ -286,6 +322,8 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
             elif operation == "on_dispose":
                 records = payload.get("records", [])
                 retained = _samples(records, identities)
+                for record, row in zip(records, retained):
+                    active_tokens[id(row)] = str(record["token"])
                 written = {}
                 with observe_metric_writes(
                     lambda metrics, field: written.setdefault(id(metrics), set()).add(field)
@@ -313,9 +351,6 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
             next_stats = pipeline.stats.model_dump(mode="json")
             write_message(replies, {"ok": True, "result": result})
             reported_stats = next_stats
-            # Loop locals must not keep the last batch or post-process cohort alive.
-            sample = processed = samples = processed_samples = records = record = None
-            result = {}
             if operation == "on_dispose":
                 return 0
         except Exception as exc:
@@ -328,6 +363,12 @@ def _serve(args: argparse.Namespace, requests: BinaryIO, replies: BinaryIO) -> i
                     "traceback": traceback.format_exc(),
                 },
             )
+        finally:
+            # Loop locals must not keep the last batch or post-process cohort alive.
+            sample = processed = samples = processed_samples = records = record = None
+            row = retained = item = None
+            active_tokens.clear()
+            result = {}
     return 0
 
 
