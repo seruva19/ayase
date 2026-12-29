@@ -1629,6 +1629,24 @@ class QualityMetrics(BaseModel):
     dense_reward_ta: Optional[float] = (
         None  # DenseReward text alignment score (higher=better)
     )
+    dynsc_break_track_ratio: Optional[float] = (
+        None  # DynSC-Eval fraction of valid tracks with >=1 identity break (0-1, lower=better)
+    )
+    dynsc_events_per_100s: Optional[float] = (
+        None  # DynSC-Eval identity break events per 100 valid track-seconds (lower=better)
+    )
+    dynsc_adjacent_distance: Optional[float] = (
+        None  # DynSC-Eval mean adjacent cosine distance along valid tracks (0-2, lower=better)
+    )
+    dynsc_endpoint_drift: Optional[float] = (
+        None  # DynSC-Eval mean first-to-last cosine drift along valid tracks (0-2, lower=better)
+    )
+    dynsc_mean_deviation: Optional[float] = (
+        None  # DynSC-Eval mean cosine deviation from track reference (0-2, lower=better)
+    )
+    dynsc_max_deviation: Optional[float] = (
+        None  # DynSC-Eval worst-frame cosine deviation from track reference (0-2, lower=better)
+    )
 
     # 2025-2026 reference video-generation evaluator result adapters
     love_perception_score: Optional[float] = None  # LOVE raw perception regressor score
