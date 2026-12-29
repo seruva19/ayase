@@ -7,11 +7,17 @@ behavior, and they provide graceful fallbacks when a backend is unavailable.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+import math
+import stat
+import threading
+from dataclasses import asdict, dataclass
+from pathlib import Path
 from collections import OrderedDict
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
-from typing import Any, Dict, Iterator, List, Optional, Sequence, Union
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Union
 
 import numpy as np
 
@@ -23,6 +29,36 @@ _CURRENT_PIPELINE: ContextVar[Optional[Any]] = ContextVar(
 )
 _MISSING = object()
 _HFClipKey = Union[str, tuple[Any, ...]]
+
+
+@dataclass
+class PhaseTimings:
+    """Elapsed milliseconds for one evaluation.
+
+    Total includes input transfer and synchronization measured before evaluation.
+    Background prefetch is summed worker time and may overlap owner queue waits
+    and batch computation, so the phases are not additive.
+    """
+
+    transfer_ms: float = 0.0
+    cuda_sync_ms: float = 0.0
+    prefetch_ms: float = 0.0
+    queue_ms: float = 0.0
+    compute_ms: float = 0.0
+    total_ms: float = 0.0
+
+    def __post_init__(self) -> None:
+        if any(not math.isfinite(v) or v < 0 for v in self.to_dict().values()):
+            raise ValueError("Phase durations must be finite and nonnegative")
+
+    def to_dict(self) -> Dict[str, float]:
+        return asdict(self)
+
+    def merge(self, other: PhaseTimings) -> None:
+        combined = PhaseTimings(**{
+            key: value + getattr(other, key) for key, value in self.to_dict().items()
+        })
+        self.__dict__.update(combined.to_dict())
 
 
 @contextmanager
@@ -92,6 +128,7 @@ def runtime_module_config(config: Optional[Any]) -> Dict[str, Any]:
         "content_hash_keys": getattr(general, "content_hash_keys", False),
         "frame_cache_enabled": general.frame_cache_enabled,
         "prefetch_workers": general.prefetch_workers,
+        "prefetch_min_samples": general.prefetch_min_samples,
         "video_decoder": general.video_decoder,
         "timing_enabled": general.timing_enabled,
         "sample_batch_size": general.sample_batch_size,
@@ -136,12 +173,183 @@ def shared_runtime_resource(owner: Any, key: tuple[Any, ...], factory: Any) -> A
     return factory()
 
 
-def shared_model_weights(owner: Any, key: tuple[Any, ...], factory: Any) -> Any:
+def local_model_fingerprint(
+    path: Union[str, Path], *, content_hash: bool = False
+) -> tuple[Any, ...]:
+    """Version a local checkpoint, including nested tokenizer and processor assets."""
+    def digest(file: Path) -> str:
+        result = hashlib.sha256()
+        with file.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                result.update(chunk)
+        return result.hexdigest()
+
+    def files(directory: Path) -> Iterator[tuple[Any, ...]]:
+        for child in directory.iterdir():
+            if child.name.startswith(".") or child.name == "__pycache__" or child.suffix.lower() in (
+                ".part", ".tmp"
+            ):
+                continue
+            info = child.stat()
+            if stat.S_ISDIR(info.st_mode):
+                if not child.is_symlink():
+                    yield from files(child)
+            elif stat.S_ISREG(info.st_mode):
+                yield (child.relative_to(root).as_posix(), info.st_size,
+                       digest(child) if content_hash else info.st_mtime_ns)
+
+    try:
+        root = Path(path).resolve(strict=True)
+        info = root.stat()
+        if stat.S_ISDIR(info.st_mode):
+            return (str(root), tuple(sorted(files(root))))
+        if stat.S_ISREG(info.st_mode):
+            if content_hash:
+                return (str(root), "sha256", digest(root))
+            return (str(root), info.st_size, info.st_mtime_ns)
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return ("missing", str(path), object())
+
+
+@dataclass(eq=False)
+class _WeightEntry:
+    value: Any
+    identity: Any
+    generation: int
+    owners: int = 0
+    retired: bool = False
+
+
+class ModelWeightPool:
+    """Share immutable weights, pinning each version once per active run."""
+
+    def __init__(self) -> None:
+        self._changed = threading.Condition(threading.RLock())
+        self._local = threading.local()
+        self._entries: Dict[Any, _WeightEntry] = {}
+        # Pinned retired versions remain observable, but cannot satisfy new loads.
+        self._retired: Dict[_WeightEntry, Any] = {}
+        self._loading: Dict[Any, int] = {}
+        self._generation = 0
+        self._released_through = 0
+
+    @contextmanager
+    def acquire_run(self) -> Iterator[None]:
+        previous = getattr(self._local, "owned", None)
+        owned: Dict[_WeightEntry, Any] = {}
+        self._local.owned = owned
+        try:
+            yield
+        finally:
+            self._local.owned = previous
+            with self._changed:
+                for entry, key in owned.items():
+                    entry.owners -= 1
+                    if entry.retired and not entry.owners:
+                        self._retired.pop(entry, None)
+                        if self._entries.get(key) is entry:
+                            del self._entries[key]
+
+    def _retire(self, key: Any) -> None:
+        entry = self._entries.pop(key)
+        entry.retired = True
+        if entry.owners:
+            self._retired[entry] = key
+
+    def _pin(self, key: Any, entry: _WeightEntry) -> Any:
+        owned = getattr(self._local, "owned", None)
+        if owned is not None and entry not in owned:
+            owned[entry] = key
+            entry.owners += 1
+            if entry.retired:
+                self._retired[entry] = key
+        return entry.value
+
+    def get_or_load(self, key: Any, factory: Callable[[], Any], *, identity_key: Any = None) -> Any:
+        with self._changed:
+            while key in self._loading:
+                if self._loading[key] == threading.get_ident():
+                    raise RuntimeError("Recursive load of the same model weights")
+                self._changed.wait()
+            if key in self._entries:
+                return self._pin(key, self._entries[key])
+            self._loading[key] = threading.get_ident()
+            self._generation += 1
+            generation = self._generation
+
+        try:
+            entry = _WeightEntry(factory(), identity_key, generation)
+            with self._changed:
+                entry.retired = generation <= self._released_through
+                # A slower, older load must never evict a newer completed version.
+                if identity_key is not None:
+                    for old_key, old in list(self._entries.items()):
+                        if old.identity != identity_key:
+                            continue
+                        if old.generation > generation:
+                            entry.retired = True
+                        else:
+                            self._retire(old_key)
+                value = self._pin(key, entry)
+                if not entry.retired:
+                    self._entries[key] = entry
+                return value
+        finally:
+            with self._changed:
+                del self._loading[key]
+                self._changed.notify_all()
+
+    def release(self) -> None:
+        """Drop idle weights and defer disposal of pinned weights until run exit."""
+        with self._changed:
+            self._released_through = self._generation
+            for key in list(self._entries):
+                self._retire(key)
+
+    clear = release
+
+    def __len__(self) -> int:
+        with self._changed:
+            return len(self._entries) + len(self._retired)
+
+    def __contains__(self, key: Any) -> bool:
+        with self._changed:
+            return key in self._entries or key in self._retired.values()
+
+    contains = __contains__
+
+    def active_owners(self, key: Any) -> int:
+        with self._changed:
+            return self._entries[key].owners if key in self._entries else 0
+
+    def stats(self) -> Dict[str, int]:
+        with self._changed:
+            return {
+                "entries": len(self),
+                "loading": len(self._loading),
+                "active_owners": sum(e.owners for e in self._entries.values())
+                + sum(e.owners for e in self._retired),
+                "retired": len(self._retired),
+            }
+
+
+def shared_model_weights(
+    owner: Any, key: tuple[Any, ...], factory: Any, *, identity_key: Any = None
+) -> Any:
     """Share inference-only weights across runs when the facade owns a weight pool."""
     pipeline = getattr(owner, "pipeline", None)
     config = _runtime_config(owner)
-    key = ("weights", config.get("model_revision"), config.get("revision"), *key)
+    policy = (
+        "weights", config.get("model_revision"), config.get("revision"),
+        str(config.get("device", "auto")), str(config.get("attention_backend", "auto")),
+        str(config.get("dtype", "auto")), bool(config.get("amp_enabled", True)),
+        config.get("cache_dir"), config.get("use_safetensors"),
+    )
+    key = (*policy, *key)
     if pipeline is not None and hasattr(pipeline, "get_model_weights"):
+        if identity_key is not None:
+            return pipeline.get_model_weights(key, factory, identity_key=(policy, identity_key))
         return pipeline.get_model_weights(key, factory)
     return shared_runtime_resource(owner, key, factory)
 
@@ -170,25 +378,34 @@ def shared_hf_clip_resource(
     cache_dir: Optional[str] = None,
 ) -> tuple[Any, Any, tuple[Any, ...]]:
     """Load CLIP and its processor under a key that identifies the weight policy."""
-    from pathlib import Path
-
     from transformers import CLIPModel, CLIPProcessor
 
     from .config import resolve_model_path
 
     config = _runtime_config(owner)
-    resolved = resolve_model_path(model_name, config.get("models_dir", "models"))
+    resolved = resolve_model_path(str(model_name), config.get("models_dir", "models"))
+    if cache_dir is None:
+        cache_dir = config.get("cache_dir")
     cache_options = {"cache_dir": cache_dir} if cache_dir is not None else {}
     revision = config.get("model_revision") or config.get("revision")
     if revision:
         cache_options["revision"] = revision
+    if Path(resolved).is_absolute() or Path(resolved).exists():
+        version = local_model_fingerprint(
+            resolved, content_hash=bool(config.get("content_hash_keys", False))
+        )
+        if version[0] != "missing":
+            resolved = version[0]
+    else:
+        version = ("hf_repo", revision)
     resource = (
         "hf_clip", resolved, str(device), str(config.get("attention_backend", "auto")),
         cache_dir, revision,
     )
 
     def load(use_safetensors: bool):
-        key = (*resource, "safetensors" if use_safetensors else "default")
+        identity = (*resource, "safetensors" if use_safetensors else "default")
+        key = (*identity, version)
 
         def build():
             weight_options = {"use_safetensors": True} if use_safetensors else {}
@@ -198,10 +415,7 @@ def shared_hf_clip_resource(
             processor = CLIPProcessor.from_pretrained(resolved, **cache_options)
             return model, processor, key
 
-        # Local checkpoints can be edited in place between runs.
-        if Path(resolved).exists():
-            return shared_runtime_resource(owner, key, build)
-        return shared_model_weights(owner, key, build)
+        return shared_model_weights(owner, key, build, identity_key=identity)
 
     try:
         model, processor, key = load(use_safetensors=True)
@@ -483,6 +697,7 @@ def _clip_frame_groups(
         normalize=normalize, full_precision=full_precision,
     )
     cache = _clip_feature_cache(owner)
+    shared = getattr(current_pipeline(), "_shared_clip_rows", {})
     rows = {}
     orders = []
     pending = {}
@@ -494,7 +709,9 @@ def _clip_frame_groups(
             order.append(key)
             if key in rows or key in pending:
                 continue
-            row = cache.get(key)
+            row = shared.get(key)
+            if row is None:
+                row = cache.get(key)
             if row is not None:
                 rows[key] = row
             else:
@@ -550,11 +767,15 @@ def cached_clip_video_frame_feature_groups(
         groups = []
         totals = getattr(getattr(pipeline, "_frame_cache", None), "_totals", {})
         verified = _clip_feature_cache(owner).totals
+        ordinal_videos = set()
         decoder = getattr(pipeline, "_video_decoder", "opencv")
         for sample in samples:
             state = media_state_key(sample.path)
             video = (*state, 0, decoder)
-            total = totals.get(video, verified.get(video, 0))
+            if state[0] == "in_memory":
+                total = pipeline._memory_input(sample.path).num_frames
+            else:
+                total = totals.get(video, verified.get(video, 0))
             images = None
             policy = "ordinals"
             if sample.is_video and ordinals is not None:
@@ -575,6 +796,19 @@ def cached_clip_video_frame_feature_groups(
                     # Never infer ordinals from a capped stream with an unknown count.
                     policy = ("grid", max_frames) if sample.is_video else "image"
                     positions = range(len(images))
+            if policy == "ordinals":
+                ordinal_videos.add(video)
+            # File-backed candidates can share paths across different generations.
+            # Keep decoder totals path-based and scope only feature reuse to the row.
+            metadata = getattr(sample, "metadata", {})
+            if state[0] != "in_memory":
+                scope = tuple(
+                    (name, str(metadata[name]))
+                    for name in ("group_id", "candidate_id", "condition", "input_protocol", "content_version")
+                    if metadata.get(name) not in (None, "")
+                )
+                if scope:
+                    policy = (policy, scope, getattr(sample, "input_version", None))
             groups.append((state, policy, positions, images, sample.path))
         results = _clip_frame_groups(
             owner, model, processor, groups, model_key=model_key, device=device,
@@ -582,9 +816,8 @@ def cached_clip_video_frame_feature_groups(
             resolution=resolution, model_revision=model_revision,
         )
         # Explicit ordinal reads can also verify a count during the miss pass.
-        for state, policy, *_ in groups:
-            video = (*state, 0, decoder)
-            if policy == "ordinals" and totals.get(video, 0) > 0:
+        for video in ordinal_videos:
+            if totals.get(video, 0) > 0:
                 verified[video] = totals[video]
         return results
 
@@ -1090,6 +1323,14 @@ def media_state_key(path: Any, *, strict: Optional[bool] = None) -> tuple[Any, .
     """
     from pathlib import Path
 
+    from .in_memory import _memory_path
+
+    memory_path = _memory_path(path)
+    if memory_path is not None:
+        media = getattr(current_pipeline(), "_in_memory_inputs", {}).get(memory_path)
+        if media is not None:
+            return media.cache_state_key()
+        return ("unregistered_rgb", str(memory_path), object())
     if strict is None:
         strict = bool(getattr(current_pipeline(), "_content_hash_keys", False))
     path = Path(path)

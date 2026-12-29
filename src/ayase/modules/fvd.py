@@ -27,6 +27,8 @@ _I3D_URL = "https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/fvd/i3
 
 class FVDModule(BatchMetricModule):
     stage_accumulator_safe = True
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "fvd"
     implementation_status = "implemented"
     implementation_notes = "Real I3D TorchScript trained features with return_features=True feed standard Gaussian Fréchet distance. Uniform whole-video 16-frame protocol is disclosed adaptation, not surrogate backbone."

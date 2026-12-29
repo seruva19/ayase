@@ -18,6 +18,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from .in_memory import InMemoryMedia, is_in_memory_path
+
 logger = logging.getLogger(__name__)
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
@@ -34,8 +36,33 @@ def is_video_path(path: Path) -> bool:
     return Path(path).suffix.lower() in VIDEO_EXTENSIONS
 
 
+def _registered_media(path: Path) -> Optional[InMemoryMedia]:
+    from .runtime import current_pipeline
+
+    pipeline = current_pipeline()
+    return pipeline._memory_input(path) if pipeline is not None else None
+
+
+def _rgb_frame(
+    media: InMemoryMedia, index: int, color: str, size: Optional[tuple[int, int]] = None
+) -> np.ndarray:
+    from .runtime import readonly_view
+
+    frame = media.frames[index] if media.is_video else media.frames
+    if color == "bgr":
+        frame = frame[..., ::-1]
+    elif color == "gray":
+        frame = cv2.cvtColor(frame, cv2.COLOR_RGB2GRAY)
+    if size is not None:
+        frame = cv2.resize(frame, size)
+    return readonly_view(frame)
+
+
 def load_pil_image(path: Path, mode: str = "RGB") -> Optional[Image.Image]:
     """Load a still image as a PIL image."""
+    if is_in_memory_path(path):
+        frame = load_image_array(path)
+        return Image.fromarray(frame).convert(mode) if frame is not None else None
     try:
         with Image.open(path) as img:
             return img.convert(mode)
@@ -49,6 +76,9 @@ def load_image_array(path: Path, color: str = "rgb") -> Optional[np.ndarray]:
 
     ``color`` can be ``"rgb"``, ``"bgr"``, or ``"gray"``.
     """
+    if is_in_memory_path(path):
+        media = _registered_media(path)
+        return _rgb_frame(media, media.num_frames // 2, color) if media is not None else None
     try:
         flag = cv2.IMREAD_GRAYSCALE if color == "gray" else cv2.IMREAD_COLOR
         arr = cv2.imread(str(path), flag)
@@ -82,6 +112,8 @@ def load_representative_frame(path: Path, color: str = "rgb") -> Optional[np.nda
     ``frame.copy()`` first if you need a writable array. Returns ``None`` when
     the frame cannot be decoded.
     """
+    if is_in_memory_path(path):
+        return load_image_array(path, color=color)
     pipeline = None
     try:
         from .runtime import current_pipeline
@@ -138,6 +170,15 @@ def sample_frames(
     known video inputs, including uncommon suffixes. It takes at most max_frames
     at a step of max(1, total // max_frames).
     """
+    if is_in_memory_path(path):
+        from .runtime import current_pipeline
+
+        pipeline = current_pipeline()
+        if pipeline is None:
+            return []
+        return pipeline.sample_frames(
+            path, max_frames=max_frames, color=color, floor_stride=floor_stride, ordinals=ordinals
+        )
     if ordinals is not None:
         from .runtime import current_pipeline
 
@@ -806,6 +847,17 @@ def iter_video_frames(path, *, timeout=None, cancelled=None, stats=None):
     from .runtime import readonly_view
 
     if cancelled and cancelled():
+        return
+    if is_in_memory_path(path):
+        media = _registered_media(path)
+        if media is not None:
+            for index in range(media.num_frames):
+                if cancelled and cancelled():
+                    return
+                if stats is not None:
+                    stats.frames_returned += 1
+                ordinal = media.ordinals[index] if media.ordinals is not None else index
+                yield ordinal, _rgb_frame(media, index, "bgr"), media.fps or 0.0, media.num_frames
         return
     if stats is not None:
         stats.opens += 1

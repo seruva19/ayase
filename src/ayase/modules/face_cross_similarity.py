@@ -26,6 +26,8 @@ a real face-recognition embedding or reports nothing.
 import logging
 from typing import Dict, List, Optional, Tuple
 
+from ayase.image import load_image_array
+
 import cv2
 import numpy as np
 
@@ -36,6 +38,8 @@ logger = logging.getLogger(__name__)
 
 
 class FaceCrossSimilarityModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "face_cross_similarity"
     cohort_policy = "replay"
     implementation_status = "implemented"
@@ -367,9 +371,9 @@ class FaceCrossSimilarityModule(PipelineModule):
 
                 return sample_frames(sample.path, self.subsample, "rgb", known_count_only=True)
             else:
-                img = cv2.imread(str(sample.path))
+                img = load_image_array(sample.path, color="rgb")
                 if img is not None:
-                    frames.append(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+                    frames.append(img)
         except Exception as e:
             logger.debug(f"Frame loading failed: {e}")
         return frames

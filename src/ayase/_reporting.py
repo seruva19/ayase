@@ -12,6 +12,7 @@ from numbers import Integral, Real
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from .in_memory import is_in_memory_path
 from .models import SAMPLE_SCALARS, DatasetStats, QualityMetrics, Sample
 
 if TYPE_CHECKING:
@@ -168,6 +169,10 @@ def _inapplicable(sample, inputs):
 
 
 def _observation(pipeline, sample, name, field, value, backend, na):
+    if name in pipeline.unsupported_modules and (
+        sample is None or name in sample.metadata.get("unsupported_modules", {})
+    ):
+        return "failed", "unsupported_input"
     if na:
         return "na", na
     if name in pipeline._provenance_excluded:
@@ -205,7 +210,7 @@ def _observation(pipeline, sample, name, field, value, backend, na):
     if field is None:  # Standalone backend constraint
         return "measured", None
     if value is None:
-        if sample is not None and not sample.path.is_file():
+        if sample is not None and not is_in_memory_path(sample.path) and not sample.path.is_file():
             return "missing", "missing_file"
         if sample is not None and sample.path in pipeline._decode_misses:
             return "failed", "decode_error"

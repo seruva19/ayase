@@ -14,6 +14,7 @@ import numpy as np
 
 from ayase._frechet import DEFAULT_SVD_MEMORY_BUDGET, frechet_distance
 from ayase.base_modules import BatchMetricModule
+from ayase.in_memory import is_in_memory_path
 from ayase.image import load_representative_frame
 from ayase.models import Sample
 
@@ -23,6 +24,8 @@ _CUDNN_PRECISION_LOCK = Lock()
 
 class FIDModule(BatchMetricModule):
     stage_accumulator_safe = True
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "fid"
     implementation_status = "implemented"
     implementation_notes = "Official pytorch-fid pool3 weights and Gaussian Fréchet distance; Ayase applies bicubic resizing and uses one representative frame per video."
@@ -184,7 +187,7 @@ class FIDModule(BatchMetricModule):
                 if frame is not None:
                     generated.append(frame)
                 reference = sample.reference_path
-                if reference is not None and reference.exists():
+                if reference is not None and (is_in_memory_path(reference) or reference.exists()):
                     frame = load_representative_frame(reference, color="rgb")
                     if frame is not None:
                         references.append(frame)

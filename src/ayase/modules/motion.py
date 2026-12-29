@@ -20,6 +20,8 @@ from ayase.pipeline import PipelineModule
 logger = logging.getLogger(__name__)
 
 class MotionModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "motion"
     video_decoder = "custom"
     stage_safe = True
@@ -116,16 +118,20 @@ class MotionModule(PipelineModule):
         window_unique = window_read = 0
         fps = 0.0
 
+        seq_idx = 0
+
         def consume(frame_idx, frame, frame_rate, total_frames):
             nonlocal prev_sampled_gray, prev_window_gray, window_unique, window_read, fps
+            nonlocal seq_idx
             fps = frame_rate
             fps_window_start = total_frames // 2
             fps_window_len = int(min(fps, 30)) if fps >= 5 and total_frames >= 2 else 0
             in_window = (
                 fps_window_len > 0
-                and fps_window_start <= frame_idx < fps_window_start + fps_window_len
+                and fps_window_start <= seq_idx < fps_window_start + fps_window_len
             )
-            is_sampled = frame_idx % self.sample_rate == 0
+            is_sampled = seq_idx % self.sample_rate == 0
+            seq_idx += 1
 
             gray = None
             if is_sampled or in_window:

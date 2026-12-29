@@ -17,6 +17,8 @@ logger = logging.getLogger(__name__)
 
 
 class AestheticModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "aesthetic"
     implementation_status = "implemented"
     implementation_notes = "Loads aesthetic-predictor-v2-5 real SigLIP regression head and averages logits across selected frames; duplicate is explicitly the identical compatibility output."
@@ -49,6 +51,11 @@ class AestheticModule(PipelineModule):
         self._device = "cpu"
         self._ml_available = False
 
+    def _inference_dtype(self):
+        import torch
+
+        return torch.float32 if self.config.get("dtype") == "float32" else torch.bfloat16
+
     def setup(self) -> None:
         try:
             import torch
@@ -61,7 +68,7 @@ class AestheticModule(PipelineModule):
                 low_cpu_mem_usage=True,
                 trust_remote_code=self.config.get("trust_remote_code", True),
             )
-            self._model = self._model.to(torch.bfloat16).to(self._device)
+            self._model = self._model.to(self._inference_dtype()).to(self._device)
             self._model.eval()
             self._ml_available = True
 
@@ -89,7 +96,7 @@ class AestheticModule(PipelineModule):
                     images=pil_image, return_tensors="pt"
                 ).pixel_values
 
-                pixel_values = pixel_values.to(torch.bfloat16).to(self._device)
+                pixel_values = pixel_values.to(self._inference_dtype()).to(self._device)
 
                 with torch.inference_mode():
                     logits = self._model(pixel_values).logits.squeeze()

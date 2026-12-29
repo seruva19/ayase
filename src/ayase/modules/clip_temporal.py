@@ -26,6 +26,8 @@ logger = logging.getLogger(__name__)
 
 
 class CLIPTemporalModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "clip_temporal"
     implementation_status = "implemented"
     implementation_notes = "Real CLIP embeddings; consecutive-frame cosine mean and first-frame anchored mean match the declared EvalCrafter formulas. CLIPProcessor normalization differs from source and is disclosed; this minor preprocessing adaptation is not a replacement backend."
@@ -91,6 +93,18 @@ class CLIPTemporalModule(PipelineModule):
         self.process_batch([sample])
         return sample
 
+    def _clip_frame_features(self, samples):
+        return cached_clip_video_frame_feature_groups(
+            self,
+            self._model,
+            self._processor,
+            samples,
+            model_key=self._clip_model_key,
+            device=self._device,
+            max_frames=self._frame_limit(),
+            load_images=lambda sample: arrays_to_pil(self._load_frames(sample)),
+        )
+
     def process_batch(self, samples: list[Sample]) -> list[Sample]:
         if not self._ml_available:
             return samples
@@ -100,16 +114,7 @@ class CLIPTemporalModule(PipelineModule):
             if not prepared:
                 return samples
 
-            feature_groups = cached_clip_video_frame_feature_groups(
-                self,
-                self._model,
-                self._processor,
-                prepared,
-                model_key=self._clip_model_key,
-                device=self._device,
-                max_frames=self._frame_limit(),
-                load_images=lambda sample: arrays_to_pil(self._load_frames(sample)),
-            )
+            feature_groups = self._clip_frame_features(prepared)
             for sample, embeddings in zip(prepared, feature_groups):
                 self._apply_scores(sample, embeddings)
         except Exception as e:

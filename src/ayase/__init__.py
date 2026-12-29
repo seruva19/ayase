@@ -12,6 +12,9 @@ __description__ = "Modular media quality metrics toolkit"
 from . import _compat  # noqa: F401
 
 from .flow import load_raft_flow_model, raft_flow_field
+from .in_memory import InMemoryMedia, RgbVideoInput, is_in_memory_path
+from .runtime import ModelWeightPool, PhaseTimings
+from .groups import CandidateGroup, CandidateRankingEntry, GroupEvaluationResult, GroupRankingPolicy
 from .pipeline import AyasePipeline
 from .profile import PipelineProfile, instantiate_profile_modules, load_profile
 
@@ -20,6 +23,15 @@ __all__ = [
     "__author__",
     "__description__",
     "AyasePipeline",
+    "ModelWeightPool",
+    "CandidateGroup",
+    "CandidateRankingEntry",
+    "GroupEvaluationResult",
+    "GroupRankingPolicy",
+    "PhaseTimings",
+    "InMemoryMedia",
+    "RgbVideoInput",
+    "is_in_memory_path",
     "PipelineProfile",
     "load_profile",
     "instantiate_profile_modules",

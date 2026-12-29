@@ -4,6 +4,7 @@ from abc import abstractmethod
 from pathlib import Path
 from typing import List, Optional
 
+from ayase.in_memory import is_in_memory_path
 from ayase.pipeline import PipelineModule
 from ayase.models import Sample, QualityMetrics
 
@@ -49,7 +50,17 @@ class ReferenceBasedModule(PipelineModule):
         if not isinstance(reference, Path):
             reference = Path(reference)
 
-        if not reference.exists():
+        if is_in_memory_path(reference):
+            from ayase.runtime import current_pipeline
+
+            pipeline = current_pipeline()
+            if (
+                not self.supports_in_memory_rgb
+                or pipeline is None
+                or pipeline._memory_input(reference) is None
+            ):
+                return sample
+        elif not reference.exists():
             return sample
 
         score = self.compute_reference_score(sample.path, reference)
@@ -153,7 +164,7 @@ class BatchMetricModule(PipelineModule):
         if reference_path is not None:
             try:
                 reference_path = Path(reference_path)
-                if reference_path.exists():
+                if is_in_memory_path(reference_path) or reference_path.exists():
                     reference_sample = Sample(
                         path=reference_path,
                         is_video=sample.is_video,

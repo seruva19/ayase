@@ -16,6 +16,7 @@ from typing import Optional
 import cv2
 import numpy as np
 
+from ayase.in_memory import is_in_memory_path
 from ayase.image import FrameSubscriber, video_stream_result, _video_indices
 from ayase.models import Sample, ValidationIssue, ValidationSeverity
 from ayase.pipeline import PipelineModule
@@ -77,6 +78,8 @@ SLOW_KEYWORDS = {
 
 
 class MotionAmplitudeModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "motion_amplitude"
     video_decoder = "custom"
     implementation_status = "implemented"
@@ -160,6 +163,8 @@ class MotionAmplitudeModule(PipelineModule):
             return "slow" if label in ("slow", "small") else None
         if sample.caption:
             text = sample.caption.text
+        elif is_in_memory_path(sample.path):
+            return None
         else:
             try:
                 text = sample.path.with_suffix(".txt").read_text().strip()
@@ -228,11 +233,15 @@ class MotionAmplitudeModule(PipelineModule):
         selected = None
         optical_flows = []
 
+        seq_idx = 0
+
         def consume(index, frame, fps, total):
-            nonlocal previous, selected
-            if index == 0 and 0 < self.max_frames < total:
+            nonlocal previous, selected, seq_idx
+            if seq_idx == 0 and 0 < self.max_frames < total:
                 selected = set(_video_indices(total, self.max_frames))
-            if selected is not None and index not in selected:
+            skip = selected is not None and seq_idx not in selected
+            seq_idx += 1
+            if skip:
                 return
             rgb = _cap_frame_resolution(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), self.max_resolution)
             with torch.no_grad():

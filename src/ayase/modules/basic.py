@@ -28,6 +28,8 @@ logger = logging.getLogger(__name__)
 
 
 class BasicQualityModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "basic_quality"
     stage_safe = True
     stage_group = "cpu"

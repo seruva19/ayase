@@ -26,6 +26,8 @@ logger = logging.getLogger(__name__)
 
 
 class JEDiModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "mmd_selfsplit"
     cohort_policy = "replay"
     implementation_status = "implemented"

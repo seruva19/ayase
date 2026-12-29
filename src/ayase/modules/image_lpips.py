@@ -21,6 +21,8 @@ import random
 from math import isqrt
 from typing import List, Optional, Tuple
 
+from ayase.image import load_image_array
+
 import cv2
 import numpy as np
 
@@ -38,6 +40,8 @@ def _decode_pair(flat_idx: int, n: int) -> Tuple[int, int]:
 
 
 class ImageLPIPSModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "image_lpips"
     cohort_policy = "replay"
     implementation_status = "implemented"
@@ -218,13 +222,11 @@ class ImageLPIPSModule(PipelineModule):
     def _load_image(self, path) -> Optional[np.ndarray]:
         """Load and resize an image to the configured size."""
         try:
-            img = cv2.imread(str(path))
+            img = load_image_array(path, color="rgb")
             if img is None:
                 return None
             resize = self.config.get("resize", 256)
-            img = cv2.resize(img, (resize, resize))
-            rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-            return rgb
+            return cv2.resize(img, (resize, resize))
         except Exception:
             return None
 

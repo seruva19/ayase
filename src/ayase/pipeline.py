@@ -10,12 +10,13 @@ import os
 import pkgutil
 import sys
 import tempfile
+import threading
 import textwrap
 from time import perf_counter
 import urllib.request
 import warnings
 from abc import ABC, abstractmethod
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from copy import copy, deepcopy
 from fractions import Fraction
 from functools import lru_cache
@@ -27,10 +28,12 @@ from typing import (
     ClassVar,
     Dict,
     FrozenSet,
+    Generator,
     Iterable,
     Iterator,
     List,
     Literal,
+    Mapping,
     Optional,
     Sequence,
     Set,
@@ -45,6 +48,8 @@ if TYPE_CHECKING:
     from .image import FrameRequest, FrameSubscriber, _FrameCache
 
 from .config import OutputRequirements
+from .groups import CandidateGroup, GroupEvaluationResult, GroupRankingPolicy, _evaluate_groups
+from .in_memory import InMemoryMedia, _memory_path, is_in_memory_path
 from .models import (
     Sample,
     DatasetStats,
@@ -55,6 +60,8 @@ from .models import (
     observe_metric_writes,
 )
 from .runtime import (
+    ModelWeightPool,
+    PhaseTimings,
     opt_in_all_provenance,
     pipeline_context,
     runtime_module_config,
@@ -338,6 +345,10 @@ class _Attempt:
         return committed
 
 
+def _input_path(path: Union[str, Path]) -> Path:
+    return _memory_path(path) or Path(os.path.abspath(path))
+
+
 class PipelineModule(ABC):
     """Base class for all quality assessment modules.
 
@@ -361,6 +372,8 @@ class PipelineModule(ABC):
     def reset_cohort(self) -> None:
         """Discard per-run contributions without unloading the backend."""
 
+    supports_in_memory_rgb: ClassVar[bool] = False
+    required_input_capabilities: ClassVar[tuple[str, ...]] = ("file",)
     name: str = "unnamed_module"
     description: str = "No description provided"
     default_config: Dict[str, Any] = {}
@@ -887,6 +900,8 @@ class PipelineModule(ABC):
             source,
             cls.name,
             cls.description,
+            cls.supports_in_memory_rgb,
+            cls.required_input_capabilities,
             repr(cls.default_config),
             repr(cls.models),
             repr(cls.provenance),
@@ -974,6 +989,8 @@ class PipelineModule(ABC):
             "name": cls.name,
             "description": cls.description,
             "input_type": input_type,
+            "supports_in_memory_rgb": cls.supports_in_memory_rgb,
+            "required_input_capabilities": list(cls.required_input_capabilities),
             "video_decoder": getattr(cls, "video_decoder", None) or (
                 "custom" if "VideoCapture(" in source or "VideoReader(" in source
                 else "shared" if "sample_frames(" in source or "load_representative_frame(" in source
@@ -1157,6 +1174,7 @@ class Pipeline:
         "frame_cache_enabled",
         "video_decoder",
         "prefetch_workers",
+        "prefetch_min_samples",
         "timing_enabled",
         "profile_resources",
         "cache_enabled",
@@ -1211,7 +1229,8 @@ class Pipeline:
         required_fields: Optional[List[str]] = None,
         required_dataset_fields: Optional[List[str]] = None,
         required_backends: Optional[Dict[str, str]] = None,
-        _weight_pool: Optional[Dict[tuple[Any, ...], Any]] = None,
+        strict_input_capabilities: bool = False,
+        _weight_pool: Optional[Union[ModelWeightPool, Dict[tuple[Any, ...], Any]]] = None,
     ):
         if execution_mode not in ("sample_first", "staged"):
             raise ValueError(f"Unsupported pipeline execution mode: {execution_mode!r}")
@@ -1347,6 +1366,7 @@ class Pipeline:
             RunProfile() if any(m.config.get("profile_resources") for m in self.modules) else None
         )
         self.module_timings: Dict[str, float] = {}
+        self.last_phase_timings = PhaseTimings()
         self.module_call_counts: Dict[str, int] = {}
         self.module_failures: Dict[str, str] = {}
         # Per-sample/batch cache of exact frame indices and converted pixels.
@@ -1356,6 +1376,10 @@ class Pipeline:
         self._prefetched_frame_caches: tuple[_FrameCache, ...] = ()
         self.prefetch_workers = max(
             (int(module.config.get("prefetch_workers", 0)) for module in self.modules), default=0
+        )
+        self.prefetch_min_samples = max(
+            (max(1, int(m.config["prefetch_min_samples"])) for m in self.modules
+             if "prefetch_min_samples" in m.config), default=2
         )
         deadlines = [
             float(m.config["video_decode_timeout"])
@@ -1369,6 +1393,12 @@ class Pipeline:
         self._decode_errors: Dict[Path, str] = {}
         self._runtime_resource_cache: Dict[tuple[Any, ...], Any] = {}
         self._weight_pool = _weight_pool
+        self._pooled_resources: Dict[int, Any] = {}
+        self._in_memory_inputs: Dict[Path, InMemoryMedia] = {}
+        self.strict_input_capabilities = strict_input_capabilities
+        self.unsupported_modules: Dict[str, str] = {}
+        self._rgb_only = False
+        self._shared_clip_rows: Mapping[tuple[Any, ...], Any] = {}
         self._runtime_value_cache: Dict[tuple[Any, ...], Any] = {}
         # Result/frame/runtime caching is a GLOBAL feature gated by config
         # (``[general] cache_enabled``), which runtime_module_config() injects
@@ -1498,6 +1528,34 @@ class Pipeline:
         finally:
             self._frame_cache.stats.add(cache.stats_snapshot())
 
+    @contextmanager
+    def _scoped_in_memory_inputs(self, inputs: Sequence[InMemoryMedia]) -> Iterator[None]:
+        previous = self._in_memory_inputs
+        registry = previous.copy()
+        self._in_memory_inputs = registry
+
+        def register(media: InMemoryMedia) -> None:
+            path = media.synthetic_path
+            if registry.setdefault(path, media) is not media:
+                raise ValueError(f"Conflicting RGB inputs for {path}. Supply distinct sample IDs.")
+
+        try:
+            for media in inputs:
+                register(media)
+                if isinstance(media.reference, InMemoryMedia):
+                    register(media.reference)
+            with pipeline_context(self):
+                yield
+        finally:
+            registry.clear()
+            self._in_memory_inputs = previous
+            self._frame_cache.clear()
+            self._runtime_value_cache.clear()
+
+    def _memory_input(self, path: Path) -> Optional[InMemoryMedia]:
+        key = _memory_path(path)
+        return self._in_memory_inputs.get(key) if key is not None else None
+
     def read_frame_plan(
         self, path: Path, requests: Sequence["FrameRequest"]
     ) -> List[List[Any]]:
@@ -1505,6 +1563,17 @@ class Pipeline:
         from ._decode import DecodeError, Decoder
 
         path = Path(path)
+        if is_in_memory_path(path):
+            from .image import _rgb_frame
+
+            media = self._memory_input(path)
+            if media is None:
+                return [[] for _ in requests]
+            return [
+                [_rgb_frame(media, i, request.color, request.size)
+                 for i in request.indices(media.num_frames)]
+                for request in requests
+            ]
         if self.video_decode_timeout and self._decoder is None:
             self._decoder = Decoder(self.video_decode_timeout)
         try:
@@ -1542,7 +1611,7 @@ class Pipeline:
         if not requests:
             return
         for sample in samples:
-            if not sample.is_video or not is_video_path(sample.path):
+            if not sample.is_video or is_in_memory_path(sample.path) or not is_video_path(sample.path):
                 continue
             path = sample.path
             key = self._path_cache_state(path)
@@ -1567,6 +1636,9 @@ class Pipeline:
         """Key only decoded pixels by media state, independently of row inputs."""
         from .runtime import media_state_key
 
+        media = self._memory_input(path)
+        if media is not None:
+            return cast(tuple[Any, ...], media.cache_state_key())
         return cast(tuple[Any, ...], media_state_key(path, strict=self._content_hash_keys))
 
     def _decode_video(
@@ -1620,6 +1692,18 @@ class Pipeline:
             ordinals = tuple(ordinals)
         if max_frames == 0 or ordinals == ():
             return []
+        if is_in_memory_path(path):
+            from .image import FrameRequest, _rgb_frame, _video_indices
+
+            media = self._memory_input(path)
+            if media is None:
+                return []
+            indices = (
+                FrameRequest(mode="ordinals", ordinals=ordinals).indices(media.num_frames)
+                if ordinals is not None
+                else _video_indices(media.num_frames, max_frames, floor_stride=floor_stride)
+            )
+            return [_rgb_frame(media, i, color) for i in indices]
         if self.video_decode_timeout and (ordinals is not None or floor_stride or is_video_path(path)):
             frames = self._decode_video(
                 path, max_frames, color, known_count_only, floor_stride, ordinals
@@ -1642,6 +1726,11 @@ class Pipeline:
 
         color = str(color)
         path = Path(path)
+        if is_in_memory_path(path):
+            from .image import _rgb_frame
+
+            media = self._memory_input(path)
+            return _rgb_frame(media, media.num_frames // 2, color) if media is not None else None
         if self.video_decode_timeout and is_video_path(path):
             frames = self._decode_video(path, None, color)
         else:
@@ -1680,6 +1769,15 @@ class Pipeline:
             self._runtime_resource_cache[key] = factory()
         return self._runtime_resource_cache[key]
 
+    def _clear_run_resources(self) -> None:
+        self._runtime_resource_cache.clear()
+        if self._pooled_resources:
+            for module in self.modules:
+                for name, value in vars(module).items():
+                    if id(value) in self._pooled_resources:
+                        setattr(module, name, None)
+            self._pooled_resources.clear()
+
     def _clear_runtime_values(self) -> None:
         """Release per-sample payloads while retaining run-wide CLIP counters."""
         from .runtime import _ClipFeatureCache
@@ -1699,8 +1797,21 @@ class Pipeline:
             self._runtime_value_cache[key] = factory()
         return self._runtime_value_cache[key]
 
-    def get_model_weights(self, key: tuple[Any, ...], factory: Callable[[], Any]) -> Any:
+    def get_model_weights(
+        self, key: tuple[Any, ...], factory: Callable[[], Any], *, identity_key: Any = None
+    ) -> Any:
         """Get an explicitly reusable inference resource from the run owner."""
+        if isinstance(self._weight_pool, ModelWeightPool):
+            value = self._weight_pool.get_or_load(key, factory, identity_key=identity_key)
+            # Modules may unpack a (model, processor, key) tuple into separate attributes.
+            if self._owned_modules:
+                resources = value if isinstance(value, tuple) else (value,)
+                if isinstance(value, tuple) and value:
+                    self._pooled_resources[id(value)] = value
+                for resource in resources:
+                    if not isinstance(resource, (str, bytes, int, float, type(None), tuple)):
+                        self._pooled_resources[id(resource)] = resource
+            return value
         if self._staged_active or not self._cache_enabled or self._weight_pool is None:
             return self.get_runtime_resource(key, factory)
         if key not in self._weight_pool:
@@ -1729,7 +1840,7 @@ class Pipeline:
         return ("sample", cls._identity_digest(context))
 
     def _input_snapshot(self, sample: Sample) -> tuple[tuple[object, ...], Dict[str, Any]]:
-        key = Path(os.path.abspath(sample.path))
+        key = _input_path(sample.path)
         identifier = sample.metadata.get("sample_id", sample.metadata.get("id"))
         if key in self._seen_inputs or (
             identifier is not None and str(identifier) in self._seen_ids
@@ -1746,6 +1857,34 @@ class Pipeline:
         self._sanitize_input(sample)
         return snapshot
 
+    def _prepare_rgb(self, samples: Sequence[Sample], *, rgb_only: bool = False) -> None:
+        """Check the whole request before dispatching even the first module."""
+        unsupported = {
+            module.name: list(module.required_input_capabilities)
+            for module in self.modules
+            if not module.supports_in_memory_rgb
+            and module.name not in self._provenance_excluded
+            and module.name not in self._availability_excluded
+        }
+        if self.strict_input_capabilities and unsupported:
+            raise ValueError("Unsupported RGB modules: " + ", ".join(unsupported))
+        self._rgb_only = rgb_only
+        for name, required in unsupported.items():
+            reason = "UNSUPPORTED_INPUT: requires " + ", ".join(required)
+            self.unsupported_modules[name] = reason
+            for sample in samples:
+                if not is_in_memory_path(sample.path):
+                    continue
+                statuses = sample.metadata.setdefault("unsupported_modules", {})
+                if name in statuses:
+                    continue
+                details = {"status": "UNSUPPORTED_INPUT", "required_capabilities": list(required)}
+                statuses[name] = details
+                sample.validation_issues.append(ValidationIssue(
+                    severity=ValidationSeverity.WARNING, issue_type="unsupported_input",
+                    message=reason, details={"module": name, **details},
+                ))
+
     def _can_process(self, module: PipelineModule) -> bool:
         return (
             module._mounted
@@ -1756,6 +1895,7 @@ class Pipeline:
     def _module_is_excluded(self, module_name: str) -> bool:
         return (
             module_name in self._provenance_excluded or module_name in self._availability_excluded
+            or (self._rgb_only and module_name in self.unsupported_modules)
         )
 
     @classmethod
@@ -1957,6 +2097,13 @@ class Pipeline:
     def _path_state_snapshot(self, path: Optional[Path]) -> Optional[Dict[str, Any]]:
         if path is None:
             return None
+        if is_in_memory_path(path):
+            media = self._memory_input(path)
+            return {
+                "path": str(path),
+                "size": media.frames.nbytes if media is not None else None,
+                "digest": self._identity_digest(media.cache_state_key()) if media else None,
+            }
         resolved, size, mtime, *digest = self._path_cache_state(path)
         state = {"path": str(path), "resolved": resolved, "size": size, "mtime_ns": mtime}
         if digest:
@@ -2018,7 +2165,7 @@ class Pipeline:
             return cast(int, sample.video_metadata.file_size)
         if sample.image_metadata:
             return cast(int, sample.image_metadata.file_size)
-        if sample.path.exists():
+        if not is_in_memory_path(sample.path) and sample.path.exists():
             try:
                 return cast(int, sample.path.stat().st_size)
             except OSError:
@@ -2122,7 +2269,7 @@ class Pipeline:
         """Store a processed sample while keeping aggregate stats consistent."""
         if sample.quality_metrics is not None and self._legacy_lip_sync_protocol is not None:
             sample.quality_metrics._set_lip_sync_legacy_protocol(self._legacy_lip_sync_protocol)
-        key = self._result_keys.setdefault(Path(os.path.abspath(key)), key)
+        key = self._result_keys.setdefault(_input_path(key), key)
         previous = self.results.get(key)
         if previous is not None:
             self._apply_sample_stats(previous, -1)
@@ -2160,7 +2307,7 @@ class Pipeline:
         self.results = {}
         self._result_signatures = {}
         self._result_manifests = {}
-        self._result_keys = {Path(os.path.abspath(k)): k for k in self._cohort_paths}
+        self._result_keys = {_input_path(k): k for k in self._cohort_paths}
         self._output_writers = {}
         self._backend_versions = {}
         self._dataset_writers = {}
@@ -2285,11 +2432,14 @@ class Pipeline:
                 self._frame_cache.clear()
                 self._clear_runtime_values()
                 self._close_decoder()
-                self._runtime_resource_cache.clear()
+                self._clear_run_resources()
                 self._start_needs_reset = True
             raise
 
     def _start_run(self) -> None:
+        if self._start_needs_reset:
+            self.unsupported_modules.clear()
+            self._rgb_only = False
         self._reset_run()
         self._staged_active = self._can_run_staged()
         self.effective_execution_mode = "staged" if self._staged_active else "sample_first"
@@ -2377,6 +2527,7 @@ class Pipeline:
                 self.register_batch_module(module)
                 module.reset_cohort()
         self.module_timings = {}
+        self.last_phase_timings = PhaseTimings()
         self.module_call_counts = {}
         self.module_failures = {}
         self._availability_excluded = {}
@@ -2508,6 +2659,8 @@ class Pipeline:
             "availability_excluded": dict(self._availability_excluded),
         }
 
+        if self.unsupported_modules:
+            status["unsupported_modules"] = dict(self.unsupported_modules)
         if self.requirements.enabled:
             from ._reporting import output_coverage
 
@@ -2594,7 +2747,7 @@ class Pipeline:
                 self._frame_cache.clear()
                 self._clear_runtime_values()
                 self._close_decoder()
-                self._runtime_resource_cache.clear()
+                self._clear_run_resources()
                 self._staged_active = False
                 self._start_needs_reset = True
         self._rebuild_sample_stats()
@@ -2606,20 +2759,28 @@ class Pipeline:
         self, lifecycle_modules: List[PipelineModule], all_samples: List[Sample]
     ) -> None:
         # Call post_process on all modules first
+        file_samples: Optional[List[Sample]] = None
         for module in lifecycle_modules:
             if module.name in self.module_failures or self._module_is_excluded(module.name):
                 continue
             post_process = getattr(module, "post_process", None)
             if not callable(post_process):
                 continue
+            samples = all_samples
+            if not module.supports_in_memory_rgb and all_samples:
+                if file_samples is None:
+                    file_samples = [s for s in all_samples if not is_in_memory_path(s.path)]
+                if not file_samples:
+                    continue
+                samples = file_samples
             try:
                 self._active_dataset_module = module
-                self._call_metric_finalizer(module, all_samples, post_process, all_samples)
+                self._call_metric_finalizer(module, samples, post_process, samples)
             except Exception as e:
                 logger.error(f"Error in post_process for module {module.name}: {e}")
                 detail = f"post_process failed: {type(e).__name__}: {e}"
                 self.module_failures[module.name] = detail
-                for sample in all_samples:
+                for sample in samples:
                     self._register_module_failure(sample, module.name, detail)
             finally:
                 self._active_dataset_module = None
@@ -3047,7 +3208,7 @@ class Pipeline:
     def _cached_input(
         self, sample: Sample, signature: tuple[object, ...], manifest: Dict[str, Any]
     ) -> Optional[Sample]:
-        key = self._result_keys.get(Path(os.path.abspath(sample.path)), str(sample.path))
+        key = self._result_keys.get(_input_path(sample.path), str(sample.path))
         cached = self.results.get(key)
         if cached is None:
             return None
@@ -3085,6 +3246,8 @@ class Pipeline:
 
     def process_sample(self, sample: Sample) -> Sample:
         """Run all active modules on a sample."""
+        if not self._rgb_only and is_in_memory_path(sample.path):
+            self._prepare_rgb([sample])
 
         if self._staged_active:
             return next(iter(self._iter_staged_batches([sample], 1)))[0]
@@ -3184,6 +3347,15 @@ class Pipeline:
         self, module: PipelineModule, samples: List[Sample], *, single: bool = False
     ) -> List[Sample]:
         """Validate correspondence before committing any custom batch output."""
+        if module.name in self.unsupported_modules:
+            indices = [i for i, sample in enumerate(samples) if not is_in_memory_path(sample.path)]
+            if not indices:
+                return samples
+            if len(indices) < len(samples):
+                selected = self._process_module_batch(module, [samples[i] for i in indices])
+                for i, result in zip(indices, selected):
+                    samples[i] = result
+                return samples
         started = perf_counter()
         working = list(samples)
         hooks = self._hooks.get(module.name, {})
@@ -3252,9 +3424,12 @@ class Pipeline:
         if not samples:
             return []
 
+        if not self._rgb_only and any(is_in_memory_path(s.path) for s in samples):
+            self._prepare_rgb(samples)
+
         if self._cache_enabled or self._has_accumulators():
             # Commit earlier occurrences before consulting the cache for a repeat.
-            if len({Path(os.path.abspath(s.path)) for s in samples}) < len(samples):
+            if len({_input_path(s.path) for s in samples}) < len(samples):
                 return [
                     result
                     for chunk in self._unique_chunks(samples)
@@ -3324,7 +3499,7 @@ class Pipeline:
         chunk: List[Sample] = []
         paths: Set[Path] = set()
         for sample in samples:
-            key = Path(os.path.abspath(sample.path))
+            key = _input_path(sample.path)
             if key in paths:
                 yield chunk
                 paths.clear()
@@ -3344,6 +3519,8 @@ class Pipeline:
                 yield from self._iter_staged_cohort(window, size)
 
     def _iter_staged_cohort(self, inputs: List[Sample], size: int) -> Iterable[List[Sample]]:
+        if not self._rgb_only and any(is_in_memory_path(s.path) for s in inputs):
+            self._prepare_rgb(inputs)
         outputs = list(inputs)
         pending = []
         for index, sample in enumerate(inputs):
@@ -3423,28 +3600,69 @@ class Pipeline:
         self, samples: Iterable[Sample], *, batch_size: Optional[int] = None
     ) -> Iterable[List[Sample]]:
         """Process ordered batches with at most one upcoming batch decoding in the background."""
+        media = self._in_memory_inputs.values()
+        times = self.last_phase_timings = PhaseTimings(
+            transfer_ms=sum((m.transfer_ms for m in media), 0.0),
+            cuda_sync_ms=sum((m.cuda_sync_ms for m in media), 0.0),
+        )
+        times.total_ms = times.transfer_ms + times.cuda_sync_ms
+        batches = self._iter_batches(samples, batch_size, times)
+        try:
+            while True:
+                # Exclude time spent by the caller consuming a yielded batch.
+                started = perf_counter()
+                try:
+                    batch = next(batches, None)
+                finally:
+                    elapsed = (perf_counter() - started) * 1000
+                    times.total_ms += elapsed
+                    if self._staged_active:
+                        times.compute_ms += elapsed
+                if batch is None:
+                    break
+                yield batch
+        finally:
+            batches.close()
+
+    def _iter_batches(
+        self, samples: Iterable[Sample], batch_size: Optional[int], times: PhaseTimings
+    ) -> Generator[List[Sample], None, None]:
         from concurrent.futures import Future, ThreadPoolExecutor
 
         from .image import _FrameCache, _prefetch_frames, is_video_path
 
         size = self._coerce_batch_size(batch_size)
+        if self.strict_input_capabilities and not self._rgb_only and isinstance(samples, Sequence):
+            if any(is_in_memory_path(s.path) for s in samples):
+                self._prepare_rgb(samples)
         # Keep streaming inputs lazy. For a known sequence record even the
         # positions beyond the next checkpoint before processing its prefix.
         if isinstance(samples, Sequence):
             for sample in samples:
-                key = self._result_keys.setdefault(Path(os.path.abspath(sample.path)), str(sample.path))
+                key = self._result_keys.setdefault(_input_path(sample.path), str(sample.path))
                 self._cohort_paths.setdefault(key, None)
         if self._staged_active:
             yield from self._iter_staged_batches(samples, size)
             return
         source = iter(samples)
-        if self.prefetch_workers > 0 and self._frame_cache_enabled:
+        if self.prefetch_workers > 0 and self._frame_cache_enabled and not (
+            isinstance(samples, Sequence) and (
+                len(samples) < self.prefetch_min_samples
+                or all(is_in_memory_path(s.path) or s.path in self._in_memory_inputs for s in samples)
+            )
+        ):
             limits = self._frame_requests()
         else:
             limits = ()
 
         def execute(batch: List[Sample]) -> List[Sample]:
-            return [self.process_sample(batch[0])] if size == 1 else self._process_sample_batch(batch)
+            started = perf_counter()
+            try:
+                if size == 1:
+                    return [self.process_sample(batch[0])]
+                return self._process_sample_batch(batch)
+            finally:
+                times.compute_ms += (perf_counter() - started) * 1000
 
         if not limits:
             while batch := list(islice(source, size)):
@@ -3455,7 +3673,7 @@ class Pipeline:
         from ._decode import Decoder
 
         workers = min(size, self.prefetch_workers)
-        executor = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="ayase-decode")
+        executor: Optional[ThreadPoolExecutor] = None
         decoders: Dict[int, Decoder] = {}
         lock = Lock()
         closed = False
@@ -3477,19 +3695,29 @@ class Pipeline:
         profile = self._profile
 
         def prefetch(path: Path, key: tuple[Any, ...], budget: int) -> _FrameCache:
-            if profile is None:
-                return decode(path, key, budget)
-            with profile.measure("decode.prefetch"):
-                return decode(path, key, budget)
+            started = perf_counter()
+            try:
+                with profile.measure("decode.prefetch") if profile is not None else nullcontext():
+                    return decode(path, key, budget)
+            finally:
+                with lock:
+                    if not closed:
+                        times.prefetch_ms += (perf_counter() - started) * 1000
 
         try:
             def submit(batch: List[Sample]) -> List[Future[_FrameCache]]:
+                nonlocal executor
                 requests = {
                     Path(sample.path): self._path_cache_state(Path(sample.path))
                     for sample in batch
-                    if sample.is_video and is_video_path(sample.path)
+                    if sample.is_video and not is_in_memory_path(sample.path)
+                    and sample.path not in self._in_memory_inputs and is_video_path(sample.path)
                 }
-                budget = self._frame_cache.max_bytes // max(1, len(requests))
+                if not requests:
+                    return []
+                if executor is None:
+                    executor = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="ayase-decode")
+                budget = self._frame_cache.max_bytes // len(requests)
                 return [
                     executor.submit(prefetch, path, key, budget) for path, key in requests.items()
                 ]
@@ -3503,11 +3731,14 @@ class Pipeline:
                         1 + (len(pending) - 1) // workers
                     )
                     for future in pending:
+                        waiting = perf_counter()
                         try:
                             ready.append(future.result(timeout=max(0, deadline - perf_counter())))
                         except Exception as exc:
                             future.cancel()
                             logger.warning("Frame prefetch failed; reading on demand: %s", exc)
+                        finally:
+                            times.queue_ms += (perf_counter() - waiting) * 1000
                     following = list(islice(source, size))
                     pending = submit(following)
                     self._prefetched_frame_caches = tuple(ready)
@@ -3524,7 +3755,8 @@ class Pipeline:
         finally:
             with lock:
                 closed = True
-            executor.shutdown(wait=False, cancel_futures=True)
+            if executor is not None:
+                executor.shutdown(wait=False, cancel_futures=True)
             for decoder in decoders.values():
                 decoder.close()
 
@@ -3722,6 +3954,7 @@ class AyasePipeline:
         required_dataset_fields: Optional[List[str]] = None,
         required_backends: Optional[Dict[str, str]] = None,
         reuse_model_weights: bool = False,
+        weight_pool: Optional[ModelWeightPool] = None,
     ):
         from .config import AyaseConfig
 
@@ -3754,19 +3987,26 @@ class AyasePipeline:
             else self.config.pipeline
         )
         self.requirements = defaults.merged(required_fields, required_dataset_fields, required_backends)
-        self._weight_pool: Optional[Dict[tuple[Any, ...], Any]] = {} if reuse_model_weights else None
+        self._weight_pool = weight_pool
+        if self._weight_pool is None and reuse_model_weights:
+            self._weight_pool = ModelWeightPool()
         self.pipeline: Pipeline
+        self.last_phase_timings = PhaseTimings()
         self._rebuild_pipeline()
 
     def _clone_modules(
         self,
         templates: Optional[List[PipelineModule]] = None,
+        *, fp32: bool = False,
     ) -> List[PipelineModule]:
         """Recreate module instances so each run starts from clean module state."""
         source = self._modules if templates is None else templates
         clones: List[PipelineModule] = []
         for module in source:
-            clone = module.__class__(config=deepcopy(module.config))
+            config = deepcopy(module.config)
+            if fp32:
+                config.update(amp_enabled=False, dtype="float32", max_clip_images_per_forward=1)
+            clone = module.__class__(config=config)
             for attr in (
                 "_requested_module_name",
                 "_legacy_output_aliases",
@@ -3825,6 +4065,8 @@ class AyasePipeline:
         Returns:
             Dict mapping file paths to processed Sample objects.
         """
+        started = perf_counter()
+        self.last_phase_timings = PhaseTimings()
         from .scanner import DatasetScanner
 
         if samples is None:
@@ -3835,21 +4077,106 @@ class AyasePipeline:
             ).scan()
 
         pipeline = self._rebuild_pipeline(preserve_public_state=True)
-        pipeline.start()
-        try:
+        with self._running(pipeline, started):
             batch_size = getattr(self.config.general, "sample_batch_size", 1)
             for _ in pipeline.iter_processed_batches(samples, batch_size=batch_size):
                 pass
-        finally:
-            pipeline.stop()
-
         return pipeline.results
+
+    @contextmanager
+    def _running(self, pipeline: Pipeline, started: float) -> Iterator[None]:
+        pool = self._weight_pool
+        with pool.acquire_run() if pool is not None else nullcontext():
+            pipeline.start()
+            try:
+                yield
+            finally:
+                try:
+                    pipeline.stop()
+                finally:
+                    self.last_phase_timings = times = pipeline.last_phase_timings
+                    times.total_ms = (perf_counter() - started) * 1000 + times.transfer_ms + times.cuda_sync_ms
+
+    def evaluate_rgb(
+        self,
+        inputs: Sequence[InMemoryMedia],
+        *,
+        strict_input_capabilities: bool = False,
+        batch_size: Optional[int] = None,
+        cancel_event: Optional[threading.Event] = None,
+    ) -> List[Sample]:
+        """Evaluate borrowed RGB buffers in order, checking cancellation between batches."""
+        started = perf_counter()
+        self.last_phase_timings = PhaseTimings()
+        pipeline = self._rebuild_pipeline(preserve_public_state=True)
+        if not inputs or (cancel_event is not None and cancel_event.is_set()):
+            return []
+        samples = [media.to_sample() for media in inputs]
+        pipeline.strict_input_capabilities = strict_input_capabilities
+        pipeline._prepare_rgb(samples, rgb_only=True)
+
+        if batch_size is None:
+            batch_size = getattr(self.config.general, "sample_batch_size", 1)
+        results: List[Sample] = []
+        with pipeline._scoped_in_memory_inputs(inputs), self._running(pipeline, started):
+            if cancel_event is not None and cancel_event.is_set():
+                pipeline._incomplete_cohort = True
+                return []
+            for batch in pipeline.iter_processed_batches(samples, batch_size=batch_size):
+                results.extend(batch)
+                if cancel_event is not None and cancel_event.is_set():
+                    pipeline._incomplete_cohort |= len(results) < len(samples)
+                    break
+        return results
+
+    def evaluate_group(
+        self,
+        group: CandidateGroup,
+        *,
+        ranking_policy: Optional[GroupRankingPolicy] = None,
+        strict_input_capabilities: bool = False,
+        batch_size: Optional[int] = None,
+    ) -> GroupEvaluationResult:
+        """Evaluate one independent candidate cohort."""
+        return self.evaluate_groups(
+            [group], ranking_policy=ranking_policy,
+            strict_input_capabilities=strict_input_capabilities,
+            batch_size=batch_size, cross_group_batching=False,
+        )[0]
+
+    def evaluate_groups(
+        self,
+        groups: Sequence[CandidateGroup],
+        *,
+        ranking_policy: Optional[GroupRankingPolicy] = None,
+        strict_input_capabilities: bool = False,
+        batch_size: Optional[int] = None,
+        cross_group_batching: bool = True,
+    ) -> List[GroupEvaluationResult]:
+        """Share immutable weights and optionally pre-encode frames across groups."""
+        started = perf_counter()
+        self.last_phase_timings = times = PhaseTimings()
+        size = self.config.general.sample_batch_size if batch_size is None else batch_size
+        pool = self._weight_pool if self._weight_pool is not None else ModelWeightPool()
+        try:
+            with pool.acquire_run():
+                reports: List[GroupEvaluationResult] = _evaluate_groups(
+                    self, groups, ranking_policy, strict_input_capabilities,
+                    Pipeline._coerce_batch_size(size), cross_group_batching, pool,
+                )
+                for report in reports:
+                    times.merge(report.phase_timings)
+                return reports
+        finally:
+            if self._weight_pool is None:
+                pool.release()
+            times.total_ms = (perf_counter() - started) * 1000 + times.transfer_ms + times.cuda_sync_ms
 
     def release_model_weights(self) -> None:
         """Release cached model weights between runs. Later runs load them again."""
         if self._weight_pool is None:
             return
-        self._weight_pool.clear()
+        self._weight_pool.release()
         torch = sys.modules.get("torch")
         try:
             if torch is not None and torch.cuda.is_available():

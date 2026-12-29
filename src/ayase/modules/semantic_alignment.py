@@ -7,6 +7,7 @@ import logging
 from PIL import Image
 from typing import List
 
+from ayase.in_memory import is_in_memory_path
 from ayase.image import arrays_to_pil, sample_frames
 from ayase.models import Sample, ValidationIssue, ValidationSeverity
 from ayase.pipeline import PipelineModule
@@ -23,6 +24,8 @@ logger = logging.getLogger(__name__)
 
 
 class SemanticAlignmentModule(PipelineModule):
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     name = "semantic_alignment"
     implementation_status = "implemented"
     implementation_notes = "Implements the declared GODIVA CLIPSIM mean text-frame cosine, rather than the separately published Hessel CLIPScore protocol."
@@ -140,7 +143,7 @@ class SemanticAlignmentModule(PipelineModule):
         caption_text = None
         if sample.caption:
             caption_text = sample.caption.text
-        else:
+        elif not is_in_memory_path(sample.path):
             txt_path = sample.path.with_suffix(".txt")
             if txt_path.exists():
                 try:
@@ -204,6 +207,18 @@ class SemanticAlignmentModule(PipelineModule):
 
         return sample
 
+    def _clip_frame_features(self, samples):
+        return cached_clip_video_frame_feature_groups(
+            self,
+            self._model,
+            self._processor,
+            samples,
+            model_key=self._clip_model_key,
+            device=self._device,
+            max_frames=self.max_frames,
+            load_images=self._load_frames,
+        )
+
     def process_batch(self, samples: List[Sample]) -> List[Sample]:
         if not self._ml_available:
             return samples
@@ -233,16 +248,7 @@ class SemanticAlignmentModule(PipelineModule):
                 model_key=self._clip_model_key,
                 device=self._device,
             )
-            image_feature_groups = cached_clip_video_frame_feature_groups(
-                self,
-                self._model,
-                self._processor,
-                [sample for sample, _ in prepared],
-                model_key=self._clip_model_key,
-                device=self._device,
-                max_frames=self.max_frames,
-                load_images=self._load_frames,
-            )
+            image_feature_groups = self._clip_frame_features([sample for sample, _ in prepared])
 
             for idx, ((sample, caption_text), image_features) in enumerate(
                 zip(prepared, image_feature_groups)

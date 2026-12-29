@@ -199,6 +199,7 @@ class GeneralConfig(BaseModel):
 
     parallel_jobs: int = 8
     prefetch_workers: int = Field(default=0, ge=0)
+    prefetch_min_samples: int = Field(default=2, ge=1)
     cache_enabled: bool = True
     # Fast keys miss in-place replacements preserving size and mtime. Strict
     # keys read every byte of media and conditioning files on each check.
