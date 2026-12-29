@@ -1647,6 +1647,24 @@ class QualityMetrics(BaseModel):
     dynsc_max_deviation: Optional[float] = (
         None  # DynSC-Eval worst-frame cosine deviation from track reference (0-2, lower=better)
     )
+    geophys_curvature: Optional[float] = (
+        None  # GeoPhys mean turning-angle curvature of latent trajectory (radians, lower=smoother)
+    )
+    geophys_angular_consistency: Optional[float] = (
+        None  # GeoPhys std of turning angles along latent trajectory (radians, lower=more consistent)
+    )
+    geophys_speed_variation: Optional[float] = (
+        None  # GeoPhys coefficient of variation of trajectory step speeds (lower=steadier)
+    )
+    geophys_acceleration: Optional[float] = (
+        None  # GeoPhys mean squared trajectory acceleration (lower=smoother)
+    )
+    geophys_prediction_error: Optional[float] = (
+        None  # GeoPhys mean linear-prediction residual along trajectory (lower=more predictable)
+    )
+    geophys_anomaly: Optional[float] = (
+        None  # GeoPhys calibrated physical anomaly percentile mean (0-1, 0.5=typical, lower=better)
+    )
 
     # 2025-2026 reference video-generation evaluator result adapters
     love_perception_score: Optional[float] = None  # LOVE raw perception regressor score
