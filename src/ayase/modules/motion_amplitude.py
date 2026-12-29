@@ -11,11 +11,12 @@ deviation).
 """
 
 import logging
-from typing import Optional, List
+from typing import Optional
 
 import cv2
 import numpy as np
 
+from ayase.image import FrameSubscriber, video_stream_result, _video_indices
 from ayase.models import Sample, ValidationIssue, ValidationSeverity
 from ayase.pipeline import PipelineModule
 
@@ -77,6 +78,7 @@ SLOW_KEYWORDS = {
 
 class MotionAmplitudeModule(PipelineModule):
     name = "motion_amplitude"
+    video_decoder = "custom"
     implementation_status = "implemented"
     implementation_notes = "Real RAFT-Large published weights, native optical flow mean and EvalCrafter expected/predicted motion-class agreement. No Farneback substitute remains; caption/explicit expected-motion input is supported."
     implementation_review = "Source inspection; confidence high; pretrained inference not validated."
@@ -147,31 +149,26 @@ class MotionAmplitudeModule(PipelineModule):
             self._backend = "unavailable"
             logger.warning(f"Failed to setup RAFT: {e}")
 
-    def process(self, sample: Sample) -> Sample:
+    def _expected_motion(self, sample: Sample) -> Optional[str]:
         if not sample.is_video or not self._ml_available:
-            return sample
-
-        caption_text = None
-        if sample.caption:
-            caption_text = sample.caption.text
-        else:
-            txt_path = sample.path.with_suffix(".txt")
-            if txt_path.exists():
-                try:
-                    caption_text = txt_path.read_text().strip()
-                except Exception:
-                    pass
-
-        # Prefer explicit expected_motion from config (set by downstream caller)
-        # Accepts "large"/"fast" or "slow"/"small"
+            return None
         explicit = self.config.get("expected_motion")
         if explicit:
-            expected = "large" if explicit.lower() in ("large", "fast", "medium") else "slow"
+            label = str(explicit).lower()
+            if label in ("large", "fast", "medium"):
+                return "large"
+            return "slow" if label in ("slow", "small") else None
+        if sample.caption:
+            text = sample.caption.text
         else:
-            if not caption_text:
-                return sample
-            expected = self._classify_caption_motion(caption_text)
+            try:
+                text = sample.path.with_suffix(".txt").read_text().strip()
+            except (OSError, UnicodeError):
+                return None
+        return self._classify_caption_motion(text) if text else None
 
+    def process(self, sample: Sample) -> Sample:
+        expected = self._expected_motion(sample)
         if expected is None:
             return sample
 
@@ -220,30 +217,37 @@ class MotionAmplitudeModule(PipelineModule):
         return self._compute_mean_flow_raft(sample)
 
     def _compute_mean_flow_raft(self, sample: Sample) -> Optional[float]:
+        return video_stream_result(self, sample)
+
+    def frame_subscriber(self, sample: Sample):
+        if self._expected_motion(sample) is None:
+            return None
         import torch
 
-        frames = self._load_all_frames(sample)
-        if len(frames) < 2:
-            return None
-
+        previous = None
+        selected = None
         optical_flows = []
-        with torch.no_grad():
-            for i in range(len(frames) - 1):
-                img1 = torch.from_numpy(frames[i]).permute(2, 0, 1).float().unsqueeze(0).to(self._device)
-                img2 = torch.from_numpy(frames[i + 1]).permute(2, 0, 1).float().unsqueeze(0).to(self._device)
 
-                # EvalCrafter: InputPadder (replicate pad to x8), no resize;
-                # torchvision RAFT expects inputs normalized to [-1, 1].
-                img1 = _pad_to_multiple_of_8(img1 / 255.0 * 2.0 - 1.0)
-                img2 = _pad_to_multiple_of_8(img2 / 255.0 * 2.0 - 1.0)
+        def consume(index, frame, fps, total):
+            nonlocal previous, selected
+            if index == 0 and 0 < self.max_frames < total:
+                selected = set(_video_indices(total, self.max_frames))
+            if selected is not None and index not in selected:
+                return
+            rgb = _cap_frame_resolution(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), self.max_resolution)
+            with torch.no_grad():
+                tensor = torch.from_numpy(rgb).permute(2, 0, 1).float().unsqueeze(0).to(self._device)
+                current = _pad_to_multiple_of_8(tensor / 255.0 * 2.0 - 1.0)
+                if previous is not None:
+                    flow = self._model(previous, current, num_flow_updates=20)[-1]
+                    magnitude = torch.norm(flow.squeeze(0), dim=0)
+                    optical_flows.append(magnitude.mean().item())
+                previous = current
 
-                flow = self._model(img1, img2, num_flow_updates=20)[-1]
-                flow_magnitude = torch.norm(flow.squeeze(0), dim=0)
-                optical_flows.append(flow_magnitude.mean().item())
+        def finish():
+            return float(np.mean(optical_flows)) if optical_flows else None
 
-        if not optical_flows:
-            return None
-        return float(np.mean(optical_flows))
+        return FrameSubscriber(consume, finish)
 
     @staticmethod
     def _classify_caption_motion(caption: str) -> Optional[str]:
@@ -256,35 +260,3 @@ class MotionAmplitudeModule(PipelineModule):
         if has_slow and not has_fast:
             return "slow"
         return None
-
-    def _load_all_frames(self, sample: Sample) -> List[np.ndarray]:
-        frames = []
-        try:
-            cap = cv2.VideoCapture(str(sample.path))
-            total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-
-            if self.max_frames > 0 and total_frames > self.max_frames:
-                # Explicit non-default cap: uniform subsample.
-                indices = set(np.linspace(0, total_frames - 1, self.max_frames, dtype=int))
-                frame_idx = 0
-                while cap.isOpened():
-                    ret, frame = cap.read()
-                    if not ret:
-                        break
-                    if frame_idx in indices:
-                        frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                        frames.append(_cap_frame_resolution(frame, self.max_resolution))
-                    frame_idx += 1
-            else:
-                # EvalCrafter protocol: every frame, full resolution unless the
-                # caller explicitly configured a memory cap.
-                while cap.isOpened():
-                    ret, frame = cap.read()
-                    if not ret:
-                        break
-                    frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                    frames.append(_cap_frame_resolution(frame, self.max_resolution))
-            cap.release()
-        except Exception as e:
-            logger.debug(f"Failed to load frames: {e}")
-        return frames

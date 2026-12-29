@@ -7,11 +7,15 @@ behavior, and they provide graceful fallbacks when a backend is unavailable.
 
 from __future__ import annotations
 
-from contextlib import contextmanager
+import logging
+from collections import OrderedDict
+from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from typing import Any, Dict, Iterator, List, Optional, Sequence, Union
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 _CURRENT_PIPELINE: ContextVar[Optional[Any]] = ContextVar(
     "ayase_current_pipeline",
@@ -325,16 +329,281 @@ def cached_clip_text_features(
     return shared_runtime_value(owner, key, compute)
 
 
+class _ClipFeatureCache:
+    """One runtime value owns all retained frame tensors for this sample or batch."""
+
+    def __init__(self, max_bytes: int):
+        self.max_bytes = max(0, int(max_bytes))
+        self.bytes_used = 0
+        self.rows: OrderedDict[tuple, Any] = OrderedDict()
+        self.totals: dict[tuple, int] = {}
+        self.reset_stats()
+
+    def clear(self):
+        self.rows.clear()
+        self.totals.clear()
+        self.bytes_used = 0
+
+    def reset_stats(self):
+        self.hits = self.misses = self.evictions = 0
+        self.encoder_calls = self.encoded_frames = 0
+
+    def snapshot(self):
+        return dict(hits=self.hits, misses=self.misses, evictions=self.evictions,
+                    encoder_calls=self.encoder_calls, encoded_frames=self.encoded_frames,
+                    bytes_used=self.bytes_used, max_bytes=self.max_bytes, entries=len(self.rows))
+
+    def get(self, key):
+        if key not in self.rows:
+            self.misses += 1
+            return None
+        self.hits += 1
+        self.rows.move_to_end(key)
+        return self.rows[key]
+
+    def put(self, key, row):
+        size = row.element_size() * row.nelement()
+        if not size or size > self.max_bytes:
+            return
+        value = row.detach().clone()
+        if key in self.rows:
+            old = self.rows.pop(key)
+            self.bytes_used -= old.element_size() * old.nelement()
+        while self.bytes_used + size > self.max_bytes:
+            _, old = self.rows.popitem(last=False)
+            self.bytes_used -= old.element_size() * old.nelement()
+            self.evictions += 1
+        self.rows[key] = value
+        self.bytes_used += size
+
+
+def _clip_feature_cache(owner):
+    pipeline = current_pipeline() or getattr(owner, "pipeline", owner)
+    if pipeline is None or not hasattr(pipeline, "get_runtime_value") or not getattr(
+        pipeline, "_cache_enabled", True
+    ):
+        return _ClipFeatureCache(0)
+
+    def create():
+        # A shared cache must respect the tightest explicit module budget.
+        budgets = [
+            int(module.config["clip_feature_cache_max_bytes"])
+            for module in getattr(pipeline, "modules", ())
+            if "clip_feature_cache_max_bytes" in module.config
+        ]
+        default = _runtime_config(owner).get("clip_feature_cache_max_bytes", 64 * 1024 * 1024)
+        return _ClipFeatureCache(min(budgets, default=default))
+
+    return pipeline.get_runtime_value(("clip_frame_features",), create)
+
+
+def clip_feature_cache_stats(owner, *, reset=False):
+    """Snapshot counters, optionally starting a fresh interval without evicting rows."""
+    cache = _clip_feature_cache(owner)
+    result = cache.snapshot()
+    if reset:
+        cache.reset_stats()
+    return result
+
+
+def _freeze_config(value):
+    if isinstance(value, dict):
+        return tuple(sorted((str(k), _freeze_config(v)) for k, v in value.items()))
+    if isinstance(value, np.ndarray):
+        return _freeze_config(value.tolist())
+    if isinstance(value, (set, frozenset)):
+        items = sorted(map(_freeze_config, value), key=lambda v: (type(v).__qualname__, repr(v)))
+        return (type(value).__name__, tuple(items))
+    if isinstance(value, (tuple, list)):
+        return tuple(map(_freeze_config, value))
+    if hasattr(value, "to_dict"):
+        return _freeze_config(value.to_dict())
+    if hasattr(value, "__dict__") and type(value).__hash__ is None:
+        return _freeze_config(vars(value))
+    return value
+
+
+def clip_processor_signature(processor):
+    """Identify image transforms without including tokenizer state or call counters."""
+    image = getattr(processor, "image_processor", processor)
+    fields = (
+        "size", "crop_size", "image_mean", "image_std", "mean", "std", "resample",
+        "rescale_factor", "do_resize", "do_rescale", "do_center_crop", "do_normalize",
+        "do_convert_rgb", "data_format", "input_data_format", "config",
+    )
+
+    def signature(obj):
+        cls = type(obj)
+        return (cls.__module__, cls.__qualname__,
+                tuple((k, _freeze_config(getattr(obj, k))) for k in fields if hasattr(obj, k)))
+
+    return (signature(processor), signature(image),
+            _freeze_config(image.to_dict()) if hasattr(image, "to_dict") else None)
+
+
+def clip_frame_feature_cache_key(
+    media_state_key, timeline_policy, frame_position, *, model_key, processor_signature,
+    device, dtype, amp_mode, model_revision=None, color="rgb", resolution=None,
+    normalize=True, full_precision=False,
+):
+    """Identify a single embedding independently of grid size, order and sample batch."""
+    if model_revision is None and isinstance(model_key, tuple) and model_key[:1] == ("hf_clip",):
+        model_revision = model_key[5] if len(model_key) > 5 else None
+    return (
+        "clip_frame", media_state_key, timeline_policy, frame_position, model_key,
+        model_revision, processor_signature, color, resolution, bool(normalize),
+        str(device), str(dtype), amp_mode, bool(full_precision),
+    )
+
+
+def _clip_frame_groups(
+    owner, model, processor, groups, *, model_key, device, normalize, full_precision,
+    color, resolution, model_revision,
+):
+    """Pin hits locally, then encode unique misses across groups before publishing any."""
+    import torch
+
+    from .image import arrays_to_pil, sample_frames
+
+    config = _runtime_config(owner)
+    model_config = getattr(model, "config", None)
+    revision = (
+        model_revision or config.get("model_revision") or config.get("revision"),
+        getattr(model_config, "_commit_hash", None),
+        getattr(model_config, "revision", None),
+    )
+    dtype = resolve_torch_dtype(str(device), config.get("dtype", "auto"))
+    amp = (not full_precision and bool(config.get("amp_enabled", True))
+           and str(device).startswith("cuda") and dtype in (torch.float16, torch.bfloat16))
+    identity = dict(
+        model_key=model_key, model_revision=revision,
+        processor_signature=clip_processor_signature(processor),
+        device=device, dtype=(getattr(model, "dtype", None), dtype),
+        amp_mode=(amp, dtype if amp else None), color=color, resolution=resolution,
+        normalize=normalize, full_precision=full_precision,
+    )
+    cache = _clip_feature_cache(owner)
+    rows = {}
+    orders = []
+    pending = {}
+    for state, policy, positions, images, path in groups:
+        order = []
+        missing = {}
+        for index, position in enumerate(positions):
+            key = clip_frame_feature_cache_key(state, policy, position, **identity)
+            order.append(key)
+            if key in rows or key in pending:
+                continue
+            row = cache.get(key)
+            if row is not None:
+                rows[key] = row
+            else:
+                pending[key] = None
+                missing[key] = index
+        if missing:
+            if images is None:
+                ordinals = [positions[i] for i in missing.values()]
+                try:
+                    decoded = arrays_to_pil(sample_frames(path, color=color, ordinals=ordinals))
+                except Exception as exc:
+                    logger.warning("CLIP frame read failed for %s: %s", path, exc)
+                    decoded = []
+                if len(decoded) != len(missing):
+                    # An incomplete decode cannot safely be mapped to ordinals.
+                    for key in missing:
+                        del pending[key]
+                    orders.append([])
+                    continue
+                pending.update(zip(missing, decoded))
+            else:
+                for key, index in missing.items():
+                    pending[key] = images[index]
+        orders.append(order)
+
+    if pending:
+        features = _encode_clip_image_chunks(
+            owner, model, processor, list(pending.values()), device=device,
+            normalize=normalize, chunk_size=_max_clip_images_per_forward(owner),
+            full_precision=full_precision, stats=cache,
+        )
+        rows.update(zip(pending, features))
+    results = [torch.stack([rows[key] for key in order]) if order else None for order in orders]
+    for key in pending:
+        cache.put(key, rows[key])
+    return results
+
+
+def cached_clip_video_frame_feature_groups(
+    owner, model, processor, samples, *, model_key, device, max_frames=32,
+    ordinals=None, normalize=True, full_precision=False, model_revision=None,
+    color="rgb", resolution=None, load_images=None,
+):
+    """Use verified video counts when available and let the normal sampler verify cold grids."""
+    from .image import _video_indices, arrays_to_pil, sample_frames
+
+    pipeline = current_pipeline() or getattr(owner, "pipeline", None)
+    if pipeline is not None and current_pipeline() is None:
+        context = pipeline_context(pipeline)
+    else:
+        context = nullcontext()
+    with context:
+        groups = []
+        totals = getattr(getattr(pipeline, "_frame_cache", None), "_totals", {})
+        verified = _clip_feature_cache(owner).totals
+        decoder = getattr(pipeline, "_video_decoder", "opencv")
+        for sample in samples:
+            state = media_state_key(sample.path)
+            video = (*state, 0, decoder)
+            total = totals.get(video, verified.get(video, 0))
+            images = None
+            policy = "ordinals"
+            if sample.is_video and ordinals is not None:
+                positions = tuple(ordinals)
+            elif sample.is_video and total > 0:
+                positions = tuple(_video_indices(total, max_frames))
+            else:
+                try:
+                    images = (load_images(sample) if load_images else arrays_to_pil(
+                        sample_frames(sample.path, color=color, max_frames=max_frames)
+                    ))
+                except Exception as exc:
+                    logger.warning("CLIP frame read failed for %s: %s", sample.path, exc)
+                    images = []
+                total = totals.get(video, 0)
+                positions = tuple(_video_indices(total, max_frames)) if total > 0 else ()
+                if not sample.is_video or len(positions) != len(images):
+                    # Never infer ordinals from a capped stream with an unknown count.
+                    policy = ("grid", max_frames) if sample.is_video else "image"
+                    positions = range(len(images))
+            groups.append((state, policy, positions, images, sample.path))
+        results = _clip_frame_groups(
+            owner, model, processor, groups, model_key=model_key, device=device,
+            normalize=normalize, full_precision=full_precision, color=color,
+            resolution=resolution, model_revision=model_revision,
+        )
+        # Explicit ordinal reads can also verify a count during the miss pass.
+        for state, policy, *_ in groups:
+            video = (*state, 0, decoder)
+            if policy == "ordinals" and totals.get(video, 0) > 0:
+                verified[video] = totals[video]
+        return results
+
+
+def cached_clip_video_frame_features(owner, model, processor, sample, **kwargs):
+    return cached_clip_video_frame_feature_groups(owner, model, processor, [sample], **kwargs)[0]
+
+
 def clip_image_features_cache_key(
     model_key: _HFClipKey,
     device: Any,
     cache_key: tuple[Any, ...],
     *,
     normalize: bool = True,
+    full_precision: bool = False,
 ) -> tuple[Any, ...]:
     """Return the canonical runtime cache key for CLIP image features."""
 
-    return (
+    key = (
         "clip_image_features",
         "transformers",
         model_key,
@@ -342,6 +611,7 @@ def clip_image_features_cache_key(
         bool(normalize),
         cache_key,
     )
+    return (*key, "full_precision") if full_precision else key
 
 
 def cached_clip_image_features(
@@ -355,17 +625,29 @@ def cached_clip_image_features(
     cache_key: tuple[Any, ...],
     normalize: bool = True,
     full_precision: bool = False,
+    frame_positions: Optional[Sequence[Any]] = None,
+    timeline_policy: str = "ordinals",
+    color: str = "rgb",
+    resolution: Optional[tuple[int, int]] = None,
+    model_revision: Optional[str] = None,
 ) -> Any:
     """Return cached Hugging Face CLIP image features for an image sequence."""
+
+    if frame_positions is not None:
+        return cached_clip_image_feature_groups(
+            owner, model, processor, [images], model_key=model_key, device=device,
+            cache_keys=[cache_key], frame_positions=[frame_positions],
+            timeline_policy=timeline_policy, color=color, resolution=resolution,
+            normalize=normalize, full_precision=full_precision, model_revision=model_revision,
+        )[0]
 
     key = clip_image_features_cache_key(
         model_key,
         device,
         cache_key,
         normalize=normalize,
+        full_precision=full_precision,
     )
-    if full_precision:
-        key = (*key, "full_precision")
 
     def compute() -> Any:
         image_values = list(images)
@@ -394,6 +676,7 @@ def _encode_clip_image_chunks(
     normalize: bool,
     chunk_size: int,
     full_precision: bool,
+    stats: Optional[_ClipFeatureCache] = None,
 ) -> Any:
     import torch
     from ayase.compat import extract_features
@@ -419,18 +702,29 @@ def _encode_clip_image_chunks(
                 )
             )
             with context:
+                if stats is not None:
+                    stats.encoder_calls += 1
                 features = model.get_image_features(**inputs)
                 if normalize:
                     features = _normalize_torch_features(features)
                 else:
                     features = extract_features(features)
+                if len(features) != len(chunk):
+                    raise ValueError("CLIP returned an unexpected number of image features")
+                if stats is not None:
+                    stats.encoded_frames += len(chunk)
                 outputs.append(features)
             start += len(chunk)
         except RuntimeError as exc:
-            if chunk_size <= 1 or not _is_cuda_oom(exc):
+            cuda_oom = isinstance(exc, getattr(torch.cuda, "OutOfMemoryError", ()))
+            if len(chunk) <= 1 or not (cuda_oom or _is_cuda_oom(exc)):
                 raise
-            _empty_cuda_cache(device)
-            chunk_size = max(1, chunk_size // 2)
+            chunk_size = max(1, len(chunk) // 2)
+            inputs = features = None
+        else:
+            continue
+        # Release the failed forward's traceback before reclaiming CUDA memory.
+        _empty_cuda_cache(device)
 
     if len(outputs) == 1:
         return outputs[0]
@@ -448,6 +742,11 @@ def cached_clip_image_feature_groups(
     cache_keys: Sequence[tuple[Any, ...]],
     normalize: bool = True,
     full_precision: bool = False,
+    frame_positions: Optional[Sequence[Sequence[Any]]] = None,
+    timeline_policy: str = "ordinals",
+    color: str = "rgb",
+    resolution: Optional[tuple[int, int]] = None,
+    model_revision: Optional[str] = None,
 ) -> List[Any]:
     """Return CLIP image features for multiple samples using one forward pass.
 
@@ -459,6 +758,20 @@ def cached_clip_image_feature_groups(
     if len(image_groups) != len(cache_keys):
         raise ValueError("image_groups and cache_keys must have the same length")
 
+    if frame_positions is not None:
+        if len(frame_positions) != len(image_groups):
+            raise ValueError("Expected one position grid per image group")
+        groups = []
+        for state, positions, images in zip(cache_keys, frame_positions, image_groups):
+            if len(positions) != len(images):
+                raise ValueError("Expected one position per image")
+            groups.append((state, timeline_policy, positions, images, None))
+        return _clip_frame_groups(
+            owner, model, processor, groups, model_key=model_key, device=device,
+            normalize=normalize, full_precision=full_precision, color=color,
+            resolution=resolution, model_revision=model_revision,
+        )
+
     results: List[Any] = [None] * len(image_groups)
     missing_indices: List[int] = []
     flattened_images: List[Any] = []
@@ -469,10 +782,8 @@ def cached_clip_image_feature_groups(
             model_key,
             device,
             cache_key,
-            normalize=normalize,
+            normalize=normalize, full_precision=full_precision,
         )
-        if full_precision:
-            key = (*key, "full_precision")
         cached = cached_runtime_value(owner, key, _MISSING)
         if cached is not _MISSING:
             results[idx] = cached

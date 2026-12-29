@@ -15,7 +15,9 @@ from time import perf_counter
 import urllib.request
 import warnings
 from abc import ABC, abstractmethod
+from contextlib import contextmanager
 from copy import copy, deepcopy
+from fractions import Fraction
 from functools import lru_cache
 from itertools import groupby, islice
 from pathlib import Path
@@ -26,16 +28,21 @@ from typing import (
     Dict,
     FrozenSet,
     Iterable,
+    Iterator,
     List,
     Literal,
     Optional,
     Sequence,
     Set,
     Tuple,
+    TYPE_CHECKING,
     Type,
     Union,
     cast,
 )
+
+if TYPE_CHECKING:
+    from .image import FrameRequest, FrameSubscriber, _FrameCache
 
 from .config import OutputRequirements
 from .models import (
@@ -48,10 +55,8 @@ from .models import (
     observe_metric_writes,
 )
 from .runtime import (
-    clone_frames,
     opt_in_all_provenance,
     pipeline_context,
-    readonly_view,
     runtime_module_config,
 )
 from ._introspection import (
@@ -517,6 +522,19 @@ class PipelineModule(ABC):
     def frame_prefetch_limits(self) -> tuple[Optional[int], ...]:
         """Declare fixed shared-reader requests for the main video. None means middle frame."""
         return ()
+
+    def frame_requests(self) -> tuple["FrameRequest", ...]:
+        """Declare grids for shared prefetch, including legacy uniform and middle grids."""
+        from .image import FrameRequest
+
+        return tuple(
+            FrameRequest("middle" if limit is None else "uniform", limit)
+            for limit in self.frame_prefetch_limits() if limit is None or limit > 0
+        )
+
+    def frame_subscriber(self, sample: Sample) -> Optional["FrameSubscriber"]:
+        """Opt into a sequential pass. Only process() should write to the sample."""
+        return None
 
     def on_mount(self) -> None:
         """Called when the module is loaded/initialized. Use for loading models/weights.
@@ -1332,9 +1350,9 @@ class Pipeline:
         self.module_call_counts: Dict[str, int] = {}
         self.module_failures: Dict[str, str] = {}
         # Per-sample/batch cache of exact frame indices and converted pixels.
-        from .image import _FrameCache
+        from .image import DEFAULT_FRAME_CACHE_BYTES, _FrameCache
 
-        self._frame_cache = _FrameCache(128 * 1024 * 1024)
+        self._frame_cache = _FrameCache(DEFAULT_FRAME_CACHE_BYTES)
         self._prefetched_frame_caches: tuple[_FrameCache, ...] = ()
         self.prefetch_workers = max(
             (int(module.config.get("prefetch_workers", 0)) for module in self.modules), default=0
@@ -1390,18 +1408,160 @@ class Pipeline:
             if self.modules
             else True
         )
-        # Maps stats field name -> (QualityMetrics field name, count)
+        # Maps stats field name -> canonical QualityMetrics field name
         self._AVG_METRIC_MAP: Dict[str, str] = {
             "avg_technical_score": "technical_score",
             "avg_aesthetic_score": "aesthetic_v25_score",
             "avg_motion_score": "motion_score",
         }
         self._metric_counts: Dict[str, int] = {k: 0 for k in self._AVG_METRIC_MAP}
+        self._metric_sums: Dict[str, Fraction] = {}
         self._start_needs_reset = False
 
         # Give modules access to pipeline for batch metrics
         for module in self.modules:
             module.pipeline = self
+
+    @property
+    def frame_cache_stats(self) -> Dict[str, int]:
+        """Cumulative decode counters, including prefetch and sequential streams."""
+        return cast(Dict[str, int], self._frame_cache.stats_snapshot())
+
+    def _stream_result(self, owner: PipelineModule, sample: Sample) -> Any:
+        from .image import stream_video_frames
+
+        key = ("stream", id(sample), sample.path)
+        results = self._runtime_value_cache.setdefault(key, {})
+        if owner not in results:
+            subscribers = {}
+            start = self.modules.index(owner)
+            for module in self.modules[start:]:
+                if not self._can_process(module):
+                    continue
+                hooks = self._hooks.get(module.name, {})
+                if module is not owner and (
+                    type(module).frame_subscriber is PipelineModule.frame_subscriber
+                    or "before" in hooks
+                ):
+                    break
+                if module in results:
+                    continue
+                try:
+                    subscriber = module.frame_subscriber(sample)
+                    if subscriber is not None:
+                        subscribers[id(subscriber.consume)] = (module, subscriber)
+                except Exception as exc:
+                    logger.warning("Cannot initialize %s stream: %s", module.name, exc)
+
+                if "after" in hooks:
+                    break
+
+            def failed(consume: Callable[..., None], error: Exception) -> None:
+                module, _ = subscribers.pop(id(consume))
+                results[module] = None
+                logger.warning("%s stream failed: %s", module.name, error)
+
+            try:
+                stream_video_frames(
+                    sample.path, [sub.consume for _, sub in subscribers.values()], on_error=failed,
+                    timeout=self.video_decode_timeout, stats=self._frame_cache.stats,
+                )
+            except Exception as exc:
+                logger.warning("Streaming %s failed: %s", sample.path, exc)
+                for module, _ in subscribers.values():
+                    results[module] = OSError(str(exc))
+            else:
+                for module, subscriber in subscribers.values():
+                    try:
+                        results[module] = subscriber.finish()
+                    except Exception as exc:
+                        results[module] = None
+                        logger.warning("%s stream summary failed: %s", module.name, exc)
+        if owner not in results:
+            return None
+        result = results[owner]
+        if isinstance(result, OSError):
+            self._decode_errors[sample.path] = str(result)
+            return None
+        return result
+
+    @contextmanager
+    def _frame_read_cache(self) -> Iterator["_FrameCache"]:
+        from .image import _FrameCache
+
+        if self._frame_cache_enabled:
+            yield self._frame_cache
+            return
+        cache = _FrameCache(0)
+        try:
+            yield cache
+        finally:
+            self._frame_cache.stats.add(cache.stats_snapshot())
+
+    def read_frame_plan(
+        self, path: Path, requests: Sequence["FrameRequest"]
+    ) -> List[List[Any]]:
+        """Return one ordered frame list per declaration, using this pipeline's decoder."""
+        from ._decode import DecodeError, Decoder
+
+        path = Path(path)
+        if self.video_decode_timeout and self._decoder is None:
+            self._decoder = Decoder(self.video_decode_timeout)
+        try:
+            with self._frame_read_cache() as cache:
+                return cast(List[List[Any]], cache.read_plan(
+                    path, self._path_cache_state(path), requests,
+                    decoder=self._video_decoder, isolated=self._decoder,
+                ))
+        except DecodeError as exc:
+            self._decode_errors[path] = str(exc)
+            self._decode_misses.add(path)
+            raise
+
+    def _frame_requests(self) -> tuple["FrameRequest", ...]:
+        return tuple(
+            request for module in self.modules if self._can_process(module)
+            for request in module.frame_requests()
+        )
+
+    def _prepare_frame_cache(self, samples: List[Sample]) -> None:
+        from .image import is_video_path
+
+        self._frame_cache.clear()
+        for cache in self._prefetched_frame_caches:
+            self._frame_cache.absorb(cache)
+        if self._prefetched_frame_caches or not self._frame_cache_enabled:
+            return
+        # Legacy hints alone remain opt-in via prefetch_workers.
+        if not any(
+            self._can_process(m) and type(m).frame_requests is not PipelineModule.frame_requests
+            for m in self.modules
+        ):
+            return
+        requests = self._frame_requests()
+        if not requests:
+            return
+        for sample in samples:
+            if not sample.is_video or not is_video_path(sample.path):
+                continue
+            path = sample.path
+            key = self._path_cache_state(path)
+            if self.video_decode_timeout:
+                from ._decode import DecodeError, Decoder
+
+                if self._decoder is None:
+                    self._decoder = Decoder(self.video_decode_timeout)
+                try:
+                    self._decoder.read(
+                        self._frame_cache, path, key, None, "bgr", self._video_decoder,
+                        limits=requests,
+                    )
+                except DecodeError as exc:
+                    logger.warning("Frame prefetch failed: %s", exc)
+            else:
+                self._frame_cache.read(
+                    path, key, None, "bgr", decoder=self._video_decoder, prefetch_limits=requests,
+                )
 
     def _path_cache_state(self, path: Path) -> tuple[Any, ...]:
         """Key only decoded pixels by media state, independently of row inputs."""
@@ -1414,27 +1574,26 @@ class Pipeline:
         ordinals: Optional[Sequence[int]] = None,
     ) -> List[Any]:
         from ._decode import DecodeError, Decoder
-        from .image import _FrameCache
 
         if self._decoder is None:
             self._decoder = Decoder(self.video_decode_timeout)
-        cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
         try:
-            return cast(
-                List[Any],
-                self._decoder.read(
-                    cache,
-                    path,
-                    self._path_cache_state(path),
-                    limit,
-                    color,
-                    self._video_decoder,
-                    known,
-                    floor,
-                    (),
-                    ordinals,
-                ),
-            )
+            with self._frame_read_cache() as cache:
+                return cast(
+                    List[Any],
+                    self._decoder.read(
+                        cache,
+                        path,
+                        self._path_cache_state(path),
+                        limit,
+                        color,
+                        self._video_decoder,
+                        known,
+                        floor,
+                        (),
+                        ordinals,
+                    ),
+                )
         except DecodeError as exc:
             self._decode_errors[path] = str(exc)
             self._decode_misses.add(path)
@@ -1452,9 +1611,7 @@ class Pipeline:
         floor_stride: bool = False, ordinals: Optional[Sequence[int]] = None,
     ) -> List[Any]:
         """Build the exact sampling grid and reuse frames shared with earlier grids."""
-        from .image import (
-            _FrameCache, _sample_frames_uncached, _sample_frames_uncached_detailed, is_video_path,
-        )
+        from .image import is_video_path
 
         max_frames = max(0, int(max_frames))
         color = str(color)
@@ -1467,27 +1624,13 @@ class Pipeline:
             frames = self._decode_video(
                 path, max_frames, color, known_count_only, floor_stride, ordinals
             )
-        elif ordinals is not None or (
-            self._video_decoder == "decord" and (floor_stride or is_video_path(path))
-        ):
-            cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
-            frames = cache.read(
-                path, self._path_cache_state(path), max_frames, color,
-                decoder=self._video_decoder, ordinals=ordinals, floor_stride=floor_stride,
-            )
-        elif not self._frame_cache_enabled:
-            if known_count_only or floor_stride:
-                frames, _ = _sample_frames_uncached_detailed(
-                    path, max_frames, color, known_count_only=True, floor_stride=floor_stride
-                )
-            else:
-                frames = _sample_frames_uncached(path, max_frames=max_frames, color=color)
-            frames = clone_frames(frames)
         else:
-            frames = self._frame_cache.read(
-                path, self._path_cache_state(path), max_frames, color,
-                known_count_only=known_count_only, floor_stride=floor_stride,
-            )
+            with self._frame_read_cache() as cache:
+                frames = cache.read(
+                    path, self._path_cache_state(path) if self._frame_cache_enabled else (),
+                    max_frames, color, decoder=self._video_decoder, ordinals=ordinals,
+                    known_count_only=known_count_only, floor_stride=floor_stride,
+                )
         if not frames:
             self._decode_misses.add(path)
         return cast(List[Any], frames)
@@ -1495,22 +1638,18 @@ class Pipeline:
     @timed("decode.representative")
     def load_representative_frame(self, path: Path, color: str = "rgb") -> Optional[Any]:
         """Load the middle frame, including a cache hit from any earlier sampling grid."""
-        from .image import _FrameCache, _load_representative_frame_uncached, is_video_path
+        from .image import is_video_path
 
         color = str(color)
         path = Path(path)
         if self.video_decode_timeout and is_video_path(path):
             frames = self._decode_video(path, None, color)
-        elif self._video_decoder == "decord" and is_video_path(path):
-            cache = self._frame_cache if self._frame_cache_enabled else _FrameCache(0)
-            frames = cache.read(path, self._path_cache_state(path), None, color, decoder="decord")
-        elif not self._frame_cache_enabled:
-            frame = _load_representative_frame_uncached(path, color=color)
-            if frame is None:
-                self._decode_misses.add(path)
-            return readonly_view(frame) if frame is not None else None
         else:
-            frames = self._frame_cache.read(path, self._path_cache_state(path), None, color)
+            with self._frame_read_cache() as cache:
+                frames = cache.read(
+                    path, self._path_cache_state(path) if self._frame_cache_enabled else (),
+                    None, color, decoder=self._video_decoder,
+                )
         if not frames:
             self._decode_misses.add(path)
         return frames[0] if frames else None
@@ -1540,6 +1679,17 @@ class Pipeline:
         if key not in self._runtime_resource_cache:
             self._runtime_resource_cache[key] = factory()
         return self._runtime_resource_cache[key]
+
+    def _clear_runtime_values(self) -> None:
+        """Release per-sample payloads while retaining run-wide CLIP counters."""
+        from .runtime import _ClipFeatureCache
+
+        key = ("clip_frame_features",)
+        cache = self._runtime_value_cache.get(key)
+        self._runtime_value_cache.clear()
+        if isinstance(cache, _ClipFeatureCache):
+            cache.clear()
+            self._runtime_value_cache[key] = cache
 
     def get_runtime_value(self, key: tuple[Any, ...], factory: Callable[[], Any]) -> Any:
         """Return a shared value for the sample currently being processed."""
@@ -1865,12 +2015,12 @@ class Pipeline:
     def _sample_size(sample: Sample) -> int:
         """Return the best-known on-disk size for a sample."""
         if sample.video_metadata:
-            return sample.video_metadata.file_size
+            return cast(int, sample.video_metadata.file_size)
         if sample.image_metadata:
-            return sample.image_metadata.file_size
+            return cast(int, sample.image_metadata.file_size)
         if sample.path.exists():
             try:
-                return sample.path.stat().st_size
+                return cast(int, sample.path.stat().st_size)
             except OSError:
                 logger.debug(f"Failed to stat size for {sample.path}")
         return 0
@@ -1879,6 +2029,7 @@ class Pipeline:
         """Reset sample-derived aggregate stats before rebuilding from results."""
         self.stats = DatasetStats(total_samples=0, valid_samples=0, invalid_samples=0, total_size=0)
         self._metric_counts = {k: 0 for k in self._AVG_METRIC_MAP}
+        self._metric_sums = {}
 
     def _update_average_stat(self, stats_field: str, value: Optional[float], delta: int) -> None:
         """Apply or remove a sample value from a running average."""
@@ -1889,25 +2040,18 @@ class Pipeline:
             # The exact integer is reportable but cannot enter a float average.
             return
         count = self._metric_counts[stats_field]
-        prev_avg = getattr(self.stats, stats_field, None) or 0.0
-        if delta > 0:
-            new_count = count + 1
-            new_avg = ((prev_avg * count) + value) / new_count
-            if not math.isfinite(new_avg):
-                new_avg = prev_avg * (count / new_count) + value / new_count
-        else:
-            if count == 0:
-                return
-            new_count = count - 1
-            if new_count == 0:
-                self._metric_counts[stats_field] = 0
-                setattr(self.stats, stats_field, None)
-                return
-            new_avg = ((prev_avg * count) - value) / new_count
-            if not math.isfinite(new_avg):
-                new_avg = prev_avg + (prev_avg - value) / new_count
-        self._metric_counts[stats_field] = new_count
-        setattr(self.stats, stats_field, new_avg)
+        if count == 0 and delta < 0:
+            return
+        # Exact totals make removing a contribution reversible even after cancellation.
+        count += delta
+        self._metric_counts[stats_field] = count
+        if not count:
+            self._metric_sums.pop(stats_field, None)
+            setattr(self.stats, stats_field, None)
+            return
+        total = self._metric_sums.get(stats_field, Fraction()) + delta * Fraction(float(value))
+        self._metric_sums[stats_field] = total
+        setattr(self.stats, stats_field, float(total / count))
 
     @staticmethod
     def _update_issue_counter(counter: Dict[str, int], key: str, delta: int) -> None:
@@ -1955,11 +2099,11 @@ class Pipeline:
 
         qm = sample.quality_metrics
         if qm:
-            dumped = qm.canonical_model_dump()
+            # Canonical fields live in the instance dict. Missing names must not
+            # trigger deprecated aliases (including protocol-specific lip sync).
+            fields = vars(qm)
             for stats_field, qm_field in self._AVG_METRIC_MAP.items():
-                # model_dump().get() silently yields None for removed fields
-                # instead of emitting a DeprecationWarning per sample.
-                self._update_average_stat(stats_field, dumped.get(qm_field), delta)
+                self._update_average_stat(stats_field, fields.get(qm_field), delta)
 
         for issue in sample.validation_issues:
             sev = issue.severity.value
@@ -2138,6 +2282,8 @@ class Pipeline:
             try:
                 self._dispose_modules(self.modules, [])
             finally:
+                self._frame_cache.clear()
+                self._clear_runtime_values()
                 self._close_decoder()
                 self._runtime_resource_cache.clear()
                 self._start_needs_reset = True
@@ -2235,6 +2381,7 @@ class Pipeline:
         self.module_failures = {}
         self._availability_excluded = {}
         self._frame_cache.clear()
+        self._frame_cache.reset_stats()
         self._runtime_value_cache = {}
         # Inert/unusable implementations never mount. Existing expert wrappers
         # can still detect their real backend without changing standard-install
@@ -2421,12 +2568,8 @@ class Pipeline:
         """
         self._sanitize_stats()
         previous = self.stats
-        self.stats = DatasetStats(total_samples=0, valid_samples=0, invalid_samples=0, total_size=0)
-        self._metric_counts = {k: 0 for k in self._AVG_METRIC_MAP}
-        for field in DatasetStats.model_fields:
-            if field in self._REBUILT_STATS_FIELDS:
-                continue
-            setattr(self.stats, field, getattr(previous, field))
+        self._reset_rebuilt_stats()
+        self._restore_saved_stats(previous)
         for sample in self.results.values():
             self._apply_sample_stats(sample, 1)
 
@@ -2448,6 +2591,8 @@ class Pipeline:
             try:
                 self._dispose_modules(lifecycle_modules, all_samples)
             finally:
+                self._frame_cache.clear()
+                self._clear_runtime_values()
                 self._close_decoder()
                 self._runtime_resource_cache.clear()
                 self._staged_active = False
@@ -2478,10 +2623,6 @@ class Pipeline:
                     self._register_module_failure(sample, module.name, detail)
             finally:
                 self._active_dataset_module = None
-
-        # post_process() can append issues / change validity after results were
-        # stored; refold those into the sample-derived aggregate stats.
-        self._rebuild_sample_stats()
 
     @timed("dispose")
     def _dispose_modules(
@@ -2713,7 +2854,7 @@ class Pipeline:
             return deepcopy(metrics.canonical_model_dump())
         # Preserve explicit None keys for rollback while avoiding a recursive copy
         # of hundreds of absent scalar values. Include mutable defaults too.
-        state = vars(metrics).copy()
+        state: Dict[str, Any] = vars(metrics).copy()
         for key, value in state.items():
             if value is not None and type(value) not in (float, int, str, bool):
                 state[key] = deepcopy(value)
@@ -2958,10 +3099,8 @@ class Pipeline:
         for module_name, detail in self.module_failures.items():
             self._register_module_failure(sample, module_name, detail)
 
-        self._frame_cache.clear()
-        for cache in self._prefetched_frame_caches:
-            self._frame_cache.absorb(cache)
-        self._runtime_value_cache = {}
+        self._prepare_frame_cache([sample])
+        self._clear_runtime_values()
         try:
             with pipeline_context(self):
                 for module in self.modules:
@@ -2970,7 +3109,7 @@ class Pipeline:
                     sample = self._process_module_batch(module, [sample], single=True)[0]
         finally:
             self._frame_cache.clear()
-            self._runtime_value_cache = {}
+            self._clear_runtime_values()
 
         # Cache the result and keep aggregate stats in sync.
         self._store_result(str_path, sample, signature=signature, manifest=manifest)
@@ -3143,10 +3282,8 @@ class Pipeline:
 
         if pending_samples:
             active_samples = pending_samples
-            self._frame_cache.clear()
-            for cache in self._prefetched_frame_caches:
-                self._frame_cache.absorb(cache)
-            self._runtime_value_cache = {}
+            self._prepare_frame_cache(pending_samples)
+            self._clear_runtime_values()
             try:
                 with pipeline_context(self):
                     for module in self.modules:
@@ -3155,7 +3292,7 @@ class Pipeline:
                         active_samples = self._process_module_batch(module, active_samples)
             finally:
                 self._frame_cache.clear()
-                self._runtime_value_cache = {}
+                self._clear_runtime_values()
 
             for (idx, str_path, signature, manifest), sample in zip(pending_meta, active_samples):
                 self._store_result(str_path, sample, signature=signature, manifest=manifest)
@@ -3264,7 +3401,7 @@ class Pipeline:
                             for index, sample in zip(chunk, processed):
                                 outputs[index] = sample
                             self._frame_cache.clear()
-                            self._runtime_value_cache.clear()
+                            self._clear_runtime_values()
                 finally:
                     try:
                         if releasable:
@@ -3276,7 +3413,7 @@ class Pipeline:
                     finally:
                         self._runtime_resource_cache = resources
                     self._frame_cache.clear()
-                    self._runtime_value_cache.clear()
+                    self._clear_runtime_values()
         except BaseException:
             for module, position in positions:
                 module._restore_features(position)
@@ -3302,15 +3439,7 @@ class Pipeline:
             return
         source = iter(samples)
         if self.prefetch_workers > 0 and self._frame_cache_enabled:
-            limits = tuple(
-                dict.fromkeys(
-                    limit
-                    for module in self.modules
-                    if self._can_process(module)
-                    for limit in module.frame_prefetch_limits()
-                    if limit is None or limit > 0
-                )
-            )
+            limits = self._frame_requests()
         else:
             limits = ()
 

@@ -18,6 +18,7 @@ Backend: **lpips** library (AlexNet, VGG, or SqueezeNet backbone).
 
 import logging
 import random
+from math import isqrt
 from typing import List, Optional, Tuple
 
 import cv2
@@ -27,6 +28,13 @@ from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
 
 logger = logging.getLogger(__name__)
+
+
+def _decode_pair(flat_idx: int, n: int) -> Tuple[int, int]:
+    """Invert the upper triangle in row-major order by counting from its end."""
+    remaining = n * (n - 1) // 2 - 1 - flat_idx
+    row = (1 + isqrt(1 + 8 * remaining)) // 2
+    return n - 1 - row, n - 1 - (remaining - row * (row - 1) // 2)
 
 
 class ImageLPIPSModule(PipelineModule):
@@ -48,6 +56,8 @@ class ImageLPIPSModule(PipelineModule):
         "diversity_batch_size": 64,  # Pairs stacked per LPIPS forward pass
         # Seed for reproducible pair subsampling in the diversity metric.
         "seed": 42,
+        "unconditioned_policy": "skip",  # "pool" forms a separate unconditioned group
+        "max_cache_items": 1024,  # Retain the first eligible resized images
     }
     models = [
         {
@@ -67,6 +77,8 @@ class ImageLPIPSModule(PipelineModule):
 
     def reset_cohort(self) -> None:
         self._tensor_cache.clear()
+        self._skipped_slots.clear()
+        self.last_diversity_stats = {}
 
     def __init__(self, config: Optional[dict] = None) -> None:
         super().__init__(config)
@@ -74,7 +86,13 @@ class ImageLPIPSModule(PipelineModule):
         self._lpips_model = None
         self._device = "cpu"
         self._backend = None
+        self.unconditioned_policy = self.config["unconditioned_policy"]
+        if self.unconditioned_policy not in ("skip", "pool"):
+            logger.warning("Invalid unconditioned_policy %r, using skip", self.unconditioned_policy)
+            self.unconditioned_policy = "skip"
+        self.last_diversity_stats: dict = {}
         # Cache (condition key, resized RGB image) for diversity computation
+        self._skipped_slots: List[int] = []
         self._tensor_cache: List[Tuple[Optional[str], np.ndarray]] = []
 
     def setup(self) -> None:
@@ -125,7 +143,7 @@ class ImageLPIPSModule(PipelineModule):
             # Cache for diversity computation — keyed by the conditioning
             # reference so pairs are only formed within one condition.
             ref_path = getattr(sample, "reference_path", None)
-            self._cache_for_diversity(str(ref_path) if ref_path else None, sample_img)
+            self._cache_for_diversity(str(ref_path) if ref_path is not None else None, sample_img)
 
             # Per-sample FR LPIPS requires reference_path
             if ref_path is None:
@@ -146,55 +164,54 @@ class ImageLPIPSModule(PipelineModule):
         return sample
 
     def post_process(self, all_samples: List[Sample]) -> None:
-        """Compute dataset-level LPIPS diversity from cached images.
-
-        Per the published diversity protocol, pairs are only formed between
-        outputs produced for the *same* conditioning input
-        (``reference_path``) — not across the whole dataset.
-        """
-        # Group cached outputs by condition key; conditions with one output
-        # contribute nothing.
+        """Average condition means. Skipped pairs are eligible cached pairs without a score."""
         groups: dict = {}
-        for idx, (key, _img) in enumerate(self._tensor_cache):
-            groups.setdefault(key, []).append(idx)
+        for idx, (key, _) in enumerate(self._tensor_cache):
+            if key is not None or self.unconditioned_policy == "pool":
+                groups.setdefault(key, []).append(idx)
 
+        eligible = sum(len(g) * (len(g) - 1) // 2 for g in groups.values())
+        selected = computed = 0
         try:
-            max_pairs = self.config.get("diversity_max_pairs", 500)
-            seed = int(self.config.get("seed", 42))
-            rng = random.Random(seed)
-
-            per_condition: List[float] = []
+            limit = max(0, int(self.config["diversity_max_pairs"]))
+            batch_size = max(1, int(self.config["diversity_batch_size"]))
+            rng = random.Random(int(self.config["seed"]))
+            per_condition = []
             for key in sorted(groups, key=lambda ref: (ref is None, ref)):
                 indices = groups[key]
-                if len(indices) < 2:
-                    continue
+                n = len(indices)
+                total = n * (n - 1) // 2
+                ranks = range(total) if total <= limit else rng.sample(range(total), limit)
+                selected += len(ranks)
+                distance_sum = 0.0
+                count = 0
+                for start in range(0, len(ranks), batch_size):
+                    pairs = []
+                    for rank in ranks[start:start + batch_size]:
+                        i, j = _decode_pair(rank, n)
+                        pairs.append((indices[i], indices[j]))
+                    distances = self._compute_distances_batched(pairs)
+                    distance_sum += sum(distances)
+                    count += len(distances)
+                    computed += len(distances)
+                if count:
+                    per_condition.append(distance_sum / count)
 
-                all_pairs = [
-                    (i, j) for a, i in enumerate(indices) for j in indices[a + 1 :]
-                ]
-                if len(all_pairs) > max_pairs:
-                    all_pairs = rng.sample(all_pairs, max_pairs)
-
-                distances = self._compute_distances_batched(all_pairs)
-                if distances:
-                    per_condition.append(float(np.mean(distances)))
-
-            if per_condition:
-                diversity = float(np.mean(per_condition))
-                # Store in pipeline stats
-                if hasattr(self, "pipeline") and self.pipeline:
-                    if hasattr(self.pipeline, "add_dataset_metric"):
-                        self.pipeline.add_dataset_metric("lpips_diversity", diversity)
-                logger.info(
-                    "ImageLPIPS diversity: %.4f (over %d conditions)",
-                    diversity,
-                    len(per_condition),
-                )
-
+            if per_condition and self.pipeline:
+                self.pipeline.add_dataset_metric("lpips_diversity", float(np.mean(per_condition)))
         except Exception as e:
             logger.warning("ImageLPIPS diversity computation failed: %s", e)
         finally:
-            self._tensor_cache = []
+            self._tensor_cache.clear()
+            self._skipped_slots.clear()
+            self.last_diversity_stats = {
+                "eligible_pairs": eligible,
+                "selected_pairs": selected,
+                "computed_pairs": computed,
+                "skipped_pairs": eligible - computed,
+            }
+            logger.info("ImageLPIPS diversity %s", self.last_diversity_stats,
+                        extra=self.last_diversity_stats)
 
     # -- Internal methods -------------------------------------------------------
 
@@ -213,7 +230,15 @@ class ImageLPIPSModule(PipelineModule):
 
     def _cache_for_diversity(self, key: Optional[str], img: np.ndarray) -> None:
         """Cache an image for diversity computation under its condition key."""
-        self._tensor_cache.append((key, img))
+        skip = key is None and self.unconditioned_policy == "skip"
+        if len(self._tensor_cache) < int(self.config["max_cache_items"]):
+            if skip:
+                # Preserve cohort indices without retaining unused image data.
+                self._skipped_slots.append(len(self._tensor_cache))
+                img = np.empty(0, dtype=np.uint8)
+            self._tensor_cache.append((key, img))
+        elif not skip and self._skipped_slots:
+            self._tensor_cache[self._skipped_slots.pop()] = (key, img)
 
     def _to_tensor(self, img_rgb: np.ndarray):
         """RGB uint8 HWC -> LPIPS tensor (1,3,H,W) in [-1, 1]."""
@@ -245,23 +270,14 @@ class ImageLPIPSModule(PipelineModule):
             logger.debug("LPIPS batched computation missing torch: %s", e)
             return []
 
-        chunk = max(1, int(self.config.get("diversity_batch_size", 64)))
-        distances: List[float] = []
-        for start in range(0, len(pairs), chunk):
-            chunk_pairs = pairs[start:start + chunk]
-            a_list = []
-            b_list = []
-            for i, j in chunk_pairs:
-                a_list.append(self._to_tensor(self._tensor_cache[i][1]))
-                b_list.append(self._to_tensor(self._tensor_cache[j][1]))
-            try:
-                t_a = torch.cat(a_list, dim=0).to(self._device)
-                t_b = torch.cat(b_list, dim=0).to(self._device)
-                with torch.no_grad():
-                    out = self._lpips_model(t_a, t_b)
-                for val in out.view(-1).cpu().numpy().tolist():
-                    distances.append(float(val))
-            except Exception as e:
-                logger.debug("LPIPS batched forward failed: %s", e)
-        return distances
+        try:
+            a = torch.cat([self._to_tensor(self._tensor_cache[i][1]) for i, _ in pairs])
+            b = torch.cat([self._to_tensor(self._tensor_cache[j][1]) for _, j in pairs])
+            with torch.no_grad():
+                out = self._lpips_model(a.to(self._device), b.to(self._device))
+            return [float(v) for v in out.reshape(-1).cpu().tolist() if np.isfinite(v)]
+        except Exception as e:
+            logger.debug("LPIPS batched forward failed: %s", e)
+            return []
+
     deviations = {"image_lpips": "Official LPIPS distance is computed at218-231; image_lpips is then clipped[0,1] at135, while lpips_diversity averages unclipped pairwise distances at141-192."}

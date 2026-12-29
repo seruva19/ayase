@@ -12,7 +12,7 @@ from ayase.models import Sample, ValidationIssue, ValidationSeverity
 from ayase.pipeline import PipelineModule
 from ayase.compat import extract_features
 from ayase.runtime import (
-    cached_clip_image_feature_groups,
+    cached_clip_video_frame_feature_groups,
     cached_clip_image_features,
     cached_clip_text_features,
     media_state_key,
@@ -172,6 +172,10 @@ class SemanticAlignmentModule(PipelineModule):
         if not self._ml_available:
             return sample
 
+        if self._backend == "transformers":
+            self.process_batch([sample])
+            return sample
+
         caption_text = self._get_caption_text(sample)
 
         if not caption_text:
@@ -208,8 +212,6 @@ class SemanticAlignmentModule(PipelineModule):
 
         try:
             prepared = []
-            image_groups = []
-            cache_keys = []
             captions = []
 
             for sample in samples:
@@ -217,13 +219,7 @@ class SemanticAlignmentModule(PipelineModule):
                 if not caption_text:
                     continue
 
-                frames = self._load_frames(sample)
-                if not frames:
-                    continue
-
                 prepared.append((sample, caption_text))
-                image_groups.append(frames)
-                cache_keys.append((self.max_frames, media_state_key(sample.path)))
                 captions.append(caption_text)
 
             if not prepared:
@@ -237,14 +233,15 @@ class SemanticAlignmentModule(PipelineModule):
                 model_key=self._clip_model_key,
                 device=self._device,
             )
-            image_feature_groups = cached_clip_image_feature_groups(
+            image_feature_groups = cached_clip_video_frame_feature_groups(
                 self,
                 self._model,
                 self._processor,
-                image_groups,
+                [sample for sample, _ in prepared],
                 model_key=self._clip_model_key,
                 device=self._device,
-                cache_keys=cache_keys,
+                max_frames=self.max_frames,
+                load_images=self._load_frames,
             )
 
             for idx, ((sample, caption_text), image_features) in enumerate(

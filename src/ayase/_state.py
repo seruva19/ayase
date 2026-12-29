@@ -141,6 +141,7 @@ def load_state(pipeline: "Pipeline", path: Path) -> None:
     previous_manifests = pipeline._result_manifests
     previous_stats = pipeline.stats.model_copy(deep=True)
     previous_invalid = pipeline._invalid_dataset_values
+    previous_metric_sums = pipeline._metric_sums
     previous_metric_counts = dict(pipeline._metric_counts)
     previous_start_needs_reset = pipeline._start_needs_reset
     previous_restored_checkpoint = pipeline._restored_checkpoint
@@ -236,6 +237,7 @@ def load_state(pipeline: "Pipeline", path: Path) -> None:
         pipeline.stats = previous_stats
         pipeline._invalid_dataset_values = previous_invalid
         pipeline._metric_counts = previous_metric_counts
+        pipeline._metric_sums = previous_metric_sums
         pipeline._start_needs_reset = previous_start_needs_reset
         pipeline._restored_checkpoint = previous_restored_checkpoint
         logger.error(f"Failed to load state: {e}")

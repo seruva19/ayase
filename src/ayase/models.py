@@ -2257,6 +2257,8 @@ class DatasetStats(BaseModel):
     avgen_bench_metrics: Optional[Dict[str, Any]] = (
         None  # Raw means, counts, identities and evidence
     )
+    mmd_selfsplit_shuffled: Optional[float] = None  # Mean over shuffled splits
+    mmd_selfsplit_shuffled_std: Optional[float] = None  # Population standard deviation
     mmd_selfsplit: Optional[float] = None  # Within-dataset V-JEPA2 self-split diagnostic
     jedi_score: Optional[float] = None  # Official V-JEPA polynomial MMD (lower=better)
     jedi_generated_count: Optional[int] = None

@@ -12,6 +12,7 @@ from typing import List, Optional
 
 import numpy as np
 
+from ayase._frechet import DEFAULT_SVD_MEMORY_BUDGET, frechet_distance
 from ayase.base_modules import BatchMetricModule
 from ayase.image import load_representative_frame
 from ayase.models import Sample
@@ -35,6 +36,7 @@ class FIDModule(BatchMetricModule):
     }
     description = "Fréchet Inception Distance for image generation (batch metric)"
     default_config = {
+        "svd_memory_budget_bytes": DEFAULT_SVD_MEMORY_BUDGET,
         "device": "auto",
         "resize": 299,
     }
@@ -138,15 +140,7 @@ class FIDModule(BatchMetricModule):
         features: List[np.ndarray],
         reference_features: Optional[List[np.ndarray]] = None,
     ) -> Optional[float]:
-        gen = np.stack(features).astype(np.float64)
-        if not reference_features:
-            logger.info(
-                "fid: no reference features provided; "
-                "metric is undefined without a reference set"
-            )
-            return None
-        ref = np.stack(reference_features).astype(np.float64)
-        return self._frechet_distance(gen, ref)
+        return self._frechet_distance(features, reference_features)
 
     def _extract_inception(self, frame: np.ndarray) -> Optional[np.ndarray]:
         try:
@@ -204,42 +198,5 @@ class FIDModule(BatchMetricModule):
             return samples
         return super().process_batch(samples)
 
-    def _frechet_distance(self, x: np.ndarray, y: np.ndarray) -> Optional[float]:
-        mu_x = np.mean(x, axis=0)
-        mu_y = np.mean(y, axis=0)
-        diff = mu_x - mu_y
-
-        if len(x) < 2 or len(y) < 2:
-            return float(diff @ diff)
-
-        cov_x = np.atleast_2d(np.cov(x, rowvar=False))
-        cov_y = np.atleast_2d(np.cov(y, rowvar=False))
-        try:
-            from scipy import linalg
-
-            covmean = linalg.sqrtm(cov_x @ cov_y)
-            if not np.isfinite(covmean).all():
-                eps = 1e-6
-                offset = np.eye(cov_x.shape[0]) * eps
-                covmean = linalg.sqrtm((cov_x + offset) @ (cov_y + offset))
-            if not np.isfinite(covmean).all():
-                logger.warning("FID covariance square root is non-finite; metric left unset")
-                return None
-            if np.iscomplexobj(covmean):
-                max_imag = float(np.max(np.abs(np.diag(covmean).imag)))
-                if max_imag > 1e-3:
-                    logger.warning(
-                        "FID covariance square root has significant imaginary residue "
-                        "(%.6g); metric left unset",
-                        max_imag,
-                    )
-                    return None
-                covmean = covmean.real
-            score = diff @ diff + np.trace(cov_x + cov_y - 2.0 * covmean)
-        except Exception as e:
-            logger.warning("FID covariance square root failed; metric left unset: %s", e)
-            return None
-        if not np.isfinite(score):
-            logger.warning("FID score is non-finite; metric left unset")
-            return None
-        return float(max(score, 0.0))
+    def _frechet_distance(self, x, y) -> Optional[float]:
+        return frechet_distance(x, y, self.config["svd_memory_budget_bytes"])

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import threading
 from contextlib import suppress
+from dataclasses import asdict, is_dataclass
 from pathlib import Path
 
 import numpy as np
@@ -98,9 +99,9 @@ class Decoder:
 
     def read(
         self, cache, path, key, limit, color, decoder, known=False, floor=False,
-        limits=(), ordinals=None,
+        limits=(), ordinals=None, requests=(),
     ):
-        from .image import _convert_frame_color, _video_indices
+        from .image import _convert_frame_color, _selection_indices
         from .runtime import readonly_view
 
         if ordinals is not None:
@@ -110,11 +111,22 @@ class Decoder:
             ordinals = list(map(int, ordinals))
         video = (*key, 0, decoder)
         total = cache._totals.get(video)
+        if video in cache._unknown and (known or floor):
+            return []
+
+        def grid(count):
+            if ordinals is not None:
+                return ordinals
+            return list(_selection_indices(
+                count, limit, floor_stride=floor, requests=requests, known=video not in cache._unknown,
+            ))
+
         if total and not limits:
-            indices = ordinals if ordinals is not None else _video_indices(total, limit, floor_stride=floor)
-            indices = list(indices)
+            indices = grid(total)
             if all((*video, i, "bgr") in cache._frames for i in indices):
                 frames = [cache._get((*video, i, "bgr")) for i in indices]
+                if not requests:
+                    cache.stats.frames_returned += len(frames)
                 return [readonly_view(_convert_frame_color(f, color)) for f in frames]
 
         try:
@@ -126,21 +138,21 @@ class Decoder:
                     "decoder": decoder,
                     "known": known,
                     "floor": floor,
-                    "limits": limits,
+                    "limits": [asdict(r) if is_dataclass(r) else r for r in limits],
+                    "requests": [asdict(r) for r in requests],
                     "budget": cache.max_bytes,
                 }
             )
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             raise DecodeError(f"Could not launch decoder for {path}: {exc}") from exc
+        cache.stats.add(info.get("stats", {}))
+        if info.get("unknown"):
+            cache._unknown.add(video)
         if info.get("error"):
             raise DecodeError(info["error"])
         total = info["total"]
         if total and total > 0:
-            indices = (
-                info["indices"]
-                if limits or ordinals is not None
-                else list(_video_indices(total, limit, floor_stride=floor))
-            )
+            indices = info["indices"] if limits else grid(total)
             if len(indices) != len(frames):
                 raise DecodeError(f"Incomplete frame grid for {path}")
             cache._totals[video] = total
@@ -148,11 +160,15 @@ class Decoder:
                 cache._store((*video, i, "bgr"), frame)
         if limits:
             return []
+        if not requests:
+            cache.stats.frames_returned += len(frames)
         return [readonly_view(_convert_frame_color(f, color)) for f in frames]
 
 
 def _serve():
-    from .image import _FrameCache
+    from .image import FrameRequest, _FrameCache, iter_video_frames
+
+    source = None
 
     with os.fdopen(os.dup(sys.stdout.fileno()), "wb") as stream:
         os.dup2(sys.stderr.fileno(), sys.stdout.fileno())
@@ -162,11 +178,29 @@ def _serve():
             except EOFError:
                 return
             path = Path(request["path"])
+            if request.get("stream"):
+                if source is None:
+                    source = iter_video_frames(path)
+                try:
+                    item = next(source, None)
+                except Exception as exc:
+                    write_message(stream, {"shapes": [], "error": str(exc)})
+                    return
+                if item is None:
+                    write_message(stream, {"shapes": []})
+                    return
+                index, frame, fps, total = item
+                write_message(stream, {"shapes": [frame.shape], "index": index,
+                                       "fps": fps, "total": total})
+                stream.write(np.ascontiguousarray(frame).data)
+                stream.flush()
+                continue
             decoder = request["decoder"]
-            limits = tuple(request["limits"])
+            limits = tuple(FrameRequest(**r) if isinstance(r, dict) else r for r in request["limits"])
             cache = _FrameCache(request["budget"] if limits else 0)
             ordinals = request["ordinals"]
-            frames = cache.read(
+            requests = tuple(FrameRequest(**r) for r in request["requests"])
+            frames = cache._read_grid(
                 path,
                 (),
                 request["limit"],
@@ -174,8 +208,13 @@ def _serve():
                 decoder=decoder,
                 known_count_only=request["known"],
                 floor_stride=request["floor"],
-                prefetch_limits=limits,
                 ordinals=ordinals,
+                requests=requests or tuple(
+                    r if isinstance(r, FrameRequest)
+                    else FrameRequest("middle" if r is None else "uniform", r)
+                    for r in limits
+                ),
+                prefetch=bool(limits),
             )
             indices = ordinals or []
             if limits:
@@ -186,6 +225,8 @@ def _serve():
                 stream,
                 {
                     "error": cache.last_error,
+                    "stats": cache.stats_snapshot(),
+                    "unknown": (0, decoder) in cache._unknown,
                     "total": cache._totals.get((0, decoder)),
                     "indices": indices,
                     "shapes": [frame.shape for frame in frames],

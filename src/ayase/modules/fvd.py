@@ -16,6 +16,7 @@ import cv2
 import numpy as np
 
 from ayase.models import Sample, QualityMetrics
+from ayase._frechet import DEFAULT_SVD_MEMORY_BUDGET, frechet_distance
 from ayase.base_modules import BatchMetricModule
 from ayase.pipeline import PipelineModule
 
@@ -39,6 +40,7 @@ class FVDModule(BatchMetricModule):
     }
     description = "Fréchet Video Distance for video generation evaluation (batch metric)"
     default_config = {
+        "svd_memory_budget_bytes": DEFAULT_SVD_MEMORY_BUDGET,
         "num_frames": 16,  # I3D expects 16-frame clips
         "batch_size": 8,
         "device": "auto",
@@ -233,46 +235,7 @@ class FVDModule(BatchMetricModule):
         Returns:
             FVD score (lower is better), or None without a reference set
         """
-        try:
-            from scipy import linalg
-
-            if len(features) < 2 or reference_features is None or len(reference_features) < 2:
-                logger.info("FVD requires at least two generated and two reference features")
-                return None
-
-            features_array = np.asarray(np.stack(features, axis=0), dtype=np.float64)
-            ref_array = np.asarray(np.stack(reference_features, axis=0), dtype=np.float64)
-            if features_array.ndim != 2 or ref_array.ndim != 2:
-                raise ValueError("FVD features must be two-dimensional arrays")
-            if features_array.shape[1] == 0 or features_array.shape[1] != ref_array.shape[1]:
-                raise ValueError("FVD feature dimensions must be non-empty and equal")
-            if not np.isfinite(features_array).all() or not np.isfinite(ref_array).all():
-                raise ValueError("FVD features must contain only finite values")
-
-            # Compute statistics
-            mu1 = np.mean(features_array, axis=0)
-            sigma1 = np.atleast_2d(np.cov(features_array, rowvar=False))
-
-            mu2 = np.mean(ref_array, axis=0)
-            sigma2 = np.atleast_2d(np.cov(ref_array, rowvar=False))
-
-            # Compute Fréchet distance
-            # FD = ||mu1 - mu2||^2 + Tr(sigma1 + sigma2 - 2*sqrt(sigma1*sigma2))
-            diff = mu1 - mu2
-            covmean = linalg.sqrtm(sigma1.dot(sigma2))
-
-            if np.iscomplexobj(covmean):
-                covmean = covmean.real
-
-            fvd = diff.dot(diff) + np.trace(sigma1 + sigma2 - 2 * covmean)
-            if not np.isfinite(fvd):
-                raise ValueError("FVD calculation produced a non-finite result")
-
-            return float(fvd)
-
-        except Exception as e:
-            logger.warning("Failed to compute FVD: %s", e)
-            return None
+        return frechet_distance(features, reference_features, self.config["svd_memory_budget_bytes"])
 
     def process(self, sample: Sample) -> Sample:
         """Extract and cache features from sample.

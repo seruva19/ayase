@@ -7,6 +7,10 @@ those halves; lower means the halves have more similar embeddings. No real or
 reference dataset is used, so this is not the published two-distribution JEDi
 protocol or a direct video-quality score and is sensitive to ordering and mix.
 
+With split_protocol="shuffled", seeded permutations of canonically sorted
+features give an order-independent mean and population standard deviation
+(ddof=0, zero for one split). The default "order" preserves insertion order.
+
 Model basis: https://huggingface.co/facebook/vjepa2-vitg-fpc64-256
 """
 
@@ -33,6 +37,9 @@ class JEDiModule(PipelineModule):
     }
     description = "V-JEPA embedding self-split MMD (own metric, JEDi-inspired)"
     default_config = {
+        "split_protocol": "order",
+        "seed": 42,
+        "num_splits": 5,
         "num_frames": 16,
         "batch_size": 8,
         "trust_remote_code": True,
@@ -48,10 +55,13 @@ class JEDiModule(PipelineModule):
     ]
     metric_info = {
         "mmd_selfsplit": "V-JEPA self-split embedding MMD (own metric, lower=better)",
+        "mmd_selfsplit_shuffled": "Mean MMD across seeded shuffled splits",
+        "mmd_selfsplit_shuffled_std": "Population standard deviation of shuffled MMD",
     }
 
     def reset_cohort(self) -> None:
         self._feature_cache.clear()
+        self.last_split_report = {}
 
     def __init__(self, config: Optional[dict] = None) -> None:
         super().__init__(config)
@@ -59,6 +69,7 @@ class JEDiModule(PipelineModule):
         self._model = None
         self._device = "cpu"
         self._backend = None
+        self.last_split_report: dict = {}
         self._feature_cache: List[np.ndarray] = []
 
     def setup(self) -> None:
@@ -139,25 +150,39 @@ class JEDiModule(PipelineModule):
 
     def on_dispose(self) -> None:
         """Compute JEDi score from accumulated features."""
-        if len(self._feature_cache) < 10:
-            logger.info("JEDi: Not enough samples (%d) for distribution metric", len(self._feature_cache))
-            self._feature_cache = []
-            self._model = None
-            super().on_dispose()
-            return
-
+        self.last_split_report = {}
         try:
-            features = np.array(self._feature_cache)
-            # Compute MMD self-consistency (lower = more consistent distribution)
-            n = len(features)
-            mid = n // 2
-            set1 = features[:mid]
-            set2 = features[mid:]
-            mmd = self._compute_mmd(set1, set2)
-            logger.info("JEDi MMD score: %.4f (computed from %d samples)", mmd, n)
-            if hasattr(self, "pipeline") and self.pipeline:
-                if hasattr(self.pipeline, "add_dataset_metric"):
-                    self.pipeline.add_dataset_metric("mmd_selfsplit", mmd)
+            if len(self._feature_cache) < 10:
+                logger.info("JEDi requires at least ten samples")
+                return
+            features = np.asarray(self._feature_cache)
+            mid = len(features) // 2
+            protocol = self.config.get("split_protocol", "order")
+            seed = None
+            if protocol == "shuffled":
+                seed = int(self.config["seed"])
+                rng = np.random.default_rng(seed)
+                # Sort once so the same seed selects the same rows after a reorder.
+                features = np.asarray(sorted(features, key=np.ndarray.tobytes))
+                splits = []
+                for _ in range(max(1, int(self.config["num_splits"]))):
+                    order = rng.permutation(len(features))
+                    splits.append(self._compute_mmd(features[order[:mid]], features[order[mid:]]))
+                metrics = {
+                    "mmd_selfsplit_shuffled": float(np.mean(splits)),
+                    "mmd_selfsplit_shuffled_std": float(np.std(splits, ddof=0)),
+                }
+            elif protocol == "order":
+                splits = [self._compute_mmd(features[:mid], features[mid:])]
+                metrics = {"mmd_selfsplit": splits[0]}
+            else:
+                raise ValueError(f"Unknown split protocol {protocol!r}")
+            self.last_split_report = {
+                "protocol": protocol, "seed": seed, "num_splits": len(splits), "splits": splits,
+            }
+            if self.pipeline:
+                for name, value in metrics.items():
+                    self.pipeline.add_dataset_metric(name, value)
         except Exception as e:
             logger.warning("JEDi computation failed: %s", e)
         finally:

@@ -20,11 +20,7 @@ import numpy as np
 from ayase.image import arrays_to_pil, sample_frames
 from ayase.models import Sample, ValidationIssue, ValidationSeverity
 from ayase.pipeline import PipelineModule
-from ayase.runtime import (
-    cached_clip_image_feature_groups,
-    cached_clip_image_features,
-    media_state_key,
-)
+from ayase.runtime import cached_clip_video_frame_feature_groups
 
 logger = logging.getLogger(__name__)
 
@@ -92,21 +88,7 @@ class CLIPTemporalModule(PipelineModule):
         return (self.max_frames,) if self._ml_available and self.max_frames > 0 else ()
 
     def process(self, sample: Sample) -> Sample:
-        if not self._ml_available or not sample.is_video:
-            return sample
-
-        try:
-            frames = self._load_frames(sample)
-            if len(frames) < 2:
-                return sample
-
-            # Compute CLIP image embeddings for every frame
-            embeddings = self._embed_frames(sample, frames)
-            self._apply_scores(sample, embeddings)
-
-        except Exception as e:
-            logger.warning(f"CLIP temporal analysis failed for {sample.path}: {e}")
-
+        self.process_batch([sample])
         return sample
 
     def process_batch(self, samples: list[Sample]) -> list[Sample]:
@@ -114,31 +96,19 @@ class CLIPTemporalModule(PipelineModule):
             return samples
 
         try:
-            prepared = []
-            image_groups = []
-            cache_keys = []
-
-            for sample in samples:
-                if not sample.is_video:
-                    continue
-                frames = self._load_frames(sample)
-                if len(frames) < 2:
-                    continue
-                prepared.append(sample)
-                image_groups.append(arrays_to_pil(frames))
-                cache_keys.append((self._frame_limit(), media_state_key(sample.path)))
-
+            prepared = [sample for sample in samples if sample.is_video]
             if not prepared:
                 return samples
 
-            feature_groups = cached_clip_image_feature_groups(
+            feature_groups = cached_clip_video_frame_feature_groups(
                 self,
                 self._model,
                 self._processor,
-                image_groups,
+                prepared,
                 model_key=self._clip_model_key,
                 device=self._device,
-                cache_keys=cache_keys,
+                max_frames=self._frame_limit(),
+                load_images=lambda sample: arrays_to_pil(self._load_frames(sample)),
             )
             for sample, embeddings in zip(prepared, feature_groups):
                 self._apply_scores(sample, embeddings)
@@ -208,17 +178,6 @@ class CLIPTemporalModule(PipelineModule):
     def _frame_limit(self) -> int:
         """Effective frame cap; <=0 means every frame (EvalCrafter protocol)."""
         return self.max_frames if self.max_frames > 0 else 1_000_000
-
-    def _embed_frames(self, sample: Sample, frames):
-        return cached_clip_image_features(
-            self,
-            self._model,
-            self._processor,
-            arrays_to_pil(frames),
-            model_key=self._clip_model_key,
-            device=self._device,
-            cache_key=(self._frame_limit(), media_state_key(sample.path)),
-        )
 
     def _load_frames(self, sample: Sample):
         try:

@@ -5056,13 +5056,17 @@
     ],
     "class_name": "JEDiModule",
     "dataset_output_fields": [
-      "mmd_selfsplit"
+      "mmd_selfsplit",
+      "mmd_selfsplit_shuffled",
+      "mmd_selfsplit_shuffled_std"
     ],
     "import_path": "ayase.modules.mmd_selfsplit",
     "metric_groups": {},
     "output_fields": [],
     "provenance": {
-      "mmd_selfsplit": "own"
+      "mmd_selfsplit": "own",
+      "mmd_selfsplit_shuffled": "own",
+      "mmd_selfsplit_shuffled_std": "own"
     }
   },
   "mmd_selfsplit_metric": {
@@ -5071,13 +5075,17 @@
     ],
     "class_name": "JEDiCompatModule",
     "dataset_output_fields": [
-      "mmd_selfsplit"
+      "mmd_selfsplit",
+      "mmd_selfsplit_shuffled",
+      "mmd_selfsplit_shuffled_std"
     ],
     "import_path": "ayase.modules.mmd_selfsplit",
     "metric_groups": {},
     "output_fields": [],
     "provenance": {
-      "mmd_selfsplit": "own"
+      "mmd_selfsplit": "own",
+      "mmd_selfsplit_shuffled": "own",
+      "mmd_selfsplit_shuffled_std": "own"
     }
   },
   "morpheus": {

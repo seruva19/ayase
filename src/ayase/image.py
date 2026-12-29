@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import logging
 from collections import OrderedDict
+from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Callable, Iterable, List, Optional, Sequence
 
@@ -270,31 +271,153 @@ def sample_video_pairs(
             yield from zip(left, right)
 
 
+DEFAULT_FRAME_CACHE_BYTES = 128 * 1024 * 1024
+
+
+@dataclass(frozen=True)
+class FrameRequest:
+    """One consumer's grid. Size is (width, height), times are elapsed seconds."""
+
+    mode: str = "uniform"
+    limit: Optional[int] = 8
+    ordinals: Sequence[int] = ()
+    timestamps: Sequence[float] = ()
+    pts: Sequence[float] = ()
+    color: str = "bgr"
+    size: Optional[tuple[int, int]] = None
+    preserve_repeats: bool = True
+    known_count_only: bool = False
+
+    def __post_init__(self) -> None:
+        # Freeze caller-owned lists and normalize NumPy scalar inputs for the wire format.
+        for name in ("ordinals", "timestamps", "pts", "size"):
+            values = getattr(self, name)
+            if values is not None:
+                object.__setattr__(self, name, tuple(
+                    v.item() if isinstance(v, np.generic) else v for v in values
+                ))
+        if isinstance(self.limit, np.integer):
+            object.__setattr__(self, "limit", int(self.limit))
+
+    def indices(self, total: int, known: bool = True) -> Sequence[int]:
+        if not known and (self.known_count_only or self.mode == "floor_stride"):
+            return ()
+        if self.mode == "middle":
+            return tuple(_video_indices(total, None))
+        if self.mode not in ("ordinals", "timestamps"):
+            return tuple(_video_indices(total, self.limit, floor_stride=self.mode == "floor_stride"))
+        positions = self.ordinals
+        if self.mode == "timestamps":
+            from .video_alignment import pts_indices
+
+            if len(self.pts) != total:
+                return ()
+            positions = pts_indices(self.pts, self.timestamps)
+        if any(isinstance(i, bool) or not isinstance(i, (int, np.integer))
+               or not 0 <= i < total for i in positions):
+            return ()
+        indices = tuple(map(int, positions))
+        return indices if self.preserve_repeats else tuple(dict.fromkeys(indices))
+
+
+@dataclass
+class FrameCacheStats:
+    """Decoded counts materialized frames, returned counts deliveries including repeats."""
+
+    opens: int = 0
+    seeks: int = 0
+    frames_decoded: int = 0
+    frames_returned: int = 0
+    cache_hits: int = 0
+    evictions: int = 0
+
+    def add(self, counters: dict[str, int]) -> None:
+        for name, value in counters.items():
+            setattr(self, name, getattr(self, name) + value)
+
+
+def coalesce_frame_requests(
+    total: int, requests: Sequence[FrameRequest], known: bool = True,
+) -> tuple[list[int], list[list[int]]]:
+    """Return unique decode ordinals and per-request offsets into that sorted grid."""
+    grids = [request.indices(total, known) for request in requests]
+    indices = sorted({i for grid in grids for i in grid})
+    offsets = {index: offset for offset, index in enumerate(indices)}
+    return indices, [[offsets[i] for i in grid] for grid in grids]
+
+
+def _prefer_seek(
+    cap: cv2.VideoCapture, indices: Sequence[int], total: int, budget: int,
+) -> bool:
+    unique = sorted(set(indices))
+    if not unique or total < 12 * len(unique):
+        return False
+    if unique[-1] >= total:
+        return False
+    if len(unique) == 1:
+        return True
+    span = unique[-1] - unique[0]
+    # Require wider spacing when the grid exceeds the available pixel budget.
+    width = cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0
+    height = cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0
+    gap = 24 if width * height * 3 * len(unique) > budget else 12
+    return span >= gap * (len(unique) - 1)
+
+
 def _selection_indices(
-    total: int, limit: Optional[int], prefetch_limits: tuple[Optional[int], ...],
-    *, floor_stride: bool = False,
+    total: int, limit: Optional[int],
+    *, floor_stride: bool = False, requests=(), known=True,
 ) -> Iterable[int]:
-    if prefetch_limits:
-        return sorted({idx for size in prefetch_limits for idx in _video_indices(total, size)})
+    if requests:
+        return sorted({i for request in requests for i in request.indices(total, known)})
     return _video_indices(total, limit, floor_stride=floor_stride)
 
 
 class _FrameCache:
     """Byte-bounded LRU for exact decoded frames in a sample or batch."""
 
-    def __init__(self, max_bytes: int) -> None:
-        self.max_bytes = max_bytes
+    def __init__(self, max_bytes: int = DEFAULT_FRAME_CACHE_BYTES) -> None:
+        self.stats = FrameCacheStats()
+        self._unknown: set[tuple[Any, ...]] = set()
+        self._max_bytes = max(0, max_bytes)
         self.bytes_used = 0
         self.last_error: Optional[str] = None
         self._frames: OrderedDict[tuple[Any, ...], np.ndarray] = OrderedDict()
         self._totals: dict[tuple[Any, ...], int] = {}
 
+    @property
+    def max_bytes(self) -> int:
+        return self._max_bytes
+
+    @max_bytes.setter
+    def max_bytes(self, value: int) -> None:
+        self._max_bytes = max(0, value)
+        self._make_room(0)
+
+    def _make_room(self, size: int) -> None:
+        while self.bytes_used + size > self.max_bytes:
+            _, evicted = self._frames.popitem(last=False)
+            self.bytes_used -= evicted.nbytes
+            self.stats.evictions += 1
+
+    def reset_stats(self) -> None:
+        self.stats = FrameCacheStats()
+
+    def stats_snapshot(self) -> dict[str, int]:
+        return asdict(self.stats)
+
     def clear(self) -> None:
+        self._unknown.clear()
         self._frames.clear()
         self._totals.clear()
         self.bytes_used = 0
 
     def absorb(self, decoded: "_FrameCache") -> None:
+        if decoded is self:
+            return
+        self.stats.add(decoded.stats_snapshot())
+        self._unknown.difference_update(decoded._totals)
+        self._unknown.update(decoded._unknown)
         self._totals.update(decoded._totals)
         for key, frame in decoded._frames.items():
             self._store(key, frame)
@@ -302,6 +425,7 @@ class _FrameCache:
     def _get(self, key: tuple[Any, ...]) -> Optional[np.ndarray]:
         frame = self._frames.get(key)
         if frame is not None:
+            self.stats.cache_hits += 1
             self._frames.move_to_end(key)
         return frame
 
@@ -310,12 +434,10 @@ class _FrameCache:
 
         frame.setflags(write=False)
         frame = readonly_view(frame)
+        if (previous := self._frames.pop(key, None)) is not None:
+            self.bytes_used -= previous.nbytes
         if frame.nbytes <= self.max_bytes:
-            if (previous := self._frames.pop(key, None)) is not None:
-                self.bytes_used -= previous.nbytes
-            while self.bytes_used + frame.nbytes > self.max_bytes:
-                _, evicted = self._frames.popitem(last=False)
-                self.bytes_used -= evicted.nbytes
+            self._make_room(frame.nbytes)
             self._frames[key] = frame
             self.bytes_used += frame.nbytes
         return frame
@@ -345,7 +467,72 @@ class _FrameCache:
             return readonly_view(base)
         return readonly_view(self._store(exact, _convert_frame_color(base, color)))
 
+    def read_plan(
+        self, path: Path, path_key: tuple[Any, ...], requests: Sequence[FrameRequest],
+        *, decoder: str = "opencv", isolated: Any = None,
+    ) -> List[List[np.ndarray]]:
+        """Materialize one block, retaining the union locally even with a zero-byte LRU."""
+        from .runtime import readonly_view
+
+        requests = tuple(requests)
+        if not requests:
+            return []
+        video = (*path_key, 0, decoder)
+        if isolated is None:
+            frames = self._read_grid(path, path_key, None, "bgr", decoder=decoder, requests=requests)
+        else:
+            frames = isolated.read(self, path, path_key, None, "bgr", decoder, requests=requests)
+        total = self._totals.get(video)
+        if not total:
+            if isolated is not None or self.last_error:
+                return [[] for _ in requests]
+            # Indexed-only adapters with no count support the regular stream sampler.
+            results = []
+            for request in requests:
+                if request.mode in ("middle", "timestamps", "floor_stride") or request.known_count_only:
+                    results.append([])
+                    continue
+                frames = self.read(path, path_key, request.limit, request.color, decoder=decoder,
+                                   ordinals=request.ordinals if request.mode == "ordinals" else None)
+                if request.size is not None:
+                    frames = [readonly_view(cv2.resize(f, tuple(request.size))) for f in frames]
+                results.append(frames)
+            return results
+        indices, inverse = coalesce_frame_requests(total, requests, video not in self._unknown)
+        if len(frames) != len(indices):
+            return [[] for _ in requests]
+        results = []
+        for request, offsets in zip(requests, inverse):
+            result = []
+            for offset in offsets:
+                frame = _convert_frame_color(frames[offset], request.color)
+                if request.size is not None:
+                    frame = cv2.resize(frame, tuple(request.size))
+                frame.setflags(write=False)
+                result.append(readonly_view(frame))
+            self.stats.frames_returned += len(result)
+            results.append(result)
+        return results
+
     def read(
+        self, path: Path, path_key: tuple[Any, ...], max_frames: Optional[int], color: str,
+        *, decoder: str = "opencv", known_count_only: bool = False,
+        prefetch_limits: Sequence[Optional[int] | FrameRequest] = (),
+        floor_stride: bool = False, ordinals: Optional[Sequence[int]] = None,
+    ) -> List[np.ndarray]:
+        """Read a grid, or warm the LRU for legacy limits and declarative requests."""
+        requests = tuple(
+            r if isinstance(r, FrameRequest) else FrameRequest("middle" if r is None else "uniform", r)
+            for r in prefetch_limits
+        )
+        frames = self._read_grid(
+            path, path_key, max_frames, color, decoder=decoder, known_count_only=known_count_only,
+            requests=requests, prefetch=bool(requests), floor_stride=floor_stride, ordinals=ordinals,
+        )
+        self.stats.frames_returned += len(frames)
+        return frames
+
+    def _read_grid(
         self,
         path: Path,
         path_key: tuple[Any, ...],
@@ -354,7 +541,8 @@ class _FrameCache:
         *,
         decoder: str = "opencv",
         known_count_only: bool = False,
-        prefetch_limits: tuple[Optional[int], ...] = (),
+        requests: Sequence[FrameRequest] = (),
+        prefetch: bool = False,
         floor_stride: bool = False,
         ordinals: Optional[Sequence[int]] = None,
     ) -> List[np.ndarray]:
@@ -362,7 +550,7 @@ class _FrameCache:
         from .runtime import clone_frames
 
         self.last_error = None
-        if not floor_stride and ordinals is None and not is_video_path(path):
+        if not requests and not floor_stride and ordinals is None and not is_video_path(path):
             frame = self._read((*path_key, "image", 0), color, lambda: load_image_array(path, "bgr"))
             return [] if frame is None else [frame]
 
@@ -373,15 +561,15 @@ class _FrameCache:
             ):
                 return []
             ordinals = tuple(map(int, ordinals))
-        elif max_frames == 0 and not prefetch_limits:
+        elif max_frames == 0 and not prefetch:
             return []
 
         if decoder == "decord":
             for _ in range(2):
                 self.last_error = None
                 frames = self._read_decord(
-                    path, path_key, max_frames, color, prefetch_limits,
-                    floor_stride=floor_stride, ordinals=ordinals,
+                    path, path_key, max_frames, color,
+                    floor_stride=floor_stride, ordinals=ordinals, requests=requests, prefetch=prefetch,
                 )
                 if self.last_error is None:
                     return frames
@@ -389,49 +577,70 @@ class _FrameCache:
 
         key = (*path_key, 0, "opencv")
         total = self._totals.get(key)
+        if key in self._unknown and (known_count_only or floor_stride):
+            return []
 
         def grid(count: int) -> Sequence[int]:
             if ordinals is not None:
                 return ordinals
             return list(_selection_indices(
-                count, max_frames, prefetch_limits, floor_stride=floor_stride
+                count, max_frames, floor_stride=floor_stride,
+                requests=requests, known=key not in self._unknown,
             ))
 
-        if total and not prefetch_limits:
+        if total and not prefetch:
             indices = grid(total)
-            if all((*key, i, "bgr") in self._frames for i in indices):
+            if all((*key, i, "bgr") in self._frames or (*key, i, color) in self._frames for i in indices):
                 # Color conversion can evict a later BGR hit. Pin the full grid.
-                hits = {i: self._frames[(*key, i, "bgr")] for i in indices}
-                return [self._read((*key, i), color, lambda: hits[i]) for i in indices]
+                hits = {}
+                converted = set()
+                for i in indices:
+                    frame = self._get((*key, i, color))
+                    if frame is not None:
+                        converted.add(i)
+                    hits[i] = frame if frame is not None else self._get((*key, i, "bgr"))
+                result = []
+                for i in indices:
+                    frame = hits[i]
+                    if color in ("gray", "rgb") and i not in converted:
+                        frame = self._store((*key, i, color), _convert_frame_color(frame, color))
+                    result.append(frame)
+                return clone_frames(result)
 
         # A reported count is only a prediction. Stage an entire attempt
         # separately so no partial seek or failed retry can poison the LRU.
         for attempt in range(2):
-            cap = cv2.VideoCapture(str(path))
+            self.stats.opens += 1
+            cap = None
             try:
+                cap = cv2.VideoCapture(str(path))
                 if not cap.isOpened():
                     raise OSError("cannot open video")
                 reported = cap.get(cv2.CAP_PROP_FRAME_COUNT)
                 reported = int(reported) if np.isfinite(reported) and reported > 0 else 0
+                if not reported:
+                    self._unknown.add(key)
                 if not reported and (known_count_only or floor_stride):
                     return []
                 if not hasattr(cap, "grab") and hasattr(cap, "set"):
                     # Indexed-only adapters expose no way to walk a packet stream.
                     if not reported:
-                        if max_frames is None or prefetch_limits:
+                        if max_frames is None or prefetch or requests or ordinals is not None:
                             return []
-                        return clone_frames(_sample_stream(cap, max_frames, color))
+                        return clone_frames(_sample_stream(cap, max_frames, color, self.stats))
                     self._totals[key] = reported
                     result = []
                     for i in grid(reported):
                         def fetch():
+                            self.stats.seeks += 1
                             if not cap.set(cv2.CAP_PROP_POS_FRAMES, i) and not attempt:
                                 raise OSError("indexed read failed")
                             ok, frame = cap.read()
+                            self.stats.frames_decoded += int(ok and frame is not None)
                             return frame if ok else None
 
                         frame = self._read((*key, i), color, fetch)
-                        if frame is not None and not prefetch_limits:
+                        if frame is not None and not prefetch:
                             result.append(frame)
                     return result
 
@@ -441,24 +650,28 @@ class _FrameCache:
                 selected = {}
 
                 def keep(index: int, frame: np.ndarray) -> None:
-                    if prefetch_limits:
+                    if prefetch:
                         staged._store((*key, index, "bgr"), frame)
                     else:
                         selected[index] = frame
 
-                fps = None if attempt else _verified_cfr(path, cap, predicted, len(indices))
+                fps = None
+                if not attempt and _prefer_seek(cap, indices, predicted, self.max_bytes):
+                    fps = _verified_cfr(path, cap, predicted, len(set(indices)))
                 if fps:
                     for index in sorted(set(indices)):
+                        self.stats.seeks += 1
                         if not cap.set(cv2.CAP_PROP_POS_FRAMES, index):
                             raise OSError("seek failed")
                         ok, frame = cap.read()
+                        self.stats.frames_decoded += int(ok and frame is not None)
                         position = cap.get(cv2.CAP_PROP_POS_MSEC) * fps / 1000
                         if not ok or frame is None or not abs(position - index) < 0.25:
                             raise OSError("unconfirmed seek")
                         keep(index, frame)
                     actual = predicted
                 else:
-                    actual = _sample_frames_sequential(cap, indices, keep)
+                    actual = _sample_frames_sequential(cap, indices, keep, self.stats)
                 if not actual:
                     raise OSError("no decodable frames")
                 if actual != predicted and ordinals is None:
@@ -470,7 +683,7 @@ class _FrameCache:
                 if ordinals is not None and max(ordinals) >= actual:
                     raise IndexError("requested ordinal outside video")
                 self._totals[key] = actual
-                if prefetch_limits:
+                if prefetch:
                     self.absorb(staged)
                     return []
                 # Publish only this attempt, including any previously cached
@@ -484,17 +697,20 @@ class _FrameCache:
                 return result
             except Exception as exc:
                 logger.warning("Video decode attempt %s for %s failed: %s", attempt + 1, path, exc)
-                self.clear()
+                # Sequential/seek attempts publish only after validation. Indexed-only
+                # adapters write incrementally and must discard a failed attempt.
+                if cap is not None and not hasattr(cap, "grab"):
+                    self.clear()
                 if attempt:
                     self.last_error = f"Could not decode {path}: {exc}"
             finally:
-                cap.release()
+                if cap is not None:
+                    cap.release()
         return []
 
     def _read_decord(
         self, path: Path, path_key: tuple[Any, ...], max_frames: Optional[int], color: str,
-        prefetch_limits: tuple[Optional[int], ...],
-        *, floor_stride: bool = False, ordinals: Optional[Sequence[int]] = None,
+        *, floor_stride: bool = False, ordinals: Optional[Sequence[int]] = None, requests=(), prefetch=False,
     ) -> List[np.ndarray]:
         from .runtime import readonly_view
 
@@ -510,6 +726,7 @@ class _FrameCache:
 
                 # A positive fractional threshold below one recovered frame
                 # rejects substituted frames in Decord's fault-tolerance path.
+                self.stats.opens += 1
                 reader = VideoReader(str(path), fault_tol=1e-9)
             return reader
 
@@ -521,7 +738,7 @@ class _FrameCache:
             if total <= 0:
                 raise ValueError("no decodable frames")
             indices = list(ordinals) if ordinals is not None else list(
-                _selection_indices(total, max_frames, prefetch_limits, floor_stride=floor_stride)
+                _selection_indices(total, max_frames, floor_stride=floor_stride, requests=requests)
             )
             result = []
             for start in range(0, len(indices), 32):
@@ -544,6 +761,7 @@ class _FrameCache:
                     pixels = batch.asnumpy() if hasattr(batch, "asnumpy") else np.asarray(batch)
                     if pixels.ndim != 4 or pixels.shape[0] != len(missing) or pixels.shape[-1] != 3:
                         raise ValueError("unexpected Decord RGB batch shape")
+                    self.stats.frames_decoded += len(missing)
                     for index, frame in zip(missing, pixels):
                         # Own each pixel buffer so the LRU never retains a whole batch via a view.
                         native[index] = self._store(
@@ -551,7 +769,7 @@ class _FrameCache:
                         )
                 for index in chunk:
                     if index in ready:
-                        if not prefetch_limits:
+                        if not prefetch:
                             result.append(ready[index])
                     else:
                         base = native[index]
@@ -560,7 +778,7 @@ class _FrameCache:
                             if color == "bgr"
                             else self._store((*key, index, color), _convert_frame_color(base, color))
                         )
-                        if not prefetch_limits:
+                        if not prefetch:
                             result.append(readonly_view(frame))
             return result
         except Exception as exc:
@@ -570,8 +788,122 @@ class _FrameCache:
             return []
 
 
+def optical_flow_key(media_state_key, pair_indices, direction, scale, algorithm, params, preprocessing):
+    """Use immutable, fully specified flow settings. Never infer algorithm equivalence."""
+    def freeze(value):
+        if isinstance(value, dict):
+            return (dict, frozenset((freeze(k), freeze(v)) for k, v in value.items()))
+        if isinstance(value, (list, tuple)):
+            return (type(value), tuple(map(freeze, value)))
+        return (type(value), value)
+
+    return ("optical_flow", freeze((media_state_key, pair_indices, direction, scale,
+                                    algorithm, params, preprocessing)))
+
+
+def iter_video_frames(path, *, timeout=None, cancelled=None, stats=None):
+    """Yield (ordinal, immutable BGR, fps, count). Timeout bounds each decoder read."""
+    from .runtime import readonly_view
+
+    if cancelled and cancelled():
+        return
+    if stats is not None:
+        stats.opens += 1
+    if timeout:
+        from ._decode import Decoder
+
+        decoder = Decoder(timeout)
+        try:
+            while not (cancelled and cancelled()):
+                info, frames = decoder._request({"path": str(path), "stream": True})
+                if info.get("error"):
+                    raise OSError(info["error"])
+                if not frames:
+                    return
+                if stats is not None:
+                    stats.frames_decoded += 1
+                    stats.frames_returned += 1
+                yield info["index"], readonly_view(frames[0]), info["fps"], info["total"]
+        finally:
+            decoder.close()
+        return
+
+    cap = cv2.VideoCapture(str(path))
+    try:
+        if not cap.isOpened():
+            return
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        reported = cap.get(cv2.CAP_PROP_FRAME_COUNT)
+        total = int(reported) if np.isfinite(reported) and reported > 0 else 0
+        index = 0
+        while not (cancelled and cancelled()):
+            ok, frame = cap.read()
+            if not ok or frame is None:
+                break
+            frame.setflags(write=False)
+            if stats is not None:
+                stats.frames_decoded += 1
+                stats.frames_returned += 1
+            yield index, readonly_view(frame), fps if np.isfinite(fps) else 0, total
+            index += 1
+    finally:
+        cap.release()
+
+
+def stream_video_frames(
+    path, subscribers, *, timeout=None, cancelled=None, stats=None, on_error=None,
+):
+    """Broadcast sequential frames. A failed consumer cannot interrupt its peers."""
+    from contextlib import closing
+
+    from .runtime import readonly_view
+
+    active = list(subscribers)
+    if not active:
+        return
+    error = None
+    with closing(iter_video_frames(path, timeout=timeout, cancelled=cancelled, stats=stats)) as source:
+        for index, frame, fps, total in source:
+            for n, consume in enumerate(active):
+                if stats is not None and n:
+                    stats.frames_returned += 1
+                try:
+                    consume(index, readonly_view(frame), fps, total)
+                except Exception as exc:
+                    active = [cb for cb in active if cb is not consume]
+                    if on_error is not None:
+                        on_error(consume, exc)
+                    elif error is None:
+                        error = exc
+            if not active:
+                break
+    if error is not None:
+        raise error
+
+
+@dataclass
+class FrameSubscriber:
+    consume: Callable
+    finish: Callable
+
+
+def video_stream_result(module, sample):
+    """Compute only summaries ahead of time. Each module commits its own result."""
+    from .runtime import current_pipeline
+
+    pipeline = current_pipeline()
+    if pipeline is not None and module in pipeline.modules:
+        return pipeline._stream_result(module, sample)
+    subscriber = module.frame_subscriber(sample)
+    if subscriber is None:
+        return None
+    stream_video_frames(sample.path, [subscriber.consume],
+                        timeout=module.config.get("video_decode_timeout"))
+    return subscriber.finish()
+
+
 def _prefetch_frames(
-    path: Path, path_key: tuple[Any, ...], limits: tuple[Optional[int], ...],
+    path: Path, path_key: tuple[Any, ...], limits: Sequence[Optional[int] | FrameRequest],
     decoder: str, budget: int,
 ) -> _FrameCache:
     cache = _FrameCache(budget)
@@ -586,7 +918,7 @@ _SEQUENTIAL_FALLBACK_STRIDE = 4
 
 
 def _sample_stream(
-    cap: "cv2.VideoCapture", max_frames: int, color: str
+    cap: "cv2.VideoCapture", max_frames: int, color: str, stats=None
 ) -> List[np.ndarray]:
     """Fallback sampler for videos whose frame count is unknown (<=0).
 
@@ -605,6 +937,8 @@ def _sample_stream(
         ok, frame = cap.read()
         if not ok or frame is None:
             break
+        if stats is not None:
+            stats.frames_decoded += 1
         if read_idx % stride == 0:
             frames.append(_convert_frame_color(frame, color))
         read_idx += 1
@@ -643,7 +977,7 @@ def _verified_cfr(path: Path, cap: cv2.VideoCapture, total: int, count: int) -> 
 
 
 def _sample_frames_sequential(
-    cap: cv2.VideoCapture, indices: Sequence[int], keep: Callable[[int, np.ndarray], None]
+    cap: cv2.VideoCapture, indices: Sequence[int], keep: Callable[[int, np.ndarray], None], stats=None
 ) -> int:
     """Count in decode order, converting only requested frames to BGR."""
     wanted = set(indices)
@@ -653,6 +987,8 @@ def _sample_frames_sequential(
             ok, frame = cap.read()
             if not ok or frame is None:
                 return index
+            if stats is not None:
+                stats.frames_decoded += 1
             if index in wanted:
                 keep(index, frame)
             index += 1
@@ -661,6 +997,8 @@ def _sample_frames_sequential(
             ok, frame = cap.retrieve()
             if not ok or frame is None:
                 raise OSError(f"could not retrieve frame {index}")
+            if stats is not None:
+                stats.frames_decoded += 1
             keep(index, frame)
         index += 1
     return index
