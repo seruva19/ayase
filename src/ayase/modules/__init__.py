@@ -66,6 +66,7 @@ _IMPORTS = [
     ("AVCRewardModule", ".avc_reward"),
     ("AVBenchAlignmentModule", ".avbench_alignment"),
     ("WMRewardModule", ".wmreward"),
+    ("MotionTextureRewardModule", ".motion_texture_reward"),
     ("PQSGModule", ".pqsg"),
     ("VideoScienceJudgeModule", ".videoscience_judge"),
     ("AVGenBenchModule", ".avgen_bench"),

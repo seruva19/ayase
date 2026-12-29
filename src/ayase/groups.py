@@ -168,6 +168,7 @@ class _Cohort:
                 sample.metadata.update(group_id=self.group.group_id, candidate_id=cid)
                 if self.group.condition is not None:
                     sample.metadata["condition"] = self.group.condition
+            sample.metadata["expected_candidates"] = self.group.expected_candidates
             if cid in self.report.ordered_candidates:
                 raise ValueError(f"Duplicate candidate_id: {cid}")
             self.report.ordered_candidates.append(cid)
@@ -239,15 +240,18 @@ def _run(cohort: _Cohort, size: int, shared: dict) -> None:
         try:
             pipeline._shared_clip_rows = MappingProxyType(shared)
             if not group.cancelled:
-                for batch in pipeline.iter_processed_batches(cohort.samples, batch_size=size):
-                    report.results.extend(batch)
+                for chunk in pipeline._candidate_chunks(cohort.samples):
+                    for batch in pipeline.iter_processed_batches(chunk, batch_size=size):
+                        report.results.extend(batch)
+                        if group.cancelled:
+                            break
+                    report.phase_timings.merge(pipeline.last_phase_timings)
                     if group.cancelled:
                         break
             pipeline._incomplete_cohort |= len(report.results) != len(cohort.samples)
         finally:
             pipeline._shared_clip_rows = {}
-            report.phase_timings.merge(pipeline.last_phase_timings)
-            pipeline.stop()
+            pipeline._stop_with_samples(report.results)
     status = pipeline.get_run_status()
     report.errors.extend(f"{name}: {detail}" for name, detail in pipeline.module_failures.items())
     for sample in report.results:
@@ -262,6 +266,7 @@ def _run(cohort: _Cohort, size: int, shared: dict) -> None:
 
 
 def _reevaluate(app: AyasePipeline, cohort: _Cohort, policy: GroupRankingPolicy) -> None:
+    from .base_modules import BatchMetricModule
     from .pipeline import Pipeline
 
     report, original = cohort.report, cohort.pipeline
@@ -275,30 +280,26 @@ def _reevaluate(app: AyasePipeline, cohort: _Cohort, policy: GroupRankingPolicy)
     if not disputed:
         return
     indices = sorted(disputed)
-    # Each reference run has a path-keyed cache and finalizes one row per path.
-    selected = [cohort.samples[i] for i in indices]
-    offset = 0
-    for chunk in Pipeline._unique_chunks(selected):
-        if cohort.group.cancelled:
-            return
-        _reevaluate_chunk(app, cohort, metric, indices[offset : offset + len(chunk)])
-        offset += len(chunk)
-    original._rebuild_sample_stats()
 
+    templates = []
+    full_cohort = False
+    for module in original.modules:
+        if module.cohort_policy != "independent" or isinstance(module, BatchMetricModule):
+            outputs = original._output_metadata.get(module.name, {}).get("output_fields", ())
+            if metric not in outputs and not original._hooks.get(module.name):
+                continue
+            full_cohort = True
+        templates.append(module)
 
-def _reevaluate_chunk(
-    app: AyasePipeline, cohort: _Cohort, metric: str, indices: List[int]
-) -> None:
-    from .pipeline import Pipeline
-
-    report, original = cohort.report, cohort.pipeline
-    results: Dict[int, Sample] = {}
     reference = Pipeline(
-        app._clone_modules(original.modules, fp32=True),
+        app._clone_modules(templates, fp32=True),
         _weight_pool=original._weight_pool,
+        allow_provenance=list(original._allowed_provenance),
     )
     reference._hooks = app._clone_pipeline_hooks(original._hooks)
-    selected = [cohort.samples[i] for i in indices]
+    evaluated = range(len(cohort.samples)) if full_cohort else indices
+    selected = [cohort.samples[i] for i in evaluated]
+    results: List[Sample] = []
     if any(is_in_memory_path(s.path) for s in selected):
         reference._prepare_rgb(selected, rgb_only=all(is_in_memory_path(s.path) for s in selected))
     with reference._scoped_in_memory_inputs(cohort.media), ExitStack() as stack:
@@ -311,16 +312,19 @@ def _reevaluate_chunk(
         reference.start()
         started = perf_counter()
         try:
-            for i, candidate in zip(indices, selected):
-                if cohort.group.cancelled:
-                    return
-                results[i] = reference.process_sample(candidate)
+            for chunk in reference._candidate_chunks(selected):
+                for candidate in chunk:
+                    if cohort.group.cancelled:
+                        reference._incomplete_cohort = True
+                        return
+                    results.append(reference.process_sample(candidate))
         finally:
             report.phase_timings.compute_ms += (perf_counter() - started) * 1000
-            reference.stop()
-    for i in indices:
+            reference._stop_with_samples(results)
+    for i, result in zip(evaluated, results):
+        if i not in disputed:
+            continue
         sample = report.results[i]
-        result = results[i]
         cid = report.ordered_candidates[i]
         for issue in result.validation_issues:
             if issue not in sample.validation_issues:
@@ -331,6 +335,7 @@ def _reevaluate_chunk(
             continue
         setattr(sample.quality_metrics, metric, score)
         report.fp32_reevaluated_candidates.append(cid)
+    original._rebuild_sample_stats(report.results)
 
 
 def _evaluate_groups(

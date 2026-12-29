@@ -17,12 +17,26 @@ from .runtime import ModelWeightPool, PhaseTimings
 from .groups import CandidateGroup, CandidateRankingEntry, GroupEvaluationResult, GroupRankingPolicy
 from .pipeline import AyasePipeline
 from .profile import PipelineProfile, instantiate_profile_modules, load_profile
+from .sidecar import (
+    SidecarReader,
+    SidecarReadResult,
+    SidecarRecord,
+    SidecarRef,
+    SidecarWriter,
+    verify_sidecars,
+)
 
 __all__ = [
     "__version__",
     "__author__",
     "__description__",
     "AyasePipeline",
+    "SidecarRef",
+    "SidecarRecord",
+    "SidecarReadResult",
+    "SidecarWriter",
+    "SidecarReader",
+    "verify_sidecars",
     "ModelWeightPool",
     "CandidateGroup",
     "CandidateRankingEntry",

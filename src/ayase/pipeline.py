@@ -48,6 +48,7 @@ if TYPE_CHECKING:
     from .image import FrameRequest, FrameSubscriber, _FrameCache
 
 from .config import OutputRequirements
+from .sidecar import SIDECAR_SCHEMA_VERSION, SidecarRef, SidecarWriter
 from .groups import CandidateGroup, GroupEvaluationResult, GroupRankingPolicy, _evaluate_groups
 from .in_memory import InMemoryMedia, _memory_path, is_in_memory_path
 from .models import (
@@ -373,6 +374,7 @@ class PipelineModule(ABC):
         """Discard per-run contributions without unloading the backend."""
 
     supports_in_memory_rgb: ClassVar[bool] = False
+    borrowed_config_keys: ClassVar[tuple[str, ...]] = ()
     required_input_capabilities: ClassVar[tuple[str, ...]] = ("file",)
     name: str = "unnamed_module"
     description: str = "No description provided"
@@ -482,7 +484,9 @@ class PipelineModule(ABC):
             return merged
         for key, value in override.items():
             existing = merged.get(key)
-            if isinstance(existing, dict) and isinstance(value, dict):
+            if key in cls.borrowed_config_keys:
+                merged[key] = value
+            elif isinstance(existing, dict) and isinstance(value, dict):
                 merged[key] = cls._merge_config(existing, value)
             else:
                 merged[key] = deepcopy(value)
@@ -1230,6 +1234,8 @@ class Pipeline:
         required_dataset_fields: Optional[List[str]] = None,
         required_backends: Optional[Dict[str, str]] = None,
         strict_input_capabilities: bool = False,
+        sidecar_dir: Optional[Path] = None,
+        run_id: Optional[str] = None,
         _weight_pool: Optional[Union[ModelWeightPool, Dict[tuple[Any, ...], Any]]] = None,
     ):
         if execution_mode not in ("sample_first", "staged"):
@@ -1239,6 +1245,10 @@ class Pipeline:
             required_fields, required_dataset_fields, required_backends
         )
         self._seen_inputs: Set[Path] = set()
+        self._configured_sidecar_dir = sidecar_dir
+        self._configured_run_id = run_id
+        self._sidecars = SidecarWriter(sidecar_dir, run_id)
+        self._dataset_sidecars: Dict[str, Dict[str, Any]] = {}
         self._seen_ids: Set[str] = set()
         self._output_writers: Dict[tuple[Path, str], str] = {}
         self._backend_versions: Dict[tuple[Path, str], str] = {}
@@ -2365,6 +2375,37 @@ class Pipeline:
                 self._clear_loaded_state(keep_paths=True)
             self._hooks[canonical_name] = entry
 
+    def record_sidecar(
+        self, sample: Sample, method: str, payload: Dict[str, Any], *,
+        summary: Optional[Dict[str, Any]] = None, coverage: Optional[float] = None,
+        schema_version: int = SIDECAR_SCHEMA_VERSION,
+    ) -> SidecarRef:
+        """Attach a versioned payload without embedding it in the sample."""
+        candidate = sample.metadata.get("candidate_id")
+        ref = self._sidecars.write(
+            method, payload, sample_key=str(sample.path),
+            candidate_id=str(candidate) if candidate is not None else None,
+            summary=summary, coverage=coverage, schema_version=schema_version,
+        )
+        sample.metadata.setdefault("sidecar_refs", {})[method] = vars(ref).copy()
+        if self._checkpoint_changes is not None:
+            key = self._result_keys.get(_input_path(sample.path))
+            if key is not None and self.results.get(key) is sample:
+                self._checkpoint_changes[key] = None
+        return ref
+
+    def record_dataset_sidecar(
+        self, method: str, payload: Dict[str, Any], *,
+        summary: Optional[Dict[str, Any]] = None, coverage: Optional[float] = None,
+        schema_version: int = SIDECAR_SCHEMA_VERSION,
+    ) -> SidecarRef:
+        """Attach a versioned payload to the run status."""
+        ref = self._sidecars.write(
+            method, payload, summary=summary, coverage=coverage, schema_version=schema_version,
+        )
+        self._dataset_sidecars[method] = vars(ref).copy()
+        return ref
+
     def add_dataset_metric(self, metric_name: str, value: Any) -> None:
         """Add a dataset-level metric to stats.
 
@@ -2502,6 +2543,8 @@ class Pipeline:
     def _reset_run(self) -> None:
         """Reset run state before any module is mounted."""
         if self._start_needs_reset:
+            self._sidecars = SidecarWriter(self._configured_sidecar_dir, self._configured_run_id)
+            self._dataset_sidecars.clear()
             self._clear_loaded_state()
             self._start_needs_reset = False
         elif self._invalid_dataset_values:
@@ -2659,6 +2702,8 @@ class Pipeline:
             "availability_excluded": dict(self._availability_excluded),
         }
 
+        if self._dataset_sidecars:
+            status["sidecar_refs"] = deepcopy(self._dataset_sidecars)
         if self.unsupported_modules:
             status["unsupported_modules"] = dict(self.unsupported_modules)
         if self.requirements.enabled:
@@ -2707,7 +2752,7 @@ class Pipeline:
                     sample, "input", f"non-finite metric {field}", non_finite=count
                 )
 
-    def _rebuild_sample_stats(self) -> None:
+    def _rebuild_sample_stats(self, samples: Optional[List[Sample]] = None) -> None:
         """Recompute sample-derived aggregate stats from the stored results.
 
         Sample-derived fields (counts, averages, issue distributions) are kept
@@ -2723,14 +2768,17 @@ class Pipeline:
         previous = self.stats
         self._reset_rebuilt_stats()
         self._restore_saved_stats(previous)
-        for sample in self.results.values():
+        for sample in self.results.values() if samples is None else samples:
             self._apply_sample_stats(sample, 1)
 
     def stop(self) -> None:
         """Finalize and cleanup all modules."""
+        self._stop_with_samples(list(self.results.values()))
+
+    def _stop_with_samples(self, all_samples: List[Sample]) -> None:
+        """Finalize ordered candidates even when several share a cache path."""
         if self._start_needs_reset:
             return
-        all_samples = list(self.results.values())
         lifecycle_modules = self._run_lifecycle_modules()
         self._incomplete_cohort = self._incomplete_cohort or not self._cohort_covered()
         try:
@@ -2750,7 +2798,7 @@ class Pipeline:
                 self._clear_run_resources()
                 self._staged_active = False
                 self._start_needs_reset = True
-        self._rebuild_sample_stats()
+        self._rebuild_sample_stats(all_samples)
         if self._checkpoint_changes is not None:
             self._checkpoint_changes.update(dict.fromkeys(self.results))
 
@@ -3509,6 +3557,17 @@ class Pipeline:
         if chunk:
             yield chunk
 
+    def _candidate_chunks(self, samples: List[Sample]) -> Iterable[List[Sample]]:
+        """Keep distinct candidates sharing a path out of each other's result cache."""
+        for chunk in self._unique_chunks(samples):
+            for sample in chunk:
+                key = self._result_keys.get(_input_path(sample.path))
+                if key is not None:
+                    # Both maps must keep the same insertion order for cohort coverage.
+                    self.results.pop(key, None)
+                    self._cohort_paths.pop(key, None)
+            yield chunk
+
     def _iter_staged_batches(self, samples: Iterable[Sample], size: int) -> Iterable[List[Sample]]:
         source = iter(samples)
         while window := list(islice(source, self.staged_cohort_size)):
@@ -3955,6 +4014,8 @@ class AyasePipeline:
         required_backends: Optional[Dict[str, str]] = None,
         reuse_model_weights: bool = False,
         weight_pool: Optional[ModelWeightPool] = None,
+        sidecar_dir: Optional[Path] = None,
+        run_id: Optional[str] = None,
     ):
         from .config import AyaseConfig
 
@@ -3988,6 +4049,8 @@ class AyasePipeline:
         )
         self.requirements = defaults.merged(required_fields, required_dataset_fields, required_backends)
         self._weight_pool = weight_pool
+        self._sidecar_dir = sidecar_dir
+        self._run_id = run_id
         if self._weight_pool is None and reuse_model_weights:
             self._weight_pool = ModelWeightPool()
         self.pipeline: Pipeline
@@ -4003,7 +4066,8 @@ class AyasePipeline:
         source = self._modules if templates is None else templates
         clones: List[PipelineModule] = []
         for module in source:
-            config = deepcopy(module.config)
+            borrowed = {id(v): v for k, v in module.config.items() if k in module.borrowed_config_keys}
+            config = deepcopy(module.config, borrowed)
             if fp32:
                 config.update(amp_enabled=False, dtype="float32", max_clip_images_per_forward=1)
             clone = module.__class__(config=config)
@@ -4043,6 +4107,8 @@ class AyasePipeline:
             self._clone_modules(module_templates),
             execution_mode=self.config.general.execution_mode,
             _weight_pool=self._weight_pool,
+            sidecar_dir=self._sidecar_dir,
+            run_id=self._run_id,
             **self.requirements.model_dump(),
         )
         self.pipeline._hooks = hooks

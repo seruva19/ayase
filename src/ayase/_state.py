@@ -8,12 +8,19 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .models import DatasetStats, Sample
+from .sidecar import SidecarWriter
 
 if TYPE_CHECKING:
     from .pipeline import Pipeline
 
 logger = logging.getLogger("ayase.pipeline")
 SCHEMA_VERSION = 1
+
+
+def _sidecar_refs(samples, dataset):
+    yield from dataset.values()
+    for sample in samples:
+        yield from sample.metadata.get("sidecar_refs", {}).values()
 
 
 def save_state(pipeline: "Pipeline", path: Path) -> None:
@@ -61,6 +68,13 @@ def save_state(pipeline: "Pipeline", path: Path) -> None:
             "cache_manifest": {k: pipeline._result_manifests[k] for k in reusable},
             "cache_signatures": {k: pipeline._result_signatures[k] for k in reusable},
         }
+        if pipeline._dataset_sidecars:
+            data["dataset_sidecars"] = pipeline._dataset_sidecars
+        staged = pipeline._sidecars.staged_records(
+            _sidecar_refs(reusable.values(), pipeline._dataset_sidecars)
+        )
+        if staged:
+            data["staged_sidecars"] = staged
         tmp_fd = tmp_path = None
         try:
             tmp_fd, tmp_path = tempfile.mkstemp(dir=str(path.parent), suffix=".tmp")
@@ -119,6 +133,7 @@ def load_state(pipeline: "Pipeline", path: Path) -> None:
         logger.error(f"Failed to load state: {e}")
         return
 
+    writer = SidecarWriter(pipeline._configured_sidecar_dir, pipeline._configured_run_id)
     # Arbitrary hook closures have no stable, serializable identity.
     if (
         data.get("schema_version", SCHEMA_VERSION) != SCHEMA_VERSION
@@ -126,6 +141,8 @@ def load_state(pipeline: "Pipeline", path: Path) -> None:
         or saved_fingerprint != current_fingerprint
     ):
         pipeline._clear_loaded_state()
+        pipeline._sidecars = writer
+        pipeline._dataset_sidecars = {}
         pipeline._cohort_paths = dict.fromkeys(paths)
         pipeline._start_needs_reset = False
         logger.info("Skipping state file with incompatible pipeline fingerprint: %s", path)
@@ -209,6 +226,7 @@ def load_state(pipeline: "Pipeline", path: Path) -> None:
                     partial_restore = True
                     logger.warning(f"Failed to load sample {k}: {e}")
 
+        dataset_refs = {}
         if (
             saved_stats is not None
             and all(m.cohort_policy == "independent" for m in pipeline.modules)
@@ -222,7 +240,14 @@ def load_state(pipeline: "Pipeline", path: Path) -> None:
                 for name, (backend, version) in data.get("dataset_backends", {}).items()
             }
             pipeline._sanitize_stats()
+            dataset_refs = dict(data.get("dataset_sidecars", {}))
 
+        if data.get("staged_sidecars"):
+            writer.restore_staged(
+                data["staged_sidecars"], _sidecar_refs(pipeline.results.values(), dataset_refs)
+            )
+        pipeline._sidecars = writer
+        pipeline._dataset_sidecars = dataset_refs
         pipeline._restored_checkpoint = bool(pipeline.results)
         logger.info(f"State loaded from {path}")
     except Exception as e:

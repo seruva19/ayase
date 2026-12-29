@@ -1,19 +1,19 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.6** · Generated 2026-12-03 13:34 · **509 modules** · **868 metrics**
+> **Version 0.2.6** · Generated 2026-12-29 17:07 · **510 modules** · **878 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
-> Tests: **509/509 modules** have static test references · test references do not establish pretrained inference coverage
+> Tests: **510/510 modules** have static test references · test references do not establish pretrained inference coverage
 
 > [!NOTE]
 > Coverage links identify tests that reference each module. Test execution results are reported by the test runner.
 
 ## Summary
 
-**509** modules · **1003** output fields · **868** metrics · **312** tiered · **106** with GPU code detected · **21** categories
+**510** modules · **1018** output fields · **878** metrics · **312** tiered · **106** with GPU code detected · **21** categories
 
-Readiness: **444** `implemented` · **65** `approximate` · **17** `unimplemented` (excluded from delivered counts above)
+Readiness: **445** `implemented` · **65** `approximate` · **17** `unimplemented` (excluded from delivered counts above)
 
 Speed and memory values are source-based estimates, not benchmarks. GPU detection indicates code paths, not a GPU requirement. Imports and backend labels do not verify successful inference.
 
@@ -55,7 +55,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 
 <a id="categories"></a>
 
-[No-Reference Quality](#no-reference-quality-117-metrics) (117) · [Full-Reference Quality](#full-reference-quality-86-metrics) (86) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-57-metrics) (57) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-9-metrics) (9) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-137-metrics) (137) · [Face & Identity](#face--identity-89-metrics) (89) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-136-fields) (136) · [Utility & Validation](#utility--validation-29-modules) (29)
+[No-Reference Quality](#no-reference-quality-117-metrics) (117) · [Full-Reference Quality](#full-reference-quality-90-metrics) (90) · [Text-Video Alignment](#text-video-alignment-131-metrics) (131) · [Temporal Consistency](#temporal-consistency-63-metrics) (63) · [Motion & Dynamics](#motion--dynamics-99-metrics) (99) · [Pose & Gesture](#pose--gesture-9-metrics) (9) · [Basic Visual Quality](#basic-visual-quality-15-metrics) (15) · [Aesthetics](#aesthetics-19-metrics) (19) · [Audio Quality](#audio-quality-137-metrics) (137) · [Face & Identity](#face--identity-89-metrics) (89) · [Scene & Content](#scene--content-19-metrics) (19) · [Distribution & Generation](#distribution--generation-1-metrics) (1) · [HDR & Color](#hdr--color-16-metrics) (16) · [Codec & Technical](#codec--technical-6-metrics) (6) · [Depth & Spatial](#depth--spatial-6-metrics) (6) · [Production Quality](#production-quality-17-metrics) (17) · [OCR & Text](#ocr--text-14-metrics) (14) · [Safety & Ethics](#safety--ethics-19-metrics) (19) · [Image-to-Video Reference](#image-to-video-reference-6-metrics) (6) · [Meta & Curation](#meta--curation-5-metrics) (5) · [Dataset-Level Metrics](#dataset-level-metrics-141-fields) (141) · [Utility & Validation](#utility--validation-29-modules) (29)
 
 ---
 
@@ -437,7 +437,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Packages**: onnxruntime, torch
 - **VRAM**: ~800 MB
 - **Source**: <a href="https://github.com/VQAssessment/DOVER" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +2 more · live: ✅⏳
 - **Config**: `warning_threshold=0.4`, `batch_views=False`, `amp_enabled=False`
 
 ### `dover_technical` [↑](#categories)
@@ -454,7 +454,7 @@ Default selections allow `published` and `utility`; explicit module selection op
 - **Packages**: onnxruntime, torch
 - **VRAM**: ~800 MB
 - **Source**: <a href="https://github.com/VQAssessment/DOVER" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +2 more · live: ✅⏳
 - **Config**: `warning_threshold=0.4`, `batch_views=False`, `amp_enabled=False`
 
 ### `edit_score_perceptual_quality` [↑](#categories)
@@ -504,7 +504,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `published` — source: FAST-VQA / FasterVQA (Wu et al., ECCV 2022 / TPAMI) — https://github.com/VQAssessment/FAST-VQA-and-FasterVQA
 - **Packages**: PyYAML, decord, torch, traceback
 - **Source**: <a href="https://github.com/VQAssessment/FAST-VQA-and-FasterVQA" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_fast_vqa.py`](tests/modules/per_module/test_fast_vqa.py) · live: ✅⏳
+- **Tests**: covered by [`test_fast_vqa.py`](tests/modules/per_module/test_fast_vqa.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py) · live: ✅⏳
 - **Config**: `model_type=FasterVQA`, `batch_fragments=False`
 
 ### `faver_score` [↑](#categories)
@@ -1537,7 +1537,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Backend**: port
 - **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: UCIQE, Yang & Sowmya TIP 2015 — https://github.com/paulwong16/UCIQE
 - **Source**: <a href="https://github.com/paulwong16/UCIQE" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_uciqe.py`](tests/modules/per_module/test_uciqe.py) · live: ✅⏳
+- **Tests**: covered by [`test_uciqe.py`](tests/modules/per_module/test_uciqe.py), [`test_pipeline_reliability.py`](tests/test_pipeline_reliability.py) · live: ✅⏳
 - **Config**: `c1=0.468`, `c2=0.2745`, `c3=0.2576`, `subsample=8`
 
 ### `uiqm_score` [↑](#categories)
@@ -1551,7 +1551,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: port
 - **Provenance**: `adapted` — The published metric is image-level; Ayase additionally averages uniformly sampled video frames, and configurable component weights can differ from the published defaults — source: UIQM, Panetta et al. IEEE JOE 2016 (FUnIE-GAN uqim_utils port) — https://ieeexplore.ieee.org/document/7305804
-- **Tests**: covered by [`test_uiqm.py`](tests/modules/per_module/test_uiqm.py) · live: ✅⏳
+- **Tests**: covered by [`test_uiqm.py`](tests/modules/per_module/test_uiqm.py), [`test_pipeline_reliability.py`](tests/test_pipeline_reliability.py) · live: ✅⏳
 - **Config**: `c1=0.0282`, `c2=0.2953`, `c3=3.5753`, `subsample=8`
 
 ### `unified_reward_2_coherence_score` [↑](#categories)
@@ -1599,7 +1599,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: UNIQUE, Zhang et al. TIP 2021; pyiqa — https://github.com/zwx8981/UNIQUE
 - **Packages**: opencv-python, pyiqa, torch
 - **Source**: <a href="https://github.com/zwx8981/UNIQUE" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_avgen_bench_runtime.py`](tests/modules/per_module/test_avgen_bench_runtime.py), [`test_unique.py`](tests/modules/per_module/test_unique.py), [`test_unique_iqa.py`](tests/modules/per_module/test_unique_iqa.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_avgen_bench_runtime.py`](tests/modules/per_module/test_avgen_bench_runtime.py), [`test_unique.py`](tests/modules/per_module/test_unique.py), [`test_unique_iqa.py`](tests/modules/per_module/test_unique_iqa.py), +2 more · live: ✅⏳
 - **Config**: `subsample=4`
 
 ### `uvq1p5_score` [↑](#categories)
@@ -1836,7 +1836,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: WaDIQaM-NR, Bosse et al. TIP 2018; pyiqa — https://github.com/chaofengc/IQA-PyTorch
 - **Packages**: opencv-python, pyiqa, torch
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_wadiqam.py`](tests/modules/per_module/test_wadiqam.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py) · live: ✅⏳
+- **Tests**: covered by [`test_wadiqam.py`](tests/modules/per_module/test_wadiqam.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py), +1 more · live: ✅⏳
 - **Config**: `subsample=8`
 
 ### `zoom_iqa_score` [↑](#categories)
@@ -1903,7 +1903,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `iqa_fps=2.0`, `iqa_rsize=512`, `iqa_csize=320`, `vqa_rsize=480`, `vqa_patch_size=6`, `vqa_clip_len=32`, `vqa_num_clips=4`, `vqa_frame_interval=2`, `fusion_iqa_weight=0.5`, `device=auto`
 
 
-## Full-Reference Quality (86 metrics)
+## Full-Reference Quality (90 metrics)
 
 ### `ahiq` [↑](#categories)
 > Attention Hybrid IQA (higher=better) · ↑ higher=better
@@ -2325,7 +2325,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Backend**: unavailable → port
 - **Provenance**: `own` — source: MOVIE (Seshadrinathan & Bovik, TIP 2010) claimed — https://live.ece.utexas.edu/research/Quality/movie.html
 - **Packages**: opencv-python
-- **Tests**: covered by [`test_gabor_flow_vq.py`](tests/modules/per_module/test_gabor_flow_vq.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py)
+- **Tests**: covered by [`test_gabor_flow_vq.py`](tests/modules/per_module/test_gabor_flow_vq.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py)
 - **Config**: `subsample=8`
 
 ### `gmsd` [↑](#categories)
@@ -2476,8 +2476,8 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — Official LPIPS distance is computed at218-231; image_lpips is then clipped[0,1] at135, while lpips_diversity averages unclipped pairwise distances at141-192. — source: LPIPS (Zhang et al., CVPR 2018) — https://github.com/richzhang/PerceptualSimilarity
 - **Packages**: lpips, torch
 - **Source**: <a href="https://arxiv.org/abs/1711.11586" target="_blank">arXiv</a> · <a href="https://github.com/richzhang/PerceptualSimilarity" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_image_lpips.py`](tests/modules/per_module/test_image_lpips.py) · live: ✅⏳
-- **Config**: `net=alex`, `resize=256`, `diversity_max_pairs=500`, `diversity_batch_size=64`, `seed=42`
+- **Tests**: covered by [`test_image_lpips.py`](tests/modules/per_module/test_image_lpips.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), [`test_rgb_module_capabilities.py`](tests/test_rgb_module_capabilities.py) · live: ✅⏳
+- **Config**: `net=alex`, `resize=256`, `diversity_max_pairs=500`, `diversity_batch_size=64`, `seed=42`, `unconditioned_policy=skip`, `max_cache_items=1024`
 
 ### `local_std_uniformity_score` [↑](#categories)
 > GraphSIM gradient (higher=better) · ↑ higher=better
@@ -2629,11 +2629,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ (Motamed et al., ICCV 2025) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_neutral_score` [↑](#categories)
 > ↑ higher=better · 0-100
@@ -2644,11 +2644,39 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `own` — source: Physics-IQ score claimed — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+
+### `physics_iq_p00` [↑](#categories)
+
+**[`physics_iq`](src/ayase/modules/physics_iq.py)** — Physics-IQ physical-understanding protocol (motion-mask IoU + MSE vs real continuation)
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
+- **Field readiness**: `implemented`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → port → verified_port
+- **Provenance**: `own` — source: Ayase joint empty-mask frequency
+- **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+
+### `physics_iq_ref_activity` [↑](#categories)
+
+**[`physics_iq`](src/ayase/modules/physics_iq.py)** — Physics-IQ physical-understanding protocol (motion-mask IoU + MSE vs real continuation)
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
+- **Field readiness**: `implemented`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → port → verified_port
+- **Provenance**: `own` — source: Ayase reference motion frequency
+- **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_spatial_iou` [↑](#categories)
 > Spatial IoU vs real continuation (0-1) · 0-1
@@ -2659,11 +2687,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ (Motamed et al., ICCV 2025) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_spatiotemporal_iou` [↑](#categories)
 > 0-1
@@ -2674,11 +2702,41 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ (Motamed et al., ICCV 2025) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+
+### `physics_iq_st_star` [↑](#categories)
+> 0-1
+
+**[`physics_iq`](src/ayase/modules/physics_iq.py)** — Physics-IQ physical-understanding protocol (motion-mask IoU + MSE vs real continuation)
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
+- **Field readiness**: `implemented`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → port → verified_port
+- **Provenance**: `adapted` — Jointly empty frames earn zero, missing frames earn no credit. — source: Adapted ST — https://github.com/google-deepmind/physics-IQ-benchmark
+- **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+
+### `physics_iq_valid_frames` [↑](#categories)
+> 2025-2026 reference video-generation evaluator result adapters · type: int
+
+**[`physics_iq`](src/ayase/modules/physics_iq.py)** — Physics-IQ physical-understanding protocol (motion-mask IoU + MSE vs real continuation)
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
+- **Field readiness**: `implemented`
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Backend**: unavailable → port → verified_port
+- **Provenance**: `utility` — source: Ayase temporal alignment
+- **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_verified_mse_score` [↑](#categories)
 > Inverse variance-normalized MSE · ↑ higher=better · 0-1
@@ -2689,11 +2747,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ (Motamed et al., ICCV 2025) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_verified_score` [↑](#categories)
 > Two-real-take verified score (0-100) · ↑ higher=better · 0-100
@@ -2704,11 +2762,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ Verified (calculate_iq_score_stable.py) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_verified_spatial_score` [↑](#categories)
 > Variance-normalized spatial IoU · ↑ higher=better · 0-1
@@ -2719,11 +2777,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ Verified (calculate_iq_score_stable.py) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_verified_spatiotemporal_score` [↑](#categories)
 > Variance-normalized ST-IoU · ↑ higher=better · 0-1
@@ -2734,11 +2792,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ Verified (calculate_iq_score_stable.py) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_verified_weighted_spatial_score` [↑](#categories)
 > Normalized weighted IoU · ↑ higher=better · 0-1
@@ -2749,11 +2807,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ Verified (calculate_iq_score_stable.py) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `physics_iq_weighted_spatial_iou` [↑](#categories)
 > 0-1
@@ -2764,11 +2822,11 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
-- **Backend**: unavailable → verified_port → port
+- **Backend**: unavailable → port → verified_port
 - **Provenance**: `published` — source: Physics-IQ (Motamed et al., ICCV 2025) — https://github.com/google-deepmind/physics-IQ-benchmark
 - **Source**: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py) · live: ✅⏳
-- **Config**: `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+- **Config**: `temporal_alignment=strict`, `fps_tolerance=0.05`, `start_time_tolerance=0.001`, `vfr_jitter_tolerance=0.15`, `motion_threshold=10`, `accumulate_alpha=0.3`, `gaussian_kernel=5`, `morph_kernel=5`, `mask_binarize_threshold=127`, `downscale_factor=4`, `max_frames=0`, `min_frames=2`, `ratio_epsilon=1e-08`
 
 ### `pieapp` [↑](#categories)
 > PieAPP pairwise preference (lower=better) · ↓ lower=better
@@ -2857,7 +2915,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Backend**: algorithmic
 - **Provenance**: `own`
 - **Source**: <a href="https://github.com/Samsung/360tools" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py)
+- **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py), [`test_rollback_and_numeric_integrity.py`](tests/test_rollback_and_numeric_integrity.py)
 - **Config**: `subsample=8`
 
 ### `psnr_grad` [↑](#categories)
@@ -2901,7 +2959,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Backend**: algorithmic
 - **Provenance**: `own`
 - **Source**: <a href="https://github.com/Samsung/360tools" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py)
+- **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py), [`test_rollback_and_numeric_integrity.py`](tests/test_rollback_and_numeric_integrity.py)
 - **Config**: `subsample=8`
 
 ### `rankdvqa_score` [↑](#categories)
@@ -3179,7 +3237,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Provenance**: `adapted` — The cited score is defined per image. Ayase also writes this field for video by selecting decoded frames and aggregating their image scores; frame selection and pooling follow this module, not a published native video protocol. Image inputs use the image backend. — source: WaDIQaM-FR; pyiqa — https://github.com/chaofengc/IQA-PyTorch
 - **Packages**: opencv-python, pyiqa, torch
 - **Source**: <a href="https://github.com/chaofengc/IQA-PyTorch" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_wadiqam_fr.py`](tests/modules/per_module/test_wadiqam_fr.py), [`test_perceptual_metrics.py`](tests/modules/test_perceptual_metrics.py) · live: ✅⏳
+- **Tests**: covered by [`test_wadiqam_fr.py`](tests/modules/per_module/test_wadiqam_fr.py), [`test_perceptual_metrics.py`](tests/modules/test_perceptual_metrics.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py) · live: ✅⏳
 - **Config**: `subsample=8`
 
 ### `ws_psnr_linw` [↑](#categories)
@@ -3194,7 +3252,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Backend**: algorithmic
 - **Provenance**: `adapted` — input is 8-bit luma (GRAYSCALE), the reference is resized to the test size — pipeline assumptions, not part of the WS-PSNR definition — source: WS-PSNR, Sun et al. JVET-D0040; Samsung 360tools — https://github.com/Samsung/360tools
 - **Source**: <a href="https://github.com/Samsung/360tools" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py)
+- **Tests**: covered by [`test_erp_psnr.py`](tests/modules/per_module/test_erp_psnr.py), [`test_rollback_and_numeric_integrity.py`](tests/test_rollback_and_numeric_integrity.py)
 - **Config**: `subsample=8`
 
 ### `ws_ssim` [↑](#categories)
@@ -3271,7 +3329,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Provenance**: `adapted` — Ayase uses pinned Transformers 4.57.6 with SDPA instead of the released vLLM 0.12 runtime. It reproduces vLLM's at-most-32 uniform raw-frame selection and dropped FPS metadata, but native processing has not been proven numerically identical. Ayase also rejects non-finite/bool scores and a missing explicit audio path instead of falling back. — source: Native Transformers adaptation of AVC-Reward protocol eb0659862ff6888dcc8e92e3bf69c7590d59d54d — https://github.com/Tsuki0512/AVC-Reward/tree/eb0659862ff6888dcc8e92e3bf69c7590d59d54d
 - **Packages**: opencv-python, qwen_omni_utils, torch, transformers
 - **Source**: <a href="https://github.com/Tsuki0512/AVC-Reward" target="_blank">GitHub</a> · <a href="https://huggingface.co/Tsuki0512/AVC-Reward" target="_blank">HF</a>
-- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py)
 - **Config**: `device_map=auto`, `dtype=auto`, `max_new_tokens=4096`
 
 ### `avc_macro_semantic_score` [↑](#categories)
@@ -3287,7 +3345,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Provenance**: `adapted` — Ayase uses pinned Transformers 4.57.6 with SDPA instead of the released vLLM 0.12 runtime. It reproduces vLLM's at-most-32 uniform raw-frame selection and dropped FPS metadata, but native processing has not been proven numerically identical. Ayase also rejects non-finite/bool scores and a missing explicit audio path instead of falling back. — source: Native Transformers adaptation of AVC-Reward protocol eb0659862ff6888dcc8e92e3bf69c7590d59d54d — https://github.com/Tsuki0512/AVC-Reward/tree/eb0659862ff6888dcc8e92e3bf69c7590d59d54d
 - **Packages**: opencv-python, qwen_omni_utils, torch, transformers
 - **Source**: <a href="https://github.com/Tsuki0512/AVC-Reward" target="_blank">GitHub</a> · <a href="https://huggingface.co/Tsuki0512/AVC-Reward" target="_blank">HF</a>
-- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py)
 - **Config**: `device_map=auto`, `dtype=auto`, `max_new_tokens=4096`
 
 ### `avc_reward_score` [↑](#categories)
@@ -3303,7 +3361,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Provenance**: `adapted` — Ayase uses pinned Transformers 4.57.6 with SDPA instead of the released vLLM 0.12 runtime. It reproduces vLLM's at-most-32 uniform raw-frame selection and dropped FPS metadata, but native processing has not been proven numerically identical. Ayase also rejects non-finite/bool scores and a missing explicit audio path instead of falling back. — source: Native Transformers adaptation of AVC-Reward protocol eb0659862ff6888dcc8e92e3bf69c7590d59d54d — https://github.com/Tsuki0512/AVC-Reward/tree/eb0659862ff6888dcc8e92e3bf69c7590d59d54d
 - **Packages**: opencv-python, qwen_omni_utils, torch, transformers
 - **Source**: <a href="https://github.com/Tsuki0512/AVC-Reward" target="_blank">GitHub</a> · <a href="https://huggingface.co/Tsuki0512/AVC-Reward" target="_blank">HF</a>
-- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py)
 - **Config**: `device_map=auto`, `dtype=auto`, `max_new_tokens=4096`
 
 ### `avc_temporal_score` [↑](#categories)
@@ -3319,7 +3377,7 @@ Used by: [`gscomp_qa`](src/ayase/modules/gscomp_qa.py)
 - **Provenance**: `adapted` — Ayase uses pinned Transformers 4.57.6 with SDPA instead of the released vLLM 0.12 runtime. It reproduces vLLM's at-most-32 uniform raw-frame selection and dropped FPS metadata, but native processing has not been proven numerically identical. Ayase also rejects non-finite/bool scores and a missing explicit audio path instead of falling back. — source: Native Transformers adaptation of AVC-Reward protocol eb0659862ff6888dcc8e92e3bf69c7590d59d54d — https://github.com/Tsuki0512/AVC-Reward/tree/eb0659862ff6888dcc8e92e3bf69c7590d59d54d
 - **Packages**: opencv-python, qwen_omni_utils, torch, transformers
 - **Source**: <a href="https://github.com/Tsuki0512/AVC-Reward" target="_blank">GitHub</a> · <a href="https://huggingface.co/Tsuki0512/AVC-Reward" target="_blank">HF</a>
-- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_avc_reward.py`](tests/modules/test_avc_reward.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py)
 - **Config**: `device_map=auto`, `dtype=auto`, `max_new_tokens=4096`
 
 ### `avenue_edit_execution` [↑](#categories)
@@ -3495,7 +3553,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Packages**: open-clip-torch, torch, transformers
 - **VRAM**: ~600 MB
 - **Source**: <a href="https://arxiv.org/abs/2104.14806" target="_blank">arXiv</a> · <a href="https://huggingface.co/openai/clip-vit-base-patch32" target="_blank">HF</a>
-- **Tests**: covered by [`test_semantic_alignment.py`](tests/modules/per_module/test_semantic_alignment.py), [`test_regressions.py`](tests/test_regressions.py) · live: ✅⏳
+- **Tests**: covered by [`test_semantic_alignment.py`](tests/modules/per_module/test_semantic_alignment.py), [`test_candidate_group_isolation.py`](tests/test_candidate_group_isolation.py), [`test_clip_feature_reuse_and_batching.py`](tests/test_clip_feature_reuse_and_batching.py), +4 more · live: ✅⏳
 - **Config**: `model_name=openai/clip-vit-base-patch32`, `backend=auto`, `pretrained=laion2b_s34b_b79k`, `max_frames=32`, `warning_threshold=0.2`
 
 ### `clipchk_color_attribution` [↑](#categories)
@@ -4541,7 +4599,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `published` — source: GenEval2 Soft-TIFA — https://github.com/facebookresearch/GenEval2
 - **Packages**: torch, transformers
 - **Source**: <a href="https://github.com/facebookresearch/GenEval2" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct" target="_blank">HF</a>
-- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py) · live: ✅⏳
 - **Config**: `device=auto`, `dtype=auto`, `device_map=auto`
 
 ### `soft_tifa_gm_score` [↑](#categories)
@@ -4557,7 +4615,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `published` — source: GenEval2 Soft-TIFA — https://github.com/facebookresearch/GenEval2
 - **Packages**: torch, transformers
 - **Source**: <a href="https://github.com/facebookresearch/GenEval2" target="_blank">GitHub</a> · <a href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct" target="_blank">HF</a>
-- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py) · live: ✅⏳
 - **Config**: `device=auto`, `dtype=auto`, `device_map=auto`
 
 ### `spectra_reward_score` [↑](#categories)
@@ -5215,7 +5273,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Backend**: t2v_metrics → unavailable
 - **Provenance**: `adapted` — Official VQAScore image quantity is averaged across selected video frames into the same field; this is the same image-to-video extension marked adapted for peer image metrics. — source: VQAScore, Lin et al. ECCV 2024; t2v_metrics — https://github.com/linzhiqiu/t2v_metrics
-- **Packages**: Pillow, opencv-python
+- **Packages**: Pillow
 - **Source**: <a href="https://github.com/linzhiqiu/t2v_metrics" target="_blank">GitHub</a>
 - **Tests**: covered by [`test_vqa_score.py`](tests/modules/per_module/test_vqa_score.py), [`test_iqa_research_metrics.py`](tests/modules/test_iqa_research_metrics.py) · live: ✅⏳
 - **Config**: `model=clip-flant5-xxl`, `subsample=4`, `video_frame_input=jpeg`
@@ -5281,7 +5339,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `device=auto`
 
 
-## Temporal Consistency (57 metrics)
+## Temporal Consistency (63 metrics)
 
 ### `aigv_temporal_est` [↑](#categories)
 > AI video temporal smoothness
@@ -5366,7 +5424,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 
 **[`clip_temporal`](src/ayase/modules/clip_temporal.py)** — CLIP temporal consistency + face/identity consistency (EvalCrafter clip_temp & face_consistency)
 
-- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Input**: img/vid · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Real CLIP embeddings; consecutive-frame cosine mean and first-frame anchored mean match the declared EvalCrafter formulas. CLIPProcessor normalization differs from source and is disclosed; this minor preprocessing adaptation is not a replacement backend.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
@@ -5375,7 +5433,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Packages**: torch, transformers
 - **VRAM**: ~600 MB
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a> · <a href="https://huggingface.co/openai/clip-vit-base-patch32" target="_blank">HF</a>
-- **Tests**: covered by [`test_clip_temporal.py`](tests/modules/per_module/test_clip_temporal.py), [`test_regressions.py`](tests/test_regressions.py) · live: ✅⏳
+- **Tests**: covered by [`test_clip_temporal.py`](tests/modules/per_module/test_clip_temporal.py), [`test_candidate_group_isolation.py`](tests/test_candidate_group_isolation.py), [`test_clip_feature_reuse_and_batching.py`](tests/test_clip_feature_reuse_and_batching.py), +5 more · live: ✅⏳
 - **Config**: `model_name=openai/clip-vit-base-patch32`, `max_frames=0`, `temp_threshold=0.9`, `face_threshold=0.85`
 
 ### `davis_f` [↑](#categories)
@@ -5465,7 +5523,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `own`
-- **Tests**: covered by [`test_flicker_detection.py`](tests/modules/per_module/test_flicker_detection.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py) · live: ✅⏳
+- **Tests**: covered by [`test_flicker_detection.py`](tests/modules/per_module/test_flicker_detection.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py), [`test_pipeline_reliability.py`](tests/test_pipeline_reliability.py), +1 more · live: ✅⏳
 - **Config**: `max_frames=600`, `warning_threshold=30.0`
 
 ### `flow_coherence` [↑](#categories)
@@ -5573,7 +5631,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Provenance**: `published` — source: WMReward (CVPR 2026) — https://facebookresearch.github.io/WMReward/
 - **Packages**: decord, torch, torchvision
 - **Source**: <a href="https://huggingface.co/AkaneTendo25/ayase-assets/resolve/main/wmreward/vitg.pt" target="_blank">HF</a>
-- **Tests**: covered by [`test_wmreward.py`](tests/modules/per_module/test_wmreward.py)
+- **Tests**: covered by [`test_wmreward.py`](tests/modules/per_module/test_wmreward.py), [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
 - **Config**: `device=auto`
 
 ### `long_form_transition_stability` [↑](#categories)
@@ -5725,6 +5783,85 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Source**: <a href="https://github.com/HITsz-TMG/MSVBench" target="_blank">GitHub</a> · <a href="https://huggingface.co/facebook/dinov2-base" target="_blank">HF</a>
 - **Tests**: covered by [`test_msvbench.py`](tests/modules/per_module/test_msvbench.py)
 - **Config**: `cut_threshold=27.0`, `min_shot_frames=15`, `judge_frames=12`, `encoder_id=facebook/dinov2-base`, `device=auto`
+
+### `mtr_admitted` [↑](#categories)
+
+**[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
+- **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
+- **Config**: `filter_frames=80`, `filter_fps=16.0`, `motion_threshold=10`, `texture_grid=4`, `task_type=auto`, `alpha=0.24`, `beta=0.58`, `tie_tolerance=0.0`, `tie_breaker=candidate_order`, `device=auto`
+
+### `mtr_deficit` [↑](#categories)
+> ↓ lower=better · lower is better
+
+**[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
+- **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
+- **Config**: `filter_frames=80`, `filter_fps=16.0`, `motion_threshold=10`, `texture_grid=4`, `task_type=auto`, `alpha=0.24`, `beta=0.58`, `tie_tolerance=0.0`, `tie_breaker=candidate_order`, `device=auto`
+
+### `mtr_motion_fraction` [↑](#categories)
+
+**[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
+- **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
+- **Config**: `filter_frames=80`, `filter_fps=16.0`, `motion_threshold=10`, `texture_grid=4`, `task_type=auto`, `alpha=0.24`, `beta=0.58`, `tie_tolerance=0.0`, `tie_breaker=candidate_order`, `device=auto`
+
+### `mtr_motion_ratio` [↑](#categories)
+
+**[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
+- **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
+- **Config**: `filter_frames=80`, `filter_fps=16.0`, `motion_threshold=10`, `texture_grid=4`, `task_type=auto`, `alpha=0.24`, `beta=0.58`, `tie_tolerance=0.0`, `tie_breaker=candidate_order`, `device=auto`
+
+### `mtr_selected` [↑](#categories)
+
+**[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
+- **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
+- **Config**: `filter_frames=80`, `filter_fps=16.0`, `motion_threshold=10`, `texture_grid=4`, `task_type=auto`, `alpha=0.24`, `beta=0.58`, `tie_tolerance=0.0`, `tie_breaker=candidate_order`, `device=auto`
+
+### `mtr_texture_preservation` [↑](#categories)
+
+**[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented`
+- **Field readiness**: `implemented`
+- **Review evidence**: unreviewed
+- **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
+- **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
+- **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
+- **Config**: `filter_frames=80`, `filter_fps=16.0`, `motion_threshold=10`, `texture_grid=4`, `task_type=auto`, `alpha=0.24`, `beta=0.58`, `tie_tolerance=0.0`, `tie_breaker=candidate_order`, `device=auto`
 
 ### `object_permanence_border_exit` [↑](#categories)
 
@@ -6493,7 +6630,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Backend**: farneback → cotracker
 - **Provenance**: `own`
 - **Packages**: torch
-- **Tests**: covered by [`test_dynamics_controllability.py`](tests/modules/per_module/test_dynamics_controllability.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py), +2 more · live: ✅⏳
+- **Tests**: covered by [`test_dynamics_controllability.py`](tests/modules/per_module/test_dynamics_controllability.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), [`test_opencv_modules.py`](tests/modules/test_opencv_modules.py), +3 more · live: ✅⏳
 - **Config**: `subsample=16`
 
 ### `flow_score` [↑](#categories)
@@ -6868,7 +7005,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — Uses torchvision's port of RAFT things weights with corrected input normalization; expected motion may be inferred from caption keywords instead of EvalCrafter metadata, and max_side can explicitly downsample inputs — source: EvalCrafter Motion AC-Score (Liu et al., CVPR 2024) — https://github.com/evalcrafter/EvalCrafter/blob/master/metrics/RAFT/optical_flow_scores.py
 - **Packages**: torch, torchvision
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_motion_amplitude.py`](tests/modules/per_module/test_motion_amplitude.py), [`test_flow_resolution_cap.py`](tests/modules/test_flow_resolution_cap.py), [`test_integration_synthetic.py`](tests/test_integration_synthetic.py) · live: ✅⏳
+- **Tests**: covered by [`test_motion_amplitude.py`](tests/modules/per_module/test_motion_amplitude.py), [`test_flow_resolution_cap.py`](tests/modules/test_flow_resolution_cap.py), [`test_frame_plan_and_cache_budget.py`](tests/test_frame_plan_and_cache_budget.py), +2 more · live: ✅⏳
 - **Config**: `amplitude_threshold=5.0`, `max_frames=0`, `max_resolution=0`
 
 ### `motion_manner_amplitude_ratio` [↑](#categories)
@@ -6976,7 +7113,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `own`
-- **Tests**: covered by [`test_body_motion_kinematics.py`](tests/modules/per_module/test_body_motion_kinematics.py), [`test_crave.py`](tests/modules/per_module/test_crave.py), [`test_divid.py`](tests/modules/per_module/test_divid.py), +9 more · live: ✅⏳
+- **Tests**: covered by [`test_body_motion_kinematics.py`](tests/modules/per_module/test_body_motion_kinematics.py), [`test_crave.py`](tests/modules/per_module/test_crave.py), [`test_divid.py`](tests/modules/per_module/test_divid.py), +14 more · live: ✅⏳
 - **Config**: `sample_rate=5`, `low_motion_threshold=0.5`, `high_motion_threshold=20.0`
 
 ### `motion_smoothness` [↑](#categories)
@@ -7070,7 +7207,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Backend**: algorithmic
 - **Provenance**: `own`
 - **Packages**: opencv-python
-- **Tests**: covered by [`test_playback_speed.py`](tests/modules/per_module/test_playback_speed.py), [`test_curation_metrics.py`](tests/modules/test_curation_metrics.py) · live: ✅⏳
+- **Tests**: covered by [`test_playback_speed.py`](tests/modules/per_module/test_playback_speed.py), [`test_curation_metrics.py`](tests/modules/test_curation_metrics.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py) · live: ✅⏳
 - **Config**: `subsample=16`
 
 ### `pose_driver_fidelity` [↑](#categories)
@@ -7481,7 +7618,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — Additional quadratic-fit quality for 2-D pixel centroids from OpenCV components; WorldBench uses SAM2 and calibrated 3-D positions. — source: WorldBench (Upadhyay et al., arXiv:2601.21282): https://arxiv.org/abs/2601.21282
 - **Packages**: opencv-python
 - **Source**: <a href="https://arxiv.org/abs/2601.21282" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py) · live: ✅⏳
+- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py) · live: ✅⏳
 - **Config**: `gravity_m_per_s2=9.80665`, `max_frames=300`, `foreground_threshold=30`, `min_area_pixels=25`, `max_area_fraction=0.25`, `max_area_ratio=2.0`, `max_match_distance=80.0`
 
 ### `worldbench_gravity_rel_err` [↑](#categories)
@@ -7497,7 +7634,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — Uses signed vertical 2-D acceleration and a supplied constant pixel scale rather than WorldBench's SAM2 and camera calibration. — source: WorldBench (Upadhyay et al., arXiv:2601.21282): https://arxiv.org/abs/2601.21282
 - **Packages**: opencv-python
 - **Source**: <a href="https://arxiv.org/abs/2601.21282" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py) · live: ✅⏳
+- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py) · live: ✅⏳
 - **Config**: `gravity_m_per_s2=9.80665`, `max_frames=300`, `foreground_threshold=30`, `min_area_pixels=25`, `max_area_fraction=0.25`, `max_area_ratio=2.0`, `max_match_distance=80.0`
 
 ### `worldbench_permanence_score` [↑](#categories)
@@ -7513,7 +7650,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `adapted` — Visible, area-consistent tracking fraction; does not detect hidden objects or implement WorldBench's reference-mask evaluation. — source: WorldBench (Upadhyay et al., arXiv:2601.21282): https://arxiv.org/abs/2601.21282
 - **Packages**: opencv-python
 - **Source**: <a href="https://arxiv.org/abs/2601.21282" target="_blank">arXiv</a>
-- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py) · live: ✅⏳
+- **Tests**: covered by [`test_worldbench_physics.py`](tests/modules/per_module/test_worldbench_physics.py), [`test_vfr_timeline_and_decoding.py`](tests/test_vfr_timeline_and_decoding.py) · live: ✅⏳
 - **Config**: `gravity_m_per_s2=9.80665`, `max_frames=300`, `foreground_threshold=30`, `min_area_pixels=25`, `max_area_fraction=0.25`, `max_area_ratio=2.0`, `max_match_distance=80.0`
 
 ### `worldphy_cic` [↑](#categories)
@@ -7806,7 +7943,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `published` — source: variance of the Laplacian (Pech-Pacheco et al., ICPR 2000, DOI:10.1109/ICPR.2000.903548)
-- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_implementation_status.py`](tests/test_implementation_status.py), +4 more · live: ✅⏳
+- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_candidate_group_isolation.py`](tests/test_candidate_group_isolation.py), +12 more · live: ✅⏳
 - **Config**: `threshold=40.0`, `blur_threshold=100.0`, `noise_threshold=50.0`
 
 ### `brightness` [↑](#categories)
@@ -7821,7 +7958,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `utility`
-- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_implementation_status.py`](tests/test_implementation_status.py), +4 more · live: ✅⏳
+- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_candidate_group_isolation.py`](tests/test_candidate_group_isolation.py), +12 more · live: ✅⏳
 - **Config**: `threshold=40.0`, `blur_threshold=100.0`, `noise_threshold=50.0`
 
 ### `compression_artifacts` [↑](#categories)
@@ -7852,7 +7989,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `utility`
-- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_implementation_status.py`](tests/test_implementation_status.py), +4 more · live: ✅⏳
+- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_candidate_group_isolation.py`](tests/test_candidate_group_isolation.py), +12 more · live: ✅⏳
 - **Config**: `threshold=40.0`, `blur_threshold=100.0`, `noise_threshold=50.0`
 
 ### `cpbd_score` [↑](#categories)
@@ -7942,7 +8079,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `utility`
-- **Tests**: covered by [`test_exposure.py`](tests/modules/per_module/test_exposure.py) · live: ✅⏳
+- **Tests**: covered by [`test_exposure.py`](tests/modules/per_module/test_exposure.py), [`test_pipeline_reliability.py`](tests/test_pipeline_reliability.py) · live: ✅⏳
 - **Config**: `overexposure_threshold=0.3`, `underexposure_threshold=0.3`, `contrast_threshold=30.0`
 
 ### `saturation` [↑](#categories)
@@ -7956,7 +8093,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `utility`
-- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_implementation_status.py`](tests/test_implementation_status.py), +4 more · live: ✅⏳
+- **Tests**: covered by [`test_basic.py`](tests/modules/per_module/test_basic.py), [`test_basic_quality.py`](tests/modules/per_module/test_basic_quality.py), [`test_candidate_group_isolation.py`](tests/test_candidate_group_isolation.py), +12 more · live: ✅⏳
 - **Config**: `threshold=40.0`, `blur_threshold=100.0`, `noise_threshold=50.0`
 
 ### `spatial_information` [↑](#categories)
@@ -7998,7 +8135,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `own`
-- **Tests**: covered by [`test_tonal_dynamic_range.py`](tests/modules/per_module/test_tonal_dynamic_range.py), [`test_tonal_dynamic_range.py`](tests/modules/test_tonal_dynamic_range.py) · live: ✅⏳
+- **Tests**: covered by [`test_tonal_dynamic_range.py`](tests/modules/per_module/test_tonal_dynamic_range.py), [`test_tonal_dynamic_range.py`](tests/modules/test_tonal_dynamic_range.py), [`test_pipeline_reliability.py`](tests/test_pipeline_reliability.py) · live: ✅⏳
 - **Config**: `low_percentile=1`, `high_percentile=99`, `subsample=8`
 
 ### `underexposed_pixel_ratio` [↑](#categories)
@@ -8011,7 +8148,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `utility`
-- **Tests**: covered by [`test_exposure.py`](tests/modules/per_module/test_exposure.py) · live: ✅⏳
+- **Tests**: covered by [`test_exposure.py`](tests/modules/per_module/test_exposure.py), [`test_pipeline_reliability.py`](tests/test_pipeline_reliability.py) · live: ✅⏳
 - **Config**: `overexposure_threshold=0.3`, `underexposure_threshold=0.3`, `contrast_threshold=30.0`
 
 
@@ -8044,7 +8181,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Provenance**: `adapted` — The source is an image metric; Ayase averages video frames selected by num_frames (default 5). aesthetic_v25_dup stores the identical value as a compatibility output, not an independent text-alignment metric. — source: Aesthetic Predictor V2.5 (discus0434, SigLIP) — https://github.com/discus0434/aesthetic-predictor-v2-5
 - **Packages**: aesthetic_predictor_v2_5, torch
 - **Source**: <a href="https://github.com/discus0434/aesthetic-predictor-v2-5" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py), +3 more · live: ✅⏳
+- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py), +4 more · live: ✅⏳
 - **Config**: `num_frames=5`, `trust_remote_code=True`
 
 ### `aesthetic_v25_score` [↑](#categories)
@@ -8061,7 +8198,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `adapted` — The source is an image metric; Ayase averages video frames selected by num_frames (default 5). aesthetic_v25_dup stores the identical value as a compatibility output, not an independent text-alignment metric. — source: Aesthetic Predictor V2.5 (discus0434, SigLIP) — https://github.com/discus0434/aesthetic-predictor-v2-5
 - **Packages**: aesthetic_predictor_v2_5, torch
 - **Source**: <a href="https://github.com/discus0434/aesthetic-predictor-v2-5" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py), +3 more · live: ✅⏳
+- **Tests**: covered by [`test_aesthetic.py`](tests/modules/per_module/test_aesthetic.py), [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_wise_score.py`](tests/modules/per_module/test_wise_score.py), +4 more · live: ✅⏳
 - **Config**: `num_frames=5`, `trust_remote_code=True`
 
 ### `cover_aesthetic` [↑](#categories)
@@ -8127,7 +8264,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Packages**: onnxruntime, torch
 - **VRAM**: ~800 MB
 - **Source**: <a href="https://github.com/VQAssessment/DOVER" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_dover.py`](tests/modules/per_module/test_dover.py), [`test_ml_basics.py`](tests/modules/test_ml_basics.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), +2 more · live: ✅⏳
 - **Config**: `warning_threshold=0.4`, `batch_views=False`, `amp_enabled=False`
 
 ### `laion_aesthetic` [↑](#categories)
@@ -10577,7 +10714,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `adapted` — Uses InsightFace buffalo_l ArcFace embeddings instead of the cited evaluations' recognition networks; gray-padding detection retry, skipped undetected frames, and optional averaging of reference-image embeddings are Ayase protocol choices. Absolute scores are not comparable to those evaluations. — source: Zakharov et al. 2019 (arXiv:1905.08233); SadTalker (arXiv:2211.12194); InsightFace ArcFace — https://github.com/deepinsight/insightface
 - **Packages**: Pillow, huggingface_hub, insightface, opencv-python, torch
 - **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/main/face_extractor/models/buffalo_l/det_10g.onnx" target="_blank">HF</a>
-- **Tests**: covered by [`test_csim.py`](tests/modules/per_module/test_csim.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_csim.py`](tests/modules/per_module/test_csim.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py), +2 more · live: ✅⏳
 - **Config**: `max_frames=0`, `det_size=640`, `device=auto`
 
 ### `csim_face_frames` [↑](#categories)
@@ -10593,7 +10730,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `utility`
 - **Packages**: Pillow, huggingface_hub, insightface, opencv-python, torch
 - **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a> · <a href="https://huggingface.co/BestWishYsh/OpenS2V-Weight/resolve/main/face_extractor/models/buffalo_l/det_10g.onnx" target="_blank">HF</a>
-- **Tests**: covered by [`test_csim.py`](tests/modules/per_module/test_csim.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_csim.py`](tests/modules/per_module/test_csim.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_catalog_metadata_regressions.py`](tests/test_catalog_metadata_regressions.py), +2 more · live: ✅⏳
 - **Config**: `max_frames=0`, `det_size=640`, `device=auto`
 
 ### `dino_face_identity` [↑](#categories)
@@ -10816,7 +10953,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 
 **[`clip_temporal`](src/ayase/modules/clip_temporal.py)** — CLIP temporal consistency + face/identity consistency (EvalCrafter clip_temp & face_consistency)
 
-- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Input**: img/vid · **Estimated speed**: ⏱️ medium
 - **Readiness**: `implemented` — Real CLIP embeddings; consecutive-frame cosine mean and first-frame anchored mean match the declared EvalCrafter formulas. CLIPProcessor normalization differs from source and is disclosed; this minor preprocessing adaptation is not a replacement backend.
 - **Field readiness**: `implemented`
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
@@ -10825,7 +10962,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Packages**: torch, transformers
 - **VRAM**: ~600 MB
 - **Source**: <a href="https://github.com/evalcrafter/EvalCrafter" target="_blank">GitHub</a> · <a href="https://huggingface.co/openai/clip-vit-base-patch32" target="_blank">HF</a>
-- **Tests**: covered by [`test_clip_temporal.py`](tests/modules/per_module/test_clip_temporal.py), [`test_regressions.py`](tests/test_regressions.py) · live: ✅⏳
+- **Tests**: covered by [`test_clip_temporal.py`](tests/modules/per_module/test_clip_temporal.py), [`test_candidate_group_isolation.py`](tests/test_candidate_group_isolation.py), [`test_clip_feature_reuse_and_batching.py`](tests/test_clip_feature_reuse_and_batching.py), +5 more · live: ✅⏳
 - **Config**: `model_name=openai/clip-vit-base-patch32`, `max_frames=0`, `temp_threshold=0.9`, `face_threshold=0.85`
 
 ### `face_count` [↑](#categories)
@@ -10856,7 +10993,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `own` — source: ArcFace model (InsightFace/DeepFace); the aggregates are own — https://github.com/deepinsight/insightface
 - **Packages**: Pillow, deepface, insightface
 - **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), +1 more · live: ✅⏳
 - **Config**: `model_name=buffalo_l`, `max_faces_per_image=5`, `similarity_threshold=0.3`, `subsample=8`, `max_cache_size=10000`, `device=auto`
 
 ### `face_emb_norm` [↑](#categories)
@@ -10964,7 +11101,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `utility`
 - **Packages**: Pillow, deepface, insightface
 - **Source**: <a href="https://github.com/deepinsight/insightface" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), +1 more · live: ✅⏳
 - **Config**: `model_name=buffalo_l`, `max_faces_per_image=5`, `similarity_threshold=0.3`, `subsample=8`, `max_cache_size=10000`, `device=auto`
 
 ### `face_identity_detection_coverage` [↑](#categories)
@@ -11836,7 +11973,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Backend**: algorithmic
 - **Provenance**: `own`
-- **Tests**: covered by [`test_color_consistency.py`](tests/modules/per_module/test_color_consistency.py) · live: ✅⏳
+- **Tests**: covered by [`test_color_consistency.py`](tests/modules/per_module/test_color_consistency.py), [`test_pipeline_reliability.py`](tests/test_pipeline_reliability.py) · live: ✅⏳
 
 ### `commonsense_score` [↑](#categories)
 > Common sense adherence (0-1, higher=better) · ↑ higher=better · 0-1
@@ -12201,7 +12338,7 @@ Used by: [`knowledge_graph`](src/ayase/modules/knowledge_graph.py), [`llm_adviso
 - **Provenance**: `own` — source: named after HDR-VQM (Narwaria et al. 2015) — https://github.com/mperreir/HDR-VQM
 - **Packages**: PyWavelets, opencv-python
 - **Source**: <a href="https://github.com/mperreir/HDR-VQM" target="_blank">GitHub</a>
-- **Tests**: covered by [`test_hdr_subband_flicker_score.py`](tests/modules/per_module/test_hdr_subband_flicker_score.py), [`test_video_native_fields.py`](tests/modules/test_video_native_fields.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py)
+- **Tests**: covered by [`test_hdr_subband_flicker_score.py`](tests/modules/per_module/test_hdr_subband_flicker_score.py), [`test_video_native_fields.py`](tests/modules/test_video_native_fields.py), [`test_video_native_metrics.py`](tests/modules/test_video_native_metrics.py), +1 more
 - **Config**: `subsample=8`
 
 ### `hdr_technical_score` [↑](#categories)
@@ -13479,7 +13616,7 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 - **Config**: `weights={'aesthetic': 0.15, 'technical': 0.15, 'motion': 0.1, 'clip_temp': 0.15, 'blur': 0.1, 'noise': 0.1, 'scene_stability': 0.1, 'resolution': 0.15}`
 
 
-## Dataset-Level Metrics (136 fields)
+## Dataset-Level Metrics (141 fields)
 
 Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/post-processing.
 
@@ -13517,7 +13654,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — backend='passt' swaps the classifier for PaSST-32k — a valid KL backbone but not the audioldm_eval one — source: audioldm_eval paired KL (AudioGen formulation) — https://github.com/haoheliu/audioldm_eval/blob/main/audioldm_eval/metrics/kl.py
-- **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py) · live: ✅⏳
+- **Tests**: covered by [`test_audio_extension_modules.py`](tests/modules/per_module/test_audio_extension_modules.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py) · live: ✅⏳
 
 ### `avg_face_cross_similarity` [↑](#categories)
 > Dataset-level average · ↑ higher=better · type: float
@@ -13529,7 +13666,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: ArcFace model (InsightFace/DeepFace); the aggregates are own — https://github.com/deepinsight/insightface
-- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), +1 more · live: ✅⏳
 
 ### `avgen_bench_basic_score` [↑](#categories)
 > Available visual/audio mean (0-100) · ↑ higher=better · type: float
@@ -13613,7 +13750,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Uses the released CHD-1D unigram algorithm and public ImageNet TiTok-L-32. It does not claim the paper's CHD-1D/CHD-2D composite or retrained tokenizer. Ayase adds strict set validation and isolated pinned asset provisioning. — source: Released CHD-1D source at https://github.com/zexiJia/1d-Distance/tree/06c3f986cb37188a59596ba6fc2e6ad6cc5665d5
-- **Tests**: covered by [`test_chd.py`](tests/modules/test_chd.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_metric_introspection_accuracy.py`](tests/test_metric_introspection_accuracy.py)
+- **Tests**: covered by [`test_chd.py`](tests/modules/test_chd.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), +1 more
 
 ### `chd_metadata` [↑](#categories)
 > CHD set counts and pinned protocol identity · type: str
@@ -13625,7 +13762,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `utility` — Ayase-added runtime trace; not an upstream CHD scalar. — source: Ayase runtime trace for the released CHD-1D integration
-- **Tests**: covered by [`test_chd.py`](tests/modules/test_chd.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_metric_introspection_accuracy.py`](tests/test_metric_introspection_accuracy.py)
+- **Tests**: covered by [`test_chd.py`](tests/modules/test_chd.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), +1 more
 
 ### `class_balance_score` [↑](#categories)
 > Category balance 0-1 (higher=balanced) · ↑ higher=better · type: float
@@ -13670,7 +13807,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — video → 1 representative frame; without a reference the metrics are not emitted — source: Density/Coverage (Naeem et al., ICML 2020) via prdc — https://github.com/clovaai/generative-evaluation-prdc
-- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +2 more · live: ✅⏳
 
 ### `density` [↑](#categories)
 > Concentration around real samples · type: float
@@ -13691,7 +13828,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — video → 1 representative frame; without a reference the metrics are not emitted — source: Density/Coverage (Naeem et al., ICML 2020) via prdc — https://github.com/clovaai/generative-evaluation-prdc
-- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +2 more · live: ✅⏳
 
 ### `diversity_score` [↑](#categories)
 > Visual diversity 0-1 (higher=more diverse) · ↑ higher=better · type: float
@@ -13715,7 +13852,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
-- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `divid_motion` [↑](#categories)
 > Foreground motion diversity · type: float
@@ -13727,7 +13864,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
-- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `divid_overall` [↑](#categories)
 > Mean diversity over all six axes · type: float
@@ -13739,7 +13876,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
-- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `divid_scene` [↑](#categories)
 > Background scene diversity · type: float
@@ -13751,7 +13888,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
-- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `divid_semantic` [↑](#categories)
 > Semantic diversity · type: float
@@ -13763,7 +13900,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
-- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `divid_style` [↑](#categories)
 > Visual style diversity · type: float
@@ -13775,7 +13912,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
-- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `divid_subject` [↑](#categories)
 > Foreground subject diversity · type: float
@@ -13787,7 +13924,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Ayase adaptation: CLIP image features, foreground center and background corner crops, compact RGB/gradient Gram features, affine-compensated Farneback flow, and bounded pairwise distances; not source-comparable. — source: DiVid, https://arxiv.org/abs/2610.01661
-- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py)
+- **Tests**: covered by [`test_divid.py`](tests/modules/per_module/test_divid.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `duplicate_pairs` [↑](#categories)
 > Count of near-duplicate pairs · type: int
@@ -13811,7 +13948,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: ArcFace model (InsightFace/DeepFace); the aggregates are own — https://github.com/deepinsight/insightface
-- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), +1 more · live: ✅⏳
 
 ### `fad` [↑](#categories)
 > Frechet Audio Distance (lower=better) · ↓ lower=better · type: float
@@ -13823,7 +13960,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fad_infinity` [↑](#categories)
 > FAD extrapolated to infinite sample size (lower=better) · ↓ lower=better · type: float
@@ -13835,7 +13972,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fad_panns` [↑](#categories)
 > type: float
@@ -13847,7 +13984,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fad_panns_infinity` [↑](#categories)
 > type: float
@@ -13859,7 +13996,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fad_passt` [↑](#categories)
 > Frechet Audio Distance with PaSST backbone (lower=better) · ↓ lower=better · type: float
@@ -13871,7 +14008,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fad_passt_infinity` [↑](#categories)
 > type: float
@@ -13883,7 +14020,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fad_vggish` [↑](#categories)
 > Frechet Audio Distance with VGGish backbone (lower=better) · ↓ lower=better · type: float
@@ -13895,7 +14032,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fad_vggish_infinity` [↑](#categories)
 > type: float
@@ -13907,7 +14044,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase exposes multiple backbone/runtime variants and optional FAD-inf extrapolation under one module; values are only comparable for the same backend and protocol settings, and a reference set is required — source: FAD (Kilgour et al., Interspeech 2019); frame embeddings + FAD-inf via fadtk (Gui et al., ICASSP 2024) — https://github.com/microsoft/FADTK
-- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_fad.py`](tests/modules/per_module/test_fad.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_self_vs_self.py`](tests/modules/test_self_vs_self.py), +2 more · live: ✅⏳
 
 ### `fd_3dmm_expression` [↑](#categories)
 > type: float
@@ -13979,7 +14116,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Official pretrained checkpoint verified. CPU pool3 features match pytorch-fid; CUDA FP32 batch differences stayed below 1e-5 on fixed synthetic inputs.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Ayase resizes inputs with bicubic interpolation and uses one representative frame per video; no score without references — source: FID (Heusel et al., NeurIPS 2017) — fid_inception_v3 via https://github.com/mseitzer/pytorch-fid
-- **Tests**: covered by [`test_fid.py`](tests/modules/per_module/test_fid.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +3 more · live: ✅⏳
+- **Tests**: covered by [`test_fid.py`](tests/modules/per_module/test_fid.py), [`test_blip_distribution_asr_quality.py`](tests/modules/test_blip_distribution_asr_quality.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +7 more · live: ✅⏳
 
 ### `fvd` [↑](#categories)
 > Fréchet Video Distance · ↓ lower=better · type: float
@@ -13991,7 +14128,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Uses pretrained I3D features for Fréchet distance.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Uses the StyleGAN-V I3D TorchScript convention with 16 uniformly sampled 224×224 frames in [-1,1], rather than claiming equivalence to every FVD implementation; without a reference the metric is not emitted — source: FVD (Unterthiner et al., 2018) — https://arxiv.org/abs/1812.01717; StyleGAN-V TorchScript port — https://github.com/universome/stylegan-v/blob/master/src/metrics/frechet_video_distance.py
-- **Tests**: covered by [`test_fvd.py`](tests/modules/per_module/test_fvd.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +7 more · live: ✅⏳
+- **Tests**: covered by [`test_fvd.py`](tests/modules/per_module/test_fvd.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +13 more · live: ✅⏳
 
 ### `fvmd` [↑](#categories)
 > Fréchet Video Motion Distance · ↓ lower=better · type: float
@@ -14003,7 +14140,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: FVMD (Liu et al., arXiv 2407.16124), official evaluator — https://github.com/ljh0v0/FVMD-frechet-video-motion-distance
-- **Tests**: covered by [`test_fvmd.py`](tests/modules/per_module/test_fvmd.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +1 more
+- **Tests**: covered by [`test_fvmd.py`](tests/modules/per_module/test_fvmd.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +2 more
 
 ### `geneval2_am_score` [↑](#categories)
 > ↑ higher=better · type: float
@@ -14015,7 +14152,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: GenEval2 full-benchmark Soft-TIFA AM — https://github.com/facebookresearch/GenEval2
-- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py) · live: ✅⏳
 
 ### `geneval2_coverage` [↑](#categories)
 > Fraction of benchmark prompts scored · type: float
@@ -14027,7 +14164,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `utility` — source: Ayase completion diagnostic for https://github.com/facebookresearch/GenEval2
-- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py) · live: ✅⏳
 
 ### `geneval2_gm_score` [↑](#categories)
 > ↑ higher=better · type: float
@@ -14039,7 +14176,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: GenEval2 full-benchmark Soft-TIFA GM — https://github.com/facebookresearch/GenEval2
-- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_geneval2.py`](tests/modules/per_module/test_geneval2.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py) · live: ✅⏳
 
 ### `identity_cluster_count` [↑](#categories)
 > Number of identity clusters · type: int
@@ -14051,7 +14188,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: ArcFace model (InsightFace/DeepFace); the aggregates are own — https://github.com/deepinsight/insightface
-- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py) · live: ✅⏳
+- **Tests**: covered by [`test_face_cross_similarity.py`](tests/modules/per_module/test_face_cross_similarity.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), +1 more · live: ✅⏳
 
 ### `is_score` [↑](#categories)
 > Dataset-level Inception Score (higher=better) · ↑ higher=better · type: float
@@ -14171,7 +14308,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Uses Ayase's StyleGAN-V-derived 16-frame I3D feature path; without a reference the metric is not emitted — source: KVD (Unterthiner et al. 2018) — https://arxiv.org/abs/1812.01717
-- **Tests**: covered by [`test_kvd.py`](tests/modules/per_module/test_kvd.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +4 more · live: ✅⏳
+- **Tests**: covered by [`test_kvd.py`](tests/modules/per_module/test_kvd.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), [`test_fields_general.py`](tests/modules/test_fields_general.py), +5 more · live: ✅⏳
 
 ### `l1_diversity` [↑](#categories)
 > type: float
@@ -14195,7 +14332,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: LPIPS-diversity (BicycleGAN/MUNIT) — https://arxiv.org/abs/1711.11586
-- **Tests**: covered by [`test_image_lpips.py`](tests/modules/per_module/test_image_lpips.py) · live: ✅⏳
+- **Tests**: covered by [`test_image_lpips.py`](tests/modules/per_module/test_image_lpips.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), [`test_rgb_module_capabilities.py`](tests/test_rgb_module_capabilities.py) · live: ✅⏳
 
 ### `m_palate_score` [↑](#categories)
 > M_PALATE holistic distribution score (lower=better) · ↓ lower=better · type: float
@@ -14207,7 +14344,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Original DINOv2 and released std-only unnormalized KDE, not DINOv3/normalized paper KDE; Ayase adds exact strict-upper real-pair median sigma estimation and float64 blockwise reductions. — source: https://github.com/gmum/PALATE/tree/34568dd9c5bc8952fb9ae70e334ae57b485aedb0
-- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `mauve_audio_divergence` [↑](#categories)
 > MAD -log(MAUVE), lower=better · ↓ lower=better · type: float
@@ -14243,7 +14380,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: name from JEDi (Luo et al., ICLR 2025, arXiv 2410.05203); the protocol is not reproduced — https://arxiv.org/abs/2410.05203
-- **Tests**: covered by [`test_mmd_selfsplit.py`](tests/modules/per_module/test_mmd_selfsplit.py), [`test_mmd_selfsplit_metric.py`](tests/modules/per_module/test_mmd_selfsplit_metric.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py)
+- **Tests**: covered by [`test_mmd_selfsplit.py`](tests/modules/per_module/test_mmd_selfsplit.py), [`test_mmd_selfsplit_metric.py`](tests/modules/per_module/test_mmd_selfsplit_metric.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), +3 more
 
 **[`mmd_selfsplit_metric`](src/ayase/modules/mmd_selfsplit.py)** — V-JEPA self-split embedding MMD (own metric, lower=better)
 
@@ -14252,6 +14389,48 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: name from JEDi (Luo et al., ICLR 2025, arXiv 2410.05203); the protocol is not reproduced — https://arxiv.org/abs/2410.05203
+- **Tests**: covered by [`test_mmd_selfsplit_metric.py`](tests/modules/per_module/test_mmd_selfsplit_metric.py)
+
+### `mmd_selfsplit_shuffled` [↑](#categories)
+> Mean over shuffled splits · type: float
+
+**[`mmd_selfsplit`](src/ayase/modules/mmd_selfsplit.py)** — Mean MMD across seeded shuffled splits
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Own V-JEPA2 embedding self-split RBF MMD path is fully coded; static gap: model-specific pixel normalization/layout compatibility was not runtime verified.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Field readiness**: `implemented`
+- **Provenance**: `own`
+- **Tests**: covered by [`test_mmd_selfsplit.py`](tests/modules/per_module/test_mmd_selfsplit.py), [`test_mmd_selfsplit_metric.py`](tests/modules/per_module/test_mmd_selfsplit_metric.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), +3 more
+
+**[`mmd_selfsplit_metric`](src/ayase/modules/mmd_selfsplit.py)** — Mean MMD across seeded shuffled splits
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Inherited complete own V-JEPA2 embedding Gaussian-kernel MMD between dataset halves; explicitly self-split, not the reference-vs-generated JEDi benchmark. Own provenance is appropriate.
+- **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
+- **Field readiness**: `implemented`
+- **Provenance**: `own`
+- **Tests**: covered by [`test_mmd_selfsplit_metric.py`](tests/modules/per_module/test_mmd_selfsplit_metric.py)
+
+### `mmd_selfsplit_shuffled_std` [↑](#categories)
+> Population standard deviation · type: float
+
+**[`mmd_selfsplit`](src/ayase/modules/mmd_selfsplit.py)** — Population standard deviation of shuffled MMD
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Own V-JEPA2 embedding self-split RBF MMD path is fully coded; static gap: model-specific pixel normalization/layout compatibility was not runtime verified.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Field readiness**: `implemented`
+- **Provenance**: `own`
+- **Tests**: covered by [`test_mmd_selfsplit.py`](tests/modules/per_module/test_mmd_selfsplit.py), [`test_mmd_selfsplit_metric.py`](tests/modules/per_module/test_mmd_selfsplit_metric.py), [`test_motion_scene_semantic_metrics.py`](tests/modules/test_motion_scene_semantic_metrics.py), +3 more
+
+**[`mmd_selfsplit_metric`](src/ayase/modules/mmd_selfsplit.py)** — Population standard deviation of shuffled MMD
+
+- **Input**: vid · **Estimated speed**: ⏱️ medium
+- **Readiness**: `implemented` — Inherited complete own V-JEPA2 embedding Gaussian-kernel MMD between dataset halves; explicitly self-split, not the reference-vs-generated JEDi benchmark. Own provenance is appropriate.
+- **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
+- **Field readiness**: `implemented`
+- **Provenance**: `own`
 - **Tests**: covered by [`test_mmd_selfsplit_metric.py`](tests/modules/per_module/test_mmd_selfsplit_metric.py)
 
 ### `outlier_count` [↑](#categories)
@@ -14276,7 +14455,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Original DINOv2 and released std-only unnormalized KDE, not DINOv3/normalized paper KDE; Ayase adds exact strict-upper real-pair median sigma estimation and float64 blockwise reductions. — source: https://github.com/gmum/PALATE/tree/34568dd9c5bc8952fb9ae70e334ae57b485aedb0
-- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `palate_metadata` [↑](#categories)
 > PALATE components and three-set protocol · type: str
@@ -14288,7 +14467,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `utility` — Ayase runtime diagnostics. — source: https://arxiv.org/abs/2503.18462
-- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `palate_retained_fraction` [↑](#categories)
 > Generated fraction retained by KDE · type: float
@@ -14300,7 +14479,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Original DINOv2 and released std-only unnormalized KDE, not DINOv3/normalized paper KDE; Ayase adds exact strict-upper real-pair median sigma estimation and float64 blockwise reductions. — source: https://github.com/gmum/PALATE/tree/34568dd9c5bc8952fb9ae70e334ae57b485aedb0
-- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `palate_score` [↑](#categories)
 > PALATE training memorization ratio (0-1) · ↑ higher=better · type: float
@@ -14312,7 +14491,43 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Original DINOv2 and released std-only unnormalized KDE, not DINOv3/normalized paper KDE; Ayase adds exact strict-upper real-pair median sigma estimation and float64 blockwise reductions. — source: https://github.com/gmum/PALATE/tree/34568dd9c5bc8952fb9ae70e334ae57b485aedb0
-- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py)
+- **Tests**: covered by [`test_palate.py`](tests/modules/test_palate.py), [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
+
+### `physics_iq_star` [↑](#categories)
+> type: float
+
+**[`physics_iq`](src/ayase/modules/physics_iq.py)** — Cohort Physics-IQ star normalized by real takes (0-100)
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Normalize motion-only ST and spatial IoUs across paired takes. — source: Adapted IQ — https://github.com/google-deepmind/physics-IQ-benchmark
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+
+### `physics_iq_star_status` [↑](#categories)
+> Codec comparison (dataset-level) · type: str
+
+**[`physics_iq`](src/ayase/modules/physics_iq.py)** — Cohort normalization status
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Report the outcome of the adapted cohort normalization. — source: Ayase paired cohort — https://github.com/google-deepmind/physics-IQ-benchmark
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
+
+### `physics_iq_star_valid_pairs` [↑](#categories)
+> type: int
+
+**[`physics_iq`](src/ayase/modules/physics_iq.py)** — Unique samples with two aligned comparisons
+
+- **Input**: vid +ref · **Estimated speed**: ⚡ fast
+- **Readiness**: `implemented` — Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process.
+- **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
+- **Field readiness**: `implemented`
+- **Provenance**: `adapted` — Count only aligned pairs used for adapted normalization. — source: Ayase paired cohort — https://github.com/google-deepmind/physics-IQ-benchmark
+- **Tests**: covered by [`test_physics_iq.py`](tests/modules/per_module/test_physics_iq.py), [`test_physics_iq_star.py`](tests/test_physics_iq_star.py), [`test_sidecar_storage.py`](tests/test_sidecar_storage.py), +1 more · live: ✅⏳
 
 ### `prdc_coverage` [↑](#categories)
 > PRDC coverage in DINOv2 space (0-1) · type: float
@@ -14381,7 +14596,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — video → 1 representative frame; without a reference the metrics are not emitted — source: Improved P/R (Kynkäänniemi et al., NeurIPS 2019) via prdc — https://github.com/clovaai/generative-evaluation-prdc
-- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +2 more · live: ✅⏳
 
 ### `recall` [↑](#categories)
 > Coverage of real distribution (0-1) · type: float
@@ -14402,7 +14617,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence high; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — video → 1 representative frame; without a reference the metrics are not emitted — source: Improved P/R (Kynkäänniemi et al., NeurIPS 2019) via prdc — https://github.com/clovaai/generative-evaluation-prdc
-- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +1 more · live: ✅⏳
+- **Tests**: covered by [`test_generative_distribution.py`](tests/modules/per_module/test_generative_distribution.py), [`test_generative_distribution_metrics.py`](tests/modules/per_module/test_generative_distribution_metrics.py), [`test_dataset_modules.py`](tests/modules/test_dataset_modules.py), +2 more · live: ✅⏳
 
 ### `rediverse_effective_rank` [↑](#categories)
 > type: float
@@ -14414,7 +14629,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Computes the centered spectrum of supplied activation vectors or output-image embeddings. — source: https://arxiv.org/abs/2611.18550
-- **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py)
+- **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `rediverse_top1_energy_ratio` [↑](#categories)
 > type: float
@@ -14426,7 +14641,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — Computes the centered spectrum of supplied activation vectors or output-image embeddings. — source: https://arxiv.org/abs/2611.18550
-- **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py)
+- **Tests**: covered by [`test_rediverse_collapse.py`](tests/modules/per_module/test_rediverse_collapse.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `semantic_coverage` [↑](#categories)
 > Embedding space coverage 0-1 · type: float
@@ -14906,7 +15121,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `implemented`
 - **Provenance**: `adapted` — ImageNet Inception pool features by default, with mean pooling for video — source: Friedman & Dieng, TMLR 2023, https://github.com/vertaix/Vendi-Score
-- **Tests**: covered by [`test_vendi.py`](tests/modules/per_module/test_vendi.py) · live: ✅⏳
+- **Tests**: covered by [`test_vendi.py`](tests/modules/per_module/test_vendi.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py), [`test_rollback_and_numeric_integrity.py`](tests/test_rollback_and_numeric_integrity.py) · live: ✅⏳
 
 ### `verse_bench_breakdown_est` [↑](#categories)
 > type: float
@@ -14918,7 +15133,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Official vendored Verse-Bench 10-inferencer suite validated end-to-end with SHA-256 verified DINOv3 on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
-- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more · live: ✅⏳
+- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +3 more · live: ✅⏳
 
 ### `verse_bench_metrics` [↑](#categories)
 > Raw Verse-Bench component metrics · type: float
@@ -14930,7 +15145,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Official vendored Verse-Bench 10-inferencer suite validated end-to-end with SHA-256 verified DINOv3 on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `published` — source: Verse-Bench (UniVerse-1, arXiv:2509.06155) — https://arxiv.org/abs/2509.06155
-- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more · live: ✅⏳
+- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +3 more · live: ✅⏳
 
 ### `verse_bench_overall_est` [↑](#categories)
 > Verse-Bench final score · type: float
@@ -14942,7 +15157,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Official vendored Verse-Bench 10-inferencer suite validated end-to-end with SHA-256 verified DINOv3 on RTX 5090.
 - **Field readiness**: `implemented`
 - **Provenance**: `own` — source: unconfirmed — https://huggingface.co/datasets/dorni/Verse-Bench
-- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +2 more · live: ✅⏳
+- **Tests**: covered by [`test_lip_sync.py`](tests/modules/per_module/test_lip_sync.py), [`test_verse_bench.py`](tests/modules/per_module/test_verse_bench.py), [`test_lip_sync_compatibility.py`](tests/test_lip_sync_compatibility.py), +3 more · live: ✅⏳
 
 ### `web_physics_r2` [↑](#categories)
 > type: float
@@ -14954,7 +15169,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
-- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
+- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `web_physics_rmse` [↑](#categories)
 > type: float
@@ -14966,7 +15181,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
-- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
+- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `web_retrieval_ndcg` [↑](#categories)
 > type: float
@@ -14978,7 +15193,7 @@ Fields stored on `DatasetStats` via `pipeline.add_dataset_metric()` after batch/
 - **Review evidence**: Source inspection; confidence medium; pretrained inference not validated.
 - **Field readiness**: `approximate`
 - **Provenance**: `adapted` — Caller-supplied single target and embedding space; no canonical dataset splits. — source: World Embedding Benchmark, https://arxiv.org/abs/2610.03632
-- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py)
+- **Tests**: covered by [`test_world_embedding_bench.py`](tests/modules/per_module/test_world_embedding_bench.py), [`test_cohort_resume_and_duplicates.py`](tests/test_cohort_resume_and_duplicates.py)
 
 ### `worldmodelbench_aesthetics_adherence` [↑](#categories)
 > type: float
@@ -15178,7 +15393,7 @@ Modules that perform validation, embedding, deduplication, or dataset-level anal
 - **[`embedding`](src/ayase/modules/embedding.py)** — Calculates X-CLIP embeddings for similarity search · Input: img/vid · Estimated speed: ⏱️ medium · Readiness: `implemented` — Complete utility loads real XCLIP and computes normalized temporal MIT pooled visual embedding from sampled/padded clip frames. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_embedding.py`](tests/modules/per_module/test_embedding.py) · live: ✅⏳
 - **[`knowledge_graph`](src/ayase/modules/knowledge_graph.py)** — Generates a conceptual knowledge graph of the video dataset · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility exports sample/action/style nodes, confidence edges and optional KMeans clusters. include_similarity_edges branch is only pass, so that opt-in feature is unimplemented. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_knowledge_graph.py`](tests/modules/per_module/test_knowledge_graph.py) · live: ✅⏳
 - **[`llm_advisor`](src/ayase/modules/llm_advisor.py)** — Rule-based improvement recommendations derived from quality metrics (no LLM used) · Input: img/vid · Estimated speed: 🐌 slow · Readiness: `implemented` — Complete rule-based recommendations from existing metrics; intentionally no LLM and no new numeric field. Utility is implemented. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_llm_advisor.py`](tests/modules/per_module/test_llm_advisor.py) · live: ✅⏳
-- **[`metadata`](src/ayase/modules/metadata.py)** — Checks video/image metadata (resolution, FPS, duration, integrity) · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility extracts real OpenCV image/video dimensions/fps/duration and ffprobe audio stream metadata plus validation checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_camerabench.py`](tests/modules/per_module/test_camerabench.py), [`test_grid_layout.py`](tests/modules/per_module/test_grid_layout.py), [`test_metadata.py`](tests/modules/per_module/test_metadata.py), +12 more · live: ✅⏳
+- **[`metadata`](src/ayase/modules/metadata.py)** — Checks video/image metadata (resolution, FPS, duration, integrity) · Input: img/vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete utility extracts real OpenCV image/video dimensions/fps/duration and ffprobe audio stream metadata plus validation checks. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_camerabench.py`](tests/modules/per_module/test_camerabench.py), [`test_grid_layout.py`](tests/modules/per_module/test_grid_layout.py), [`test_metadata.py`](tests/modules/per_module/test_metadata.py), +16 more · live: ✅⏳
 - **[`msswd`](src/ayase/modules/msswd.py)** — MS-SWD multiscale sliced Wasserstein colour distance via pyiqa (batch, lower=better) · Input: batch +ref · Estimated speed: ⏱️ medium · Readiness: `implemented` — Real pretrained PyIQA MS-SWD pairwise metric, with required paired references and explicit cap/resize/dataset mean. A batch aggregation of actual pair distances is implemented, not random sliced-Wasserstein features. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_msswd.py`](tests/modules/per_module/test_msswd.py), [`test_provenance.py`](tests/test_provenance.py) · live: ✅⏳
 - **[`object_count_check`](src/ayase/modules/object_count_check.py)** — Caption object-count check (own, VBench-dimension-inspired) · Input: img/vid +cap · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete count-parsing/matching validation utility compares caption number expectations to detector metadata; intentionally writes validation issues, not a QualityMetrics scalar. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_object_count_check.py`](tests/modules/per_module/test_object_count_check.py)
 - **[`paranoid_decoder`](src/ayase/modules/paranoid_decoder.py)** — Deep bitstream validation using FFmpeg (Paranoid Mode) · Input: vid · Estimated speed: ⚡ fast · Readiness: `implemented` — Complete validation utility decodes real media through OpenCV random seeks or resolved ffmpeg strict decode and records actual failure diagnostics. · Review evidence: Source inspection; confidence high; pretrained inference not validated. · Tests: covered by [`test_paranoid_decoder.py`](tests/modules/per_module/test_paranoid_decoder.py) · live: ✅⏳

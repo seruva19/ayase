@@ -49,31 +49,93 @@ the module also emits Physics-IQ Verified (arXiv 2026,
 real-take/real-take IoUs, MSE uses the inverse ratio, each of the four
 components is clipped to [0, 1], and their arithmetic mean is reported.
 
+Physics-IQ star gives jointly empty masks zero credit. Its dataset score
+normalizes cohort means against the second real take. Short prefixes provide
+diagnostics only, with motion credit divided by the full reference length.
+
 This is a deterministic algorithmic metric — there is no learned model,
 so a faithful port *is* the real backend (``self._backend = "port"``).
 There is no heuristic fallback: a missing / non-video / too-short /
 undecodable reference leaves every ``physics_iq_*`` field ``None``.
 """
 
+import json
 import logging
+import shutil
+import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Tuple
 
 import cv2
 import numpy as np
 
+from ayase._ffprobe_cache import ffprobe_stdout
 from ayase.base_modules import ReferenceBasedModule
-from ayase.models import QualityMetrics, Sample
+from ayase.in_memory import is_in_memory_path
+from ayase.models import QualityMetrics, Sample, ValidationIssue, ValidationSeverity
+from ayase.video_alignment import pts_indices
 
 logger = logging.getLogger(__name__)
 
 
+@dataclass
+class _Video:
+    path: Path
+    fps: float
+    pts: np.ndarray
+    width: int
+    height: int
+    frames: Optional[np.ndarray] = None
+
+    def selected_frames(self, indices):
+        """Stream selected RGB frames, including repeated nearest neighbours."""
+        if self.frames is not None:
+            for index in indices:
+                yield self.frames[index]
+            return
+        cap = cv2.VideoCapture(str(self.path))
+        try:
+            current = -1
+            rgb = None
+            for index in indices:
+                if current != index:
+                    while current < index:
+                        if not cap.grab():
+                            raise ValueError("Video ended before the selected frame")
+                        current += 1
+                    ok, frame = cap.retrieve()
+                    if not ok:
+                        raise ValueError("Cannot decode selected frame")
+                    rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                yield rgb
+        finally:
+            cap.release()
+
+
 class PhysicsIQModule(ReferenceBasedModule):
     name = "physics_iq"
+    input_type = "vid +ref"
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
+    cohort_policy = "replay"
     implementation_status = "implemented"
     implementation_notes = "Complete source-protocol style mask extraction, binary/weighted/spatiotemporal IoUs and MSE; variance-reference ratio normalization produces verified components. Own neutral aggregate kept separate. setup unavailable flag does not prevent actual process."
     implementation_review = "Source inspection; confidence medium; pretrained inference not validated."
+    deviations = {
+        "physics_iq_st_star": "Jointly empty frames earn zero, missing frames earn no credit.",
+        "physics_iq_star": "Normalize motion-only ST and spatial IoUs across paired takes.",
+        "physics_iq_star_valid_pairs": "Count only aligned pairs used for adapted normalization.",
+        "physics_iq_star_status": "Report the outcome of the adapted cohort normalization.",
+    }
     provenance = {
+        "physics_iq_st_star": "adapted",
+        "physics_iq_p00": "own",
+        "physics_iq_ref_activity": "own",
+        "physics_iq_valid_frames": "utility",
+        "physics_iq_star": "adapted",
+        "physics_iq_star_valid_pairs": "adapted",
+        "physics_iq_star_status": "adapted",
         "physics_iq_mse": "published",
         "physics_iq_neutral_score": "own",
         "physics_iq_spatial_iou": "published",
@@ -86,6 +148,13 @@ class PhysicsIQModule(ReferenceBasedModule):
         "physics_iq_weighted_spatial_iou": "published",
     }
     sources = {
+        "physics_iq_st_star": "Adapted ST — https://github.com/google-deepmind/physics-IQ-benchmark",
+        "physics_iq_p00": "Ayase joint empty-mask frequency",
+        "physics_iq_ref_activity": "Ayase reference motion frequency",
+        "physics_iq_valid_frames": "Ayase temporal alignment",
+        "physics_iq_star": "Adapted IQ — https://github.com/google-deepmind/physics-IQ-benchmark",
+        "physics_iq_star_valid_pairs": "Ayase paired cohort — https://github.com/google-deepmind/physics-IQ-benchmark",
+        "physics_iq_star_status": "Ayase paired cohort — https://github.com/google-deepmind/physics-IQ-benchmark",
         "physics_iq_mse": "Physics-IQ (Motamed et al., ICCV 2025) — https://github.com/google-deepmind/physics-IQ-benchmark",
         "physics_iq_neutral_score": "Physics-IQ score claimed — https://github.com/google-deepmind/physics-IQ-benchmark",
         "physics_iq_spatial_iou": "Physics-IQ (Motamed et al., ICCV 2025) — https://github.com/google-deepmind/physics-IQ-benchmark",
@@ -101,6 +170,10 @@ class PhysicsIQModule(ReferenceBasedModule):
         "Physics-IQ physical-understanding protocol (motion-mask IoU + MSE vs real continuation)"
     )
     default_config = {
+        "temporal_alignment": "strict",
+        "fps_tolerance": 0.05,
+        "start_time_tolerance": 1e-3,
+        "vfr_jitter_tolerance": 0.15,
         # cv2.threshold cutoff on the running-average frame difference
         # (upstream ``threshold_value`` in binary_mask_generator.generate_mask).
         "motion_threshold": 10,
@@ -128,6 +201,13 @@ class PhysicsIQModule(ReferenceBasedModule):
         "ratio_epsilon": 1e-8,
     }
     metric_info = {
+        "physics_iq_st_star": "Motion-only frame IoU summed over the reference window (0-1)",
+        "physics_iq_p00": "Fraction of matched frames with two empty masks",
+        "physics_iq_ref_activity": "Fraction of matched frames with reference motion",
+        "physics_iq_valid_frames": "Number of matched reference frames",
+        "physics_iq_star": "Cohort Physics-IQ star normalized by real takes (0-100)",
+        "physics_iq_star_valid_pairs": "Unique samples with two aligned comparisons",
+        "physics_iq_star_status": "Cohort normalization status",
         "physics_iq_neutral_score": "Combined Physics-IQ score (0-100, higher=better)",
         "physics_iq_spatial_iou": "IoU of time-collapsed motion masks vs real continuation (0-1)",
         "physics_iq_spatiotemporal_iou": "Mean per-frame motion-mask IoU vs real continuation (0-1)",
@@ -139,20 +219,7 @@ class PhysicsIQModule(ReferenceBasedModule):
         "physics_iq_verified_weighted_spatial_score": "Physical-variance-normalized weighted spatial IoU (0-1)",
         "physics_iq_verified_mse_score": "Inverse physical-variance-normalized MSE (0-1)",
     }
-    metric_groups = {
-        "physics_iq_neutral_score": "fr_quality",
-        "physics_iq_spatial_iou": "fr_quality",
-        "physics_iq_spatiotemporal_iou": "fr_quality",
-        "physics_iq_weighted_spatial_iou": "fr_quality",
-        "physics_iq_mse": "fr_quality",
-        "physics_iq_verified_score": "fr_quality",
-        "physics_iq_verified_spatial_score": "fr_quality",
-        "physics_iq_verified_spatiotemporal_score": "fr_quality",
-        "physics_iq_verified_weighted_spatial_score": "fr_quality",
-        "physics_iq_verified_mse_score": "fr_quality",
-    }
-
-    _VIDEO_SUFFIXES = (".mp4", ".avi", ".mkv", ".mov", ".webm", ".m4v")
+    metric_groups = dict.fromkeys(metric_info, "fr_quality")
 
     def __init__(self, config=None):
         super().__init__(config)
@@ -165,6 +232,10 @@ class PhysicsIQModule(ReferenceBasedModule):
         self.max_frames = int(self.config.get("max_frames", 0))
         self.min_frames = max(2, int(self.config.get("min_frames", 2)))
         self.ratio_epsilon = float(self.config.get("ratio_epsilon", 1e-8))
+        self.alignment = self.config["temporal_alignment"]
+        if self.alignment not in ("strict", "resample"):
+            raise ValueError("temporal_alignment must be strict or resample")
+        self.reset_cohort()
         # Set to "port" only once a computation actually succeeds.
         self._backend = None
 
@@ -179,83 +250,146 @@ class PhysicsIQModule(ReferenceBasedModule):
         self._backend = "unavailable"
         logger.info("Physics-IQ initialised (deterministic port; no model)")
 
-    # ------------------------------------------------------------------
-    # mask generation (binary_mask_generator.generate_mask) plus
-    # the load_view downscale + binarise, computed in a single decode pass.
-    # ------------------------------------------------------------------
-    def _decode_masks_and_rgb(
-        self, path: Path, target_size: Tuple[int, int]
-    ) -> Optional[Tuple[np.ndarray, np.ndarray]]:
-        """Decode a video, returning (rgb[N,h,w,3] float [0,1], masks[N,h,w] bool).
+    def reset_cohort(self) -> None:
+        self._pairs = {}
 
-        Motion masks reproduce ``generate_mask``: grayscale + GaussianBlur, a
-        ``cv2.accumulateWeighted`` running-average background, ``absdiff`` +
-        fixed ``threshold``, then MORPH_OPEN followed by MORPH_CLOSE. The first
-        frame's mask is all zeros (and seeds the background model). Each mask is
-        then downscaled to ``target_size`` and binarised ``> mask threshold``
-        (as in ``load_view``); each RGB frame is downscaled and normalised.
-        """
+    def _video(self, path, start=None, limit=0):
+        """Read timing before mask extraction, retaining no full-size file frames."""
+        if is_in_memory_path(path):
+            media = self.pipeline._memory_input(path) if self.pipeline else None
+            if media is None or not media.is_video:
+                raise ValueError("Missing video buffer")
+            frames = media.frames[:limit or None]
+            fps = media.fps
+            if media.timestamps:
+                pts = np.asarray(media.timestamps[:len(frames)])
+                if not fps and len(pts) > 1:
+                    step = np.median(np.diff(pts))
+                    fps = 1 / step if step > 0 else None
+            elif fps:
+                pts = np.arange(len(frames)) / fps + float(start or 0)
+            if not fps:
+                raise ValueError("Missing video time base")
+            return _Video(path, fps, pts, media.width, media.height, frames)
+
+        if not path.is_file():
+            raise ValueError("Missing video file")
         cap = cv2.VideoCapture(str(path))
+        try:
+            fps = cap.get(cv2.CAP_PROP_FPS)
+            width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+            height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+            if not np.isfinite(fps) or fps <= 0:
+                raise ValueError("Invalid video frame rate")
+            pts = self._file_pts(path, cap, limit)
+        finally:
+            cap.release()
+        if not len(pts):
+            raise ValueError("Empty video")
+        if start is not None:
+            pts = pts - pts[0] + float(start)
+        return _Video(path, fps, pts, width, height)
+
+    @staticmethod
+    def _file_pts(path, cap, limit):
+        # OpenCV can normalize away a nonzero first PTS. Prefer absolute timestamps
+        # when a local probe is available, without provisioning external tools.
+        probe = shutil.which("ffprobe")
+        if probe:
+            try:
+                result = ffprobe_stdout(
+                    [probe, "-v", "error", "-select_streams", "v:0", "-show_entries",
+                     "frame=best_effort_timestamp_time", "-of", "json", str(path.resolve())],
+                    timeout=120,
+                )
+                rows = json.loads(result)["frames"][:limit or None]
+                return np.array([float(row["best_effort_timestamp_time"]) for row in rows])
+            except (OSError, subprocess.SubprocessError, ValueError, KeyError):
+                logger.debug("Cannot probe frame timestamps for %s", path)
+        times = []
+        while (not limit or len(times) < limit) and cap.grab():
+            times.append(cap.get(cv2.CAP_PROP_POS_MSEC) / 1000)
+        return np.asarray(times)
+
+    def _align(self, video, ref, diag):
+        target = ref.pts
+        diag.update(
+            temporal_alignment=self.alignment,
+            target_fps=ref.fps,
+            target_frames=len(target),
+            coverage=0.0,
+        )
+        offset = video.pts[0] - target[0]
+        if abs(offset) <= self.config["start_time_tolerance"]:
+            offset = 0.0
+        if offset > 0 or (offset and self.alignment == "strict"):
+            diag["status"] = "start_mismatch"
+            return []
+        if self.alignment == "strict" and abs(video.fps - ref.fps) > self.config["fps_tolerance"]:
+            diag["status"] = "fps_mismatch"
+            return []
+        for source in (video, ref):
+            steps = np.diff(source.pts)
+            irregular = np.any(np.abs(steps * source.fps - 1) > self.config["vfr_jitter_tolerance"])
+            if (
+                not np.isfinite(source.pts).all()
+                or np.any(steps <= 0)
+                or (self.alignment == "strict" and irregular)
+            ):
+                diag["status"] = "vfr_mismatch"
+                return []
+        if self.alignment == "resample":
+            diag["resample_method"] = "nearest_pts"
+            times = target - target[0] - offset
+            indices = [i for i in pts_indices(video.pts, times) if i is not None]
+        else:
+            # Small step errors can accumulate until equal ordinals no longer
+            # describe the same frame. Never score such a drift as a full match.
+            n = min(len(target), len(video.pts))
+            drift = (video.pts[:n] - video.pts[0]) - (target[:n] - target[0])
+            if np.any(np.abs(drift) > 0.5 / ref.fps):
+                diag["status"] = "vfr_mismatch"
+                return []
+            indices = range(n)
+        diag["coverage"] = len(indices) / len(target)
+        diag["status"] = "ok" if len(indices) == len(target) else "prefix_truncated"
+        return indices
+
+    def _decode_masks_and_rgb(self, frames, target_size):
+        """Build the running background on the aligned grid, before downscaling."""
         rgb_frames: List[np.ndarray] = []
         masks: List[np.ndarray] = []
         avg_frame: Optional[np.ndarray] = None
         kernel = np.ones((self.morph_kernel, self.morph_kernel), np.uint8)
         gk = self.gaussian_kernel
-        try:
-            if not cap.isOpened():
-                return None
-            while True:
-                ret, frame = cap.read()
-                if not ret:
-                    break
+        for frame in frames:
+            # RGB frame for MSE: resize then normalise to [0,1] (load_view).
+            rgb = cv2.resize(frame, target_size).astype(np.float64) / 255.0
+            rgb_frames.append(rgb)
 
-                # RGB frame for MSE: resize then normalise to [0,1] (load_view).
-                rgb = cv2.resize(frame, target_size).astype(np.float64) / 255.0
-                rgb_frames.append(rgb)
+            # Full-resolution motion mask (generate_mask).
+            gray = cv2.cvtColor(frame, cv2.COLOR_RGB2GRAY)
+            gray = cv2.GaussianBlur(gray, (gk, gk), 0)
+            if avg_frame is None:
+                # First frame: seed background, emit an all-zero mask.
+                avg_frame = gray.astype("float")
+                mask_full = np.zeros_like(gray, dtype=np.uint8)
+            else:
+                cv2.accumulateWeighted(gray, avg_frame, self.accumulate_alpha)
+                avg_gray = cv2.convertScaleAbs(avg_frame)
+                frame_diff = cv2.absdiff(gray, avg_gray)
+                _, binary = cv2.threshold(
+                    frame_diff, self.motion_threshold, 255, cv2.THRESH_BINARY
+                )
+                binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
+                binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
+                mask_full = binary
 
-                # Full-resolution motion mask (generate_mask).
-                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-                gray = cv2.GaussianBlur(gray, (gk, gk), 0)
-                if avg_frame is None:
-                    # First frame: seed background, emit an all-zero mask.
-                    avg_frame = gray.astype("float")
-                    mask_full = np.zeros_like(gray, dtype=np.uint8)
-                else:
-                    cv2.accumulateWeighted(gray, avg_frame, self.accumulate_alpha)
-                    avg_gray = cv2.convertScaleAbs(avg_frame)
-                    frame_diff = cv2.absdiff(gray, avg_gray)
-                    _, binary = cv2.threshold(
-                        frame_diff, self.motion_threshold, 255, cv2.THRESH_BINARY
-                    )
-                    binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
-                    binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
-                    mask_full = binary
+            # Downscale then binarise the mask (load_view: resize, > 127).
+            mask_ds = cv2.resize(mask_full, target_size)
+            masks.append(mask_ds > self.mask_binarize_threshold)
 
-                # Downscale then binarise the mask (load_view: resize, > 127).
-                mask_ds = cv2.resize(mask_full, target_size)
-                masks.append(mask_ds > self.mask_binarize_threshold)
-
-                if self.max_frames and len(rgb_frames) >= self.max_frames:
-                    break
-        finally:
-            cap.release()
-
-        if not rgb_frames:
-            return None
         return np.stack(rgb_frames), np.stack(masks)
-
-    def _first_frame_size(self, path: Path) -> Optional[Tuple[int, int]]:
-        """Return the native (height, width) of the first frame, or None."""
-        cap = cv2.VideoCapture(str(path))
-        try:
-            if not cap.isOpened():
-                return None
-            ret, frame = cap.read()
-            if not ret:
-                return None
-            return frame.shape[0], frame.shape[1]
-        finally:
-            cap.release()
 
     # ------------------------------------------------------------------
     # metric primitives (calculate_and_write_metrics_to_csv).
@@ -299,45 +433,33 @@ class PhysicsIQModule(ReferenceBasedModule):
         return (diff ** 2).mean(axis=(1, 2, 3))
 
     # ------------------------------------------------------------------
-    def _compute(
-        self, sample_path: Path, reference_path: Path
-    ) -> Optional[Tuple[float, float, float, float, float]]:
-        """Return (spatial_iou, spatiotemporal_iou, weighted_iou, mse, score) or None."""
-        size = self._first_frame_size(reference_path)
-        if size is None:
-            logger.debug("physics_iq: could not decode reference %s; skipping", reference_path)
+    def _compute(self, video, ref, diag):
+        indices = self._align(video, ref, diag)
+        n = len(indices)
+        if len(ref.pts) < self.min_frames and diag["status"] == "ok":
+            diag["status"] = "insufficient_frames"
             return None
-        ref_h, ref_w = size
+        if not n:
+            return None
         target_size = (
-            max(1, ref_w // self.downscale_factor),
-            max(1, ref_h // self.downscale_factor),
+            max(1, ref.width // self.downscale_factor),
+            max(1, ref.height // self.downscale_factor),
         )
-
-        ref = self._decode_masks_and_rgb(reference_path, target_size)
-        gen = self._decode_masks_and_rgb(sample_path, target_size)
-        if ref is None or gen is None:
-            logger.debug(
-                "physics_iq: undecodable video pair (%s vs %s); skipping",
-                sample_path, reference_path,
-            )
+        ref_rgb, ref_masks = self._decode_masks_and_rgb(ref.selected_frames(range(n)), target_size)
+        gen_rgb, gen_masks = self._decode_masks_and_rgb(video.selected_frames(indices), target_size)
+        frame_iou = self._spatiotemporal_iou_per_frame(ref_masks, gen_masks)
+        active = ref_masks.any(axis=(1, 2))
+        union_active = active | gen_masks.any(axis=(1, 2))
+        diag.update(
+            st_star=float(frame_iou[union_active].sum() / len(ref.pts)),
+            p00=float((~union_active).mean()),
+            ref_activity=float(active.mean()),
+            valid_frames=n,
+            static_scene=not active.any(),
+        )
+        if n < len(ref.pts):
             return None
-
-        ref_rgb, ref_masks = ref
-        gen_rgb, gen_masks = gen
-
-        # Align matched timestamps from the start (both at the same fps).
-        n = min(len(ref_masks), len(gen_masks))
-        if n < self.min_frames:
-            logger.debug(
-                "physics_iq: too few matched frames (%d < %d) for %s; skipping",
-                n, self.min_frames, sample_path,
-            )
-            return None
-        ref_rgb, ref_masks = ref_rgb[:n], ref_masks[:n]
-        gen_rgb, gen_masks = gen_rgb[:n], gen_masks[:n]
-
-        # Spatiotemporal IoU: mean per-frame IoU of the motion masks.
-        st_iou = float(np.mean(self._spatiotemporal_iou_per_frame(ref_masks, gen_masks)))
+        st_iou = float(frame_iou.mean())
 
         # Spatial IoU: IoU of the time-collapsed motion masks.
         spatial_ref = self._spatial_binary_masks(ref_masks)
@@ -395,7 +517,12 @@ class PhysicsIQModule(ReferenceBasedModule):
         self, sample_path: Path, reference_path: Path
     ) -> Optional[float]:
         """ReferenceBasedModule hook: return the combined Physics-IQ score."""
-        result = self._compute(sample_path, reference_path)
+        try:
+            ref = self._video(reference_path, limit=self.max_frames)
+            limit = len(ref.pts) if self.alignment == "strict" else 0
+            result = self._compute(self._video(sample_path, limit=limit), ref, {})
+        except (ValueError, OSError, cv2.error):
+            return None
         return None if result is None else result[4]
 
     def _resolve_reference(self, sample: Sample) -> Optional[Path]:
@@ -406,74 +533,114 @@ class PhysicsIQModule(ReferenceBasedModule):
             return None
         return reference if isinstance(reference, Path) else Path(reference)
 
-    def _resolve_variance_reference(self) -> Optional[Path]:
-        reference = self.config.get("variance_reference_path")
-        if reference is None:
-            return None
-        return reference if isinstance(reference, Path) else Path(reference)
+    def _variance_path(self, sample):
+        return sample.metadata.get("variance_reference_path") or self.config.get(
+            "variance_reference_path"
+        )
 
     def process(self, sample: Sample) -> Sample:
-        reference = self._resolve_reference(sample)
-        if reference is None:
-            logger.debug("physics_iq: no reference for %s; skipping", sample.path.name)
-            return sample
-        if not reference.exists():
-            logger.debug("physics_iq: reference not found: %s", reference)
-            return sample
-        # Physics-IQ requires paired video continuations; it is undefined for images.
-        if not sample.is_video or sample.path.suffix.lower() not in self._VIDEO_SUFFIXES:
-            logger.debug("physics_iq: requires a video sample; skipping %s", sample.path.name)
-            return sample
-
+        key = str(sample.path)
+        self._pairs.pop(key, None)
+        diag = {}
         try:
-            result = self._compute(sample.path, reference)
-        except Exception as e:
-            logger.debug("physics_iq: computation failed for %s: %s", sample.path.name, e)
-            return sample
-        if result is None:
-            return sample
-
-        spatial_iou, st_iou, weighted_iou, mse, score = result
-        if sample.quality_metrics is None:
-            sample.quality_metrics = QualityMetrics()
-        sample.quality_metrics.physics_iq_spatial_iou = spatial_iou
-        sample.quality_metrics.physics_iq_spatiotemporal_iou = st_iou
-        sample.quality_metrics.physics_iq_weighted_spatial_iou = weighted_iou
-        sample.quality_metrics.physics_iq_mse = mse
-        sample.quality_metrics.physics_iq_neutral_score = score
-
-        variance_reference = self._resolve_variance_reference()
-        if variance_reference is not None:
-            if not variance_reference.exists():
-                logger.debug(
-                    "physics_iq: variance reference not found: %s; verified score skipped",
-                    variance_reference,
-                )
-            else:
-                try:
-                    variance_result = self._compute(variance_reference, reference)
-                    if variance_result is not None:
-                        verified = self._compute_verified_scores(
-                            (spatial_iou, st_iou, weighted_iou, mse),
-                            variance_result[:4],
-                        )
-                        sample.quality_metrics.physics_iq_verified_score = verified[0]
-                        sample.quality_metrics.physics_iq_verified_spatial_score = verified[1]
-                        sample.quality_metrics.physics_iq_verified_spatiotemporal_score = verified[2]
-                        sample.quality_metrics.physics_iq_verified_weighted_spatial_score = verified[3]
-                        sample.quality_metrics.physics_iq_verified_mse_score = verified[4]
-                        self._backend = "verified_port"
-                except Exception as e:
-                    logger.debug(
-                        "physics_iq: verified computation failed for %s: %s",
-                        sample.path.name,
-                        e,
+            if sample.quality_metrics is not None:
+                for field in self.metric_info:
+                    if field in QualityMetrics.model_fields:
+                        setattr(sample.quality_metrics, field, None)
+            sample.metadata.pop("physics_iq_diagnostics", None)
+            sample.metadata.get("sidecar_refs", {}).pop(self.name, None)
+            reference = self._resolve_reference(sample)
+            if reference is None or not sample.is_video:
+                return sample
+            ref = self._video(reference, sample.metadata.get("reference_start_time"), self.max_frames)
+            limit = len(ref.pts) if self.alignment == "strict" else 0
+            video = self._video(sample.path, sample.metadata.get("start_time"), limit)
+            result = self._compute(video, ref, diag)
+            if diag["status"] != "ok":
+                self._warn(sample, diag["status"])
+            if "st_star" in diag:
+                if sample.quality_metrics is None:
+                    sample.quality_metrics = QualityMetrics()
+                q = sample.quality_metrics
+                q.physics_iq_st_star = diag["st_star"]
+                q.physics_iq_p00 = diag["p00"]
+                q.physics_iq_ref_activity = diag["ref_activity"]
+                q.physics_iq_valid_frames = diag["valid_frames"]
+            if result is not None:
+                (q.physics_iq_spatial_iou, q.physics_iq_spatiotemporal_iou,
+                 q.physics_iq_weighted_spatial_iou, q.physics_iq_mse,
+                 q.physics_iq_neutral_score) = result
+                self._backend = "port"
+                variance = self._variance_path(sample)
+                if variance:
+                    other = diag["variance_reference"] = {}
+                    second = self._video(
+                        Path(variance), sample.metadata.get("variance_reference_start_time"), limit
                     )
-        if self._backend != "verified_port":
-            self._backend = "port"
-
-        logger.debug(
-            "physics_iq for %s: score=%.2f sIoU=%.3f stIoU=%.3f wIoU=%.3f mse=%.4f",
-            sample.path.name, score, spatial_iou, st_iou, weighted_iou, mse,
-        )
+                    baseline = self._compute(second, ref, other)
+                    if other["status"] != "ok":
+                        self._warn(sample, other["status"], "variance reference")
+                    if baseline is not None:
+                        (q.physics_iq_verified_score, q.physics_iq_verified_spatial_score,
+                         q.physics_iq_verified_spatiotemporal_score,
+                         q.physics_iq_verified_weighted_spatial_score,
+                         q.physics_iq_verified_mse_score) = self._compute_verified_scores(
+                            result[:4], baseline[:4]
+                        )
+                        self._backend = "verified_port"
+                        self._pairs[key] = (
+                            (diag["st_star"], result[0], result[2], result[3]),
+                            (other["st_star"], baseline[0], baseline[2], baseline[3]),
+                        )
+        except Exception as exc:
+            diag.get("variance_reference", diag)["status"] = "unavailable"
+            logger.warning("Physics-IQ failed for %s: %s", sample.path, exc)
+        if diag:
+            sample.metadata["physics_iq_diagnostics"] = diag
+            if self.pipeline is not None:
+                try:
+                    self.pipeline.record_sidecar(sample, self.name, diag, coverage=diag.get("coverage"))
+                except Exception as exc:
+                    logger.warning("Physics-IQ sidecar failed for %s: %s", sample.path, exc)
         return sample
+
+    @staticmethod
+    def _warn(sample, status, role="candidate"):
+        sample.validation_issues.append(ValidationIssue(
+            severity=ValidationSeverity.WARNING,
+            issue_type="physics_iq_temporal_alignment",
+            message=f"Physics-IQ {role} temporal alignment failed ({status})",
+        ))
+
+    def post_process(self, all_samples):
+        if self.pipeline is None:
+            return
+        keys = dict.fromkeys(str(sample.path) for sample in all_samples)
+        pairs = [self._pairs[key] for key in keys if key in self._pairs]
+        score = None
+        payload = {}
+        if not pairs:
+            status = ("no_valid_pairs" if any(self._variance_path(s) for s in all_samples)
+                      else "missing_variance_reference")
+        else:
+            a, b = np.mean(pairs, axis=0)
+            if not np.isfinite([a, b]).all() or np.any(b[:3] <= 0):
+                status = "degenerate_denominator"
+                # Preserve non-finite observations without emitting invalid JSON.
+                for name, values in (("mean_a", a), ("mean_b", b)):
+                    payload[name] = [float(x) if np.isfinite(x) else str(x) for x in values]
+                for sample in all_samples:
+                    if str(sample.path) in self._pairs:
+                        sample.metadata["physics_iq_diagnostics"].update(payload)
+            else:
+                status = "ok"
+                score = 100 * float(np.clip(np.mean(a[:3] / b[:3]) - a[3] + b[3], 0, 1))
+        self.pipeline.add_dataset_metric("physics_iq_star", score)
+        self.pipeline.add_dataset_metric("physics_iq_star_valid_pairs", len(pairs))
+        self.pipeline.add_dataset_metric("physics_iq_star_status", status)
+        payload.update(status=status, valid_pairs=len(pairs), physics_iq_star=score)
+        allowed = self.pipeline._module_allowed_provenance.get(
+            id(self), self.pipeline._allowed_provenance
+        )
+        if "adapted" in allowed:
+            self.pipeline.record_dataset_sidecar("physics_iq_star", payload)

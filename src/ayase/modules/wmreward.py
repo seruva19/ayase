@@ -3,9 +3,11 @@
 import hashlib
 import json
 import logging
+import math
 import os
 from pathlib import Path
 
+from ayase.in_memory import is_in_memory_path
 from ayase.models import QualityMetrics, Sample
 from ayase.pipeline import PipelineModule
 
@@ -46,6 +48,8 @@ class WMRewardModule(PipelineModule):
     name = "wmreward"
     description = "WMReward latent prediction surprise (V-JEPA 2 ViT-g)"
     input_type = "video"
+    supports_in_memory_rgb = True
+    required_input_capabilities = ("rgb",)
     implementation_status = "implemented"
     provenance = "published"
     default_config = {"checkpoint_path": None, "device": "auto"}
@@ -109,7 +113,7 @@ class WMRewardModule(PipelineModule):
         os.replace(tmp, sidecar)
 
     def setup(self):
-        if self.test_mode:
+        if self.test_mode or self._encoder is not None:
             return
         try:
             import torch
@@ -140,19 +144,40 @@ class WMRewardModule(PipelineModule):
         except Exception as exc:
             logger.warning("WMReward setup failed: %s", exc)
 
+    @property
+    def available(self):
+        return self._encoder is not None
+
+    def score(self, sample: Sample, *, frames=None):
+        """Score without modifying the sample or retaining a borrowed RGB buffer."""
+        if self._encoder is None or not sample.is_video:
+            return None
+        if frames is None and is_in_memory_path(sample.path):
+            media = self.pipeline._memory_input(sample.path) if self.pipeline else None
+            if media is None:
+                return None
+            frames = media.frames
+        return self._score(sample.path if frames is None else frames)
+
     def _score(self, path):
         import numpy as np
-        import torch
-        from decord import VideoReader
-        from torch.nn import functional as F
-        from torchvision.transforms.functional import resize
 
-        reader = VideoReader(str(path))
+        if isinstance(path, np.ndarray):
+            reader = path
+        else:
+            from decord import VideoReader
+
+            reader = VideoReader(str(path))
         count = min(len(reader), MAX_FRAMES)
         if count < WINDOW_SIZE:
             return None
+        import torch
+        from torch.nn import functional as F
+        from torchvision.transforms.functional import resize
+
         indices = np.linspace(0, len(reader) - 1, count, dtype=int)
-        frames = torch.from_numpy(reader.get_batch(indices).asnumpy()).permute(0, 3, 1, 2)
+        rgb = reader[indices] if isinstance(reader, np.ndarray) else reader.get_batch(indices).asnumpy()
+        frames = torch.from_numpy(rgb).permute(0, 3, 1, 2)
         frames = resize(frames.float(), [IMAGE_SIZE, IMAGE_SIZE]).to(self._device)
         frames = ((frames / 127.5 - 1.0) + 1.0) * 127.5
         mean = frames.new_tensor([0.485, 0.456, 0.406]).view(3, 1, 1, 1)
@@ -180,8 +205,13 @@ class WMRewardModule(PipelineModule):
         if self._encoder is None or not sample.is_video:
             return sample
         try:
-            score = self._score(sample.path)
-            if score is not None:
+            sample.metadata["wmreward"] = {
+                "predictor_max_frames": MAX_FRAMES,
+                "window_size": WINDOW_SIZE,
+                "stride": WINDOW_STRIDE,
+            }
+            score = self.score(sample)
+            if score is not None and math.isfinite(score):
                 if sample.quality_metrics is None:
                     sample.quality_metrics = QualityMetrics()
                 sample.quality_metrics.latent_prediction_reward = score

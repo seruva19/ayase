@@ -1134,6 +1134,12 @@ class QualityMetrics(BaseModel):
     vgif_physics_score: Optional[float] = None  # Raw prompt-conditioned physics rubric (1-5)
     avbench_alignment_score: Optional[float] = None  # AVBench audio-video matching (0-1)
     latent_prediction_reward: Optional[float] = None  # WMReward V-JEPA 2 cosine distance
+    mtr_motion_fraction: Optional[float] = None
+    mtr_motion_ratio: Optional[float] = None
+    mtr_texture_preservation: Optional[float] = None
+    mtr_deficit: Optional[float] = None
+    mtr_admitted: Optional[float] = None
+    mtr_selected: Optional[float] = None
     avc_reward_score: Optional[float] = None  # Mean AVC-Reward consistency score (0-1)
     avc_macro_semantic_score: Optional[float] = None  # Global audio-video semantic harmony (0-1)
     avc_temporal_score: Optional[float] = None  # Audio-video event synchronization (0-1)
@@ -1607,6 +1613,10 @@ class QualityMetrics(BaseModel):
     physics_iq_verified_spatiotemporal_score: Optional[float] = None  # Variance-normalized ST-IoU
     physics_iq_verified_weighted_spatial_score: Optional[float] = None  # Normalized weighted IoU
     physics_iq_verified_mse_score: Optional[float] = None  # Inverse variance-normalized MSE
+    physics_iq_st_star: Optional[float] = None
+    physics_iq_p00: Optional[float] = None
+    physics_iq_ref_activity: Optional[float] = None
+    physics_iq_valid_frames: Optional[int] = None
 
     # 2025-2026 reference video-generation evaluator result adapters
     love_perception_score: Optional[float] = None  # LOVE raw perception regressor score
@@ -2409,6 +2419,11 @@ class DatasetStats(BaseModel):
     geneval2_am_score: Optional[float] = None
     geneval2_gm_score: Optional[float] = None
     geneval2_coverage: Optional[float] = None  # Fraction of benchmark prompts scored
+
+    # Physics-IQ motion-only cohort normalization
+    physics_iq_star: Optional[float] = None
+    physics_iq_star_valid_pairs: Optional[int] = None
+    physics_iq_star_status: Optional[str] = None
 
     # Codec comparison (dataset-level)
     bd_rate: Optional[float] = None  # BD-Rate compression efficiency (%, negative=better)

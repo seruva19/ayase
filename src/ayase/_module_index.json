@@ -5202,6 +5202,39 @@
       "motion_smoothness": "adapted"
     }
   },
+  "motion_texture_reward": {
+    "aliases": [],
+    "class_name": "MotionTextureRewardModule",
+    "dataset_output_fields": [],
+    "import_path": "ayase.modules.motion_texture_reward",
+    "metric_groups": {
+      "latent_prediction_reward": "temporal",
+      "mtr_admitted": "temporal",
+      "mtr_deficit": "temporal",
+      "mtr_motion_fraction": "temporal",
+      "mtr_motion_ratio": "temporal",
+      "mtr_selected": "temporal",
+      "mtr_texture_preservation": "temporal"
+    },
+    "output_fields": [
+      "latent_prediction_reward",
+      "mtr_admitted",
+      "mtr_deficit",
+      "mtr_motion_fraction",
+      "mtr_motion_ratio",
+      "mtr_selected",
+      "mtr_texture_preservation"
+    ],
+    "provenance": {
+      "latent_prediction_reward": "adapted",
+      "mtr_admitted": "adapted",
+      "mtr_deficit": "adapted",
+      "mtr_motion_fraction": "adapted",
+      "mtr_motion_ratio": "adapted",
+      "mtr_selected": "adapted",
+      "mtr_texture_preservation": "adapted"
+    }
+  },
   "mouth_opening_distance": {
     "aliases": [],
     "class_name": "MouthOpeningDistanceModule",
@@ -6008,13 +6041,24 @@
   "physics_iq": {
     "aliases": [],
     "class_name": "PhysicsIQModule",
-    "dataset_output_fields": [],
+    "dataset_output_fields": [
+      "physics_iq_star",
+      "physics_iq_star_status",
+      "physics_iq_star_valid_pairs"
+    ],
     "import_path": "ayase.modules.physics_iq",
     "metric_groups": {
       "physics_iq_mse": "fr_quality",
       "physics_iq_neutral_score": "fr_quality",
+      "physics_iq_p00": "fr_quality",
+      "physics_iq_ref_activity": "fr_quality",
       "physics_iq_spatial_iou": "fr_quality",
       "physics_iq_spatiotemporal_iou": "fr_quality",
+      "physics_iq_st_star": "fr_quality",
+      "physics_iq_star": "fr_quality",
+      "physics_iq_star_status": "fr_quality",
+      "physics_iq_star_valid_pairs": "fr_quality",
+      "physics_iq_valid_frames": "fr_quality",
       "physics_iq_verified_mse_score": "fr_quality",
       "physics_iq_verified_score": "fr_quality",
       "physics_iq_verified_spatial_score": "fr_quality",
@@ -6025,8 +6069,12 @@
     "output_fields": [
       "physics_iq_mse",
       "physics_iq_neutral_score",
+      "physics_iq_p00",
+      "physics_iq_ref_activity",
       "physics_iq_spatial_iou",
       "physics_iq_spatiotemporal_iou",
+      "physics_iq_st_star",
+      "physics_iq_valid_frames",
       "physics_iq_verified_mse_score",
       "physics_iq_verified_score",
       "physics_iq_verified_spatial_score",
@@ -6037,8 +6085,15 @@
     "provenance": {
       "physics_iq_mse": "published",
       "physics_iq_neutral_score": "own",
+      "physics_iq_p00": "own",
+      "physics_iq_ref_activity": "own",
       "physics_iq_spatial_iou": "published",
       "physics_iq_spatiotemporal_iou": "published",
+      "physics_iq_st_star": "adapted",
+      "physics_iq_star": "adapted",
+      "physics_iq_star_status": "adapted",
+      "physics_iq_star_valid_pairs": "adapted",
+      "physics_iq_valid_frames": "utility",
       "physics_iq_verified_mse_score": "published",
       "physics_iq_verified_score": "published",
       "physics_iq_verified_spatial_score": "published",

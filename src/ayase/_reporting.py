@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 from .in_memory import is_in_memory_path
 from .models import SAMPLE_SCALARS, DatasetStats, QualityMetrics, Sample
+from .sidecar import relocate_refs
 
 if TYPE_CHECKING:
     from .pipeline import Pipeline
@@ -40,10 +41,12 @@ class CheckpointJournal:
         self.output = output
         self.path = None
         self.pending = {}
+        self.dataset_refs = {}
+        pipeline._sidecars.bind(output)
         pipeline._checkpoint_changes = self.pending
 
     def __call__(self, pipeline: "Pipeline", count: int) -> None:
-        if not self.pending:
+        if not self.pending and self.dataset_refs == pipeline._dataset_sidecars:
             return
         if self.path is None:
             fd, filename = tempfile.mkstemp(
@@ -56,8 +59,15 @@ class CheckpointJournal:
             try:
                 for key in self.pending:
                     record = {"key": key, "sample": pipeline.dump_sample(pipeline.results[key])}
+                    refs = record["sample"].get("metadata", {}).get("sidecar_refs", {})
+                    if refs:
+                        pipeline._sidecars.export_refs(refs, self.output)
                     stream.write((json.dumps(record, allow_nan=False) + "\n").encode())
                 commit = {"processed": count, "stats": pipeline.stats.model_dump()}
+                if pipeline._dataset_sidecars:
+                    refs = deepcopy(pipeline._dataset_sidecars)
+                    pipeline._sidecars.export_refs(refs, self.output)
+                    commit["sidecar_refs"] = refs
                 stream.write((json.dumps(pipeline._json_safe(commit), allow_nan=False) + "\n").encode())
                 stream.flush()
                 os.fsync(stream.fileno())
@@ -65,6 +75,7 @@ class CheckpointJournal:
                 stream.truncate(offset)
                 raise
         self.pending.clear()
+        self.dataset_refs = deepcopy(pipeline._dataset_sidecars)
 
     def finish(self, pipeline: "Pipeline") -> None:
         pipeline._checkpoint_changes = None
@@ -81,16 +92,32 @@ def recover_report(journal: Path, output: Path) -> int:
     committed = {}
     pending = {}
     stats = None
+    dataset_refs = {}
     with journal.open("rb") as stream:
         while True:
             offset = stream.tell()
             line = stream.readline()
             if not line.endswith(b"\n"):
                 break
-            row = json.loads(line)
+            try:
+                row = json.loads(line)
+            except ValueError:
+                break
+            if not isinstance(row, dict):
+                break
             if "sample" in row:
+                if not isinstance(row.get("key"), str) or not isinstance(row["sample"], dict):
+                    break
                 pending[row["key"]] = offset
             else:
+                if (
+                    type(row.get("processed")) is not int
+                    or row["processed"] < 0
+                    or not isinstance(row.get("stats"), dict)
+                    or not isinstance(row.get("sidecar_refs", {}), dict)
+                ):
+                    break
+                dataset_refs = row.get("sidecar_refs", {})
                 # Even a committed interval is only a prefix. Legacy journals
                 # can contain stale finalizer outputs from an earlier run.
                 stats = {
@@ -103,14 +130,24 @@ def recover_report(journal: Path, output: Path) -> int:
         if stats is None:
             raise ValueError("Journal has no complete checkpoints")
         with atomic_output(output) as temporary, temporary.open("w", encoding="utf-8") as target:
-            target.write('{"run_status":{"complete":false,"recovered":true},"stats":')
+            status = {"complete": False, "recovered": True}
+            if dataset_refs:
+                relocate_refs(dataset_refs, journal.parent, output)
+                status["sidecar_refs"] = dataset_refs
+            target.write('{"run_status":')
+            json.dump(status, target, allow_nan=False)
+            target.write(',"stats":')
             json.dump(Pipeline._json_safe(stats), target, allow_nan=False)
             target.write(',"samples":[')
             for index, offset in enumerate(committed.values()):
                 if index:
                     target.write(",")
                 stream.seek(offset)
-                json.dump(Pipeline._json_safe(json.loads(stream.readline())["sample"]), target, allow_nan=False)
+                sample = Pipeline._json_safe(json.loads(stream.readline())["sample"])
+                refs = sample.get("metadata", {}).get("sidecar_refs", {})
+                if refs:
+                    relocate_refs(refs, journal.parent, output)
+                json.dump(sample, target, allow_nan=False)
             target.write("]}")
     return len(committed)
 
@@ -378,13 +415,15 @@ def _sparse(data, model):
     }
 
 
-def write_json(pipeline, stream, compact=False):
+def write_json(pipeline, stream, compact=False, *, report=None):
     stats = pipeline._json_safe(pipeline.stats.model_dump())
     header = {
         "run_status": pipeline._json_safe(pipeline.get_run_status()),
         "stats": _sparse(stats, DatasetStats) if compact else stats,
         "metric_columns": list(metric_columns(pipeline)),
     }
+    if report is not None and "sidecar_refs" in header["run_status"]:
+        pipeline._sidecars.export_refs(header["run_status"]["sidecar_refs"], report)
     if compact:
         header.update(report_schema_version=1, report_format="compact")
         if pipeline._legacy_lip_sync_protocol:
@@ -395,6 +434,9 @@ def write_json(pipeline, stream, compact=False):
         if index:
             stream.write(",")
         row = pipeline.dump_sample(sample)
+        refs = row.get("metadata", {}).get("sidecar_refs", {})
+        if report is not None and refs:
+            pipeline._sidecars.export_refs(refs, report)
         if compact:
             row = _sparse(row, Sample)
             if "quality_metrics" in row:
@@ -440,13 +482,13 @@ def export_report(
     if format not in {"json", "csv", "html"}:
         raise ValueError(f"Unsupported report format: {format!r}")
     with atomic_output(Path(path)) as temporary:
-        _write_report(pipeline, temporary, format, compact)
+        _write_report(pipeline, temporary, format, compact, Path(path))
 
 
-def _write_report(pipeline: "Pipeline", path: Path, format: str, compact: bool) -> None:
+def _write_report(pipeline: "Pipeline", path: Path, format: str, compact: bool, report: Path) -> None:
     if format == "json":
         with path.open("w", encoding="utf-8") as f:
-            write_json(pipeline, f, compact)
+            write_json(pipeline, f, compact, report=report)
     elif format == "csv":
         with path.open("w", encoding="utf-8", newline="") as f:
             write_csv(pipeline, f)
