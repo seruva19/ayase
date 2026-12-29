@@ -1,6 +1,6 @@
 # Ayase Metrics Reference
 
-> **Version 0.2.6** · Generated 2026-12-29 20:03 · **514 modules** · **894 metrics**
+> **Version 0.2.6** · Generated 2026-12-29 20:58 · **514 modules** · **894 metrics**
 >
 > `ayase modules docs -o METRICS.md` to regenerate
 >
@@ -5933,9 +5933,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Two-phase candidate screening: 80-frame motion/texture group filter followed by lazy WMReward latent prediction error on admitted candidates.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and synthetic screening parity verified.
 - **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
 - **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
@@ -5947,9 +5947,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Two-phase candidate screening: 80-frame motion/texture group filter followed by lazy WMReward latent prediction error on admitted candidates.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and synthetic screening parity verified.
 - **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
 - **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
@@ -5960,9 +5960,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Two-phase candidate screening: 80-frame motion/texture group filter followed by lazy WMReward latent prediction error on admitted candidates.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and synthetic screening parity verified.
 - **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
 - **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
@@ -5973,9 +5973,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Two-phase candidate screening: 80-frame motion/texture group filter followed by lazy WMReward latent prediction error on admitted candidates.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and synthetic screening parity verified.
 - **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
 - **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
@@ -5986,9 +5986,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Two-phase candidate screening: 80-frame motion/texture group filter followed by lazy WMReward latent prediction error on admitted candidates.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and synthetic screening parity verified.
 - **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
 - **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
@@ -5999,9 +5999,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py), [`vtss`](src/ayase/m
 **[`motion_texture_reward`](src/ayase/modules/motion_texture_reward.py)** — Motion and texture admission followed by minimum WMReward error
 
 - **Input**: vid +ref · **Estimated speed**: ⚡ fast
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Two-phase candidate screening: 80-frame motion/texture group filter followed by lazy WMReward latent prediction error on admitted candidates.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and synthetic screening parity verified.
 - **Provenance**: `adapted` — Positive-only motion median, explicit static and tie rules, and a separate 49-frame WMReward window for admitted candidates. — source: Motion-Texture Reward https://arxiv.org/abs/2612.04640
 - **Source**: <a href="https://arxiv.org/abs/2612.04640" target="_blank">arXiv</a>
 - **Tests**: covered by [`test_motion_texture_reward.py`](tests/test_motion_texture_reward.py)
@@ -6799,9 +6799,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`geophys`](src/ayase/modules/geophys.py)** — GeoPhys latent-trajectory physical plausibility (5 geometric signals + calibrated mid-rank anomaly across rate/compare/pick)
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Implements the 5 GeoPhys Gram-trajectory signals with mid-rank calibration against immutable external pools and versioned DINOv3/DINOv2 frame encoders.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and pretrained GPU inference verified.
 - **Provenance**: `published` — source: GeoPhys (arXiv:2606.20707) — https://arxiv.org/abs/2606.20707
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -6815,9 +6815,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`geophys`](src/ayase/modules/geophys.py)** — GeoPhys latent-trajectory physical plausibility (5 geometric signals + calibrated mid-rank anomaly across rate/compare/pick)
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Implements the 5 GeoPhys Gram-trajectory signals with mid-rank calibration against immutable external pools and versioned DINOv3/DINOv2 frame encoders.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and pretrained GPU inference verified.
 - **Provenance**: `published` — source: GeoPhys (arXiv:2606.20707) — https://arxiv.org/abs/2606.20707
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -6831,9 +6831,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`geophys`](src/ayase/modules/geophys.py)** — GeoPhys latent-trajectory physical plausibility (5 geometric signals + calibrated mid-rank anomaly across rate/compare/pick)
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Implements the 5 GeoPhys Gram-trajectory signals with mid-rank calibration against immutable external pools and versioned DINOv3/DINOv2 frame encoders.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and pretrained GPU inference verified.
 - **Provenance**: `published` — source: GeoPhys (arXiv:2606.20707) — https://arxiv.org/abs/2606.20707
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -6847,9 +6847,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`geophys`](src/ayase/modules/geophys.py)** — GeoPhys latent-trajectory physical plausibility (5 geometric signals + calibrated mid-rank anomaly across rate/compare/pick)
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Implements the 5 GeoPhys Gram-trajectory signals with mid-rank calibration against immutable external pools and versioned DINOv3/DINOv2 frame encoders.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and pretrained GPU inference verified.
 - **Provenance**: `published` — source: GeoPhys (arXiv:2606.20707) — https://arxiv.org/abs/2606.20707
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -6863,9 +6863,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`geophys`](src/ayase/modules/geophys.py)** — GeoPhys latent-trajectory physical plausibility (5 geometric signals + calibrated mid-rank anomaly across rate/compare/pick)
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Implements the 5 GeoPhys Gram-trajectory signals with mid-rank calibration against immutable external pools and versioned DINOv3/DINOv2 frame encoders.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and pretrained GPU inference verified.
 - **Provenance**: `published` — source: GeoPhys (arXiv:2606.20707) — https://arxiv.org/abs/2606.20707
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -6879,9 +6879,9 @@ Used by: [`llm_advisor`](src/ayase/modules/llm_advisor.py)
 **[`geophys`](src/ayase/modules/geophys.py)** — GeoPhys latent-trajectory physical plausibility (5 geometric signals + calibrated mid-rank anomaly across rate/compare/pick)
 
 - **Input**: video · **Estimated speed**: ⏱️ medium · GPU code detected
-- **Readiness**: `implemented`
+- **Readiness**: `implemented` — Implements the 5 GeoPhys Gram-trajectory signals with mid-rank calibration against immutable external pools and versioned DINOv3/DINOv2 frame encoders.
 - **Field readiness**: `implemented`
-- **Review evidence**: unreviewed
+- **Review evidence**: Offline unit/contract tests and pretrained GPU inference verified.
 - **Provenance**: `published` — source: GeoPhys (arXiv:2606.20707) — https://arxiv.org/abs/2606.20707
 - **Packages**: Pillow, opencv-python, torch, transformers
 - **VRAM**: ~400 MB
@@ -7418,7 +7418,7 @@ Used by: [`vmbench_mss`](src/ayase/modules/vmbench_mss.py)
 - **Provenance**: `published` — source: PhyProbe (2026) — https://arxiv.org/abs/2609.38377
 - **Packages**: core, decord, huggingface_hub, opencv-python, phyprobe, torch
 - **Source**: <a href="https://arxiv.org/abs/2609.38377" target="_blank">arXiv</a> · <a href="https://huggingface.co/vinesmsuic/PhyProbe" target="_blank">HF</a>
-- **Tests**: covered by [`test_phyprobe.py`](tests/test_phyprobe.py)
+- **Tests**: covered by [`test_backend_dependencies.py`](tests/test_backend_dependencies.py), [`test_phyprobe.py`](tests/test_phyprobe.py)
 - **Config**: `variant=pecore_paper`, `num_frames=48`, `image_size=480`, `target_fps=16.0`, `batch_size=4`, `frame_batch_size=16`, `device=auto`, `dtype=auto`, `head_repo=vinesmsuic/PhyProbe`, `head_filename=pecore_paper.pt`, `head_revision=b71eb8b91724e2954858730ae0ea39eed54cf426`, `encoder_repo=facebook/PE-Core-G14-448`, `encoder_filename=PE-Core-G14-448.pt`, `encoder_revision=a6046680086f67d1f24d4b465a240de0578dfc0b`
 
 ### `phys_exam_measurement_score` [↑](#categories)

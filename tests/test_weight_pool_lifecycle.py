@@ -19,14 +19,14 @@ from ayase.modules.basic import BasicQualityModule
 
 def pool_type():
     cls = getattr(runtime, "ModelWeightPool", None)
-    assert cls is not None, "F1 contract: runtime.ModelWeightPool missing"
+    assert cls is not None, "runtime.ModelWeightPool missing"
     assert getattr(ayase, "ModelWeightPool", None) is cls
     return cls
 
 
 def fingerprint():
     fn = getattr(runtime, "local_model_fingerprint", None)
-    assert callable(fn), "F1 contract: local_model_fingerprint missing"
+    assert callable(fn), "local_model_fingerprint missing"
     return fn
 
 

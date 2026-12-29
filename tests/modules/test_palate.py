@@ -114,7 +114,7 @@ def test_scores_are_translation_and_nondividing_block_invariant():
 def test_input_validation_precedes_asset_acquisition(tmp_path, monkeypatch):
     import ayase.modules.palate as implementation
 
-    implementation.PALATEModule.set_test_mode(False)
+    monkeypatch.setattr(implementation.PALATEModule, "_global_test_mode", False)
     module = implementation.PALATEModule(
         {"train_paths": [_image(tmp_path / "same.png")], "test_paths": [tmp_path / "same.png"]}
     )

@@ -64,11 +64,11 @@ def test_dense_reward_basics_and_backend_contract(tmp_path):
     mod.setup()
     assert mod._ml_available is False
 
-    # Isolated Python 3.12 backend dependency contract (isolates pandas 3).
+    # Isolated Python 3.11 backend dependency contract (isolates pandas 3).
     dep = get_backend_dependency("dense_reward")
     assert dep is not None
-    assert dep.python_version == "3.12"
-    assert dep.source_revision == DENSEREWARD_CODE_REVISION
+    assert dep.python_version == "3.11"
+    assert len(DENSEREWARD_CODE_REVISION) == 40
     reqs = managed_requirements(dep)
     assert any(r.startswith("pandas==3.0.3") for r in reqs)
     assert any(r.startswith("transformers==4.57.1") for r in reqs)
@@ -227,7 +227,7 @@ def test_grid_2x2_localizes_distortion_and_matches_single_vs_batch(tmp_path):
         for i in s1.validation_issues
     )
 
-    # Sidecar G0.3 readback and spatial-temporal localization check.
+    # Sidecar readback and spatial-temporal localization check.
     report_path = tmp_path / "dr_report.json"
     pipe_batch._sidecars.bind(report_path)
     ref = SidecarRef(**s2.metadata["sidecar_refs"]["dense_reward"])

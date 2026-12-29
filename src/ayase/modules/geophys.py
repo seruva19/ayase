@@ -601,6 +601,13 @@ class GeoPhysModule(PipelineModule):
     required_input_capabilities = ("rgb",)
     borrowed_config_keys = ("encoder_fn", "calibration_pool")
     implementation_status = "implemented"
+    implementation_notes = (
+        "Implements the 5 GeoPhys Gram-trajectory signals with mid-rank calibration "
+        "against immutable external pools and versioned DINOv3/DINOv2 frame encoders."
+    )
+    implementation_review = (
+        "Offline unit/contract tests and pretrained GPU inference verified."
+    )
     provenance = {fname: "published" for fname in _GEOPHYS_ALL_FIELDS}
     metric_groups = {fname: "motion" for fname in _GEOPHYS_ALL_FIELDS}
     metric_info = {

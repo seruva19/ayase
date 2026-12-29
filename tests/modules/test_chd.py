@@ -142,7 +142,7 @@ def test_chd_missing_reference_skips_asset_download(monkeypatch):
     from ayase.modules.chd import CHDModule
 
     monkeypatch.delenv("AYASE_TEST_MODE", raising=False)
-    CHDModule.set_test_mode(False)
+    monkeypatch.setattr(CHDModule, "_global_test_mode", False)
     module = CHDModule()
     monkeypatch.setattr(module, "_resolve_assets", lambda: pytest.fail("must not download"))
     module.setup()
@@ -154,7 +154,7 @@ def test_chd_setup_has_no_fake_or_proxy_fallback(monkeypatch, tmp_path):
     from ayase.modules.chd import CHDModule
 
     monkeypatch.delenv("AYASE_TEST_MODE", raising=False)
-    CHDModule.set_test_mode(False)
+    monkeypatch.setattr(CHDModule, "_global_test_mode", False)
     module = CHDModule({"reference_paths": [_image(tmp_path / "reference.png")]})
     monkeypatch.setattr(module, "_resolve_python", lambda: (_ for _ in ()).throw(RuntimeError("x")))
     module.setup()

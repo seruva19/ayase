@@ -35,13 +35,13 @@ FIELDS = {
 def module_class():
     name = "ayase.modules.motion_texture_reward"
     assert importlib.util.find_spec(name), (
-        "G3 contract: ayase.modules.motion_texture_reward missing"
+        "ayase.modules.motion_texture_reward module missing"
     )
     return importlib.import_module(name).MotionTextureRewardModule
 
 
 def test_schema():
-    assert FIELDS <= QualityMetrics.model_fields.keys(), "G3 contract: missing mtr fields"
+    assert FIELDS <= QualityMetrics.model_fields.keys(), "missing motion_texture_reward fields"
     ModuleRegistry.prepare_named_lookup([])
     for key in FIELDS:
         assert QualityMetrics.model_fields[key].default is None

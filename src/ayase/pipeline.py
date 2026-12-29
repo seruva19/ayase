@@ -1441,7 +1441,7 @@ class Pipeline:
         }
         if not decoders <= {"opencv", "decord", "auto"} or len(decoders) > 1:
             raise ValueError("A pipeline must use one video_decoder: opencv, decord, or auto")
-        # Until the cross-platform parity gate passes, auto keeps the default decoder.
+        # Auto selects the default OpenCV decoder unless decord is explicitly requested.
         self._video_decoder = "decord" if "decord" in decoders else "opencv"
         self._timing_enabled = (
             any(bool(module.config.get("timing_enabled", True)) for module in self.modules)

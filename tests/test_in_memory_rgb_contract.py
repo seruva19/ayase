@@ -21,7 +21,7 @@ from tests.test_clip_feature_reuse_and_batching import Model, Processor, grid
 
 
 def media_api():
-    assert importlib.util.find_spec("ayase.in_memory"), "F2 contract: ayase.in_memory missing"
+    assert importlib.util.find_spec("ayase.in_memory"), "ayase.in_memory module missing"
     api = importlib.import_module("ayase.in_memory")
     for name in ("InMemoryMedia", "RgbVideoInput"):
         assert getattr(ayase, name, None) is getattr(api, name)

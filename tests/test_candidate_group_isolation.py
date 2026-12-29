@@ -16,7 +16,7 @@ from tests.test_in_memory_rgb_contract import install_clip, media, runner
 
 
 def groups_api():
-    assert importlib.util.find_spec("ayase.groups"), "F4 contract: ayase.groups missing"
+    assert importlib.util.find_spec("ayase.groups"), "ayase.groups module missing"
     api = importlib.import_module("ayase.groups")
     for name in ("CandidateGroup", "GroupRankingPolicy", "CandidateRankingEntry",
                  "GroupEvaluationResult"):

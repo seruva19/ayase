@@ -98,10 +98,9 @@ def readonly_view(frame: np.ndarray) -> np.ndarray:
 
 
 def clone_frames(frames: Sequence[np.ndarray]) -> List[np.ndarray]:
-    """Return fresh read-only views of *frames* (no pixel copy).
+    """Return zero-copy read-only views of *frames* (no pixel copy).
 
-    Historically this made defensive copies; it now returns zero-copy
-    read-only views. Callers that need a writable array must copy explicitly
+    Callers that need a writable array must copy explicitly
     (``frame.copy()``). This keeps the shared per-sample frame cache immutable.
     """
 

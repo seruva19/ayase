@@ -107,6 +107,7 @@ def test_source_requirements_use_immutable_revisions():
         "camera_trajectory",
         "opens2v",
         "p1203",
+        "phyprobe",
         "ram_tagging",
         "scene_coverage_vggt",
         "urgent_mos",

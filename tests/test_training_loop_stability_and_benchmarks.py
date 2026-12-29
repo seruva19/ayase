@@ -74,7 +74,7 @@ def test_local_pool_ab_ba(monkeypatch, tmp_path, record_property):
 
 
 def test_prefetch_ab_ba(monkeypatch, tmp_path, record_property):
-    assert hasattr(GeneralConfig(), "prefetch_min_samples"), "F5 contract: threshold missing"
+    assert hasattr(GeneralConfig(), "prefetch_min_samples"), "prefetch_min_samples threshold missing"
     path = write_clip(tmp_path / "short.avi", 40)
     pools, tasks = watch_prefetch(monkeypatch)
     forced, adaptive = [

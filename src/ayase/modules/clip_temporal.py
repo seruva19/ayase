@@ -141,7 +141,7 @@ class CLIPTemporalModule(PipelineModule):
             products = torch.stack((consecutive, anchored)).to(embeddings.dtype).cpu().tolist()
             clip_temp, face_consistency = (float(np.mean(row)) for row in products)
             # Kernel reduction order can differ close to an issue threshold.
-            # Re-evaluate those rare cases with the previous dot-product path.
+            # Re-evaluate those rare boundary cases with pairwise dot products.
             tolerance = 8 * torch.finfo(embeddings.dtype).eps
             if abs(clip_temp - self.temp_threshold) <= tolerance:
                 products = torch.stack([

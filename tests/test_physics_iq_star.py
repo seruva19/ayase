@@ -32,7 +32,7 @@ FULL = {
 
 @pytest.mark.parametrize("model,fields", [(QualityMetrics, NEW), (DatasetStats, DATA)])
 def test_schema(model, fields):
-    assert fields <= model.model_fields.keys(), "G1 contract: missing Physics-IQ star fields"
+    assert fields <= model.model_fields.keys(), "missing Physics-IQ star fields"
     assert all(model.model_fields[key].default is None for key in fields)
     if model is QualityMetrics:
         ModuleRegistry.prepare_named_lookup([])
@@ -90,7 +90,7 @@ def evaluate(
     alignment="strict",
     variance="metadata",
 ):
-    assert PhysicsIQModule.supports_in_memory_rgb, "G1 contract: Physics-IQ RGB missing"
+    assert PhysicsIQModule.supports_in_memory_rgb, "Physics-IQ RGB capability missing"
     from tests.test_rgb_module_capabilities import forbid_disk
 
     frames = clip(static)
@@ -239,7 +239,7 @@ def test_strict_files_never_report_perfect_mismatched_pairs(tmp_path, length, fp
     module = PhysicsIQModule({"variance_reference_path": ref})
     assert module.process(sample) is sample
     q = sample.quality_metrics or QualityMetrics()
-    assert all(getattr(q, key) is None for key in FULL), f"G1 contract: full score for {status}"
+    assert all(getattr(q, key) is None for key in FULL), f"unexpected full score for {status}"
     assert sample.metadata["physics_iq_diagnostics"]["status"] == status
 
 
@@ -258,7 +258,7 @@ def calibration_video(path, shared, overlap, level):
 
 @pytest.mark.parametrize("same,resume", [(False, False), (True, False), (False, True)])
 def test_ratio_of_cohort_means(monkeypatch, tmp_path, same, resume):
-    assert "physics_iq_star" in DatasetStats.model_fields, "G1 contract: cohort IQ star missing"
+    assert "physics_iq_star" in DatasetStats.model_fields, "cohort physics_iq_star field missing"
     rows = []
     for i, shared in enumerate((2, 4)):
         ref = calibration_video(tmp_path / f"ref{i}.avi", shared, None, 100)

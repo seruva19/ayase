@@ -47,6 +47,13 @@ class MotionTextureRewardModule(PipelineModule):
     required_input_capabilities = ("rgb",)
     borrowed_config_keys = ("predictor_fn", "predictor")
     implementation_status = "implemented"
+    implementation_notes = (
+        "Two-phase candidate screening: 80-frame motion/texture group filter followed by "
+        "lazy WMReward latent prediction error on admitted candidates."
+    )
+    implementation_review = (
+        "Offline unit/contract tests and synthetic screening parity verified."
+    )
     default_config = {
         "filter_frames": 80, "filter_fps": 16.0, "motion_threshold": 10,
         "texture_grid": 4, "task_type": "auto", "reference_path": None,
@@ -258,7 +265,7 @@ class MotionTextureRewardModule(PipelineModule):
         for sample, q in zip(rows, metrics):
             q.mtr_admitted = float(q.mtr_deficit <= threshold)
             q.mtr_selected = None if n == 1 else 0.0
-            if sample.metadata.get("mtr", {}).pop("_scored_lpr", False) or n > 1:
+            if sample.metadata.get("mtr", {}).pop("_scored_lpr", False):
                 q.latent_prediction_reward = None
         try:
             predictor = self._predictor() if n > 1 else None
@@ -277,8 +284,10 @@ class MotionTextureRewardModule(PipelineModule):
                     score = float(predictor(rows[i]))
                     if not math.isfinite(score):
                         raise ValueError("Non-finite score")
-                    q.latent_prediction_reward = scores[i] = score
-                    rows[i].metadata.setdefault("mtr", {})["_scored_lpr"] = True
+                    scores[i] = score
+                    if q.latent_prediction_reward is None:
+                        q.latent_prediction_reward = score
+                        rows[i].metadata.setdefault("mtr", {})["_scored_lpr"] = True
                     statuses.append("scored")
                 except Exception as exc:
                     errors[ids[i]] = type(exc).__name__

@@ -50,7 +50,7 @@ def watch_prefetch(monkeypatch):
 
 def test_threshold_and_forwarding():
     assert getattr(GeneralConfig(), "prefetch_min_samples", None) == 2, (
-        "F5 contract: prefetch_min_samples default must be 2"
+        "prefetch_min_samples default must be 2"
     )
     with pytest.raises(ValueError):
         GeneralConfig(prefetch_min_samples=0)
@@ -76,7 +76,7 @@ def test_single_file_still_kills_stalled_decoder(tmp_path, monkeypatch):
     try:
         sample = Sample(path=path, is_video=True)
         app.run(tmp_path, samples=[sample])
-        assert not pools, "F5 contract: singleton must not start a prefetch executor"
+        assert not pools, "singleton input must not start a prefetch executor"
         assert len(children) == 1 and children[0].poll() is not None
         assert perf_counter() - start < 5
         assert any("timed out" in str(issue).lower() for issue in sample.validation_issues)
@@ -95,7 +95,7 @@ def test_two_videos_submit_background_work(tmp_path, monkeypatch):
     results = app.run(tmp_path, samples=[Sample(path=p, is_video=True) for p in paths])
     assert pools and len(submissions) >= 2
     assert len(results) == 2 and all(s.quality_metrics.brightness > 0 for s in results.values())
-    assert getattr(app.pipeline, "prefetch_min_samples", None) == 2, "F5 contract: threshold missing"
+    assert getattr(app.pipeline, "prefetch_min_samples", None) == 2, "prefetch_min_samples threshold missing"
 
 
 def test_rgb_never_prefetches_from_disk(monkeypatch):
@@ -117,7 +117,7 @@ FIELDS = ("transfer_ms", "cuda_sync_ms", "prefetch_ms", "queue_ms", "compute_ms"
 
 def timing_type():
     cls = getattr(runtime, "PhaseTimings", None)
-    assert cls is not None, "F5 contract: runtime.PhaseTimings missing"
+    assert cls is not None, "runtime.PhaseTimings missing"
     assert is_dataclass(cls) and getattr(ayase, "PhaseTimings", None) is cls
     return cls
 

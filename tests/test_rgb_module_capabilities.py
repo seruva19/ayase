@@ -40,7 +40,7 @@ TARGETS = {
 def test_declarations(cls):
     supported = cls is not PipelineModule
     assert getattr(cls, "supports_in_memory_rgb", None) is supported, (
-        f"F3 contract: {cls.__name__}.supports_in_memory_rgb"
+        f"unexpected {cls.__name__}.supports_in_memory_rgb"
     )
     required = ("rgb",) if supported else ("file",)
     assert cls.required_input_capabilities == required
@@ -101,7 +101,7 @@ def forbid_disk(monkeypatch):
 
 @pytest.mark.parametrize("cls", TARGETS)
 def test_disk_free_module(monkeypatch, cls):
-    assert getattr(cls, "supports_in_memory_rgb", False), f"F3 contract: {cls.name} RGB missing"
+    assert getattr(cls, "supports_in_memory_rgb", False), f"{cls.name} RGB capability missing"
     api = media_api()
     module = backend(cls)
     pipeline = Pipeline([module], allow_provenance=["adapted", "own"])
@@ -138,7 +138,7 @@ def test_disk_free_module(monkeypatch, cls):
 
 
 def test_rgb_facade_never_probes_synthetic_paths(monkeypatch):
-    assert getattr(BasicQualityModule, "supports_in_memory_rgb", False), "F3 contract: RGB missing"
+    assert getattr(BasicQualityModule, "supports_in_memory_rgb", False), "RGB capability missing"
     model = install_clip(monkeypatch)
     app = runner("basic_quality", "clip_temporal", "semantic_alignment")
     with monkeypatch.context() as patch:
@@ -225,7 +225,7 @@ def test_rgb_reference_requires_capability_and_registration(monkeypatch):
 
 @pytest.mark.parametrize("strict", [False, True])
 def test_unsupported_module(monkeypatch, strict):
-    assert hasattr(PipelineModule, "supports_in_memory_rgb"), "F3 contract: capabilities missing"
+    assert hasattr(PipelineModule, "supports_in_memory_rgb"), "RGB capability declaration missing"
     cls = BasicQualityModule
     calls = []
 

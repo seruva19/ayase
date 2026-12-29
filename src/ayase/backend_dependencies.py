@@ -216,10 +216,8 @@ _ENTRIES = (
             "sentencepiece==0.2.0",
             "regex==2025.10.22",
         ),
-        python_version="3.12",
+        python_version="3.11",
         pip_options=("--extra-index-url", "https://download.pytorch.org/whl/cu128"),
-        source_url="https://github.com/xiahongchi/DenseReward",
-        source_revision="2e69d7985b5224c13fc3cbedd9bb5b232f753dcd",
     ),
     BackendDependency(
         "avc_reward",

@@ -15,7 +15,7 @@ from ayase.pipeline import Pipeline
 
 
 def sidecar_api():
-    assert importlib.util.find_spec("ayase.sidecar"), "G0.3 contract: ayase.sidecar missing"
+    assert importlib.util.find_spec("ayase.sidecar"), "ayase.sidecar module missing"
     return importlib.import_module("ayase.sidecar")
 
 
